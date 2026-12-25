@@ -90,3 +90,14 @@ class TestDesk(unittest.TestCase):
         self.send('reset')
         self.send('confirm',status=404)
 
+
+class Geography(unittest.TestCase):
+    def test_neighborhood(self):
+        from clusters import candidates
+        rows=[dict(id=str(i),farm=str(i),tier='reported',lat=16,lon=80+i*.001,
+                   observed=0,accuracy=50,crop='rice',symptom='spots') for i in range(3)]
+        self.assertEqual(candidates(rows),candidates(rows[::-1]))
+        self.assertEqual(candidates(rows)[0]['count'],3)
+        for change in [dict(farm='1'),dict(accuracy=101),dict(lat=None),dict(tier='verified'),
+                       dict(observed=400000),dict(lon=78),dict(crop='corn')]:
+            self.assertFalse(candidates(rows[:2]+[dict(rows[2],**change)]))

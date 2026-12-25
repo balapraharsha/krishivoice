@@ -9,7 +9,7 @@ section:after{content:'';position:absolute;right:-14%;bottom:-240px;width:58%;he
 h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia;margin:14px 0 24px;max-width:550px}h2{font:normal 28px Georgia;margin:12px 0}small,b{font-size:13px}small{color:#506b60}section small{color:#d2e6cb}
 button,select,input,textarea{font:inherit;padding:11px 16px;border-radius:12px;border:1px solid #cad7ce;background:white;color:#183e33;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#448d54}button.active,article button{background:#1b5844;color:white}button:disabled{opacity:.55}#record{background:#e2f49b;border:0;padding:16px 22px}
 input,textarea{display:block;width:100%;margin:5px 0 14px}audio{max-width:100%;display:block;margin:10px 0}summary{cursor:pointer;font-weight:600}p,li{overflow-wrap:anywhere}#message{color:#954415;font-weight:600}output{background:#e1ebdc;padding:5px 12px;border-radius:20px}nav button{flex:auto}blockquote{margin:14px 0;border-left:4px solid #b3d373;padding:10px;background:#f5f7ee}
-</style>
+section>*{position:relative;z-index:1}section:after{opacity:.38}@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}body{padding:14px}section{padding:20px}#record{width:100%}footer small{display:block;margin-top:10px}}</style>
 <header><strong><img src="/icon.svg" width="38" alt="">KrishiVoice</strong><output id="net"></output></header>
 <small>PRIVATE DEMO · Switch roles to rehearse one case · Synthetic or consented input only</small>
 <nav id="roles"></nav>
@@ -20,3 +20,4 @@ input,textarea{display:block;width:100%;margin:5px 0 14px}audio{max-width:100%;d
 <p id="message" role="status"></p><div id="outbox"></div><h2 id="heading">Field cases</h2><div id="cases"></div>
 <footer><button id="refresh">Refresh</button> <button id="reset">Reset demo</button> <small id="provider"></small></footer>
 <script src="/app.js"></script></html>
+
