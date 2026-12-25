@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const roles=['worker','supervisor','expert','farmer'], fields=['crop','symptoms','time','location','severity']
 const labels={'te-IN':['పంట','లక్షణాలు','సమయం','ప్రదేశం','తీవ్రత','పంట, లక్షణాలు, ప్రదేశం, సమయం చెప్పండి','అందింది'],'hi-IN':['फसल','लक्षण','समय','स्थान','गंभीरता','फसल, लक्षण, जगह और समय बताएं','मिल गया']}
+let hosted=false
 let role='worker', rows=[], rec, timer, db, stream, busy=false
 function say(s){$('message').textContent=s}
 function connectivity(){$('net').textContent=navigator.onLine?'Online':'Offline · device only'}
@@ -30,7 +31,8 @@ async function api(body){
 async function refresh(){
  const r=await api()
  rows=r.cases
- $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Key configured · live calls unverified':'No key · synthetic workflow available'
+ if(r.role){hosted=true;role=r.role;$('net').textContent=navigator.onLine?'Online':'Offline · device only'}
+ $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Sarvam connected · shared free credits':'Voice unavailable · synthetic workflow available'
  render()
 }
 function render(){
@@ -40,9 +42,10 @@ function render(){
  $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update).map(c=>{
  const l=labels[c.lang], f=c.facts||c.evidence||{}, s=c.state
  const actions={worker:{received:['confirm'],clarify:['confirm'],confirmed:['voice']},supervisor:{confirmed:['assign','clarify'],acknowledged:['resolve']},expert:{assigned:['verify','reject','uncertain'],verified:['approve'],inconclusive:['approve'],rejected:['approve']},farmer:{approved:['voice','acknowledge'],acknowledged:['voice','reopen'],resolved:['voice','reopen']}}[role][s]||[]
+ const hint={received:'Worker · check the transcript and confirm',confirmed:'Supervisor · assign for review',assigned:'Expert · review evidence and record a decision',verified:'Expert · approve an update',rejected:'Expert · approve an update',inconclusive:'Expert · approve an update',approved:'Farmer · read or listen and acknowledge',acknowledged:'Supervisor · resolve or let the farmer reopen',resolved:'Farmer · reopen if needed',clarify:'Worker · answer the clarification'}[s]
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
- <h2>${esc(f.crop||'Observation')} · ${s}</h2>
+ <h2>${esc(f.crop||'Observation')} · ${s}</h2><b>${hint}</b>
  ${role==='farmer'?'':`<blockquote>${esc(c.source)}</blockquote>
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':fields.map((k,i)=>edit?`<label>${l[i]} · ${k}${!f[k]?' — clarify?':''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`:`<p>${l[i]} · ${k} — ${esc(f[k]||'Unknown')}</p>`).join('')}
  <details><summary>Evidence & history</summary>${fields.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown'))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${h.role} · ${h.action} ${esc(h.note)}</li>`).join('')}</ol></details>`}
@@ -87,15 +90,23 @@ async function record(){
 }
 document.onclick=async e=>{
  const b=e.target.closest('button')
- if(!b||busy)return
+ if(!b)return
+ if(busy){say('Please wait for the current action to finish.');return}
  if(rec?.state==='recording'&&b.id!=='record')return say('Stop recording first')
- busy=true;b.disabled=true;say('')
+ busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
-  if(r){role=r;render();return}
-  if(b.id==='record')return await record()
+  if(r){
+   if(hosted){
+    const response=await fetch('/api/switch',{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({role:r})})
+    if(!response.ok)throw Error('Cannot switch role. Refresh or try later.')
+    await refresh()
+   }else{role=r;render()}
+   return
+  }
+  if(b.id==='record'){say('');return await record()}
   if(b.dataset.delete){await store('delete',b.dataset.delete);await outbox();return}
-  if(sync){say('Uploading…');await api(await store('get',sync));await store('delete',sync);await outbox();say('Received')}
+  if(sync){say('Uploading…');try{await api(await store('get',sync))}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received')}
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
    if(!confirm('Erase this demo and device drafts?'))return
@@ -106,12 +117,12 @@ document.onclick=async e=>{
    const result=await api({id:box.id,action,note:box.querySelector('textarea')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input')].map(i=>[i.name,i.value]))})
    if(action==='voice'){
     const player=new Audio('data:audio/wav;base64,'+result.audio)
-    player.controls=true;box.append(player);say(result.cached?'Cached speech':'Generated speech');await player.play();return
+    player.controls=true;box.append(player);say(result.cached?'Cached speech':'Generated speech');player.play().catch(()=>say('Press play on the audio control.'));return
    }
   }
   await refresh()
  }catch(err){say('Failed · '+err.message+(b.dataset.sync?' · draft retained':''));if(b.id==='record')stream?.getTracks().forEach(t=>t.stop())}
- finally{busy=false;b.disabled=false}
+ finally{busy=false;b.disabled=false;document.body.removeAttribute('aria-busy');if($('message').textContent==='Working…')say('')}
 }
 const openDB=indexedDB.open(localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})

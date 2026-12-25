@@ -1,4 +1,4 @@
-const shell='krishivoice-v4'
+const shell='krishivoice-v5'
 const files=['./','./app.js','./sandbox.js','./icon.svg','./manifest.webmanifest']
 self.oninstall=e=>e.waitUntil(caches.open(shell).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())

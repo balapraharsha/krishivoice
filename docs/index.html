@@ -9,15 +9,17 @@ section:after{content:'';position:absolute;right:-14%;bottom:-240px;width:58%;he
 h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia;margin:14px 0 24px;max-width:550px}h2{font:normal 28px Georgia;margin:12px 0}small,b{font-size:13px}small{color:#506b60}section small{color:#d2e6cb}
 button,select,input,textarea{font:inherit;padding:11px 16px;border-radius:12px;border:1px solid #cad7ce;background:white;color:#183e33;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#448d54}button.active,article button{background:#1b5844;color:white}button:disabled{opacity:.55}#record{background:#e2f49b;border:0;padding:16px 22px}
 input,textarea{display:block;width:100%;margin:5px 0 14px}audio{max-width:100%;display:block;margin:10px 0}summary{cursor:pointer;font-weight:600}p,li{overflow-wrap:anywhere}#message{color:#954415;font-weight:600}output{background:#e1ebdc;padding:5px 12px;border-radius:20px}nav button{flex:auto}blockquote{margin:14px 0;border-left:4px solid #b3d373;padding:10px;background:#f5f7ee}
-section>*{position:relative;z-index:1}section:after{opacity:.38}@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}body{padding:14px}section{padding:20px}#record{width:100%}footer small{display:block;margin-top:10px}}</style>
+section>*{position:relative;z-index:1}section:after{opacity:.38}@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}body{padding:14px}section{padding:20px}#record{width:100%}footer small{display:block;margin-top:10px}}body[aria-busy=true] button{pointer-events:none;opacity:.6}#message:not(:empty){position:sticky;top:6px;z-index:3;padding:10px;background:#fff4d3;border-radius:8px}#sample{font-weight:600}
+</style>
 <header><strong><img src="./icon.svg" width="38" alt="">KrishiVoice</strong><output id="net"></output></header>
-<small><span id="mode">Judge sandbox · Synthetic observations only</span></small>
+<small><span id="mode">Judge sandbox · Switch roles to review one case · Synthetic inputs only</span></small>
 <nav id="roles"></nav>
 <section id="capture"><small>FIELD REPORT &nbsp; / &nbsp; 30 SECONDS MAX</small><h1>From Field Voice<br>to Field Action.</h1>
 <div class="row"><select aria-label="Report language" id="lang"><option value="te-IN">తెలుగు</option><option value="hi-IN">हिन्दी</option></select>
 <button id="record">● &nbsp; Record observation</button><button id="sample">Try synthetic case</button></div>
-<p id="tip"></p><small><span id="notice">Recordings stay on this device until you sync. Use synthetic observations only.</span></small></section>
+<p id="tip"></p><small><span id="notice">Sync sends audio to Sarvam. Use invented details only. Demo access expires in 24 hours.</span></small></section>
 <p id="message" role="status"></p><div id="outbox"></div><h2 id="heading">Field cases</h2><div id="cases"></div>
 <footer><button id="refresh">Refresh</button> <button id="reset">Reset demo</button> <small id="provider"></small></footer>
 <script src="./sandbox.js"></script><script src="./app.js"></script></html>
+
 
