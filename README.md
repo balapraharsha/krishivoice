@@ -1,38 +1,196 @@
-# KrishiVoice
-From Field Voice to Field Action.
+<h1><img src="docs/icon.svg" width="38" alt=""> KrishiVoice</h1>
 
-[Open the live judge sandbox](https://krishivoice-field.balapraharshabsamrsr.chatgpt.site/) · [Verification results](EVALUATION.md) · [Safety limits](SECURITY.md)
+**From Field Voice to Field Action.**
 
-**Building · 25 December 2026** — 17 automated tests passed. Telugu and Hindi were tested with synthetic speech through real Sarvam endpoints. A deployed Hindi case survived offline capture, browser restart, retry, expert review, playback, acknowledgement and redeployment. No API key is required from visitors.
+KrishiVoice turns a spoken crop observation into an assigned case. A field worker checks the transcript, an agronomist approves a response, and the team can see whether the farmer acknowledged it.
 
-[Try the separate browser-only rehearsal](https://balapraharsha.github.io/krishivoice/)
+**[Open the live demo](https://krishivoice-field.balapraharshabsamrsr.chatgpt.site/)** · [Evaluation](EVALUATION.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md)
 
-Agricultural extension staff need a reliable way to follow a reported observation through field review. The prototype tracks what the worker heard, what an expert checked and whether the farmer acknowledged the response. It makes no diagnosis.
+`JavaScript PWA` `Cloudflare Workers` `D1` `FastAPI`
 
-## Judge walkthrough
-Use the live link above. Choose Telugu or Hindi. Record a short invented observation such as “धान की पत्तियाँ पीली हैं” or “వరి ఆకులు పసుపుగా ఉన్నాయి”. Stop, then sync the saved draft. If extraction fails, retry the same draft. Compare the transcript with the proposed fields. The shared free allowance is small. When unavailable, choose **Try synthetic case** to exercise the workflow without speech. Correct a field and confirm. Switch to Supervisor and assign. As Expert, enter a note, select a decision, then enter and approve an update. As Farmer, acknowledge it. As Supervisor, resolve. Reopen from the farmer view.
+## Overview
 
-The static rehearsal stores synthetic cases in this browser. Microphone drafts stay in IndexedDB. Cloud speech is deliberately disabled on GitHub Pages. Use invented details only. Reset clears the rehearsal and drafts.
+KrishiVoice is an offline-first, multilingual agricultural action agent for extension workers, field representatives, supervisors and agronomists working with farmer producer organizations. A report can start without connectivity. Once online, the team works from a shared sequence of decisions, corrections and follow-ups.
 
-![Resolved case and review history](evidence/timeline.png)
+The central record is a case. The interface keeps the original observation alongside the reviewed facts. People decide what to verify, what to communicate and when to close the case. The system does not diagnose crops or prescribe pesticides.
 
-[Worker screen](evidence/live-mobile.png) · [Approved Hindi audio](evidence/farmer.png) · [Recording script](DAY_1_SUBMISSION.md)
+## Why start with field reporting?
 
-## Hosted architecture
-The mobile web client caches its shell and stores WAV drafts in IndexedDB. A Cloudflare Worker on Sites uses D1 for expiring sessions, cases, approval history, cost reservations and cached speech. [Saaras v4](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) transcribes, [Sarvam 105B](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) proposes exact evidence spans and [Bulbul v3](https://docs.sarvam.ai/api-reference/text-to-speech/convert) reads confirmed facts or approved messages. Decisions are human-entered. This is a role-switching sandbox for invented reports only.
+A field visit can generate a voice note, a message to a supervisor and a separate administrative record. When those records are disconnected, the next person may have to re-enter details or chase a missing follow-up.
 
-Run `node worker.test.mjs` on Node 24 for four local Worker checks. Run `node build.mjs` to bundle the web shell. The Worker needs a DB binding for D1 and a server-side SARVAM_API_KEY secret. The Python suite below has 13 tests. The geographic grouping algorithm is tested separately and has no live map.
+In a [2022–23 survey of 90 village agricultural assistants across six mandals in Guntur district](https://indianjournals.com/article/ijfs-16-4-007), O. Sarada and G. V. Suneel Kumar reported that 86.67% identified poor internet connectivity and 81.11% identified excessive administrative workloads as constraints. The study appeared in 2026, volume 16(4), pages 44–52.
 
-## Server development
-Use Python 3.11. Run these commands from the repository root.
+This independent district survey informed the decision to save recordings locally. It did not evaluate KrishiVoice, quantify missed follow-ups or establish that this workflow saves time.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    subgraph Device["On device · works offline after first load"]
+        A[Record observation] --> B[Save draft in IndexedDB]
+    end
+    B -->|Manual sync when online| C[Saaras transcribes audio]
+    C --> D[Sarvam 105B proposes quoted facts]
+    D --> E[Worker checks and corrects facts]
+    E --> F[Supervisor reviews case]
+    F -->|Clarification needed| E
+    F -->|Assign| G[Expert records a decision]
+    G --> H[Expert approves a written update]
+    H --> I[Bulbul reads the approved text]
+    H -->|Text fallback| J[Farmer acknowledges]
+    I --> J
+    J --> K[Supervisor resolves]
+    K -->|Farmer reopens| F
+```
+
+### What works today
+
+| Capability | Status | Evidence |
+| --- | --- | --- |
+| Telugu and Hindi speech | Deployed | Live API tests with synthetic speech in both languages |
+| Offline capture and manual sync | Deployed | Edge recovered a saved draft after an offline restart |
+| Evidence review and correction | Deployed | Original transcript and proposed fields remain available |
+| Assignment, approval and closure | Deployed | Hosted Hindi case completed through resolution |
+| Duplicate prevention and isolation | Deployed | Replay and separate browser sessions checked online. Concurrent requests tested locally |
+| Persistent cases and cached speech | Deployed | Both survived redeployment |
+| Geographic candidate clusters | Tested locally | [Python baseline](clusters.py) groups similar reports from distinct farms. No hosted map |
+| Independent staff identities and organization administration | Planned | The sandbox lets one visitor rehearse all roles |
+
+## Try the live application
+
+Use invented observations only. No registration or personal API key is required. Keep the same browser session throughout the walkthrough.
+
+1. **Worker** — Choose Telugu or Hindi. Record up to 30 seconds, for example “धान की पत्तियाँ पीली हैं” or “వరి ఆకులు పసుపుగా ఉన్నాయి”. Stop and select **Sync report** when online.
+2. **Alternative** — Choose **Try synthetic case** for a prepared transcript and fields. This skips transcription and extraction. Voice playback can still consume credits.
+3. **Review** — Compare the crop, symptoms, observation time, location and severity against the transcript. Correct errors, leave unknown details blank and select **Confirm report**.
+4. **Supervisor** — Request clarification or select **Assign to demo agronomist**.
+5. **Expert** — Enter a review note and choose a decision. For an observation that needs inspection, choose **Inconclusive**. Write a short update in the selected language and select **Approve message**.
+6. **Farmer** — Read the approved text or select **Play voice**, then acknowledge it.
+7. **Supervisor** — Resolve the acknowledged case. Open **Evidence & history** to inspect the sequence. The farmer role can reopen it.
+
+The public speech allowance is shared and finite. If sync fails, retry the saved draft. For a walkthrough without provider calls, use the [browser-only rehearsal](https://balapraharsha.github.io/krishivoice/).
+
+## Application screens
+
+The Telugu screens show a prepared example. The Hindi screen shows an approved update from the hosted synthetic speech test.
+
+| Capture | Confirm evidence |
+| --- | --- |
+| <img src="evidence/capture.png" width="250" alt="Worker language selector and voice recording controls"> | <img src="evidence/confirm.png" width="250" alt="Telugu transcript and editable crop and symptom fields"> |
+| **Review and assign** | **Assigned case** |
+| <img src="evidence/supervisor.png" width="250" alt="Supervisor can request clarification or assign the report"> | <img src="evidence/assigned.png" width="250" alt="Assigned report awaiting expert review"> |
+| **Approve a response** | **Listen and acknowledge** |
+| <img src="evidence/approve.png" width="250" alt="Expert drafting a Telugu response after an inconclusive decision"> | <img src="evidence/farmer.png" width="250" alt="Farmer playing the approved Hindi update with acknowledgement available"> |
+
+[Inspect the full resolved case timeline](evidence/timeline.png)
+
+## Sarvam AI integration
+
+| Model and implementation | Purpose | Failure behavior |
+| --- | --- | --- |
+| [Saaras v4](worker.mjs#L128-L138) · `saaras:v4` | Transcribes a 16 kHz mono WAV so a worker can review the original wording. | Invalid audio or unusable speech stops processing. The device retains the draft. |
+| [Sarvam 105B](worker.mjs#L141-L152) · `sarvam-105b` | Converts free speech into five reviewable fields. Each proposed value must occur in the transcript or be null. | Invalid structure or unsupported text fails validation. Retry can reuse the saved transcript. |
+| [Bulbul v3](worker.mjs#L154-L167) · `bulbul:v3` | Reads confirmed facts to the worker and approved updates to the farmer. Repeated requests reuse cached speech. | Written text remains available when audio generation fails or exceeds limits. |
+
+The [local adapters](field.py) use the same model identifiers. Provider documentation covers [transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe), [chat completions](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) and [speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert).
+
+## Technical architecture
+
+```mermaid
+flowchart TD
+    UI[Browser PWA] --> IDB[(IndexedDB drafts)]
+    UI -->|Hosted API| W[Cloudflare Worker]
+    UI -->|Local API| F[FastAPI]
+    W --> DB[(Cloudflare D1)]
+    F --> SQL[(SQLite)]
+    W --> S[Sarvam APIs]
+    F --> S
+```
+
+The [web client](docs/app.js) assigns each draft a UUID. A [service worker](docs/sw.js) caches the application shell. Synchronization requires an explicit user action and connectivity. The hosted [Worker](worker.mjs) scopes IDs to a session, locks concurrent requests for the same report and checks case revisions before updating them.
+
+The local [FastAPI server](field.py) uses a process lock and SQLite. The [Vercel deployment](https://krishivoice-vercel.vercel.app/) forwards API requests to the hosted Worker. Each origin has its own browser storage and cookies. See [architecture and deployment boundaries](ARCHITECTURE.md).
+
+## Getting started
+
+Use Git, Python 3.11 and Node.js 24. Node is needed for Worker tests and bundling. The local sample workflow runs without Sarvam credentials.
+
+```sh
+git clone https://github.com/balapraharsha/krishivoice.git
+cd krishivoice
+python -m venv .venv
+```
+
+Activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Run the remaining commands from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt
-python -B -m unittest -v
-python -m uvicorn field:app --host 127.0.0.1 --port 8174
+python -m uvicorn field:app --host 127.0.0.1 --port 8180
 ```
 
-Open http://127.0.0.1:8174/ locally. For authorized integration tests supply SARVAM_API_KEY on the server through an ignored .env and append --env-file .env. Requests may consume credits. The local FastAPI server uses SQLite, a private demo cookie and switchable roles. It is unsuitable for production data. Do not expose it publicly.
+Open [localhost on port 8180](http://127.0.0.1:8180/). FastAPI creates the database and tables on startup. Use **Try synthetic case** to check the installation.
 
-## Provenance
-An earlier React and FastAPI prototype already contained recording screens, field reports and pest analytics. This repository imports selected new work from private revisions 0967e23, 2f81f1a and 8f531ba after baseline a989428. These are sanitized imports, not additional days of work. Historical data, legacy recommendations, credentials and unrelated files are excluded. The local approval flow, offline outbox, Sarvam adapters, evidence checks and test suite are new work. No validation with farmers is claimed.
+For live speech, copy [.env.example](.env.example) to `.env`, set the key privately and append `--env-file .env` to the server command. Local provider calls use your own allowance.
+
+| Setting | Where | Default |
+| --- | --- | --- |
+| `SARVAM_API_KEY` | Server environment or hosted secret | Empty. Required for live speech and extraction |
+| `FIELD_DB` | Local server | `field.sqlite` |
+| `DB` | Hosted Worker | D1 binding supplied by the host |
+
+## Testing and evaluation
+
+```sh
+python -B -m unittest -v
+node worker.test.mjs
+node build.mjs
+```
+
+| Check | Verified result |
+| --- | --- |
+| Automated regression suite | 13 Python and 4 Worker tests passed. No live provider requests |
+| Initial live API probes | 10 of 10 HTTP responses succeeded using Bulbul-generated Telugu and Hindi audio |
+| Hosted browser | Hindi capture, offline restart, extraction retry, approval, playback, acknowledgement, resolution and persistence verified |
+| Agricultural field validation | No representative human speech corpus or field pilot |
+
+A successful request can still lose context. In Telugu, the model extracted “పసుపుగా ఉన్నాయి” (are yellow) and omitted “ఆకులు” (leaves). The phrase passed the quotation check. The test harness supplied the correction. See [evaluation results, latencies and reproduction steps](EVALUATION.md).
+
+## Security and responsible use
+
+The hosted sandbox uses a 24-hour session cookie. Visitors can switch roles inside their own session. This demonstrates approval rules without verifying professional credentials or a real farmer’s identity. An expert must approve the message before the farmer role can access it.
+
+Keys stay on the server. Sync sends audio to Sarvam. The hosted database retains source evidence and corrections separately. Prepared cases carry a synthetic flag. A recording marked **Reported** can still contain invented speech. Never enter identifiable farmer data.
+
+Hosted limits include 35 writes per minute, ten case creation attempts and eight provider calls per session, plus a shared spending ceiling. [Security notes](SECURITY.md) cover retention, reset behavior and production requirements.
+
+## Repository guide
+
+```text
+docs/                  Browser shell, recorder, outbox and rehearsal
+evidence/              Screenshots from the deployed application
+worker.mjs             Hosted API, D1 persistence and provider calls
+worker.test.mjs        Worker regression tests with a SQLite adapter
+build.mjs              Bundle the client into the Worker
+field.py               Local FastAPI reference implementation
+clusters.py            Standalone geographic grouping experiment
+test_field.py          Python regression tests
+verify_live.py         Opt-in synthetic speech probes that consume credits
+requirements.txt       Local Python dependencies
+.env.example           Blank server configuration
+```
+
+## Limitations and roadmap
+
+Desktop browser tests cannot establish Android reliability or performance in noisy fields. Geographic proximity has no validated biological significance here. The sandbox also lacks independent reviewer identities and production-scale abuse controls.
+
+Next steps are consented field pilots, vocabulary and dialect evaluation, organization-level permissions and better coordination across field teams. Additional languages, translation and authorized messaging integrations depend on those results.
+
+## Hackathon contributions
+
+An earlier prototype already had recording screens, field reports and pest analytics. The [baseline](BASELINE.md) explains what changed for the Sarvam AI Year-End Hackathon 2026. Public history includes the [sanitized workflow import](https://github.com/balapraharsha/krishivoice/commit/6d4a2e7f34acb64de03196081ca95c5abe809d3d), [browser rehearsal](https://github.com/balapraharsha/krishivoice/commit/d4c6034afedb8ca5d29d3cc11ad80b9d82783553) and [hosted persistence and concurrency controls](https://github.com/balapraharsha/krishivoice/commit/59b1a9202674ac82f5a229900b71786fa8344b36).
+
+## Authors and license
+
+**Codorithm** · [Bala Praharsha Mannepalli](https://github.com/balapraharsha), repository author and maintainer.
+
+Released under the [MIT License](LICENSE).
