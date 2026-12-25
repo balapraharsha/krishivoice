@@ -1,0 +1,9 @@
+# Judge sandbox boundaries
+
+Use invented observations only. The public Worker creates an anonymous session with a random Secure, HttpOnly, SameSite cookie. The cookie authenticates a 24-hour rehearsal session. A visitor may deliberately switch among four roles in that session. Every action checks the active role and current state on the server. Farmer responses omit raw transcripts and review notes. There is no production organization, identity proof or independent expert account. The demo cannot establish actual farmer acknowledgement.
+
+Report IDs are scoped by session. D1 stores source audio, transcript, reviewed fields, history and approved audio. Reset deletes current-session case and voice rows and clears drafts on this device. Access expires after 24 hours. Cleanup of expired records is opportunistic on new visits. Local drafts persist until sync or deletion. Uploaded recordings and relevant text are processed by Sarvam. Never send personal details.
+
+The Worker checks same-origin POSTs, caps request size, accepts only canonical mono 16 kHz PCM WAV up to 30 seconds, limits requests to 35 writes per minute per session, permits ten creation attempts and eight provider requests per session, and limits cumulative provider reservations across sessions. Reset does not refund quota. Session rotation is possible. A determined visitor could exhaust this demonstration allowance. Pre-production requirements include stronger identity, abuse monitoring, explicit consent, retention enforcement and qualified review of advice. Exact spans do not establish agronomic correctness.
+
+GitHub Pages is a separate browser-only rehearsal. The FastAPI reference server is for loopback use only. Neither can access the hosted D1 database. Keep API keys out of frontend files, build artifacts and Git.
