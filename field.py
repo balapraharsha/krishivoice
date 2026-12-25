@@ -60,12 +60,12 @@ async def session(req: Request, next_handler):
 
 @app.get('/')
 def home():
-    return FileResponse('index.html')
+    return FileResponse('docs/index.html')
 
 @app.get('/{asset}')
 def assets(asset:str):
-    check(asset in ['app.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
-    return FileResponse(asset,media_type='application/javascript' if asset.endswith('.js') else None)
+    check(asset in ['app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
+    return FileResponse('docs/'+asset,media_type='application/javascript' if asset.endswith('.js') else None)
 
 @app.get('/api/list')
 def listing(req:Request):

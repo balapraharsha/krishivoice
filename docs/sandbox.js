@@ -1,0 +1,48 @@
+const localDemo=location.hostname.endsWith('.github.io')||location.search==='?rehearse'
+if(localDemo){
+ document.getElementById('mode').textContent='Browser rehearsal · Switch roles to follow a synthetic case'
+ document.getElementById('notice').textContent='Try a synthetic case below. Recording saves a local draft only. Cloud speech and sync are unavailable here.'
+ document.getElementById('sample').textContent='Start synthetic case'
+}
+const steps={
+ confirm:['worker','received clarify','confirmed'],
+ clarify:['supervisor','confirmed','clarify'],
+ assign:['supervisor','confirmed','assigned'],
+ verify:['expert','assigned','verified'],
+ reject:['expert','assigned','rejected'],
+ uncertain:['expert','assigned','inconclusive'],
+ approve:['expert','verified rejected inconclusive','approved'],
+ acknowledge:['farmer','approved','acknowledged'],
+ resolve:['supervisor','acknowledged','resolved'],
+ reopen:['farmer','acknowledged resolved','confirmed']
+}
+function sandbox(b,actor){
+ const key='kv-synthetic-v1'
+ const list=JSON.parse(localStorage.getItem(key)||'[]')
+ if(!b)return {cases:list}
+ const action=b.action
+ let c=list.find(item=>item.id===b.id)
+ if(action==='reset'){localStorage.removeItem(key);return {}}
+ if(action==='sample'){
+  if(c)return c
+  const te=b.lang==='te-IN'
+  const crop=te?'వరి':'धान', symptoms=te?'పసుపు ఆకులు':'पीले पत्ते'
+  c={id:b.id,sample:true,lang:b.lang,state:'received',source:te?'వరిలో పసుపు ఆకులు':'धान में पीले पत्ते',
+     evidence:{crop,symptoms,time:null,location:null,severity:null},history:[]}
+  list.unshift(c)
+ }else{
+  const rule=steps[action]
+  if(!rule||actor!==rule[0]||!c||!rule[1].split(' ').includes(c.state))throw Error('Refresh the rehearsal before continuing')
+  if(['verify','reject','uncertain','approve','clarify'].includes(action)&&!b.note.trim())throw Error('Add a review note first')
+  if(action==='confirm'){
+   if(!b.facts.crop.trim()||!b.facts.symptoms.trim())throw Error('Enter crop and symptoms')
+   c.facts=b.facts
+  }
+  if(action==='approve')c.update=b.note
+  if(action==='reopen')delete c.update
+  c.state=rule[2]
+ }
+ c.history.push({at:Math.floor(Date.now()/1000),role:actor,action,note:b.note||''})
+ localStorage.setItem(key,JSON.stringify(list))
+ return c
+}

@@ -8,7 +8,7 @@ ononline=onoffline=connectivity
 connectivity()
 $('lang').onchange=()=>$('tip').textContent=labels[$('lang').value][5]
 $('lang').onchange()
-if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js')
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')
 function store(method,item){
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('drafts','readwrite'), req=tx.objectStore('drafts')[method](item)
@@ -18,9 +18,10 @@ function store(method,item){
 }
 async function outbox(){
  const items=await store('getAll')
- $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${d.id.slice(0,8)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}">Sync report</button></article>`).join(''):''
+ $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${d.id.slice(0,8)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":"Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
 }
 async function api(body){
+ if(localDemo)return sandbox(body,role)
  const r=await fetch(body?'/api/'+role:'/api/list',body?{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify(body)}:{})
  const data=await r.json()
  if(!r.ok) throw Error(typeof data.detail==='string'?data.detail:'Check the report fields')
@@ -29,7 +30,7 @@ async function api(body){
 async function refresh(){
  const r=await api()
  rows=r.cases
- $('provider').textContent=r.online?'Key configured · live calls unverified':'No key · synthetic workflow available'
+ $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Key configured · live calls unverified':'No key · synthetic workflow available'
  render()
 }
 function render(){
@@ -48,7 +49,7 @@ function render(){
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${s==='clarify'?esc(c.history.at(-1).note):''}
  ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
- <div class="row">${actions.filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:'Play voice',assign:'Assign to demo agronomist',acknowledge:l[6]+' · Acknowledge',confirm:'Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div></article>`
+ <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:'Play voice',assign:'Assign to demo agronomist',acknowledge:l[6]+' · Acknowledge',confirm:'Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div></article>`
  }).join('')||'<article>No cases here yet.</article>'
 }
 async function wav(blob){
@@ -93,6 +94,7 @@ document.onclick=async e=>{
   const {role:r,sync,action}=b.dataset
   if(r){role=r;render();return}
   if(b.id==='record')return await record()
+  if(b.dataset.delete){await store('delete',b.dataset.delete);await outbox();return}
   if(sync){say('Uploading…');await api(await store('get',sync));await store('delete',sync);await outbox();say('Received')}
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
@@ -111,7 +113,7 @@ document.onclick=async e=>{
  }catch(err){say('Failed · '+err.message+(b.dataset.sync?' · draft retained':''));if(b.id==='record')stream?.getTracks().forEach(t=>t.stop())}
  finally{busy=false;b.disabled=false}
 }
-const openDB=indexedDB.open('field',1)
+const openDB=indexedDB.open(localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})
 openDB.onsuccess=async()=>{db=openDB.result;await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}
 openDB.onerror=()=>say('Storage unavailable. Enable IndexedDB.')

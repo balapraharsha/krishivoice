@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="/manifest.webmanifest"><title>KrishiVoice · Field desk</title>
+<link rel="manifest" href="./manifest.webmanifest"><title>KrishiVoice · Field desk</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f5f5ee;color:#193d33;font:16px/1.5 system-ui;max-width:1040px;padding:20px}
 header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}strong{font-size:22px;letter-spacing:-1px}img{vertical-align:middle;margin-right:8px}
@@ -10,14 +10,14 @@ h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia;margin:14px 0 24px;max-width:550
 button,select,input,textarea{font:inherit;padding:11px 16px;border-radius:12px;border:1px solid #cad7ce;background:white;color:#183e33;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#448d54}button.active,article button{background:#1b5844;color:white}button:disabled{opacity:.55}#record{background:#e2f49b;border:0;padding:16px 22px}
 input,textarea{display:block;width:100%;margin:5px 0 14px}audio{max-width:100%;display:block;margin:10px 0}summary{cursor:pointer;font-weight:600}p,li{overflow-wrap:anywhere}#message{color:#954415;font-weight:600}output{background:#e1ebdc;padding:5px 12px;border-radius:20px}nav button{flex:auto}blockquote{margin:14px 0;border-left:4px solid #b3d373;padding:10px;background:#f5f7ee}
 section>*{position:relative;z-index:1}section:after{opacity:.38}@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}body{padding:14px}section{padding:20px}#record{width:100%}footer small{display:block;margin-top:10px}}</style>
-<header><strong><img src="/icon.svg" width="38" alt="">KrishiVoice</strong><output id="net"></output></header>
-<small>PRIVATE DEMO · Switch roles to rehearse one case · Synthetic or consented input only</small>
+<header><strong><img src="./icon.svg" width="38" alt="">KrishiVoice</strong><output id="net"></output></header>
+<small><span id="mode">Judge sandbox · Synthetic observations only</span></small>
 <nav id="roles"></nav>
-<section id="capture"><small>FIELD REPORT &nbsp; / &nbsp; 30 SECONDS MAX</small><h1>From field voice<br>to field action.</h1>
+<section id="capture"><small>FIELD REPORT &nbsp; / &nbsp; 30 SECONDS MAX</small><h1>From Field Voice<br>to Field Action.</h1>
 <div class="row"><select aria-label="Report language" id="lang"><option value="te-IN">తెలుగు</option><option value="hi-IN">हिन्दी</option></select>
 <button id="record">● &nbsp; Record observation</button><button id="sample">Try synthetic case</button></div>
-<p id="tip"></p><small>Save on device first. Sync sends audio to Sarvam. Avoid names and phone numbers.</small></section>
+<p id="tip"></p><small><span id="notice">Recordings stay on this device until you sync. Use synthetic observations only.</span></small></section>
 <p id="message" role="status"></p><div id="outbox"></div><h2 id="heading">Field cases</h2><div id="cases"></div>
 <footer><button id="refresh">Refresh</button> <button id="reset">Reset demo</button> <small id="provider"></small></footer>
-<script src="/app.js"></script></html>
+<script src="./sandbox.js"></script><script src="./app.js"></script></html>
 
