@@ -64,7 +64,7 @@ def home():
 
 @app.get('/{asset}')
 def assets(asset:str):
-    check(asset in ['app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
+    check(asset in ['locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
     return FileResponse('docs/'+asset,media_type='application/javascript' if asset.endswith('.js') else None)
 
 @app.get('/api/list')

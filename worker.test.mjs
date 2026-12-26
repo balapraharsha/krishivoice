@@ -50,7 +50,7 @@ test('No cross-session access, direct role escalation or early playback',async()
  assert.equal((await a('worker',{action:'voice',id})).status,403)
 })
 test('Budget ceiling blocks provider calls',async t=>{
- sql.prepare("UPDATE kv_cost SET n=1100 WHERE key='free-v1'").run()
+ sql.prepare("UPDATE kv_cost SET n=2600 WHERE key='free-v1'").run()
  const api=t.mock.method(globalThis,'fetch',async()=>{throw Error()})
  const send=await visitor()
  assert.equal((await send('worker',fixture())).status,429)
