@@ -1,6 +1,11 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,copyFileSync} from 'node:fs'
-const types={'locales.js':'application/javascript','results.js':'application/javascript','index.html':'text/html; charset=utf-8','app.js':'application/javascript','sandbox.js':'application/javascript','sw.js':'application/javascript','icon.svg':'image/svg+xml','manifest.webmanifest':'application/manifest+json'}
+const types={'desk.html':'text/html; charset=utf-8','ops.js':'application/javascript','inspection.json':'application/json','locales.js':'application/javascript','results.js':'application/javascript','index.html':'text/html; charset=utf-8','app.js':'application/javascript','sandbox.js':'application/javascript','sw.js':'application/javascript','icon.svg':'image/svg+xml','manifest.webmanifest':'application/manifest+json'}
+for(const name of ['lab.html','proof.js','brand.css','terraces.svg','wordmark-light.svg'])
+ types[name]=({'html':'text/html; charset=utf-8',js:'application/javascript',css:'text/css',svg:'image/svg+xml'})[name.split('.').pop()]
 const assets={}
+for(const name of ['inspection.png','cover.png','desk.png']){
+ if(existsSync('docs/'+name))assets['/'+name]=['image/png',readFileSync('docs/'+name,'base64'),true]
+}
 for(const [file,type] of Object.entries(types))assets[file==='index.html'?'/':'/'+file]=[type,readFileSync('docs/'+file,'utf8').replace(/^\uFEFF/,'')]
 mkdirSync('dist/server',{recursive:true})
 writeFileSync('dist/server/index.js',(readFileSync('docs/locales.js','utf8')+'\n'+readFileSync('domain.mjs','utf8').replace(/^import .*$/m,'')+'\n'+readFileSync('worker.mjs','utf8').replace(/^import .*$/m,'')).replace('/*STATIC*/{}',()=>JSON.stringify(assets)))

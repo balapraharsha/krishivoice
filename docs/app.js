@@ -62,6 +62,12 @@ function render(){
  $('roles').innerHTML=roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
  $('capture').hidden=$('outbox').hidden=role!=='worker'
  $('heading').textContent={worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
+ $('regional').hidden=role!=='supervisor'
+ if(role==='supervisor'){
+  const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>(a.due||Infinity)-(b.due||Infinity))
+  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><p>Earliest deadline first · 24 h from confirmation</p>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+(c.due&&c.due<Date.now()/1000?'Follow up now · overdue':'Next step below')+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
+  territory()
+ }
  $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update).map(c=>{
  const l=KV[c.lang], f=c.facts||c.evidence||{}, s=c.state
  const actions={worker:{received:['confirm'],clarify:['confirm'],confirmed:['voice']},supervisor:{confirmed:['assign','clarify'],acknowledged:['resolve']},expert:{assigned:['verify','reject','uncertain'],verified:['approve'],inconclusive:['approve'],rejected:['approve']},farmer:{approved:['voice','acknowledge'],acknowledged:['voice','reopen'],resolved:['voice','reopen']}}[role][s]||[]
@@ -74,6 +80,7 @@ function render(){
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
  <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b>
+ ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote>${esc(c.source)}</blockquote>
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
  ${active.length>5?`<details><summary>Field details · ${f.part?esc(f.part):'plant part unknown'} · ${active.filter(k=>!f[k]).length} unknown</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
@@ -84,7 +91,7 @@ function render(){
  <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${h.role} · ${h.action} ${esc(h.note)}</li>`).join('')}</ol></details>`}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${s==='clarify'?esc(c.history.at(-1).note):''}
- ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
+ ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
  ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only</p>`:''}
  ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small></details>`:''}
  <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
@@ -97,6 +104,7 @@ function render(){
 async function wav(blob){
  const ctx=new OfflineAudioContext(1,480000,16000)
  const decoded=await ctx.decodeAudioData(await blob.arrayBuffer())
+ if(decoded.duration>30.05)throw Error('Use up to 30 seconds')
  const samples=decoded.getChannelData(0).slice(0,480000)
  const buf=new ArrayBuffer(44+2*samples.length), v=new DataView(buf)
  function tag(i,s){for(const c of s)v.setUint8(i++,c.charCodeAt(0))}
@@ -154,6 +162,7 @@ document.onclick=async e=>{
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
+  if(b.dataset.tool)return await operate(b)
   if(r){
    if(hosted){
     const response=await fetch('/api/switch',{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({role:r})})
@@ -173,7 +182,7 @@ document.onclick=async e=>{
   }
   if(action){
    const box=b.closest('article')
-   const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input')].map(i=>[i.name,i.value]))})
+   const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
    if(action==='translate'||action==='review'){
     const text=box.querySelector('textarea')?.value
     await refresh()
@@ -190,6 +199,25 @@ document.onclick=async e=>{
  }catch(err){say(chosen().error+' · '+err.message+(b.dataset.sync?' · draft retained':''));if(b.id==='record')stream?.getTracks().forEach(t=>t.stop())}
  finally{busy=false;b.disabled=false;document.body.removeAttribute('aria-busy');if($('message').textContent==='Working…')say('')}
 }
+$('filters').oninput=territory
+$('upload').onchange=async e=>{
+ const file=e.target.files[0],lang=chosen().id
+ if(!file)return
+ try{
+  if(file.size>4000000)throw Error('Maximum 4 MB')
+  await store('put',{id:crypto.randomUUID(),lang,audio:await wav(file),action:'sync'})
+  await outbox();say('Saved on device')
+ }catch{say('Use a valid audio clip up to 30 seconds and 4 MB')}
+ e.target.value=''
+}
+document.addEventListener('change',async e=>{
+ if(!e.target.matches('.import'))return
+ const f=e.target.files[0]
+ try{
+  if(!f||f.size>20000)throw Error()
+  review(e.target.closest('article'),JSON.parse(await f.text()),false)
+ }catch{say('Choose one valid operator JSON file')}
+})
 const openDB=indexedDB.open(localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})
 openDB.onsuccess=async()=>{db=openDB.result;await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}

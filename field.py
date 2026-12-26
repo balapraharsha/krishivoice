@@ -60,11 +60,17 @@ async def session(req: Request, next_handler):
 
 @app.get('/')
 def home():
-    return FileResponse('docs/index.html')
+    return FileResponse('docs/desk.html')
+
+@app.get('/proof/{clip}')
+def proof_audio(clip:str):
+    import re
+    check(bool(re.fullmatch(r'[a-z]{2}-IN(-worker|-farmer)?[.]wav',clip)) and __import__('os').path.isfile('docs/proof/'+clip),'Missing',404)
+    return FileResponse('docs/proof/'+clip,media_type='audio/wav')
 
 @app.get('/{asset}')
 def assets(asset:str):
-    check(asset in ['locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
+    check(asset in ['desk.html','ops.js','lab.html','brand.css','wordmark-light.svg','proof.js','locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
     return FileResponse('docs/'+asset,media_type='application/javascript' if asset.endswith('.js') else None)
 
 @app.get('/api/list')

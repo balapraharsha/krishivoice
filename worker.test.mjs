@@ -125,14 +125,14 @@ test('Per-session write ceiling blocks bursts',async()=>{
  }finally{Date.now=old}
 })
 test('Budget ceiling blocks provider calls',async t=>{
- sql.prepare("UPDATE kv_cost SET n=2600 WHERE key='free-v1'").run()
+ sql.prepare("UPDATE kv_cost SET n=4600 WHERE key='free-v1'").run()
  const api=t.mock.method(globalThis,'fetch',async()=>{throw Error()})
  const send=await visitor()
  assert.equal((await send('worker',fixture())).status,429)
  assert.equal(api.mock.callCount(),0)
 })
 test('All ten synthetic cases can reach resolution even with zero speech allowance',async t=>{
- sql.prepare("UPDATE kv_cost SET n=2600 WHERE key='free-v1'").run()
+ sql.prepare("UPDATE kv_cost SET n=4600 WHERE key='free-v1'").run()
  const remote=t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected call')})
  for(const lang of Object.keys(KV)){
   const send=await visitor(),id=crypto.randomUUID()
@@ -157,4 +157,36 @@ test('All ten synthetic cases can reach resolution even with zero speech allowan
   assert.equal((await act('supervisor','resolve')).state,'resolved')
  }
  assert.equal(remote.mock.callCount(),0)
+})
+test('Recommendations require explicit acceptance, reject is terminal, foreign ID refused',async t=>{
+ sql.prepare("UPDATE kv_cost SET n=0 WHERE key='free-v1'").run()
+ const send=await visitor()
+ let id,wrong=false
+ t.mock.method(globalThis,'fetch',async()=>Response.json({choices:[{message:{content:JSON.stringify({id:wrong?'foreign':id,focus:'context'})}}]}))
+ const act=(action,role='supervisor',extra={})=>send(role,{action,id,...extra})
+ for(const reject of [true,false]){
+  id=crypto.randomUUID()
+  await send('switch',{role:'worker'})
+  await act('sample','worker',{lang:'hi-IN'})
+  await act('confirm','worker',{facts:{crop:'rice',symptoms:'spots'}})
+  assert.equal((await act('brief','worker')).status,403)
+  await send('switch',{role:'supervisor'})
+  wrong=true
+  assert.equal((await act('brief')).status,502)
+  wrong=false
+  assert.equal((await act('brief')).status,200)
+  assert.equal((await act('executePlan')).status,409)
+  await act(reject?'dismissPlan':'acceptPlan')
+  assert.equal((await act('executePlan')).status,reject?409:200)
+  assert.equal((await act('executePlan')).status,409)
+ }
+})
+test('Attaching an imported page is role restricted and idempotent per case',async()=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ await send('worker',{action:'sample',id,lang:'te-IN'})
+ const body={action:'attach',id,document:{sha256:'a'.repeat(64),crop:'rice',symptoms:'leaf spots',location:'',text:'Example'}}
+ assert.equal((await send('worker',body)).status,200)
+ assert.equal((await send('worker',body)).status,409)
+ await send('switch',{role:'farmer'})
+ assert.equal((await send('farmer',body)).status,403)
 })
