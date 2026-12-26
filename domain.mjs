@@ -39,7 +39,7 @@ export function analyse(source,raw,lang){
  for(const k of keys){
   let v=raw[k]??null
   if(v!==null&&(typeof v!=='string'||!v.trim()||v.length>120))throw Error('type')
-  if(v&&(!source.includes(v)||risky.test(v))){flags.push('Discarded unsupported '+k);v=null}
+  if(v&&(!source.includes(v)||risky.test(v)||(k==='area'&&!source.split(/[^\p{Nd}.,]+/u).map(x=>x.replace(/[.,]$/,'')).includes(v)))){flags.push('Discarded unsupported '+k);v=null}
   if(k==='part'&&!v){
    v=findTerm(source,['leaf'])?.text||null
    if(v)flags.push('Leaf reference restored from transcript')
@@ -53,6 +53,8 @@ export function analyse(source,raw,lang){
   const alias=groups&&findTerm(v,groups)
   refs[k]={start,end:start+v.length,quote:v,normalized:alias?.id||v.normalize('NFC'),method:raw[k]===v?'quoted':'curated'}
  }
+ if(evidence.crop&&findTerm(evidence.crop,['leaf']))flags.push('Crop quote includes plant part. Check boundaries.')
+ if(evidence.area&&evidence.unit&&!source.includes(evidence.area+' '+evidence.unit)&&!source.includes(evidence.area+evidence.unit))flags.push('Check area and unit pairing')
  const asks=['part','location','time'].filter(k=>!evidence[k]).map(k=>KV[lang][{part:'question',location:'where',time:'when'}[k]])
  return {evidence,refs,flags:[...flags,...issues(evidence,source)],missing,asks,version:'agri-2',model:'sarvam-105b'}
 }

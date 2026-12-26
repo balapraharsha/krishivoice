@@ -1,0 +1,757 @@
+[
+  {
+    "lang": "hi-IN",
+    "reference": "धान की पत्तियाँ पीली हैं",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 87,
+        "status": 200,
+        "ms": 658
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 269
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 143,
+          "completion_tokens": 105,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 285
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 65,
+        "status": 200,
+        "ms": 696
+      },
+      {
+        "endpoint": "v2/systemone",
+        "reservedMilliINR": 20,
+        "status": 200,
+        "usage": {
+          "input_tokens": 116,
+          "output_tokens": 0
+        },
+        "ms": 94
+      },
+      {
+        "endpoint": "translate",
+        "reservedMilliINR": 45,
+        "status": 200,
+        "ms": 601
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 51,
+        "status": 200,
+        "ms": 380
+      }
+    ],
+    "completed": true,
+    "transcript": "धान की पत्तियाँ पीली हैं।",
+    "evidence": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली हैं",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तियाँ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "धान",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 7,
+        "end": 24,
+        "quote": "पत्तियाँ पीली हैं",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 7,
+        "end": 15,
+        "quote": "पत्तियाँ",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली",
+      "part": "पत्तियाँ"
+    },
+    "review": {
+      "route": "routine",
+      "model": "sarvam-prism"
+    },
+    "translate": {
+      "original": "धान, पत्तियाँ पीली",
+      "text": "Rice, leaves yellow",
+      "from": "hi-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "report"
+    }
+  },
+  {
+    "lang": "ta-IN",
+    "reference": "நெல் இலைகள் மஞ்சள் நிறம்",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 87,
+        "status": 200,
+        "ms": 542
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 42,
+        "status": 200,
+        "ms": 173
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 78,
+          "total_tokens": 222,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 336
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 69,
+        "status": 200,
+        "ms": 499
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 54,
+        "status": 200,
+        "ms": 269
+      }
+    ],
+    "completed": true,
+    "transcript": "நெல் இலைகள் மஞ்சள் நிறம்.",
+    "evidence": {
+      "crop": "நெல்",
+      "symptoms": "இலைகள் மஞ்சள் நிறம்",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "இலைகள்",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 4,
+        "quote": "நெல்",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 5,
+        "end": 24,
+        "quote": "இலைகள் மஞ்சள் நிறம்",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 5,
+        "end": 11,
+        "quote": "இலைகள்",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "நெல்",
+      "symptoms": "இலைகள் மஞ்சள்",
+      "part": "இலைகள்"
+    }
+  },
+  {
+    "lang": "kn-IN",
+    "reference": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 62,
+        "status": 200,
+        "ms": 453
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 138
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 145,
+          "completion_tokens": 2,
+          "total_tokens": 147,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 109
+      }
+    ],
+    "completed": false,
+    "transcript": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ.",
+    "failure": "sync 502 Invalid extraction. Retry the saved report."
+  },
+  {
+    "lang": "ml-IN",
+    "reference": "നെല്ലിലെ ഇലകൾ മഞ്ഞ നിറം",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 83,
+        "status": 200,
+        "ms": 429
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 150
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 145,
+          "completion_tokens": 107,
+          "total_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 379
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 69,
+        "status": 200,
+        "ms": 493
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 44,
+        "status": 200,
+        "ms": 294
+      }
+    ],
+    "completed": true,
+    "transcript": "നെല്ലിലെ ഇലകൾ മഞ്ഞ നിറം.",
+    "evidence": {
+      "crop": "നെല്ലിലെ ഇലകൾ",
+      "symptoms": "മഞ്ഞ നിറം",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ഇലകൾ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 13,
+        "quote": "നെല്ലിലെ ഇലകൾ",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 14,
+        "end": 23,
+        "quote": "മഞ്ഞ നിറം",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 9,
+        "end": 13,
+        "quote": "ഇലകൾ",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "നെല്ലിലെ",
+      "symptoms": "ഇലകൾ മഞ്ഞ",
+      "part": "ഇലകൾ"
+    }
+  },
+  {
+    "lang": "mr-IN",
+    "reference": "भाताची पाने पिवळी आहेत",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 80,
+        "status": 200,
+        "ms": 422
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 139
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 105,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 423
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 54,
+        "status": 200,
+        "ms": 451
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 36,
+        "status": 200,
+        "ms": 343
+      }
+    ],
+    "completed": true,
+    "transcript": "भाताची पाने पिवळी आहेत।",
+    "evidence": {
+      "crop": "भाताची पाने",
+      "symptoms": "पिवळी आहेत",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पाने",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 11,
+        "quote": "भाताची पाने",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 12,
+        "end": 22,
+        "quote": "पिवळी आहेत",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 7,
+        "end": 11,
+        "quote": "पाने",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "भात",
+      "symptoms": "पाने पिवळी",
+      "part": "पाने"
+    }
+  },
+  {
+    "lang": "bn-IN",
+    "reference": "ধানের পাতা হলুদ",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 54,
+        "status": 200,
+        "ms": 357
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 103
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 140,
+          "completion_tokens": 99,
+          "total_tokens": 239,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 293
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 51,
+        "status": 200,
+        "ms": 483
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 29,
+        "status": 200,
+        "ms": 240
+      }
+    ],
+    "completed": true,
+    "transcript": "ধানের পাতা হলুদ।",
+    "evidence": {
+      "crop": "ধান",
+      "symptoms": "পাতা হলুদ",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "পাতা",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "ধান",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 6,
+        "end": 15,
+        "quote": "পাতা হলুদ",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 6,
+        "end": 10,
+        "quote": "পাতা",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "ধান",
+      "symptoms": "পাতা হলুদ",
+      "part": "পাতা"
+    }
+  },
+  {
+    "lang": "gu-IN",
+    "reference": "ડાંગરનાં પાન પીળાં છે",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 76,
+        "status": 200,
+        "ms": 509
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 130
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 75,
+          "total_tokens": 219,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 353
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 58,
+        "status": 200,
+        "ms": 500
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 40,
+        "status": 200,
+        "ms": 253
+      }
+    ],
+    "completed": true,
+    "transcript": "ડાંગરના પાન પીળા છે.",
+    "evidence": {
+      "crop": "ડાંગર",
+      "symptoms": "પાન પીળા છે",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "પાન",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 5,
+        "quote": "ડાંગર",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 8,
+        "end": 19,
+        "quote": "પાન પીળા છે",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 8,
+        "end": 11,
+        "quote": "પાન",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "ડાંગર",
+      "symptoms": "પાન પીળાં",
+      "part": "પાન"
+    }
+  },
+  {
+    "lang": "pa-IN",
+    "reference": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 72,
+        "status": 200,
+        "ms": 436
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 101
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 2,
+          "total_tokens": 146,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 106
+      }
+    ],
+    "completed": false,
+    "transcript": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ।",
+    "failure": "sync 502 Invalid extraction. Retry the saved report."
+  },
+  {
+    "lang": "od-IN",
+    "reference": "ଧାନ ପତ୍ର ହଳଦିଆ",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 51,
+        "status": 200,
+        "ms": 397
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 152
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 141,
+          "completion_tokens": 101,
+          "total_tokens": 242,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 305
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 54,
+        "status": 200,
+        "ms": 821
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 40,
+        "status": 200,
+        "ms": 341
+      }
+    ],
+    "completed": true,
+    "transcript": "ଧାନପତ୍ର ହଳଦିଆ।",
+    "evidence": {
+      "crop": "ଧାନପତ୍ର",
+      "symptoms": "ହଳଦିଆ",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ପତ୍ର",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 7,
+        "quote": "ଧାନପତ୍ର",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 8,
+        "end": 13,
+        "quote": "ହଳଦିଆ",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 3,
+        "end": 7,
+        "quote": "ପତ୍ର",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "ଧାନ",
+      "symptoms": "ପତ୍ର ହଳଦିଆ",
+      "part": "ପତ୍ର"
+    }
+  }
+]

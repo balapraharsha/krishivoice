@@ -45,8 +45,9 @@ for(const lang of (process.env.LANGS?.split(',')||Object.keys(KV))){
  current={lang,reference:l.source,calls:[],completed:false}
  results.push(current)
  try{
-  const r=await fetch('https://api.sarvam.ai/text-to-speech',{method:'POST',headers:{'api-subscription-key':env.SARVAM_API_KEY,'content-type':'application/json'},body:JSON.stringify({model:l.tts,speaker:'shubh',text:l.source,target_language_code:lang,speech_sample_rate:16000,output_audio_codec:'wav'}),signal:AbortSignal.timeout(20000)})
-  const audio=(await r.json()).audios?.[0]
+  const existing='.fixture-'+lang+'.wav'
+  const r=existsSync(existing)?null:await fetch('https://api.sarvam.ai/text-to-speech',{method:'POST',headers:{'api-subscription-key':env.SARVAM_API_KEY,'content-type':'application/json'},body:JSON.stringify({model:l.tts,speaker:'shubh',text:l.source,target_language_code:lang,speech_sample_rate:16000,output_audio_codec:'wav'}),signal:AbortSignal.timeout(20000)})
+  const audio=r?(await r.json()).audios?.[0]:readFileSync(existing,'base64')
   if(!audio)throw Error('No synthetic audio')
   writeFileSync('.fixture-'+lang+'.wav',Buffer.from(audio,'base64'))
   const session=await worker.fetch(new Request(origin+'/api/list'),env)

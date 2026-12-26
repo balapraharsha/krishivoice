@@ -25,10 +25,10 @@ function sandbox(b,actor){
  if(action==='reset'){localStorage.removeItem(key);return {}}
  if(action==='sample'){
   if(c)return c
-  const te=b.lang==='te-IN'
-  const crop=te?'వరి':'धान', symptoms=te?'పసుపు ఆకులు':'पीले पत्ते'
-  c={id:b.id,sample:true,lang:b.lang,state:'received',source:te?'వరిలో పసుపు ఆకులు':'धान में पीले पत्ते',
-     evidence:{crop,symptoms,time:null,location:null,severity:null},history:[]}
+  const l=KV[b.lang]
+  const crop=l.source.includes(l.crop)?l.crop:l.source.split(' ')[0]
+  c={id:b.id,sample:true,lang:b.lang,state:'received',source:l.source,
+     evidence:{crop,symptoms:l.source.slice(l.source.indexOf(l.part)),part:l.part,time:null,location:null,severity:null},history:[]}
   list.unshift(c)
  }else{
   const rule=steps[action]

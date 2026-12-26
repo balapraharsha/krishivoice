@@ -10,6 +10,11 @@ h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia;margin:14px 0 24px;max-width:550
 button,select,input,textarea{font:inherit;padding:11px 16px;border-radius:12px;border:1px solid #cad7ce;background:white;color:#183e33;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#448d54}button.active,article button{background:#1b5844;color:white}button:disabled{opacity:.55}#record{background:#e2f49b;border:0;padding:16px 22px}
 input,textarea{display:block;width:100%;margin:5px 0 14px}audio{max-width:100%;display:block;margin:10px 0}summary{cursor:pointer;font-weight:600}p,li{overflow-wrap:anywhere}#message{color:#954415;font-weight:600}output{background:#e1ebdc;padding:5px 12px;border-radius:20px}nav button{flex:auto}blockquote{margin:14px 0;border-left:4px solid #b3d373;padding:10px;background:#f5f7ee}
 section>*{position:relative;z-index:1}section:after{opacity:.38}@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}body{padding:14px}section{padding:20px}#record{width:100%}footer small{display:block;margin-top:10px}}body[aria-busy=true] button{pointer-events:none;opacity:.6}#message:not(:empty){position:sticky;top:6px;z-index:3;padding:10px;background:#fff4d3;border-radius:8px}#sample{font-weight:600}
+body{font-family:system-ui,"Nirmala UI","Noto Sans",sans-serif;line-height:1.6}header{margin-bottom:10px}nav{margin:12px 0 22px}button,select{min-height:46px}button:focus-visible,summary:focus-visible{outline:3px solid #a16614;outline-offset:3px}
+h1{letter-spacing:-.025em}h2{overflow-wrap:anywhere}#record{display:inline-flex;gap:10px;align-items:center;justify-content:center}#record:before{content:'';width:12px;height:12px;background:currentColor;border-radius:50%}#record.live{background:#ffcec2;color:#712716}
+details{background:#f1f5ed;border-radius:14px;padding:13px 16px;margin:14px 0;overflow-wrap:anywhere}#evaluation{border:1px solid #cbd9ca;background:#e9efe3;margin:28px 0}article b{font-weight:500}article>small,.status{background:#eaf1dc;color:#2b5836;padding:6px 12px;border-radius:16px}article button{font-size:15px}article button.secondary{background:#fff;color:#1b5844;border-color:#a0bfaa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:4px 16px}.metric{background:white;padding:16px;border-radius:12px}.metric strong{display:block}.warn{color:#853914;background:#fff3df;border-radius:10px;padding:10px}article{overflow-wrap:anywhere}article textarea{min-height:88px}article h2{font-family:inherit;font-size:22px;font-weight:600}
+@media(max-width:500px){article{padding:16px}section{padding:18px}button{padding:10px 12px}#sample,#lang{width:100%}h1{font-size:34px}}
 </style>
 <header><strong><img src="./icon.svg" width="38" alt="">KrishiVoice</strong><output id="net"></output></header>
 <small><span id="mode">Judge sandbox · Switch roles to review one case · Synthetic inputs only</span></small>
@@ -19,7 +24,7 @@ section>*{position:relative;z-index:1}section:after{opacity:.38}@media(max-width
 <button id="record">● &nbsp; Record observation</button><button id="sample">Try synthetic case</button></div>
 <p id="tip"></p><small><span id="notice">Sync sends audio to Sarvam. Use invented details only. Demo access expires in 24 hours.</span></small></section>
 <p id="message" role="status"></p><div id="outbox"></div><h2 id="heading">Field cases</h2><div id="cases"></div>
-<footer><button id="refresh">Refresh</button> <button id="reset">Reset demo</button> <small id="provider"></small></footer>
-<script src="./sandbox.js"></script><script src="./app.js"></script></html>
+<details id="evaluation"><summary>Evaluation · synthetic speech</summary><div id="results"></div></details><footer><button id="refresh">Refresh</button> <button id="reset">Reset demo</button> <small id="provider"></small></footer>
+<script src="./locales.js"></script><script src="./results.js"></script><script src="./sandbox.js"></script><script src="./app.js"></script></html>
 
 

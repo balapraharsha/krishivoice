@@ -144,7 +144,12 @@ async function handle(req,env){
   }
   check(c.lang===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
   if(!c.evidence){
-   const result=await call('v2/chat/completions',{model:'sarvam-105b',max_tokens:1000,response_format:{type:'json_object'},messages:[
+   const result=await call('v2/chat/completions',{model:'sarvam-105b',max_tokens:1000,response_format:{
+    type:'json_schema',json_schema:{name:'field_observation',strict:true,schema:{
+     type:'object',additionalProperties:false,required:keys,
+     properties:Object.fromEntries(keys.map(k=>[k,{type:['string','null']}]))
+    }}
+   },messages:[
     {role:'system',content:prompt},
     {role:'user',content:c.source}]},100)
    try{Object.assign(c,analyse(c.source,JSON.parse(result.choices[0].message.content),lang))}
@@ -188,6 +193,7 @@ async function handle(req,env){
   const text=result.translated_text
   check(typeof text==='string'&&text.trim()&&text.length<=400,'Translation unavailable',502)
   c.translation={original,text,from,target,warnings:checkTranslation(original,text),purpose:draft?'draft':approved?'reference':b.note?.trim()?'question':'report'}
+  c.translations=[...(c.translations||[]),c.translation].slice(-8)
   event('Translation for review only');await save();return send(c)
  }
  if(a==='voice'){
@@ -227,7 +233,7 @@ async function handle(req,env){
  if(a==='assign')note='Demo agronomist'
  if(a==='approve'){
   check(!issues({},note).some(x=>x.includes('instructions')),'Remove diagnostic or chemical instructions')
-  if(c.translation?.purpose==='draft'&&note===c.translation.text)check(!c.translation.warnings.length,'Correct translation warnings before approval')
+  if(c.translations?.some(t=>t.purpose==='draft'&&t.text===note&&t.warnings.length))check(false,'Correct translation warnings before approval')
   c.update=note
  }
  if(a==='reopen'){delete c.update;delete c.review;delete c.translation}

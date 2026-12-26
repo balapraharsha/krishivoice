@@ -1,0 +1,197 @@
+{
+  "version": "field-synthetic-2026-12-26",
+  "attempts": 12,
+  "firstPass": 8,
+  "completed": 10,
+  "requests": 58,
+  "http200": 58,
+  "reservedMilliINR": 3494,
+  "languages": [
+    {
+      "lang": "te-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 3,
+      "edits": 0,
+      "chars": 25
+    },
+    {
+      "lang": "hi-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 3,
+      "edits": 0,
+      "chars": 24
+    },
+    {
+      "lang": "ta-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 3,
+      "edits": 0,
+      "chars": 24
+    },
+    {
+      "lang": "kn-IN",
+      "completed": true,
+      "attempts": 2,
+      "matched": 1,
+      "edits": 0,
+      "chars": 17
+    },
+    {
+      "lang": "ml-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 1,
+      "edits": 0,
+      "chars": 23
+    },
+    {
+      "lang": "mr-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 1,
+      "edits": 0,
+      "chars": 22
+    },
+    {
+      "lang": "bn-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 3,
+      "edits": 0,
+      "chars": 15
+    },
+    {
+      "lang": "gu-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 2,
+      "edits": 2,
+      "chars": 21
+    },
+    {
+      "lang": "pa-IN",
+      "completed": true,
+      "attempts": 2,
+      "matched": 3,
+      "edits": 0,
+      "chars": 20
+    },
+    {
+      "lang": "od-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 1,
+      "edits": 1,
+      "chars": 14
+    }
+  ],
+  "errors": [
+    {
+      "lang": "kn-IN",
+      "k": "crop",
+      "want": "ಭತ್ತದ",
+      "got": "ಭತ್ತದ ಎಲೆಗಳು"
+    },
+    {
+      "lang": "kn-IN",
+      "k": "symptoms",
+      "want": "ಎಲೆಗಳು ಹಳದಿ",
+      "got": "ಹಳದಿ"
+    },
+    {
+      "lang": "ml-IN",
+      "k": "crop",
+      "want": "നെല്ലിലെ",
+      "got": "നെല്ലിലെ ഇലകൾ"
+    },
+    {
+      "lang": "ml-IN",
+      "k": "symptoms",
+      "want": "ഇലകൾ മഞ്ഞ നിറം",
+      "got": "മഞ്ഞ നിറം"
+    },
+    {
+      "lang": "mr-IN",
+      "k": "crop",
+      "want": "भाताची",
+      "got": "भाताची पाने"
+    },
+    {
+      "lang": "mr-IN",
+      "k": "symptoms",
+      "want": "पाने पिवळी आहेत",
+      "got": "पिवळी आहेत"
+    },
+    {
+      "lang": "gu-IN",
+      "k": "symptoms",
+      "want": "પાન પીળાં છે",
+      "got": "પાન પીળા છે"
+    },
+    {
+      "lang": "od-IN",
+      "k": "crop",
+      "want": "ଧାନ",
+      "got": "ଧାନପତ୍ର"
+    },
+    {
+      "lang": "od-IN",
+      "k": "symptoms",
+      "want": "ପତ୍ର ହଳଦିଆ",
+      "got": "ହଳଦିଆ"
+    }
+  ],
+  "translationWarnings": [
+    {
+      "lang": "te-IN",
+      "warnings": [
+        "Symptom meaning may have changed"
+      ]
+    },
+    {
+      "lang": "hi-IN",
+      "warnings": []
+    }
+  ],
+  "tp": 21,
+  "predicted": 30,
+  "expected": 30,
+  "grounded": 30,
+  "missingCorrect": 100,
+  "missingExpected": 100,
+  "edits": 3,
+  "chars": 205,
+  "wordEdits": 4,
+  "words": 39,
+  "latency": {
+    "text-to-speech": {
+      "n": 30,
+      "medianMs": 452
+    },
+    "speech-to-text": {
+      "n": 12,
+      "medianMs": 144.5
+    },
+    "v2/chat/completions": {
+      "n": 12,
+      "medianMs": 320.5
+    },
+    "v2/systemone": {
+      "n": 2,
+      "medianMs": 83
+    },
+    "translate": {
+      "n": 2,
+      "medianMs": 645
+    }
+  },
+  "precision": 0.7,
+  "recall": 0.7,
+  "f1": 0.7,
+  "cer": 0.0146,
+  "wer": 0.1026,
+  "ungroundedRate": 0
+}

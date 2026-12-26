@@ -1,0 +1,176 @@
+[
+  {
+    "lang": "kn-IN",
+    "reference": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ",
+    "calls": [
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 456
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 145,
+          "completion_tokens": 107,
+          "total_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 337
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 62,
+        "status": 200,
+        "ms": 632
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 36,
+        "status": 200,
+        "ms": 341
+      }
+    ],
+    "completed": true,
+    "transcript": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ.",
+    "evidence": {
+      "crop": "ಭತ್ತದ ಎಲೆಗಳು",
+      "symptoms": "ಹಳದಿ",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ಎಲೆಗಳು",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 12,
+        "quote": "ಭತ್ತದ ಎಲೆಗಳು",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 13,
+        "end": 17,
+        "quote": "ಹಳದಿ",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 6,
+        "end": 12,
+        "quote": "ಎಲೆಗಳು",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "ಭತ್ತ",
+      "symptoms": "ಎಲೆಗಳು ಹಳದಿ",
+      "part": "ಎಲೆಗಳು"
+    }
+  },
+  {
+    "lang": "pa-IN",
+    "reference": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ",
+    "calls": [
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 139
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 77,
+          "total_tokens": 221,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 218
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 54,
+        "status": 200,
+        "ms": 619
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 47,
+        "status": 200,
+        "ms": 1108
+      }
+    ],
+    "completed": true,
+    "transcript": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ।",
+    "evidence": {
+      "crop": "ਝੋਨੇ",
+      "symptoms": "ਪੱਤੇ ਪੀਲੇ ਹਨ",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ਪੱਤੇ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 4,
+        "quote": "ਝੋਨੇ",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 8,
+        "end": 20,
+        "quote": "ਪੱਤੇ ਪੀਲੇ ਹਨ",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 8,
+        "end": 12,
+        "quote": "ਪੱਤੇ",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "ਝੋਨੇ",
+      "symptoms": "ਪੱਤੇ ਪੀਲੇ",
+      "part": "ਪੱਤੇ"
+    }
+  }
+]

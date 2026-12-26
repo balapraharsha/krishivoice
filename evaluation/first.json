@@ -1,0 +1,123 @@
+[
+  {
+    "lang": "te-IN",
+    "reference": "వరి ఆకులు పసుపుగా ఉన్నాయి",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 90,
+        "status": 200,
+        "ms": 741
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 244
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 105,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 396
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 58,
+        "status": 200,
+        "ms": 638
+      },
+      {
+        "endpoint": "v2/systemone",
+        "reservedMilliINR": 20,
+        "status": 200,
+        "usage": {
+          "input_tokens": 116,
+          "output_tokens": 0
+        },
+        "ms": 72
+      },
+      {
+        "endpoint": "translate",
+        "reservedMilliINR": 40,
+        "status": 200,
+        "ms": 689
+      },
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 62,
+        "status": 200,
+        "ms": 441
+      }
+    ],
+    "completed": true,
+    "transcript": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+    "evidence": {
+      "crop": "వరి",
+      "symptoms": "ఆకులు పసుపుగా ఉన్నాయి",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ఆకులు",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "వరి",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 4,
+        "end": 25,
+        "quote": "ఆకులు పసుపుగా ఉన్నాయి",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 4,
+        "end": 9,
+        "quote": "ఆకులు",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "confirmed": {
+      "crop": "వరి",
+      "symptoms": "ఆకులు పసుపు",
+      "part": "ఆకులు"
+    },
+    "review": {
+      "route": "routine",
+      "model": "sarvam-prism"
+    },
+    "translate": {
+      "original": "వరి, ఆకులు పసుపు",
+      "text": "Rice, leaves, turmeric",
+      "from": "te-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "report"
+    }
+  }
+]
