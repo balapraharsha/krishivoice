@@ -190,3 +190,79 @@ test('Attaching an imported page is role restricted and idempotent per case',asy
  await send('switch',{role:'farmer'})
  assert.equal((await send('farmer',body)).status,403)
 })
+test('Dictate stores original, hides draft and refuses modified review',async t=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ const act=(action,data={})=>send('worker',{id,action,...data})
+ await act('sample',{lang:'hi-IN'})
+ const mock=t.mock.method(globalThis,'fetch',async url=>{
+  assert.ok(url.endsWith('/v2/dictate'))
+  return Response.json({text:'Finished',transcript:'Raw'})
+ })
+ const audio=fixture().audio
+ const d=await (await act('dictate',{audio})).json()
+ assert.equal(d.original,'Finished')
+ await act('dictate',{audio})
+ assert.equal(mock.mock.callCount(),1)
+ const b={digest:d.digest,mode:'confirm',crop:'rice',part:'leaf',time:'',note:'Reviewed'}
+ assert.equal((await act('inspection',{...b,mode:'save'})).status,200)
+ assert.equal((await act('inspection',b)).status,200)
+ assert.equal((await act('inspection',b)).status,409)
+ await send('switch',{role:'expert'})
+ assert.equal((await send('expert',{id,action:'dictate',audio})).status,403)
+})
+test('Document job enforces fixture digest, resumes and caches results',async t=>{
+ const {readFileSync}=await import('node:fs')
+ const send=await visitor(),id=crypto.randomUUID()
+ await send('worker',{id,action:'sample',lang:'hi-IN'})
+ const mock=t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('parse')?{job_id:'job1'}:url.endsWith('status')?{status:'completed'}:{documents:[{pages:[{blocks:[{text:'Crop: Cotton'}]}]}]}))
+ const run=image=>send('worker',{id,action:'parsePage',image})
+ assert.equal((await run('AAAA')).status,422)
+ const image=readFileSync('docs/inspection.png','base64')
+ assert.equal((await (await run(image)).json()).text,'Crop: Cotton')
+ await run(image)
+ assert.equal(mock.mock.callCount(),3)
+})
+test('Dictate degraded response never creates a finished note',async t=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ await send('worker',{id,action:'sample',lang:'hi-IN'})
+ t.mock.method(globalThis,'fetch',async()=>Response.json({degraded:true,text:'Raw'}))
+ assert.equal((await send('worker',{...fixture(),id,action:'dictate'})).status,502)
+})
+test('Guided reports require consent, do not impersonate an agent and resist replay',async()=>{
+ const send=await visitor(),id=crypto.randomUUID(),report={crop:'cotton',symptoms:'spots',part:'leaf',time:'today',location:'Demo'}
+ const body={id,lang:'te-IN',report,action:'guided',confirmed:true}
+ assert.equal((await send('worker',body)).status,403)
+ body.consent=true
+ assert.equal((await send('worker',body)).status,422)
+ body.locationConsent=true
+ const c=await (await send('worker',body)).json()
+ assert.equal(c.model,'guided');assert.equal(c.state,'received')
+ assert.equal((await (await send('worker',body)).json()).id,id)
+ assert.equal((await send('worker',{...body,action:'agentApprove'})).status,403)
+ await send('switch',{role:'farmer'})
+ assert.equal((await send('farmer',body)).status,403)
+})
+test('Communications require expert review of current script and cannot publish media',async()=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ await send('worker',{action:'sample',lang:'hi-IN',id})
+ await send('switch',{role:'supervisor'})
+ const data={id,topic:'visit',target:'hi-IN'}
+ assert.equal((await send('supervisor',{...data,action:'prepareContent'})).status,200)
+ const approve={...data,action:'approveContent'}
+ assert.equal((await send('supervisor',approve)).status,403)
+ await send('switch',{role:'expert'})
+ assert.equal((await send('expert',{...approve,topic:'report'})).status,403)
+ assert.ok((await (await send('expert',approve)).json()).script.approved)
+ assert.equal((await send('expert',{id,action:'publishMedia'})).status,403)
+})
+test('Manual recommendations require an exact case reference and cannot mutate assignment',async()=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ await send('worker',{action:'sample',lang:'hi-IN',id})
+ await send('switch',{role:'supervisor'})
+ const rec={id,task:'follow up',action:'recommend'}
+ assert.equal((await send('supervisor',{...rec,reference:crypto.randomUUID()})).status,422)
+ assert.equal((await send('supervisor',{...rec,reference:id})).status,200)
+ const accepted=await (await send('supervisor',{...rec,action:'reviewRecommendation',choice:'accept'})).json()
+ assert.equal(accepted.recommendation.status,'accept')
+ assert.equal(accepted.state,'received')
+})

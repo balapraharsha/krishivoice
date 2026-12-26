@@ -34,27 +34,96 @@ function download(data,name){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
+function inspections(c){
+ const writable=role==='worker'&&['received','clarify','confirmed','assigned'].includes(c.state)
+ const entries=(c.inspections||[]).map(d=>{
+  const edit=writable&&!d.reviewed
+  return `<details data-digest="${d.digest}" ${edit?'open':''}><summary>${d.reviewed?'Reviewed inspection':'Inspection draft'} · ${new Date(d.at*1000).toLocaleTimeString()}</summary><p>Original Dictate output</p><blockquote>${esc(d.original)}</blockquote><p>Raw transcript · ${esc(d.transcript||'Unavailable')}</p>${edit?
+  '<label>Review inspection note<textarea class="note" maxlength="2000">'+esc(d.draft)+'</textarea></label><div class="grid">'+['crop','part','time'].map(k=>'<label>Inspection '+k+'<input data-note="'+k+'" maxlength="100" value="'+esc(d[k]??c.facts?.[k]??'')+'"></label>').join('')+'</div><button data-tool="save">Save draft</button> <button data-tool="confirm">Attach reviewed note</button>':
+  '<p>'+esc([d.crop,d.part,d.time].filter(Boolean).join(' · '))+'</p><pre>'+esc(d.draft)+'</pre>'}</details>`
+ }).join('')
+ return entries+(writable?`<details><summary>Field inspection · Dictate</summary><p>Use invented inspection notes only. Record a clip or select audio in ${c.lang}. Up to four 30-second clips. Send each clip to Sarvam separately. Save form edits first.</p><button data-tool="mic">Record inspection</button><label>Inspection recording<input class="clip" type="file" accept="audio/*"></label><audio class="listen" controls></audio><button data-tool="dictate">Process with Dictate</button></details>`:'')
+}
+async function extension(b,box,id,tool){
+ const panel=b.closest('details')
+ if(tool==='mic'){
+  if(panel.mic?.state==='recording'){panel.mic.stop();return}
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  const parts=[]
+  try{
+   const m=panel.mic=new MediaRecorder(stream)
+   m.ondataavailable=e=>parts.push(e.data)
+   m.onstop=()=>{stream.getTracks().forEach(t=>t.stop());panel.clip=new Blob(parts);panel.querySelector('.clip').value='';panel.querySelector('.listen').src=URL.createObjectURL(panel.clip);b.textContent='Record inspection'}
+   m.start();b.textContent='Stop inspection';setTimeout(()=>{if(m.state==='recording')m.stop()},29000)
+  }catch(e){stream.getTracks().forEach(t=>t.stop());throw e}
+  return
+ }
+ if(tool==='dictate'){
+  const file=panel.querySelector('.clip').files[0]||panel.clip
+  if(!file||file.size>4000000||panel.mic?.state==='recording')throw Error('Stop or choose a clip first · 4 MB max')
+  say('Processing inspection…')
+  await api({id,action:tool,audio:await wav(file)})
+ }else if(tool==='parsePage'||tool==='resumePage'){
+  let image
+  if(tool==='parsePage'){
+   const file=panel.querySelector('.page').files[0]
+   if(!file||file.size>220000)throw Error('Select the downloaded sample PNG')
+   image=btoa(Array.from(new Uint8Array(await file.arrayBuffer()),v=>String.fromCharCode(v)).join(''))
+  }
+  for(let n=0;n<6;n++){
+   say('Reading synthetic inspection page…')
+   const result=await api({id,action:n?'resumePage':tool,image:n?undefined:image})
+   if(!result.pending){review(box,result,true);say('Live Document AI result · verify the fields');return}
+   await new Promise(ok=>setTimeout(ok,3000))
+  }
+  say('Still processing. Resume to check without submitting again.');return
+ }else{
+  const data=Object.fromEntries([...panel.querySelectorAll('[data-note]')].map(i=>[i.dataset.note,i.value]))
+  await api({id,action:'inspection',mode:tool,digest:panel.dataset.digest,note:panel.querySelector('.note').value,...data})
+ }
+ await refresh();say(tool==='confirm'?'Inspection attached':'Inspection saved')
+}
+function handoffs(c){
+ const script=c.script,rec=c.recommendation
+ if(!['supervisor','expert'].includes(role))return ''
+ const button=(tool,title)=>'<button data-tool="'+tool+'">'+title+'</button> '
+ return '<details><summary>Communication studio · manual handoff</summary><p>Prepare a script for external production. Content Studio is not connected. No media is generated or sent.</p>'+
+ (role==='supervisor'?'<label>Purpose<select class="topic"><option value="report">Report an observation</option><option value="visit">Prepare for inspection</option></select></label> <label>Intended language<select class="target">'+options+'</select></label> '+button('prepareContent','Prepare script'):'')+
+ (script?'<blockquote>'+esc(script.text)+' · '+esc(script.target)+'</blockquote>'+(script.approved?button('exportScript','Export approved script'):role==='expert'?button('approveContent','Approve original script'):'Awaiting expert review'):'')+'</details>'+
+ (role==='supervisor'&&c.sample?'<details><summary>Operations · external review</summary><p>Manual export for Cowork or human review. No connector. Reference '+c.id+'</p>'+button('packet','Export status only')+
+ '<label>Returned case ID<input class="reference" maxlength="36"></label><label>Suggested next step<select class="task"><option>check context</option><option>review evidence</option><option>follow up</option></select></label> '+button('recommend','Stage recommendation')+
+ (rec?'<blockquote>'+esc(rec.task+' · '+rec.status)+'</blockquote>'+(rec.status==='pending'?button('accept','Accept recommendation')+button('dismiss','Dismiss recommendation'):''):'')+'</details>':'')
+}
+async function handoff(tool,p,c){
+ if(tool==='exportScript'&&c.script?.approved)return download(JSON.stringify(c.script,null,2),'reviewed-script.json')
+ if(tool==='packet')return download(JSON.stringify({reference:c.id,state:c.state,due:c.due,synthetic:true,request:'Return this reference and one of check context, review evidence, follow up.'},null,2),'status.json')
+ const params=tool==='prepareContent'?{target:p.querySelector('.target').value,topic:p.querySelector('.topic').value}:tool==='approveContent'?{topic:c.script.topic,target:c.script.target}:tool==='recommend'?{reference:p.querySelector('.reference').value.trim(),task:p.querySelector('.task').value}:{choice:tool,task:c.recommendation.task}
+ await api({id:c.id,action:params.choice?'reviewRecommendation':tool,...params})
+ await refresh();say('Recorded · open the panel to review')
+}
 function caseTools(c){
  const p=c.plan,s=c.state
  const btn=(k,t)=>'<button data-action="'+k+'">'+t+'</button> '
- return (c.due?'<p>'+esc(c.owner||'Unassigned')+' · '+(s==='resolved'?'Closed':Date.now()>c.due*1000?'Overdue':'Due')+' · '+new Date(c.due*1000).toLocaleString()+'</p>':'')+
+ return inspections(c)+handoffs(c)+(c.due?'<p>'+esc(c.owner||'Unassigned')+' · '+(s==='resolved'?'Closed':Date.now()>c.due*1000?'Overdue':'Due')+' · '+new Date(c.due*1000).toLocaleString()+'</p>':'')+
  (role==='supervisor'&&s==='confirmed'?'<details '+(p?'open':'')+'><summary>Plan inspection · 105B</summary>Proposed owner · Demo agronomist. '+(!p?btn('brief','Request focus'):esc(p.focus==='context'?'Check missing context before visiting':'Inspect reported symptoms')+' · '+p.status+' '+(p.status==='pending'?btn('acceptPlan','Accept plan')+btn('dismissPlan','Dismiss plan'):p.status==='accepted'?btn('executePlan','Execute assignment'):''))+'</details>':'')+
  (role==='supervisor'&&s==='assigned'?btn('reassign','Switch agronomist'):'')+
  (c.documents||[]).map(d=>'<details><summary>Inspection · page 1 · '+esc(d.crop)+'</summary>'+esc(d.symptoms+' · '+d.location)+'<pre>'+esc(d.text)+'</pre></details>').join('')+
- (role==='worker'&&['received','clarify','confirmed'].includes(s)?`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
+ (role==='worker'&&['received','clarify','confirmed'].includes(s)?`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><p><a href="./inspection.png" download>Download synthetic form</a> · This is the only page accepted by live OCR in this public demo.</p><label>Upload sample PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button> <button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
  <details><summary>Locate observation</summary><form class="geo grid">`+['farm','lat','lon','accuracy','observed'].map((k,i)=>'<label>'+['Synthetic farm ID','Latitude','Longitude','Accuracy (m)','Observed locally'][i]+'<input required name="'+k+'" type="'+(i===4?'datetime-local':i?'number':'text')+'" step="any"></label>').join('')+'<button type="button" data-tool="locate">Save location</button></form></details>':'')+
  '<p><button class="secondary" data-tool="json">JSON</button> <button class="secondary" data-tool="csv">CSV</button> <button class="secondary" data-tool="print">Print summary</button></p>'
 }
 function review(box,d,fixture){
  if(typeof d.text!=='string'||d.text.length>3000||d.page!==1||!(/^[a-f0-9]{64}$/).test(d.sha256))throw Error('Invalid page')
  box._page=d
- box.querySelector('.review').innerHTML=(fixture?'<img width="100%" src="inspection.png" alt="Synthetic cotton inspection form">':'')+'Page 1 · Import from operator · Verify all missing values<pre>'+esc(d.text)+'</pre>'+['Crop','Symptoms','Location'].map(k=>{
+ box.querySelector('.review').innerHTML=(fixture?'<img width="100%" src="inspection.png" alt="Synthetic cotton inspection form">':'')+'Page 1 · Inspection evidence · Verify all missing values<pre>'+esc(d.text)+'</pre>'+['Crop','Symptoms','Location'].map(k=>{
  const v=d.text.split('\n').find(line=>line.startsWith(k+':'))?.slice(k.length+1).trim()
  return '<label>'+k+(v?'':' · unknown')+'<input data-doc="'+k.toLowerCase()+'" maxlength="120" value="'+esc(v)+'"></label>'
  }).join('')+'<button data-tool="attach">Confirm and attach</button>'
 }
 async function operate(b){
  const box=b.closest('article'),id=box.id,c=rows.find(t=>t.id===id),tool=b.dataset.tool
+ if(['mic','dictate','save','confirm','parsePage','resumePage'].includes(tool))return extension(b,box,id,tool)
+ if(['exportScript','packet','prepareContent','approveContent','recommend','accept','dismiss'].includes(tool))return handoff(tool,b.closest('details'),c)
  if(tool==='fixture')return review(box,await (await fetch('./inspection.json')).json(),true)
  if(tool==='print'){
   box.classList.add('printing');window.print();box.classList.remove('printing');return

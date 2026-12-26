@@ -47,7 +47,7 @@ async function handle(req,env){
  let sid=(req.headers.get('cookie')||'').match(/(?:^|; *)__Host-kv=([a-f0-9-]{36})(?:;|$)/)?.[1]
  const session=sid&&await stmt('SELECT role FROM kv_session WHERE sid=? AND expiry>?',sid,now).first()
  const role=session?.role||'worker'
- const project=c=>role==='farmer'?{id:c.id,lang:c.lang,sample:c.sample,state:c.state,update:c.update}:c
+ const project=c=>role==='farmer'?{id:c.id,lang:c.lang,sample:c.sample,state:c.state,update:c.update}:role==="worker"?c:{...c,inspections:c.inspections?.filter(d=>d.reviewed)}
  if(path==='/api/list'&&req.method==='GET'){
   let headers={}
   if(!session){
@@ -102,7 +102,7 @@ async function handle(req,env){
   check(res?.ok,endpoint+' unavailable. Draft retained or read the text.',502)
   return res.json()
  }
- const exclusive=['sync','voice','translate','review','answer','brief'].includes(b.action)
+ const exclusive=['dictate','inspection','parsePage','resumePage','sync','voice','translate','review','answer','brief'].includes(b.action)
  const owner=crypto.randomUUID()
  if(exclusive){
   const claim=await stmt('INSERT INTO kv_lock VALUES(?,?,?,?) ON CONFLICT(sid,id) DO UPDATE SET owner=excluded.owner,expiry=excluded.expiry WHERE expiry<? RETURNING owner',sid,b.id,owner,now+100,now).first()
@@ -116,6 +116,21 @@ async function handle(req,env){
   const r=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM kv_session WHERE sid=? AND role=? AND expiry>?)',JSON.stringify(c),sid,id,row.rev,sid,role,now).run()
   check(r.meta.changes===1,'Case changed. Refresh.',409)
   row.rev++
+ }
+ if(a==='guided'){
+  check(role==='worker'&&Object.hasOwn(KV,lang)&&b.consent===true&&b.confirmed===true,'Worker consent and confirmation required',403)
+  const values=b.report
+  check(values&&['crop','symptoms','part','time','location'].every(k=>typeof values[k]==='string'&&values[k].length<=100)&&values.crop.trim()&&values.symptoms.trim()&&(!values.location||b.locationConsent===true),'Confirm crop, symptom and location consent')
+  if(c){check(c.model==='guided'&&c.lang===lang,'Report ID conflict',409);return send(c)}
+  const raw=Object.fromEntries(fields.map(k=>[k,['crop','symptoms','part','time','location'].includes(k)?values[k].trim()||null:null]))
+  const source=Object.values(raw).filter(Boolean).join(' · ')
+  check(!issues({},source).some(v=>v.includes('instructions')),'Use observations only')
+  await budget(sid+':cases',1,10)
+  c={id,lang,sample:true,state:'received',source,history:[],...analyse(source,raw,lang),model:'guided',helpRequested:b.help===true}
+  event(c.helpRequested?'Human follow-up requested':'Guided intake confirmed')
+  const created=await stmt('INSERT OR IGNORE INTO kv_case VALUES(?,?,0,?,?)',sid,id,JSON.stringify(c),null).run()
+  check(created.meta.changes===1,'Refresh this report',409)
+  return send(c)
  }
  if(a==='sample'||a==='sync'){
   check(role==='worker'&&Object.hasOwn(KV,lang),'Worker and supported language required',403)
@@ -143,7 +158,7 @@ async function handle(req,env){
    check(r.meta.changes===1,'Report received concurrently. Retry.',409)
    row={rev:0}
   }
-  check(c.lang===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
+  check(c.model!=='guided'&&c.lang===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
   if(!c.evidence){
    const result=await call('v2/chat/completions',{model:'sarvam-105b',max_tokens:1000,response_format:{
     type:'json_schema',json_schema:{name:'field_observation',strict:true,schema:{
@@ -160,6 +175,90 @@ async function handle(req,env){
   return send(c)
  }
  check(c,'Unknown case',404)
+ if(['prepareContent','approveContent','recommend','reviewRecommendation'].includes(a)){
+  check(c.history.length<48,'History full',409)
+  if(a==='prepareContent'){
+   check(role==='supervisor'&&Object.hasOwn(KV,b.target),'Supervisor and supported language required',403)
+   check(['report','visit'].includes(b.topic),'Select a script')
+   c.script={target:b.target,topic:b.topic,text:b.topic==='report'?'Describe the crop, affected part and what changed. Mention when you first noticed it.':'For a field visit, prepare your observation date and any existing inspection notes.',created:now}
+   event('Prepared educational script · '+b.target)
+  }else if(a==='approveContent'){
+   check(role==='expert'&&c.script&&!c.script.approved&&b.topic===c.script.topic&&b.target===c.script.target,'Review current script',403)
+   c.script.approved=now;event('Script approved for manual export only')
+  }else{
+   check(role==='supervisor'&&c.sample,'Select a synthetic case',403)
+   if(a==='recommend'){
+    check(b.reference===id&&['check context','review evidence','follow up'].includes(b.task),'Check case ID and recommendation')
+    c.recommendation={task:b.task,reference:id,at:now,status:'pending'}
+   }else{
+    check(c.recommendation?.status==='pending'&&b.task===c.recommendation.task&&['accept','dismiss'].includes(b.choice),'Check current recommendation',409)
+    c.recommendation.status=b.choice
+   }
+   event('Manual recommendation · '+c.recommendation.task+' · '+c.recommendation.status)
+  }
+  await save();return send(c)
+ }
+ if(['dictate','inspection','parsePage','resumePage'].includes(a)){
+  check(role==='worker'&&['received','clarify','confirmed','assigned'].includes(c.state),'Worker inspection only',403)
+  check(c.history.length<48,'History full',409)
+  const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+  if(a==='dictate'){
+   const [bytes,seconds]=wavSize(b.audio),digest=await hash(bytes)
+   c.inspections??=[]
+   const previous=c.inspections.find(d=>d.digest===digest)
+   if(previous)return send(previous)
+   check(c.inspections.length<4,'Four clips per case',429)
+   const form=new FormData()
+   form.set('file',new Blob([bytes],{type:'audio/wav'}),'inspection.wav')
+   form.set('language_code',c.lang==='od-IN'?'or-IN':c.lang)
+   const result=await call('v2/dictate',form,Math.ceil(seconds*10)+15)
+   check(!result.degraded&&typeof result.text==='string'&&result.text.trim()&&result.text.length<=2000,'Dictate returned no finished note. Keep the clip.',502)
+   const d={digest,at:now,original:result.text,transcript:typeof result.transcript==='string'?result.transcript.slice(0,2000):'',draft:result.text}
+   c.inspections.push(d);event('Dictate clip transcribed');await save();return send(d)
+  }
+  if(a==='inspection'){
+   const d=c.inspections?.find(t=>t.digest===b.digest)
+   check(d&&!d.reviewed,'Select an open inspection',409)
+   check(typeof b.note==='string'&&b.note.trim()&&b.note.length<=2000&&['save','confirm'].includes(b.mode)&&['crop','part','time'].every(k=>typeof b[k]==='string'&&b[k].length<=100),'Review note and details')
+   Object.assign(d,{draft:b.note.trim(),crop:b.crop,part:b.part,time:b.time})
+   if(b.mode==='confirm'){check(b.crop.trim(),'Confirm crop');d.reviewed=now}
+   event(d.reviewed?'Inspection reviewed and attached':'Inspection draft saved')
+   await save();return send(d)
+  }
+  const digest='ac2e07f19c3da4528fb186ea333d08887d74b8d4f1b91a1cfab60020aac8afa2'
+  check(!c.documents?.some(d=>d.sha256===digest),'Already attached',409)
+  if(a==='parsePage'){
+   check(typeof b.image==='string'&&b.image.length<300000&&/^[A-Za-z0-9+/]+=*$/.test(b.image),'Upload the synthetic inspection PNG')
+   const bytes=Uint8Array.from(atob(b.image),ch=>ch.charCodeAt(0))
+   check(await hash(bytes)===digest,'Only the supplied synthetic inspection PNG is permitted')
+   if(!c.pageJob){
+    const form=new FormData()
+    form.set('file',new Blob([bytes],{type:'image/png'}),'inspection.png')
+    form.set('language','en-IN');form.set('output_format','md')
+    const job=await call('doc-ai/v1/job/parse',form,600)
+    check(typeof job.job_id==='string'&&/^[a-zA-Z0-9_-]{1,150}$/.test(job.job_id),'Invalid document job',502)
+    c.pageJob=job.job_id;event('Document AI submitted');await save()
+   }
+  }
+  check(c.pageJob,'Upload the page first')
+  if(c.pageText)return send({text:c.pageText,sha256:digest,page:1})
+  const readJob=async path=>{
+   const r=await fetch('https://api.sarvam.ai/doc-ai/v1/job/'+c.pageJob+'/'+path,{headers:{'api-subscription-key':env.SARVAM_API_KEY},signal:AbortSignal.timeout(12000),redirect:'error'})
+   check(r.ok,'Document read failed. Resume to check again.',502)
+   return r.json()
+  }
+  const status=await readJob('status')
+  if(['failed','rejected','partially_completed'].includes(status.status)){
+   delete c.pageJob;event('Document processing failed');await save();check(false,'Page failed. Check the original before retrying.',502)
+  }
+  if(status.status!=='completed')return send({pending:true})
+  const data=await readJob('results')
+  const blocks=data.documents?.[0]?.pages?.[0]?.blocks
+  const text=blocks?.map(x=>x.text).filter(Boolean).join('\n')
+  check(text?.trim()&&text.length<=3000,'No usable page. Review manually.',502)
+  c.pageText=text;event('Document AI page ready');await save()
+  return send({text,sha256:digest,page:1})
+ }
  if(['attach','locate','brief','acceptPlan','dismissPlan','executePlan','reassign'].includes(a)){
   check(c.history.length<50,'History full',409)
   if(a==='attach'){
@@ -168,7 +267,7 @@ async function handle(req,env){
    check(d&&typeof d.sha256==='string'&&/^[a-f0-9]{64}$/.test(d.sha256)&&['crop','symptoms','location','text'].every(k=>typeof d[k]==='string'&&d[k].length<=(k==='text'?3000:120))&&d.text.trim()&&d.crop.trim()&&d.symptoms.trim(),'Check document fields')
    c.documents??=[]
    check(c.documents.length<4&&!c.documents.some(x=>x.sha256===d.sha256),'Duplicate document or attachment limit',409)
-   c.documents.push({sha256:d.sha256,text:d.text,crop:d.crop,symptoms:d.symptoms,location:d.location,page:1,at:now})
+   c.documents.push({provider:d.text===c.pageText?'Sarvam Document AI':'Imported',sha256:d.sha256,text:d.text,crop:d.crop,symptoms:d.symptoms,location:d.location,page:1,at:now})
    event('Worker reviewed imported evidence · page 1')
   }else if(a==='locate'){
    check(role==='worker'&&['received','clarify','confirmed'].includes(c.state),'Worker draft required',403)

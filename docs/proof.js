@@ -19,10 +19,24 @@ for(const row of trials){
  add(right,'p','Prism · '+review.route+' / Mayura · '+translate.text)
  add(right,'small',row.calls.map(c=>c.status+' · '+c.ms+' ms').join(' / ')).style.color='#365534'
 }
-for(const [name,note] of Object.entries({'Saaras':'10 synthetic transcripts','Sarvam 105B':'10 structured reports','Prism':'10 advisory checks','Mayura':'10 English translations','Bulbul':'20 summary and reply WAVs','Document AI':'1 page via operator script. Open inspection document in a worker case.','Token Factory':'Gemma 4 compared two transcripts. Hindi symptom disagreement needs review.','Dictate':'Pending · inspection notes','Voice Agents':'Pending · conversational intake','Content Studio':'Pending · awareness media','Cowork':'Pending · operations automation'})){
+const register=[
+ ['Saaras','Live-tested','Worker WAV → transcript · 10/10. Failed sync retains the draft.','evaluation/day3.json'],
+ ['Sarvam 105B','Live-tested','Quoted facts and inspection focus · 10 extractions. Invalid structure requires review.','domain.mjs'],
+ ['Prism','Live-tested','10 advisory routes via SystemOne. A failed review leaves manual assignment available.','evaluation/day3.json'],
+ ['Mayura','Live-tested','10 English report translations. Review numbers, wording and warnings before use.','evaluation/day3.json'],
+ ['Bulbul','Live-tested','20 WAV outputs. Use approved written text if synthesis fails.','evaluation/day3.json'],
+ ['Document AI','Live-tested','Worker → Inspection document. One approved synthetic PNG via Parse, then human correction. Resume a pending job instead of resubmitting.','DOCUMENT_AI_EVALUATION.md'],
+ ['Token Factory','Live-tested','Gemma 4 compared two transcripts via a separate evaluation script. Hindi disagreement needs human review.','evaluation/compare.json'],
+ ['Dictate','Live-tested','Worker → Field inspection. Hindi audio → edited note → reviewer access. Four 30-second clips maximum. Degraded responses cannot become finished notes.','evidence/dictation.png'],
+ ['Voice Agents','Access blocked','No provisioned agent. Guided report is a manual fallback with consent, readback and a draft ID. No call takes place.','worker.mjs'],
+ ['Content Studio','Officially supported external workflow','No account access verified. Prepare and approve a source script, then export manually. Media generation, translation and distribution are unavailable here.','docs/ops.js'],
+ ['Cowork','Access blocked','No authorized workspace. Export synthetic case status and review a manually returned task. Wrong references are refused. No automation runs.','docs/ops.js']
+]
+for(const [name,status,note,path] of register){
  const box=add(document.querySelector('#catalog'),'details','')
- add(box,'summary',name+' · '+(note.startsWith('Pending')?'Pending':'Implemented and live-tested'))
+ add(box,'summary',name+' · '+status)
  add(box,'p',note)
+ add(box,'a','View implementation or evidence ↗').href='https://github.com/balapraharsha/krishivoice/blob/main/'+path
 }
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
 

@@ -60,6 +60,7 @@ async function refresh(){
 }
 function render(){
  $('roles').innerHTML=roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
+ $('guided').hidden=!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
  $('heading').textContent={worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
  $('regional').hidden=role!=='supervisor'
@@ -79,7 +80,7 @@ function render(){
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
- <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b>
+ <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote>${esc(c.source)}</blockquote>
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
@@ -154,6 +155,25 @@ async function record(){
  rec.start();$('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},29500)
 }
+$('guide').oninput=()=>{
+ $('readback').textContent=''
+ $('guideSubmit').hidden=true
+ $('areaName').disabled=!$('areaConsent').checked
+ if($('areaName').disabled)$('areaName').value=''
+}
+const intake=async submit=>{
+ const f=$('guide')
+ if(!f.reportValidity())return
+ const report={location:'',...Object.fromEntries(new FormData(f))}
+ const summary=Object.entries(report).map(([k,v])=>k+' · '+(v||'unknown')).join(' / ')
+ if(!submit||$('readback').textContent!==summary){
+  $('readback').textContent=summary;$('guideSubmit').hidden=false;return
+ }
+ const id=f.dataset.draft||crypto.randomUUID()
+ f.dataset.draft=id
+ await api({action:'guided',id,lang:chosen().id,report,consent:$('agree').checked,locationConsent:$('areaConsent').checked,help:$('help').checked,confirmed:true})
+ delete f.dataset.draft;f.reset();f.oninput();await refresh();say('Draft received · '+id)
+}
 document.onclick=async e=>{
  const b=e.target.closest('button')
  if(!b)return
@@ -162,6 +182,7 @@ document.onclick=async e=>{
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
+  if(['guideSubmit','previewReport'].includes(b.id))return await intake(b.id==='guideSubmit')
   if(b.dataset.tool)return await operate(b)
   if(r){
    if(hosted){
@@ -182,11 +203,11 @@ document.onclick=async e=>{
   }
   if(action){
    const box=b.closest('article')
-   const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
+   const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea:not(.note)')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
    if(action==='translate'||action==='review'){
-    const text=box.querySelector('textarea')?.value
+    const text=box.querySelector('textarea:not(.note)')?.value
     await refresh()
-    const area=$(box.id)?.querySelector('textarea')
+    const area=$(box.id)?.querySelector('textarea:not(.note)')
     if(area)area.value=action==='translate'&&result.translation.purpose!=='report'?result.translation.text:text||''
     return
    }
