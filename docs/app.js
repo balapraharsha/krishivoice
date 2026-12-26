@@ -9,21 +9,21 @@ $('lang').innerHTML=options
 const score=globalThis.KV_RESULTS
 if(score){
  for(const row of score.languages)KV[row.lang].evaluation=row.completed?'synthetic workflow completed':'incomplete'
- $('results').innerHTML=`<p>One synthetic observation per language Â· ${score.firstPass} first-pass completions Â· ${score.completed} after retries. These are recorded tests, not current service health.</p>
- <div class="grid"><div class="metric"><strong>${score.tp}/${score.expected}</strong>Exact field matches Â· F1 ${score.f1}</div><div class="metric"><strong>${score.grounded}/${score.predicted}</strong>Quotes in transcript</div><div class="metric"><strong>${score.http200}/${score.requests}</strong>HTTP 200 responses</div></div>
- <p>Exact crop, plant part and symptom matches per recording</p><div class="grid">${score.languages.map(r=>`<div>${KV[r.lang].name} Â· ${r.matched}/3 Â· ${r.attempts} attempt(s)</div>`).join('')}</div>
+ $('results').innerHTML=`<p>One synthetic observation per language · ${score.firstPass} first-pass completions · ${score.completed} after retries. These are recorded tests, not current service health.</p>
+ <div class="grid"><div class="metric"><strong>${score.tp}/${score.expected}</strong>Exact field matches · F1 ${score.f1}</div><div class="metric"><strong>${score.grounded}/${score.predicted}</strong>Quotes in transcript</div><div class="metric"><strong>${score.http200}/${score.requests}</strong>HTTP 200 responses</div></div>
+ <p>Exact crop, plant part and symptom matches per recording</p><div class="grid">${score.languages.map(r=>`<div>${KV[r.lang].name} · ${r.matched}/3 · ${r.attempts} attempt(s)</div>`).join('')}</div>
  <p>Before reviewer edits. No human field recordings. <a href="https://github.com/balapraharsha/krishivoice/blob/main/MULTILINGUAL_EVALUATION.md">Method and errors</a></p>`
 }
 let hosted=false
 let role='worker', rows=[], rec, timer, db, stream, busy=false
 function say(s){$('message').textContent=s}
-function connectivity(){$('net').textContent=navigator.onLine?'Online':chosen().offline+' Â· Offline'}
+function connectivity(){$('net').textContent=navigator.onLine?'Online':chosen().offline+' · Offline'}
 ononline=onoffline=connectivity
 connectivity()
 $('lang').onchange=()=>{
  const l=chosen()
- $('tip').textContent='Example Â· '+l.source
- $('record').textContent=l.record+' Â· Record observation'
+ $('tip').textContent='Example · '+l.source
+ $('record').textContent=l.record+' · Record observation'
  connectivity()
 }
 $('lang').onchange()
@@ -37,7 +37,7 @@ function store(method,item){
 }
 async function outbox(){
  const items=await store('getAll')
- $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved Â· ${d.lang} Â· ${KV[d.lang].saved} Â· ${d.id.slice(0,8)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" Â· Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
+ $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
 }
 async function api(body){
  if(localDemo)return sandbox(body,role)
@@ -54,8 +54,8 @@ async function refresh(){
   if(!$('lang').value)$('lang').selectedIndex=0
   $('lang').onchange()
  }
- if(r.role){hosted=true;role=r.role;$('net').textContent=navigator.onLine?'Online':chosen().offline+' Â· Offline'}
- $('provider').textContent=localDemo?'Browser storage Â· no cloud calls':r.online?'Sarvam enabled Â· shared quota':'Voice unavailable Â· synthetic workflow available'
+ if(r.role){hosted=true;role=r.role;connectivity()}
+ $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Sarvam enabled · shared quota':'Voice unavailable · synthetic workflow available'
  render()
 }
 function render(){
@@ -65,32 +65,32 @@ function render(){
  $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update).map(c=>{
  const l=KV[c.lang], f=c.facts||c.evidence||{}, s=c.state
  const actions={worker:{received:['confirm'],clarify:['confirm'],confirmed:['voice']},supervisor:{confirmed:['assign','clarify'],acknowledged:['resolve']},expert:{assigned:['verify','reject','uncertain'],verified:['approve'],inconclusive:['approve'],rejected:['approve']},farmer:{approved:['voice','acknowledge'],acknowledged:['voice','reopen'],resolved:['voice','reopen']}}[role][s]||[]
- const hint={received:'Worker Â· check the transcript and confirm',confirmed:'Supervisor Â· assign for review',assigned:'Expert Â· review evidence and record a decision',verified:'Expert Â· approve an update',rejected:'Expert Â· approve an update',inconclusive:'Expert Â· approve an update',approved:'Farmer Â· read or listen and acknowledge',acknowledged:'Supervisor Â· resolve or let the farmer reopen',resolved:'Farmer Â· reopen if needed',clarify:'Worker Â· answer the clarification'}[s]
+ const hint={received:'Worker · check the transcript and confirm',confirmed:'Supervisor · assign for review',assigned:'Expert · review evidence and record a decision',verified:'Expert · approve an update',rejected:'Expert · approve an update',inconclusive:'Expert · approve an update',approved:'Farmer · read or listen and acknowledge',acknowledged:'Supervisor · resolve or let the farmer reopen',resolved:'Farmer · reopen if needed',clarify:'Worker · answer the clarification'}[s]
  const active=advanced||localDemo?fields:fields.slice(0,5)
- const input=(k,i)=>`<label>${names[i]}${!f[k]?' Â· unknown':''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`
+ const input=(k,i)=>`<label>${names[i]}${!f[k]?' · unknown':''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`
  const detail=(k,i)=>`<p><small>${names[i]}</small><br>${esc(f[k]||'Unknown')}</p>`
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
- return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} Â· ${c.lang} Â· ${c.id.slice(0,8)}</small>
- <h2>${esc(f.crop||'Observation')} Â· ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b>
+ return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
+ <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b>
  ${role==='farmer'?'':`<blockquote>${esc(c.source)}</blockquote>
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
- ${active.length>5?`<details><summary>Field details Â· ${f.part?esc(f.part):'plant part unknown'} Â· ${active.filter(k=>!f[k]).length} unknown</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
+ ${active.length>5?`<details><summary>Field details · ${f.part?esc(f.part):'plant part unknown'} · ${active.filter(k=>!f[k]).length} unknown</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
  ${[...(c.flags||[]),...(c.reviewFlags||[])].map(x=>'<p class="warn">'+esc(x)+'</p>').join('')}
- ${edit&&advanced?`<label>${esc(c.asks?.join('  ')||l.question)} Â· Add context<input data-answer maxlength="300" placeholder="Optional clarification"></label>
- <button class="secondary" data-answer-voice>Voice clarification Â· ${l.record}</button><small> Up to 10s online. Check the answer before confirming.</small>`:''}
+ ${edit&&advanced?`<label>${esc(c.asks?.join('  ')||l.question)} · Add context<input data-answer maxlength="300" placeholder="Optional clarification"></label>
+ <button class="secondary" data-answer-voice>Voice clarification · ${l.record}</button><small> Up to 10s online. Check the answer before confirming.</small>`:''}
  ${(c.clarifications||[]).map(q=>'<blockquote>'+esc(q.text)+'</blockquote>').join('')}
- <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' â†’ '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') Â· '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} Â· ${h.role} Â· ${h.action} ${esc(h.note)}</li>`).join('')}</ol></details>`}
+ <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${h.role} · ${h.action} ${esc(h.note)}</li>`).join('')}</ol></details>`}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${s==='clarify'?esc(c.history.at(-1).note):''}
- ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' Â· no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
- ${showTools&&c.review?`<p>Prism review Â· ${esc(c.review.route)} Â· advisory only</p>`:''}
- ${showTools&&trans?`<details open><summary>Mayura Â· review only Â· ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small></details>`:''}
- <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' Â· Play voice',assign:'Assign to demo agronomist',acknowledge:l.ack+' Â· Acknowledge',confirm:l.confirm+' Â· Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
+ ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
+ ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only</p>`:''}
+ ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small></details>`:''}
+ <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
  ${showTools&&((role==='supervisor'&&s==='confirmed')||(role==='expert'&&['assigned','verified','rejected','inconclusive','approved'].includes(s)))?`<details><summary>Language and evidence tools</summary>
- ${['assigned','confirmed'].includes(s)?'<button class="secondary" data-action="review">Prism Â· check gaps</button>':''}
- ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'English reference only. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p><button class="secondary" data-action="translate">Mayura Â· translate</button>`:''}
+ ${['assigned','confirmed'].includes(s)?'<button class="secondary" data-action="review">Prism · check gaps</button>':''}
+ ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'English reference only. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p><button class="secondary" data-action="translate">Mayura · translate</button>`:''}
  </details>`:''}</article>`
  }).join('')||'<article>No cases here yet.</article>'
 }
@@ -115,7 +115,7 @@ async function answerVoice(box,b){
  try{
   const capture=new MediaRecorder(mic)
   capture.ondataavailable=e=>parts.push(e.data)
-  b.textContent='Recording answer Â· 10 seconds'
+  b.textContent='Recording answer · 10 seconds'
   await new Promise((ok,fail)=>{
    capture.onstop=ok;capture.onerror=fail;capture.start()
    setTimeout(()=>{if(capture.state==='recording')capture.stop()},10000)
@@ -143,7 +143,7 @@ async function record(){
    await outbox();say('Saved on device. Sync when connected.')
   }catch(e){say('Could not save recording: '+e.message)}
  }
- rec.start();$('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' Â· Stop & save'
+ rec.start();$('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},29500)
 }
 document.onclick=async e=>{
@@ -151,7 +151,7 @@ document.onclick=async e=>{
  if(!b)return
  if(busy){say('Please wait for the current action to finish.');return}
  if(rec?.state==='recording'&&b.id!=='record')return say('Stop recording first')
- busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Workingâ€¦')
+ busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
   if(r){
@@ -165,7 +165,7 @@ document.onclick=async e=>{
   if(b.hasAttribute('data-answer-voice'))return await answerVoice(b.closest('article'),b)
   if(b.id==='record'){say('');return await record()}
   if(b.dataset.delete){await store('delete',b.dataset.delete);await outbox();return}
-  if(sync){say('Uploadingâ€¦');try{await api(await store('get',sync))}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received')}
+  if(sync){say('Uploading…');try{await api(await store('get',sync))}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received')}
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
    if(!confirm('Erase this demo and device drafts?'))return
@@ -187,11 +187,11 @@ document.onclick=async e=>{
    }
   }
   await refresh()
- }catch(err){say(chosen().error+' Â· '+err.message+(b.dataset.sync?' Â· draft retained':''));if(b.id==='record')stream?.getTracks().forEach(t=>t.stop())}
- finally{busy=false;b.disabled=false;document.body.removeAttribute('aria-busy');if($('message').textContent==='Workingâ€¦')say('')}
+ }catch(err){say(chosen().error+' · '+err.message+(b.dataset.sync?' · draft retained':''));if(b.id==='record')stream?.getTracks().forEach(t=>t.stop())}
+ finally{busy=false;b.disabled=false;document.body.removeAttribute('aria-busy');if($('message').textContent==='Working…')say('')}
 }
 const openDB=indexedDB.open(localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})
-openDB.onsuccess=async()=>{db=openDB.result;await outbox();render();refresh().catch(()=>say('Server unavailable Â· capture locally'))}
+openDB.onsuccess=async()=>{db=openDB.result;await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}
 openDB.onerror=()=>say('Storage unavailable. Enable IndexedDB.')
 

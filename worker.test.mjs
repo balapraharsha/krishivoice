@@ -28,7 +28,7 @@ test('Concurrent submissions reserve one transcription and one extraction',async
  const send=await visitor(),b=fixture()
  const api=t.mock.method(globalThis,'fetch',async url=>{
   await new Promise(resolve=>setTimeout(resolve,20))
-  return Response.json(url.endsWith('speech-to-text')?{transcript:'à¤§à¤¾à¤¨ à¤ªà¥€à¤²à¤¾'}:{choices:[{message:{content:JSON.stringify({crop:'à¤§à¤¾à¤¨',symptoms:'à¤ªà¥€à¤²à¤¾',time:null,location:null,severity:null})}}]})
+  return Response.json(url.endsWith('speech-to-text')?{transcript:'धान पीला'}:{choices:[{message:{content:JSON.stringify({crop:'धान',symptoms:'पीला',time:null,location:null,severity:null})}}]})
  })
  const responses=await Promise.all([send('worker',b),send('worker',b)])
  assert.deepEqual(responses.map(r=>r.status).sort(),[200,409])
