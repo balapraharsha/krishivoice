@@ -4,7 +4,7 @@
 
 KrishiVoice turns a spoken crop observation into an assigned case. A field worker checks the transcript, an agronomist approves a response, and the team can see whether the farmer acknowledged it.
 
-**[Open the live demo](https://krishivoice-field.balapraharshabsamrsr.chatgpt.site/)** · [Evaluation](EVALUATION.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md)
+**[Open the live demo](https://krishivoice-vercel.vercel.app/)** · [Multilingual benchmark](MULTILINGUAL_EVALUATION.md) · [Release validation](DAY_2_VALIDATION_REPORT.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md)
 
 `JavaScript PWA` `Cloudflare Workers` `D1` `FastAPI`
 
@@ -47,7 +47,8 @@ flowchart TD
 
 | Capability | Status | Evidence |
 | --- | --- | --- |
-| Telugu and Hindi speech | Deployed | Live API tests with synthetic speech in both languages |
+| Ten Indian languages | Deployed | One synthetic speech workflow per language, two required a retry |
+| Translation and advisory review | Deployed | Hindi and Telugu probes. Expert approval remains mandatory |
 | Offline capture and manual sync | Deployed | Edge recovered a saved draft after an offline restart |
 | Evidence review and correction | Deployed | Original transcript and proposed fields remain available |
 | Assignment, approval and closure | Deployed | Hosted Hindi case completed through resolution |
@@ -60,11 +61,11 @@ flowchart TD
 
 Use invented observations only. No registration or personal API key is required. Keep the same browser session throughout the walkthrough.
 
-1. **Worker** — Choose Telugu or Hindi. Record up to 30 seconds, for example “धान की पत्तियाँ पीली हैं” or “వరి ఆకులు పసుపుగా ఉన్నాయి”. Stop and select **Sync report** when online.
+1. **Worker** — Choose a language, such as Telugu or Hindi. Record up to 30 seconds, for example “धान की पत्तियाँ पीली हैं” or “వరి ఆకులు పసుపుగా ఉన్నాయి”. Stop and select **Sync report** when online.
 2. **Alternative** — Choose **Try synthetic case** for a prepared transcript and fields. This skips transcription and extraction. Voice playback can still consume credits.
 3. **Review** — Compare the crop, symptoms, observation time, location and severity against the transcript. Correct errors, leave unknown details blank and select **Confirm report**.
-4. **Supervisor** — Request clarification or select **Assign to demo agronomist**.
-5. **Expert** — Enter a review note and choose a decision. For an observation that needs inspection, choose **Inconclusive**. Write a short update in the selected language and select **Approve message**.
+4. **Supervisor** — Open **Language and evidence tools** for an optional English summary or Prism review. Request clarification or select **Assign to demo agronomist**.
+5. **Expert** — Enter a review note and choose a decision. For an observation that needs inspection, choose **Inconclusive**. Write a short update in the selected language, or translate an English draft using Mayura, review the wording and select **Approve message**.
 6. **Farmer** — Read the approved text or select **Play voice**, then acknowledge it.
 7. **Supervisor** — Resolve the acknowledged case. Open **Evidence & history** to inspect the sequence. The farmer role can reopen it.
 
@@ -72,27 +73,29 @@ The public speech allowance is shared and finite. If sync fails, retry the saved
 
 ## Application screens
 
-The Telugu screens show a prepared example. The Hindi screen shows an approved update from the hosted synthetic speech test.
+The Hindi screens show a synthetic recording processed on Vercel. The Telugu assignment and review screens illustrate the earlier prepared case.
 
 | Capture | Confirm evidence |
 | --- | --- |
-| <img src="evidence/capture.png" width="250" alt="Worker language selector and voice recording controls"> | <img src="evidence/confirm.png" width="250" alt="Telugu transcript and editable crop and symptom fields"> |
+| <img src="evidence/d2-live-mobile.png" width="250" alt="Worker language selector and voice recording controls"> | <img src="evidence/d2-evidence.png" width="250" alt="Hindi transcript and editable crop and symptom fields"> |
 | **Review and assign** | **Assigned case** |
-| <img src="evidence/supervisor.png" width="250" alt="Supervisor can request clarification or assign the report"> | <img src="evidence/assigned.png" width="250" alt="Assigned report awaiting expert review"> |
+| <img src="evidence/d2-supervisor.png" width="250" alt="Supervisor can request clarification or assign the report"> | <img src="evidence/assigned.png" width="250" alt="Assigned report awaiting expert review"> |
 | **Approve a response** | **Listen and acknowledge** |
-| <img src="evidence/approve.png" width="250" alt="Expert drafting a Telugu response after an inconclusive decision"> | <img src="evidence/farmer.png" width="250" alt="Farmer playing the approved Hindi update with acknowledgement available"> |
+| <img src="evidence/approve.png" width="250" alt="Expert drafting a Telugu response after an inconclusive decision"> | <img src="evidence/d2-farmer.png" width="250" alt="Farmer playing the approved Hindi update with acknowledgement available"> |
 
-[Inspect the full resolved case timeline](evidence/timeline.png)
+[Inspect the full resolved case timeline](evidence/d2-live-resolved.png)
 
 ## Sarvam AI integration
 
 | Model and implementation | Purpose | Failure behavior |
 | --- | --- | --- |
-| [Saaras v4](worker.mjs#L128-L138) · `saaras:v4` | Transcribes a 16 kHz mono WAV so a worker can review the original wording. | Invalid audio or unusable speech stops processing. The device retains the draft. |
-| [Sarvam 105B](worker.mjs#L141-L152) · `sarvam-105b` | Converts free speech into five reviewable fields. Each proposed value must occur in the transcript or be null. | Invalid structure or unsupported text fails validation. Retry can reuse the saved transcript. |
-| [Bulbul v3](worker.mjs#L154-L167) · `bulbul:v3` | Reads confirmed facts to the worker and approved updates to the farmer. Repeated requests reuse cached speech. | Written text remains available when audio generation fails or exceeds limits. |
+| [Saaras v4](worker.mjs#L128-L141) · `saaras:v4` | Transcribes a 16 kHz mono WAV so a worker can review the original wording. | Invalid audio or unusable speech stops processing. The device retains the draft. |
+| [Sarvam 105B](worker.mjs#L142-L157) · `sarvam-105b` | Converts free speech into 13 reviewable fields. Each proposed value must occur in the transcript or be null. | Invalid structure or unsupported text fails validation. Retry can reuse the saved transcript. |
+| [Bulbul v3](worker.mjs#L198-L212) · `bulbul:v3` | Reads confirmed facts to the worker and approved updates to the farmer. Repeated requests reuse cached speech. | Written text remains available when audio generation fails or exceeds limits. |
+| [Mayura](worker.mjs#L183-L198) · `mayura:v1` | Translates a report, clarification or expert draft. | The original stays available. Check numbers and meaning before approval. |
+| [Prism](worker.mjs#L171-L182) · `sarvam-prism` | Flags possible evidence gaps for a reviewer. | The reviewer can proceed manually if scoring fails. |
 
-The [local adapters](field.py) use the same model identifiers. Provider documentation covers [transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe), [chat completions](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) and [speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert).
+The [local reference](field.py) retains the Day 1 two-language, five-field workflow with Saaras, 105B and Bulbul. Provider documentation covers [transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe), [chat completions](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) and [speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert).
 
 ## Technical architecture
 
@@ -143,17 +146,19 @@ For live speech, copy [.env.example](.env.example) to `.env`, set the key privat
 ```sh
 python -B -m unittest -v
 node worker.test.mjs
+node evaluation/domain.test.mjs
+node evaluation/score.mjs
 node build.mjs
 ```
 
 | Check | Verified result |
 | --- | --- |
-| Automated regression suite | 13 Python and 4 Worker tests passed. No live provider requests |
-| Initial live API probes | 10 of 10 HTTP responses succeeded using Bulbul-generated Telugu and Hindi audio |
+| Automated regression suite | 13 Python, 11 Worker and 16 domain tests passed. No live provider requests |
+| Day 2 live probes | 58 HTTP 200 responses across 12 attempts. Eight languages completed on the first attempt and two after a schema change |
 | Hosted browser | Hindi capture, offline restart, extraction retry, approval, playback, acknowledgement, resolution and persistence verified |
 | Agricultural field validation | No representative human speech corpus or field pilot |
 
-A successful request can still lose context. In Telugu, the model extracted “పసుపుగా ఉన్నాయి” (are yellow) and omitted “ఆకులు” (leaves). The phrase passed the quotation check. The test harness supplied the correction. See [evaluation results, latencies and reproduction steps](EVALUATION.md).
+A successful request can still lose context. On Day 1 in Telugu, the model extracted “పసుపుగా ఉన్నాయి” (are yellow) and omitted “ఆకులు” (leaves). The phrase passed the quotation check. Day 2 preserved the plant part separately. Only 21 of 30 expected fields matched the authored reference exactly. See [evaluation results, latencies and reproduction steps](EVALUATION.md).
 
 ## Security and responsible use
 
@@ -166,6 +171,9 @@ Hosted limits include 35 writes per minute, ten case creation attempts and eight
 ## Repository guide
 
 ```text
+evaluation/            Fixtures, recorded live responses, tests and scoring
+domain.mjs             Quote validation, aliases and translation warnings
+vercel/                API proxy and deployment settings
 docs/                  Browser shell, recorder, outbox and rehearsal
 evidence/              Screenshots from the deployed application
 worker.mjs             Hosted API, D1 persistence and provider calls
@@ -183,7 +191,7 @@ requirements.txt       Local Python dependencies
 
 Desktop browser tests cannot establish Android reliability or performance in noisy fields. Geographic proximity has no validated biological significance here. The sandbox also lacks independent reviewer identities and production-scale abuse controls.
 
-Next steps are consented field pilots, vocabulary and dialect evaluation, organization-level permissions and better coordination across field teams. Additional languages, translation and authorized messaging integrations depend on those results.
+Next steps are consented field pilots, vocabulary and dialect evaluation, organization-level permissions and better coordination across field teams. Native-speaker review, wider crop coverage and authorized messaging are still planned.
 
 ## Hackathon contributions
 

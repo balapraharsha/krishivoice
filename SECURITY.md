@@ -7,3 +7,9 @@ Report IDs are scoped by session. D1 stores source audio, transcript, reviewed f
 The Worker checks same-origin POSTs, caps request size, accepts only canonical mono 16 kHz PCM WAV up to 30 seconds, limits requests to 35 writes per minute per session, permits ten creation attempts and eight provider requests per session, and limits cumulative provider reservations across sessions. Reset does not refund quota. Session rotation is possible. A determined visitor could exhaust this demonstration allowance. Pre-production requirements include stronger identity, abuse monitoring, explicit consent, retention enforcement and qualified review of advice. Exact spans do not establish agronomic correctness.
 
 GitHub Pages is a separate browser-only rehearsal. The FastAPI reference server is for loopback use only. Neither can access the hosted D1 database. Keep API keys out of frontend files, build artifacts and Git.
+
+## Day 2 controls
+
+The shared D1 reservation ceiling is ₹2.60 cumulative, including prior usage. Translation, advisory checks and voice clarifications use the same limits. The controlled evaluation has a separate local reservation ledger. Only run probes on an authorized account. No secrets belong in results or browser storage.
+
+A translation warning blocks verbatim approval of a flagged expert draft. Pattern checks can miss instructions, false claims, unit errors, inflections and corrections that change meaning. Always review the source. A Prism decision cannot authorize assignment, approval or delivery. The voice answer is editable before confirmation. Uploaded speech and text are processed by Sarvam. Do not submit names, phone numbers, exact coordinates or other sensitive data.

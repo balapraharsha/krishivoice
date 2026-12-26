@@ -27,3 +27,7 @@ Edge at 375 pixels loaded the cached shell offline, saved a microphone draft, cl
 The local probes reserved ₹0.722 plus ₹0.087 for the browser fixture. The deployed D1 counter showed ₹0.473 reserved after the public test. Total reserved at that check was ₹1.282. These are conservative request allowances computed from [published rates](https://www.sarvam.ai/api-pricing), not provider invoices. No paid top-up. The server caps its own cumulative reservations at ₹1.100. Ledger reservations include failed requests. No additional live runs are scheduled. Dashboard debit remains unverified.
 
 13 Python tests and four Worker tests passed. The Worker tests use a local SQLite D1 adapter and stubbed provider responses for concurrency, provider outage, session boundaries and quota denial. Desktop Edge emulation does not establish Android microphone compatibility. Human speech, noisy fields and production-scale workloads remain untested.
+
+## Day 2 update
+
+The figures above describe Day 1. See [multilingual results](MULTILINGUAL_EVALUATION.md), [release checks](DAY_2_VALIDATION_REPORT.md) and [machine-readable metrics](evaluation/metrics.json). Reproduce scoring without provider access using node evaluation/score.mjs. The evaluation panel shows a recorded snapshot. It does not poll provider health.

@@ -131,3 +131,30 @@ test('Budget ceiling blocks provider calls',async t=>{
  assert.equal((await send('worker',fixture())).status,429)
  assert.equal(api.mock.callCount(),0)
 })
+test('All ten synthetic cases can reach resolution even with zero speech allowance',async t=>{
+ sql.prepare("UPDATE kv_cost SET n=2600 WHERE key='free-v1'").run()
+ const remote=t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected call')})
+ for(const lang of Object.keys(KV)){
+  const send=await visitor(),id=crypto.randomUUID()
+  const act=async(role,action,extra={})=>{
+   const result=await send(role,{action,id,lang,...extra})
+   assert.equal(result.status,200,lang+' '+action)
+   return result.json()
+  }
+  const c=await act('worker','sample')
+  assert.equal(c.sample,true)
+  assert.ok(c.evidence.crop&&c.evidence.part&&c.evidence.symptoms)
+  await act('worker','confirm',{facts:Object.fromEntries(Object.entries(c.evidence).map(([k,v])=>[k,v??'']))})
+  await act('switch','switch',{role:'supervisor'})
+  await act('supervisor','assign')
+  await act('switch','switch',{role:'expert'})
+  await act('expert','uncertain',{note:'Synthetic'})
+  await act('expert','approve',{note:KV[lang].update})
+  await act('switch','switch',{role:'farmer'})
+  assert.equal((await send('farmer',{action:'voice',id})).status,429)
+  assert.equal((await act('farmer','acknowledge')).update,KV[lang].update)
+  await act('switch','switch',{role:'supervisor'})
+  assert.equal((await act('supervisor','resolve')).state,'resolved')
+ }
+ assert.equal(remote.mock.callCount(),0)
+})
