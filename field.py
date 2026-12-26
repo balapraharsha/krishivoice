@@ -64,8 +64,8 @@ def home():
 
 @app.get('/proof/{clip}')
 def proof_audio(clip:str):
-    import re
-    check(bool(re.fullmatch(r'[a-z]{2}-IN(-worker|-farmer)?[.]wav',clip)) and __import__('os').path.isfile('docs/proof/'+clip),'Missing',404)
+    import re, os
+    check(bool(re.fullmatch(r'[a-z]{2}-IN(-worker|-farmer)?[.]wav',clip)) and os.path.isfile('docs/proof/'+clip),'Missing',404)
     return FileResponse('docs/proof/'+clip,media_type='audio/wav')
 
 @app.get('/{asset}')

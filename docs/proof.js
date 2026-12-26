@@ -6,15 +6,15 @@ for(const row of trials){
  const s=add(document.querySelector('#clips'),'section','')
  s.id=lang;s.className='split proof'
  const left=add(s,'div',''),right=add(s,'div','')
- add(left,'h2',l.name).lang=lang
+ add(left,'h2',l.name).lang=lang==='od-IN'?'or-IN':lang
  for(const [suffix,title] of [['','Observation'],['-worker','Confirmed summary'],['-farmer','Approved reply']]){
   add(left,'b',title)
   const a=add(left,'audio','')
   a.controls=true;a.preload='none';a.src='proof/'+lang+suffix+'.wav'
  }
- add(left,'span',l.update).lang=lang
+ add(left,'span',l.update).lang=lang==='od-IN'?'or-IN':lang
  add(right,'b','Saaras transcript')
- add(right,'blockquote',transcript).lang=lang
+ add(right,'blockquote',transcript).lang=lang==='od-IN'?'or-IN':lang
  for(const field of ['crop','part','symptoms'])add(right,'div',field+' · '+(evidence[field]||'Unknown'))
  add(right,'p','Prism · '+review.route+' / Mayura · '+translate.text)
  add(right,'small',row.calls.map(c=>c.status+' · '+c.ms+' ms').join(' / ')).style.color='#365534'
