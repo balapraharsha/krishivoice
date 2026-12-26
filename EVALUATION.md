@@ -31,3 +31,21 @@ The local probes reserved ₹0.722 plus ₹0.087 for the browser fixture. The de
 ## Day 2 update
 
 The figures above describe Day 1. See [multilingual results](MULTILINGUAL_EVALUATION.md), [release checks](DAY_2_VALIDATION_REPORT.md) and [machine-readable metrics](evaluation/metrics.json). Reproduce scoring without provider access using node evaluation/score.mjs. The evaluation panel shows a recorded snapshot. It does not poll provider health.
+
+## 27 December · three-field comparison
+
+Run `node evaluation/grade.mjs` and `node evaluation/grade.mjs --held` with Node 24. These commands read saved data without provider access.
+
+| Test | Exact | Normalized | Semantic proxy | P / R / F1 | Grounded | CER / WER |
+|---|---|---|---|---|---|---|
+| Day 2 familiar | 21/30 | — | — | See [baseline](evaluation/metrics.json) | — | 1.46% / 10.26% |
+| Day 3 familiar | 28/30 | 28/30 | 28/30 | .933 / .933 / .933 | 30/30 | 1.46% / 10.26% |
+| Day 3 unseen | 4/6 | 4/6 | 4/6 | .800 / .667 / .727 | 5/5 | 1.69% / 10.00% |
+
+Day 3 first scored 18/30 after the prompt change. The [first run](evaluation/before-boundaries.json) informed a rule splitting leaf-bearing crop phrases and rejoining adjacent descriptions. The [second live run](evaluation/day3.json) used the same audio and references as Day 2. Final code narrows the rule to leaf-bearing crop spans to protect the existing Telugu regression test. [Replay tests](evaluation/ops.test.mjs) check the narrower condition on saved model results. Expect provider variation. The ten-script set is development data.
+
+[Two scripts](evaluation/held.json) frozen at ca49a55 were scored once with the initial Day 3 pipeline, before the boundary correction. They were never used to fit the rule. Only synthetic speech synthesis, recognition and extraction were exercised on these. The Telugu crop diverged in speech recognition. Hindi omitted the symptom. A [separate model](evaluation/compare.json) recovered the Hindi description. Neither corrected the Telugu error.
+
+Exact means raw equality before confirmation. Precision counts all non-null predictions, recall all expected values. Normalization applies NFC, punctuation removal and trimming. The limited semantic proxy accepts normalized equality or the same local leaf and yellow terms together in both symptom strings. This cannot establish semantic equivalence in general. Span grounding measures transcript slices. Unsupported returned spans were 0/30 and 0/5 after filtering. That is not a raw model hallucination rate. CER uses Unicode code points and WER whitespace tokens on normalized text.
+
+The final ten reports completed on their first attempt, 60 HTTP 200 responses across five services. Median client milliseconds were 117.5 ASR, 243.5 extraction, 71 Prism, 584.5 translation and 421.5 synthesis. [Detailed timing](evaluation/day3-score.json) excludes browser and database latency. Both unseen reports completed 6/6 requests. Human correction in these scripted workflows uses authored reference facts. No native-speaker evaluation or field generalization is implied.

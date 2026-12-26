@@ -34,3 +34,20 @@ The Worker embeds the [registry](docs/locales.js) and [domain checks](domain.mjs
 The schema adds variety, stage, part, precision, area, unit, origin and uncertain wording. Controlled aliases are project-authored and incomplete. Numeric and unit checks are conservative. Multiple reported areas trigger review. Exact quoting cannot prove correct attribution. Clarification speech is transcribed online and returned for editing. The final text is appended on confirmation. The second recording is not archived.
 
 Mayura creates a separate draft or reference, never a state transition. Prism suggests routine review or clarification from the transcript and facts. Both are optional. All roles remain within one sandbox session. The local Python reference uses the older schema. The build command is node build.mjs and the Worker requires DB and SARVAM_API_KEY.
+
+## Day 3 routing and data
+
+The [homepage](docs/index.html), [desk](docs/desk.html) and [lab](docs/lab.html) are separate documents. The desk caches the shell. Reopen the desk URL when offline. The lab streams static WAVs on demand. In the Worker mirror these recordings redirect to Vercel. The local Python entry point opens the desk directly.
+
+| Route | Input | Result |
+|---|---|---|
+| GET /api/list | New or existing HttpOnly session | Role, available cases, service allowance flag |
+| POST /api/switch | `{"role":"supervisor"}` | Changes this sandbox's role |
+| POST /api/worker | `{"action":"sample","lang":"hi-IN","id":"<uuid>"}` | Synthetic case with state received |
+| POST /api/supervisor | `{"action":"brief","id":"<uuid>"}` | Confirmed case with pending plan |
+| POST /api/expert | `{"action":"uncertain","id":"<uuid>","note":"Needs inspection"}` | Inconclusive decision after assignment |
+| POST /api/farmer | `{"action":"acknowledge","id":"<uuid>"}` | Acknowledged case projection |
+
+Use same-origin JSON POST with X-Field set to 1. The [proxy](vercel/api/%5Bendpoint%5D.mjs) forwards only supported routes. Role mismatch returns 403, absent case 404, stale revision 409, validation 422 and quota 429. Plan execution requires an accepted plan on a confirmed case. The server checks model ID references. No generated action is executed without an explicit request. The direct assignment path remains available.
+
+A confirmation or reopening sets a 24-hour follow-up target. A role change is not identity verification. Due dates and owner labels are illustrative. Session expiry can precede the deadline. D1 stores case JSON and revisions, plus voice cache and cost reservations. IndexedDB holds unsent drafts. Each attachment stores reviewed fields and the original page text. History belongs to the mutable session record and is not a tamper-proof audit log.

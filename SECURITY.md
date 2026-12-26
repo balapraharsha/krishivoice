@@ -10,6 +10,11 @@ GitHub Pages is a separate browser-only rehearsal. The FastAPI reference server 
 
 ## Day 2 controls
 
-The shared D1 reservation ceiling is ₹2.60 cumulative, including prior usage. Translation, advisory checks and voice clarifications use the same limits. The controlled evaluation has a separate local reservation ledger. Only run probes on an authorized account. No secrets belong in results or browser storage.
+The shared D1 reservation ceiling is ₹4.60 cumulative, including prior usage. Translation, advisory checks and voice clarifications use the same limits. The controlled evaluation has a separate local reservation ledger. Only run probes on an authorized account. No secrets belong in results or browser storage.
 
 A translation warning blocks verbatim approval of a flagged expert draft. Pattern checks can miss instructions, false claims, unit errors, inflections and corrections that change meaning. Always review the source. A Prism decision cannot authorize assignment, approval or delivery. The voice answer is editable before confirmation. Uploaded speech and text are processed by Sarvam. Do not submit names, phone numbers, exact coordinates or other sensitive data.
+
+## Day 3 additions
+Use invented farm IDs and approximate synthetic locations only. Exports may contain unredacted case text, coordinates and history. Treat exports as sensitive and discard them after rehearsal. An imported page is untrusted even if the digest matches. Only the isolated operator script contacts Document AI. Use synthetic data outside Git, verify the provider job before retrying and never publish job links.
+
+The assistant accepts only a case-matching response and a fixed focus enumeration. Rejection and explicit acceptance are separate from execution. Manual assignment remains possible. Neither provider output nor role switching establishes that a qualified person performed an inspection. Do not use the sandbox for real decisions. Account-level abuse protection, encrypted device storage and authenticated organizations are pending.

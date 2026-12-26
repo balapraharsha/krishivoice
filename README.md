@@ -1,12 +1,45 @@
-<h1><img src="docs/icon.svg" width="38" alt=""> KrishiVoice</h1>
+![KrishiVoice at sunrise over terraced fields](docs/cover.png)
+
+# KrishiVoice
 
 **From Field Voice to Field Action.**
 
-KrishiVoice turns a spoken crop observation into an assigned case. A field worker checks the transcript, an agronomist approves a response, and the team can see whether the farmer acknowledged it.
+[Open the field desk](https://krishivoice-vercel.vercel.app/desk.html) · [Hear ten languages](https://krishivoice-vercel.vercel.app/lab.html) · [Website](https://krishivoice-vercel.vercel.app/) · [Day 2 demo](https://drive.google.com/file/d/1eFdaAZt5VHJzgk1p8i30tDsaHJmeRYA1/view?usp=drive_link) · [Day 3 validation](DAY_3_VALIDATION_REPORT.md)
 
-**[Open the live demo](https://krishivoice-vercel.vercel.app/)** · [Multilingual benchmark](MULTILINGUAL_EVALUATION.md) · [Release validation](DAY_2_VALIDATION_REPORT.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md)
+A worker records an observation without connectivity. A supervisor assigns the case, an agronomist approves a reply and the team sees whether the farmer acknowledged it. The public sandbox uses invented observations. One visitor can rehearse all four roles.
 
-`JavaScript PWA` `Cloudflare Workers` `D1` `FastAPI`
+| 10 languages | 28/30 exact fields | 4/6 unseen fields | 47 offline tests |
+|---|---|---|---|
+| [Listen to 30 clips](https://krishivoice-vercel.vercel.app/lab.html) | [Familiar synthetic reports](evaluation/day3-score.json) | [Two new reports](evaluation/unseen-score.json) | [Validation notes](DAY_3_VALIDATION_REPORT.md) |
+
+## Explore the release
+
+| Field desk | Supervisor review |
+|---|---|
+| ![Mobile recording and upload actions](evidence/release-375-desk.png) | ![Geographic inspection scenario and daily queue](evidence/region.png) |
+
+[Reviewed inspection document](evidence/inspection.png) · [Approved update](evidence/d3-farmer.png) · [Resolved case](evidence/d3-live-resolved.png) · [Mobile homepage](evidence/release-375-home.png)
+
+**Try it in one minute.** Open the desk, select Hindi and choose **Try synthetic case**. Check the original words and confirm. Switch to Supervisor for the daily queue. Use the role buttons to finish the walkthrough below. For a no-credit demonstration, open the language lab instead.
+
+[Field guide](FEATURES.md) · [Integration matrix](SARVAM_INTEGRATIONS.md) · [Geographic method](GEOSPATIAL_INTELLIGENCE.md) · [Document AI](DOCUMENT_AI_EVALUATION.md) · [API](ARCHITECTURE.md) · [Security](SECURITY.md) · [Brand](BRAND_GUIDELINES.md) · [Roadmap](ROADMAP.md)
+
+## What changed on Day 3
+
+A common model error placed the affected leaf inside the crop field. We split a supported crop phrase and joined the adjacent symptom predicate when the transcript allowed it. Exact matches rose from 21/30 on Day 2 to 28/30 after an initial regression to 18/30. The two new scripts exposed a missed Hindi symptom and a Telugu crop transcription error. [Read the evaluation](EVALUATION.md) before extrapolating.
+
+| Language | Replay | Exact fields |
+|---|---|---|
+| Telugu | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#te-IN) | 3/3 |
+| Hindi | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#hi-IN) | 3/3 |
+| Tamil | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#ta-IN) | 3/3 |
+| Kannada | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#kn-IN) | 3/3 |
+| Malayalam | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#ml-IN) | 3/3 |
+| Marathi | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#mr-IN) | 3/3 |
+| Bengali | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#bn-IN) | 2/3 |
+| Gujarati | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#gu-IN) | 2/3 |
+| Punjabi | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#pa-IN) | 3/3 |
+| Odia | [Audio, transcript and translation](https://krishivoice-vercel.vercel.app/lab.html#od-IN) | 3/3 |
 
 ## Overview
 
@@ -47,14 +80,14 @@ flowchart TD
 
 | Capability | Status | Evidence |
 | --- | --- | --- |
-| Ten Indian languages | Deployed | One synthetic speech workflow per language, two required a retry |
-| Translation and advisory review | Deployed | Hindi and Telugu probes. Expert approval remains mandatory |
+| Ten Indian languages | Deployed | One synthetic speech workflow per language, all ten completed on the final run |
+| Translation and advisory review | Deployed | All ten languages tested. Expert approval remains mandatory |
 | Offline capture and manual sync | Deployed | Edge recovered a saved draft after an offline restart |
 | Evidence review and correction | Deployed | Original transcript and proposed fields remain available |
 | Assignment, approval and closure | Deployed | Hosted Hindi case completed through resolution |
 | Duplicate prevention and isolation | Deployed | Replay and separate browser sessions checked online. Concurrent requests tested locally |
 | Persistent cases and cached speech | Deployed | Both survived redeployment |
-| Geographic candidate clusters | Tested locally | [Python baseline](clusters.py) groups similar reports from distinct farms. No hosted map |
+| Geographic candidate clusters | Deployed | [Coordinate grid](GEOSPATIAL_INTELLIGENCE.md) groups comparable reports from distinct farms |
 | Independent staff identities and organization administration | Planned | The sandbox lets one visitor rehearse all roles |
 
 ## Try the live application
@@ -69,9 +102,9 @@ Use invented observations only. No registration or personal API key is required.
 6. **Farmer** — Read the approved text or select **Play voice**, then acknowledge it.
 7. **Supervisor** — Resolve the acknowledged case. Open **Evidence & history** to inspect the sequence. The farmer role can reopen it.
 
-The public speech allowance is shared and finite. If sync fails, retry the saved draft. For a walkthrough without provider calls, use the [browser-only rehearsal](https://balapraharsha.github.io/krishivoice/).
+The public speech allowance is shared and finite. If sync fails, retry the saved draft. For a walkthrough without provider calls, use the [browser-only rehearsal](https://krishivoice-vercel.vercel.app/desk.html?rehearse).
 
-## Application screens
+## Earlier screens · Day 2
 
 The Hindi screens show a synthetic recording processed on Vercel. The Telugu assignment and review screens illustrate the earlier prepared case.
 
@@ -89,13 +122,26 @@ The Hindi screens show a synthetic recording processed on Vercel. The Telugu ass
 
 | Model and implementation | Purpose | Failure behavior |
 | --- | --- | --- |
-| [Saaras v4](worker.mjs#L128-L141) · `saaras:v4` | Transcribes a 16 kHz mono WAV so a worker can review the original wording. | Invalid audio or unusable speech stops processing. The device retains the draft. |
-| [Sarvam 105B](worker.mjs#L142-L157) · `sarvam-105b` | Converts free speech into 13 reviewable fields. Each proposed value must occur in the transcript or be null. | Invalid structure or unsupported text fails validation. Retry can reuse the saved transcript. |
-| [Bulbul v3](worker.mjs#L198-L212) · `bulbul:v3` | Reads confirmed facts to the worker and approved updates to the farmer. Repeated requests reuse cached speech. | Written text remains available when audio generation fails or exceeds limits. |
-| [Mayura](worker.mjs#L183-L198) · `mayura:v1` | Translates a report, clarification or expert draft. | The original stays available. Check numbers and meaning before approval. |
-| [Prism](worker.mjs#L171-L182) · `sarvam-prism` | Flags possible evidence gaps for a reviewer. | The reviewer can proceed manually if scoring fails. |
+| [Saaras v4](worker.mjs) · `saaras:v4` | Transcribes a 16 kHz mono WAV so a worker can review the original wording. | Invalid audio or unusable speech stops processing. The device retains the draft. |
+| [Sarvam 105B](worker.mjs) · `sarvam-105b` | Converts free speech into 13 reviewable fields. Each proposed value must occur in the transcript or be null. | Invalid structure or unsupported text fails validation. Retry can reuse the saved transcript. |
+| [Bulbul v3](worker.mjs) · `bulbul:v3` | Reads confirmed facts to the worker and approved updates to the farmer. Repeated requests reuse cached speech. | Written text remains available when audio generation fails or exceeds limits. |
+| [Mayura](worker.mjs) · `mayura:v1` | Translates a report, clarification or expert draft. | The original stays available. Check numbers and meaning before approval. |
+| [Prism](worker.mjs) · `sarvam-prism` | Flags possible evidence gaps for a reviewer. | The reviewer can proceed manually if scoring fails. |
 
 The [local reference](field.py) retains the Day 1 two-language, five-field workflow with Saaras, 105B and Bulbul. Provider documentation covers [transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe), [chat completions](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) and [speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert).
+
+### Additional product paths
+
+| Product | Actual use | Evidence and limitation |
+|---|---|---|
+| Document AI | Parse inspection evidence | [One live page](DOCUMENT_AI_EVALUATION.md). Operator import |
+| Token Factory | Compare independent extraction | [Two live Gemma 4 checks](evaluation/compare.json). Review disagreements manually |
+| Dictate | Professional notes | Pending account rate check |
+| Voice Agents | Conversational intake | Pending agent and authorized number |
+| Content Studio | Localized media | Pending authorized studio workflow |
+| Cowork | Daily operations | Pending scoped workspace |
+
+See the [eleven-product register](SARVAM_INTEGRATIONS.md) for actual access and failure behavior. The [Day 3 update](DAY_3_SUBMISSION.md) is a draft.
 
 ## Technical architecture
 
@@ -145,15 +191,16 @@ For live speech, copy [.env.example](.env.example) to `.env`, set the key privat
 
 ```sh
 python -B -m unittest -v
-node worker.test.mjs
-node evaluation/domain.test.mjs
+node --test worker.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs
+node evaluation/grade.mjs
+node evaluation/grade.mjs --held
 node evaluation/score.mjs
 node build.mjs
 ```
 
 | Check | Verified result |
 | --- | --- |
-| Automated regression suite | 13 Python, 11 Worker and 16 domain tests passed. No live provider requests |
+| Automated regression suite | 13 Python and 34 JavaScript tests passed. No live provider requests |
 | Day 2 live probes | 58 HTTP 200 responses across 12 attempts. Eight languages completed on the first attempt and two after a schema change |
 | Hosted browser | Hindi capture, offline restart, extraction retry, approval, playback, acknowledgement, resolution and persistence verified |
 | Agricultural field validation | No representative human speech corpus or field pilot |

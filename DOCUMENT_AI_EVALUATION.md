@@ -1,0 +1,9 @@
+# Inspection import
+
+A single project-authored [cotton form](docs/inspection.png) was rendered to a one-page PDF in memory. Sarvam [Document AI Parse](https://docs.sarvam.ai/doc-ai/getting-started/quickstart-api) returned HTTP 201, completed on the first status poll and supplied a download URL with HTTP 200. Elapsed time through retrieval was 5,984 ms. The [Markdown result](docs/inspection.json) preserved the crop, symptom, location, date and pending-inspection wording. This is a smoke test. There are no measured handwriting, multipage or Indian-script OCR results.
+
+**Review without spending** — In a synthetic worker draft open Inspection document → Load saved OCR. Verify the page, correct the three extracted fields and confirm only a matching report. Reusing the same digest in that case returns 409. Open the attachment to inspect the original text. JSON export includes the reviewed fields. The source image is available for the built-in fixture only.
+
+**Operator workflow** — Install Pillow, requests and python-dotenv in a private environment. After checking available free credit, configure SARVAM_API_KEY privately. Run `python evaluation/parse.py --synthetic PATH` on a synthetic single-frame JPEG or PNG under 5 megapixels outside the checkout. It sends a one-page PDF, polls at most 20 times and writes JSON alongside the input. Import that JSON from the worker panel. If a request fails, check the provider job before retrying. Each new job may consume credit. The fixture generator uses Arial on Windows.
+
+Only the operator script calls the provider. Browser import accepts small JSON, not arbitrary PDFs. Fields are parsed from English labels. Client hashes are untrusted deduplication hints, not proof of provenance. The application does not create standalone document cases or verify digital signatures. [Review screen](evidence/inspection.png).
