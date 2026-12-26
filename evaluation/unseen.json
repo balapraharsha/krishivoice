@@ -1,0 +1,151 @@
+[
+  {
+    "lang": "te-IN",
+    "reference": "మొక్కజొన్న ఆకులపై మచ్చలు ఉన్నాయి",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 116,
+        "status": 200,
+        "ms": 938
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 42,
+        "status": 200,
+        "ms": 249
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 175,
+          "completion_tokens": 82,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 244
+      }
+    ],
+    "completed": true,
+    "transcript": "ముక్కజొన్న ఆకులపై మచ్చలు ఉన్నాయి.",
+    "evidence": {
+      "crop": "ముక్కజొన్న",
+      "symptoms": "ఆకులపై మచ్చలు ఉన్నాయి",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ఆకులపై",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 10,
+        "quote": "ముక్కజొన్న",
+        "normalized": "ముక్కజొన్న",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 11,
+        "end": 32,
+        "quote": "ఆకులపై మచ్చలు ఉన్నాయి",
+        "normalized": "spots",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 11,
+        "end": 17,
+        "quote": "ఆకులపై",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": []
+  },
+  {
+    "lang": "hi-IN",
+    "reference": "कपास के पत्तों पर धब्बे हैं",
+    "calls": [
+      {
+        "endpoint": "text-to-speech",
+        "reservedMilliINR": 98,
+        "status": 200,
+        "ms": 487
+      },
+      {
+        "endpoint": "speech-to-text",
+        "reservedMilliINR": 32,
+        "status": 200,
+        "ms": 184
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "reservedMilliINR": 100,
+        "status": 200,
+        "usage": {
+          "prompt_tokens": 172,
+          "completion_tokens": 78,
+          "total_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "ms": 222
+      }
+    ],
+    "completed": true,
+    "transcript": "कपास के पत्तों पर धब्बे हैं।",
+    "evidence": {
+      "crop": "कपास",
+      "symptoms": null,
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तों",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 4,
+        "quote": "कपास",
+        "normalized": "cotton",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 8,
+        "end": 14,
+        "quote": "पत्तों",
+        "normalized": "leaf",
+        "method": "curated"
+      }
+    },
+    "flags": [
+      "Discarded unsupported symptoms",
+      "Discarded unsupported part",
+      "Leaf reference restored from transcript"
+    ]
+  }
+]

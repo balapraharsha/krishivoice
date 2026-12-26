@@ -1,0 +1,48 @@
+[
+  {
+    "lang": "te-IN",
+    "status": 200,
+    "ms": 417,
+    "usage": {
+      "prompt_tokens": 61,
+      "completion_tokens": 46,
+      "total_tokens": 107,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "fields": {
+      "crop": "ముక్కజొన్న",
+      "part": "ఆకులపై",
+      "symptoms": "ఆకులపై మచ్చలు ఉన్నాయి"
+    },
+    "review": []
+  },
+  {
+    "lang": "hi-IN",
+    "status": 200,
+    "ms": 262,
+    "usage": {
+      "prompt_tokens": 58,
+      "completion_tokens": 41,
+      "total_tokens": 99,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "fields": {
+      "crop": "कपास",
+      "part": "पत्तों",
+      "symptoms": "पत्तों पर धब्बे हैं"
+    },
+    "review": [
+      "symptoms"
+    ]
+  }
+]

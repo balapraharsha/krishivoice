@@ -1,0 +1,74 @@
+{
+  "version": "unseen-synthetic",
+  "attempts": 2,
+  "firstPass": 2,
+  "completed": 2,
+  "requests": 6,
+  "http200": 6,
+  "reservedMilliINR": 488,
+  "languages": [
+    {
+      "lang": "hi-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 2,
+      "edits": 0,
+      "chars": 27
+    },
+    {
+      "lang": "te-IN",
+      "completed": true,
+      "attempts": 1,
+      "matched": 2,
+      "edits": 1,
+      "chars": 32
+    }
+  ],
+  "errors": [
+    {
+      "lang": "hi-IN",
+      "k": "symptoms",
+      "want": "पत्तों पर धब्बे हैं",
+      "got": null
+    },
+    {
+      "lang": "te-IN",
+      "k": "crop",
+      "want": "మొక్కజొన్న",
+      "got": "ముక్కజొన్న"
+    }
+  ],
+  "translationWarnings": [],
+  "normalized": 4,
+  "semantic": 4,
+  "tp": 4,
+  "predicted": 5,
+  "expected": 6,
+  "grounded": 5,
+  "missingCorrect": 20,
+  "missingExpected": 20,
+  "edits": 1,
+  "chars": 59,
+  "wordEdits": 1,
+  "words": 10,
+  "latency": {
+    "text-to-speech": {
+      "n": 2,
+      "medianMs": 712.5
+    },
+    "speech-to-text": {
+      "n": 2,
+      "medianMs": 216.5
+    },
+    "v2/chat/completions": {
+      "n": 2,
+      "medianMs": 233
+    }
+  },
+  "precision": 0.8,
+  "recall": 0.6667,
+  "f1": 0.7273,
+  "cer": 0.0169,
+  "wer": 0.1,
+  "ungroundedRate": 0
+}
