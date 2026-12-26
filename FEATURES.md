@@ -12,3 +12,11 @@
 | Export | Non-farmer case controls | JSON includes history. CSV includes facts. Print uses browser layout |
 
 The [integration lab](https://krishivoice-vercel.vercel.app/lab.html) works from stored evidence. See [access limits](SECURITY.md).
+
+## Inspection and external handoffs
+
+- **Worker → Field inspection · Dictate** records one clip or accepts a selected audio file. Match the case language. Process, edit, save, reopen and attach. Preserve up to four clips as separate text entries. Audio is sent to Sarvam and not archived as inspection audio in D1.
+- **Worker → Inspection document** accepts the provided synthetic form for live OCR. Review the output and correct the fields before attaching. Resume a pending job without paying for another submission.
+- **Guided report** is a manual fallback. It collects consent, shows a text readback and returns a draft reference. It cannot converse, call a farmer or query an external agent.
+- **Communication studio** prepares a fixed English onboarding or inspection script and intended language. An expert reviews the original before JSON export. No translation, generated media or automatic distribution.
+- **Operations → external review** exports only a synthetic case reference, status and deadline. An operator can stage a matching returned task for acceptance or dismissal. No connected Cowork account or automatic execution.

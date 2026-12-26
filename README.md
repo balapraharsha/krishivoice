@@ -8,7 +8,7 @@
 
 A worker records an observation without connectivity. A supervisor assigns the case, an agronomist approves a reply and the team sees whether the farmer acknowledged it. The public sandbox uses invented observations. One visitor can rehearse all four roles.
 
-| 10 languages | 28/30 exact fields | 4/6 unseen fields | 47 offline tests |
+| 10 languages | 28/30 exact fields | 4/6 unseen fields | 53 offline tests |
 |---|---|---|---|
 | [Listen to 30 clips](https://krishivoice-vercel.vercel.app/lab.html) | [Familiar synthetic reports](evaluation/day3-score.json) | [Two new reports](evaluation/unseen-score.json) | [Validation notes](DAY_3_VALIDATION_REPORT.md) |
 
@@ -23,6 +23,14 @@ A worker records an observation without connectivity. A supervisor assigns the c
 **Try it in one minute.** Open the desk, select Hindi and choose **Try synthetic case**. Check the original words and confirm. Switch to Supervisor for the daily queue. Use the role buttons to finish the walkthrough below. For a no-credit demonstration, open the language lab instead.
 
 [Field guide](FEATURES.md) · [Integration matrix](SARVAM_INTEGRATIONS.md) · [Geographic method](GEOSPATIAL_INTELLIGENCE.md) · [Document AI](DOCUMENT_AI_EVALUATION.md) · [API](ARCHITECTURE.md) · [Security](SECURITY.md) · [Brand](BRAND_GUIDELINES.md) · [Roadmap](ROADMAP.md)
+
+## Eight live-tested Sarvam paths
+
+[Field inspection](evidence/dictation.png) starts from an existing case. Select **Field inspection · Dictate** and choose an invented narration in the case language. Check the original, save a draft and attach the reviewed version. Supervisors and experts see the reviewed record. Dictate is separate from the Saaras reporting microphone.
+
+[Document AI](DOCUMENT_AI_EVALUATION.md) now runs in the desk. Open **Inspection document**, download the synthetic form, upload that same PNG and select **Run Document AI**. Correct the extracted values before attaching. Each new job spends shared demo credit. **Load saved OCR** avoids a provider call.
+
+Voice Agents, Content Studio and Cowork are **not connected**. Guided intake, source-script approval and case-referenced task review are manual features. [Review the eleven-product register](SARVAM_INTEGRATIONS.md).
 
 ## What changed on Day 3
 
@@ -134,9 +142,9 @@ The [local reference](field.py) retains the Day 1 two-language, five-field workf
 
 | Product | Actual use | Evidence and limitation |
 |---|---|---|
-| Document AI | Parse inspection evidence | [One live page](DOCUMENT_AI_EVALUATION.md). Operator import |
+| Document AI | Parse inspection evidence | [Direct sample upload](evidence/direct-ocr.png) and [operator import](DOCUMENT_AI_EVALUATION.md) |
 | Token Factory | Compare independent extraction | [Two live Gemma 4 checks](evaluation/compare.json). Review disagreements manually |
-| Dictate | Professional notes | Pending account rate check |
+| Dictate | Professional notes | [Live Hindi note](evidence/dictation.png) · saved and reviewed in the desk |
 | Voice Agents | Conversational intake | Pending agent and authorized number |
 | Content Studio | Localized media | Pending authorized studio workflow |
 | Cowork | Daily operations | Pending scoped workspace |
@@ -200,7 +208,7 @@ node build.mjs
 
 | Check | Verified result |
 | --- | --- |
-| Automated regression suite | 13 Python and 34 JavaScript tests passed. No live provider requests |
+| Automated regression suite | 13 Python and 40 JavaScript tests passed. No live provider requests |
 | Day 2 live probes | 58 HTTP 200 responses across 12 attempts. Eight languages completed on the first attempt and two after a schema change |
 | Hosted browser | Hindi capture, offline restart, extraction retry, approval, playback, acknowledgement, resolution and persistence verified |
 | Agricultural field validation | No representative human speech corpus or field pilot |

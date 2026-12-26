@@ -49,3 +49,13 @@ The separate Day 3 speech ledger reserved ₹6.440 across two ten-case runs and 
 ### Release boundary
 
 No direct upload of arbitrary PDFs in the public desk, standalone document draft, verified external delivery, autonomous assignment, demonstrated enterprise sign-in or organizational isolation. [Roadmap](ROADMAP.md) tracks these gaps. All geographic and speech examples are synthetic. Organizer eligibility, rank, points and new product approvals remain unverified.
+
+## Extended release · supersedes the earlier operator-only boundary
+
+**93/100 on the same frozen sandbox gates.** Dictate adds an eighth live-tested product path. Direct OCR strengthens an existing gate. Neither earns extra points in this matrix. All outstanding identity, territory, delivery, keyboard and third-party communication gates remain open. Eight of eleven requested ecosystem products have implementation and live evidence. This is not an organizer score.
+
+- Implementation b64b331. Final Vercel deployment `dpl_2B8eravnMTQSmh51PZqPFMvxMVQ5`. [Live test notes](EVALUATION.md), [Dictate draft](evidence/dictation.png), [direct page](evidence/direct-ocr.png) and [manual script export](evidence/script-review.png).
+- 53 tests passed, including all previous 47. Added coverage for draft persistence and confirmation, degraded Dictate output, document hash and result reuse, manual consent and unsupported actions, script approval boundaries and reference checks. These are local regression checks. No live agent tool call, media generation or Cowork task is claimed.
+- Fresh Edge on Vercel with normal service-worker behavior verified real Dictate and direct Document AI. Both attachments persisted across reload and were visible to both reviewer roles. The final change fixed omission of the disabled location field. A fresh 375 px test without location consent then created a manual draft, recorded an exact-reference recommendation and exported an approved original script. Axe found zero violations on three initial pages. Two README diagrams parsed.
+- Hosted free-credit ledger advanced from ₹2.044 to ₹3.349 cumulative. Three short Dictate calls reserved ₹0.105 and two single-page jobs reserved ₹1.200. No increase to the existing ₹4.60 hosted ceiling. Remaining hosted capacity at measurement was ₹1.251. These are reservations. The actual organization balance and invoice were not observable with the available API key. No new purchase or paid plan was requested.
+- No provisioned Voice Agent, authenticated Content Studio workflow or Cowork workspace was available. Manual handoff tests do not count as execution by those products.

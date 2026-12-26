@@ -51,3 +51,19 @@ The [homepage](docs/index.html), [desk](docs/desk.html) and [lab](docs/lab.html)
 Use same-origin JSON POST with X-Field set to 1. The [proxy](vercel/api/%5Bendpoint%5D.mjs) forwards only supported routes. Role mismatch returns 403, absent case 404, stale revision 409, validation 422 and quota 429. Plan execution requires an accepted plan on a confirmed case. The server checks model ID references. No generated action is executed without an explicit request. The direct assignment path remains available.
 
 A confirmation or reopening sets a 24-hour follow-up target. A role change is not identity verification. Due dates and owner labels are illustrative. Session expiry can precede the deadline. D1 stores case JSON and revisions, plus voice cache and cost reservations. IndexedDB holds unsent drafts. Each attachment stores reviewed fields and the original page text. History belongs to the mutable session record and is not a tamper-proof audit log.
+
+## Extended inspection paths
+
+All new commands use the existing POST /api/{role} boundary, session, origin check, write ceiling and revision check. The [Worker](worker.mjs) holds provider credentials. The [case tools](docs/ops.js) never receive the subscription key.
+
+| Command | Authority | Behavior |
+|---|---|---|
+| dictate | Worker | Validate 16 kHz WAV, hash bytes, reuse matching clip or call POST /v2/dictate. Preserve original finished text and available transcript. Save an editable draft |
+| inspection | Worker | Save or confirm by digest. Reviewed entries become immutable through this command. Non-worker reviewers receive only reviewed inspections |
+| parsePage / resumePage | Worker | Pin the public page digest. Submit Parse once per case and poll the stored job. Cache text from page one. Resume checks never accept client-specified job IDs |
+| attach | Worker | Confirm corrected fields and original page text. Duplicate digest refused |
+| guided | Worker | Consent, explicit confirmation, optional location permission and UUID. Manual draft only |
+| prepareContent / approveContent | Supervisor / expert | Fixed source scripts and target language. Export only after expert review |
+| recommend / reviewRecommendation | Supervisor | Synthetic record, exact ID and enumerated tasks. Acceptance records an outcome without assignment |
+
+No agent webhook, delegated tool endpoint, external publication or Cowork API has been enabled. A draft flag requests human attention inside the sandbox. Each Dictate clip and new Parse job consumes a provider-call slot. The ₹4.60 lifetime reservation ceiling and eight-call session cap are unchanged. Cases are demonstration records, not authenticated staff identities.

@@ -16,3 +16,11 @@ This is a synthetic judge sandbox. No pilot, external message delivery, addition
 3. Our first Day 3 extraction run regressed to 18/30. Reviewing crop and leaf boundaries brought the next run to 28/30. Two fresh scripts scored 4/6.
 4. A second model agreed with an incorrect Telugu crop transcription. Agreement alone cannot replace checking the recording.
 5. Three farm IDs can prompt a field inspection in our demo. Two visits to the same farm count once. The map makes no outbreak prediction.
+
+## Extended release update
+
+KrishiVoice now has eight live-tested Sarvam product paths. We added a separate Dictate workflow for field inspections and moved the synthetic Document AI test into the public desk. The Hindi clip became a saved, reviewed inspection. The cotton form became editable evidence. Both appeared in the supervisor and expert views after reload.
+
+[Inspection evidence](evidence/dictation.png) · [Document review](evidence/direct-ocr.png) · [Integration register](SARVAM_INTEGRATIONS.md)
+
+**Product selections supported by this repository** — Sarvam 105B, Token Factory (Gemma 4 comparison), Sarvam Prism, Saaras, Bulbul, Mayura / Sarvam Translate, Document AI and Dictate. Select only where the corresponding option is available and the organizer accepts the documented use. Token Factory is an evaluation path. Leave Voice Agents, Content Studio and Cowork unselected. No submission has been sent.

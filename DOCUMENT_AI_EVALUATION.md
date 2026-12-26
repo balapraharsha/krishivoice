@@ -6,4 +6,10 @@ A single project-authored [cotton form](docs/inspection.png) was rendered to a o
 
 **Operator workflow** — Install Pillow, requests and python-dotenv in a private environment. After checking available free credit, configure SARVAM_API_KEY privately. Run `python evaluation/parse.py --synthetic PATH` on a synthetic single-frame JPEG or PNG under 5 megapixels outside the checkout. It sends a one-page PDF, polls at most 20 times and writes JSON alongside the input. Import that JSON from the worker panel. If a request fails, check the provider job before retrying. Each new job may consume credit. The fixture generator uses Arial on Windows.
 
-Only the operator script calls the provider. Browser import accepts small JSON, not arbitrary PDFs. Fields are parsed from English labels. Client hashes are untrusted deduplication hints, not proof of provenance. The application does not create standalone document cases or verify digital signatures. [Review screen](evidence/inspection.png).
+The operator script supports custom synthetic images. The extended desk accepts the single approved sample directly. Browser import accepts small JSON, not arbitrary PDFs. Fields are parsed from English labels. Client hashes are untrusted deduplication hints, not proof of provenance. The application does not create standalone document cases or verify digital signatures. [Review screen](evidence/inspection.png).
+
+## Direct field desk verification
+
+A fresh Edge profile used the [deployed desk](https://krishivoice-vercel.vercel.app/desk.html) to upload the approved PNG. The server matched SHA-256, submitted it to Sarvam Parse and held the job ID against the case. The browser received pending in 1,827 ms. The subsequent status and [JSON results](https://docs.sarvam.ai/doc-ai/parse/response-format) request took 1,099 ms, excluding the three-second polling wait. Page one contained Cotton, Leaf spots, Demo farm A and 26 December 2026. The worker edited the symptom to “Leaf spots observed” and attached the evidence. After reload both supervisor and expert saw one page. [Actual review screenshot](evidence/direct-ocr.png).
+
+Only the exact approved fixture can incur hosted OCR charges. The saved OCR button reads the earlier operator result without contacting Sarvam. The hash protects the upload route, not the authenticity of separately imported JSON.
