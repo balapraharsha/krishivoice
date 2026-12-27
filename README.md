@@ -1,4 +1,4 @@
-![KrishiVoice — From Field Voice to Field Action.](evidence/showcase/banner.svg)
+![KrishiVoice — From Field Voice to Field Action.](evidence/showcase/social.png)
 
 KrishiVoice is an offline-first agricultural operations workspace. Extension workers can record an observation in their own language without a connection. Once online, they check the extracted evidence, supervisors coordinate inspections, and experts approve the update a farmer can hear and acknowledge.
 
@@ -24,7 +24,7 @@ A worker hears “धान की पत्तियाँ पीली है�
 |---|---|---|
 | [![Hindi report and editable fields](evidence/showcase/review.png)](evidence/showcase/review.png) | [![Supervisor queue and follow-up target](evidence/showcase/desk.png)](evidence/showcase/desk.png) | [![History after acknowledgement and resolution](evidence/showcase/timeline.png)](evidence/showcase/timeline.png) |
 
-[Explore the full product gallery](evidence/showcase/README.md) · [Read the field guide](FEATURES.md)
+[Release checks](DESIGN_RELEASE.md) · [Explore the full product gallery](evidence/showcase/README.md) · [Read the field guide](FEATURES.md)
 
 ## Why capture in the field?
 

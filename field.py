@@ -70,7 +70,7 @@ def proof_audio(clip:str):
 
 @app.get('/{asset}')
 def assets(asset:str):
-    check(asset in ['desk.html','workspace.css','document.png','ops.js','lab.html','brand.css','wordmark-light.svg','proof.js','locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
+    check(asset in ['latin.woff2', 'devanagari.woff2', 'bengali.woff2', 'gurmukhi.woff2', 'gujarati.woff2', 'oriya.woff2', 'tamil.woff2', 'telugu.woff2', 'kannada.woff2', 'malayalam.woff2', 'theme.css','desk.html','workspace.css','document.png','ops.js','lab.html','brand.css','wordmark-light.svg','proof.js','locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
     return FileResponse('docs/'+asset,media_type='application/javascript' if asset.endswith('.js') else None)
 
 @app.get('/api/list')

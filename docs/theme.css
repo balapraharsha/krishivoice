@@ -1,0 +1,47 @@
+:root{
+ --color-sky-blue: #0096f7;
+ --color-signal-orange: #ff4000;
+ --color-ink: #000000;
+ --color-pure-white: #ffffff;
+ --color-parchment: #fdfdf7;
+ --color-warm-sand: #f5f2de;
+ --color-driftwood: #e7e3e1;
+ --color-ash: #d3d3d3;
+ --color-stone: #999999;
+ --color-graphite: #666666;
+ --color-evergreen: #375033;
+ --spacing-5: 5px;
+ --spacing-6: 6px;
+ --spacing-8: 8px;
+ --spacing-9: 9px;
+ --spacing-10: 10px;
+ --spacing-12: 12px;
+ --spacing-14: 14px;
+ --spacing-15: 15px;
+ --spacing-16: 16px;
+ --spacing-18: 18px;
+ --spacing-24: 24px;
+ --spacing-30: 30px;
+ --spacing-32: 32px;
+ --spacing-36: 36px;
+ --spacing-42: 42px;
+ --spacing-54: 54px;
+ --radius-sm:2px; --radius-md:6px; --radius-lg:9px; --radius-xl:12px; --radius-2xl:18px; --radius-3xl:24px;
+ --shadow-md:0 2px 10px #00000014;
+ --font-body:Manrope,Indic,"Nirmala UI",sans-serif;
+ --text-display:clamp(32px,7vw,96px);
+ --text-heading-lg:clamp(34px,5vw,60px);
+ --text-heading:clamp(30px,4vw,48px);
+ --text-body:18px;
+ --margin:max(5vw,(100vw - 1280px)/2);
+}
+@font-face{font-family:Manrope;src:url(latin.woff2) format("woff2");font-weight:200 800;font-display:swap;}
+@font-face{font-family:Indic;src:url(devanagari.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+900-97F;}
+@font-face{font-family:Indic;src:url(bengali.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+980-9FF;}
+@font-face{font-family:Indic;src:url(gurmukhi.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+A00-A7F;}
+@font-face{font-family:Indic;src:url(gujarati.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+A80-AFF;}
+@font-face{font-family:Indic;src:url(oriya.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+B00-B7F;}
+@font-face{font-family:Indic;src:url(tamil.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+B80-BFF;}
+@font-face{font-family:Indic;src:url(telugu.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+C00-C7F;}
+@font-face{font-family:Indic;src:url(kannada.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+C80-CFF;}
+@font-face{font-family:Indic;src:url(malayalam.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+D00-D7F;}

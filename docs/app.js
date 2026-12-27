@@ -186,7 +186,7 @@ function microphonePlot(mic){
  canvas.hidden=false
  const handle=setInterval(()=>{
   meter.getByteTimeDomainData(values);pen.clearRect(0,0,860,68)
-  pen.strokeStyle='#d6ed87';pen.lineWidth=2;pen.beginPath()
+  pen.strokeStyle='#375033';pen.lineWidth=2;pen.beginPath()
   values.forEach((v,i)=>pen.lineTo(i*860/511,34+(v-128)*.4));pen.stroke()
  },80)
  return ()=>{clearInterval(handle);canvas.hidden=true;audio.close().catch(()=>{})}
