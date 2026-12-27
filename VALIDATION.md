@@ -17,3 +17,6 @@ Application baseline **b45fd4c**. The release updates documentation, repository 
 The first external link pass returned HTTP 200 for 42 distinct public destinations after redirects. That checks reachability only. Restricted services may require sign-in. Relative Markdown links were checked against repository files. Credential review compares tracked files and Git history with private environment values and token patterns. This cannot exclude every possible disclosure.
 
 See [contributor checks](CONTRIBUTING.md) for reproduction. The [security model](SECURITY.md) describes the remaining production limits.
+
+
+[Day 4 validation](DAY_4_VALIDATION_REPORT.md) supersedes the regression count and browser measurements above. The baseline checks remain a historical record.

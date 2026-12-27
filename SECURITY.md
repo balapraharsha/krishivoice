@@ -27,3 +27,8 @@ Operator scripts store private job metadata in a sibling directory. Never commit
 
 
 The [v4 tool](evaluation/samvaad-v4.md) accepts a single post-readback submission. Both Boolean permissions come from the agent. Check the separate utterance before treating that assertion as verified. Use one fresh grant per synthetic conversation. See the [API contract](ARCHITECTURE.md#api-examples).
+
+
+## Day 4 boundary
+
+See [validation](SECURITY_VALIDATION.md) and [provisioning](ARCHITECTURE.md#day-4-access-modes). Judge logout removes cases, scoped access and session credentials. Local storage is browser-profile scoped. Use a dedicated profile and clear local data before handing a device to another operator. Never mix named staff and public judge data on one origin. The demo role selector is unavailable in provisioned mode.

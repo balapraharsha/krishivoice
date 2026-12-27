@@ -8,9 +8,11 @@ KrishiVoice is an offline-first agricultural operations workspace. Extension wor
 
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 
-| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [56 passing tests](VALIDATION.md) |
+| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [65 passing tests](DAY_4_VALIDATION_REPORT.md) |
 |---|---|---|
-| API, simulator and operator runs | 30 synthetic recordings | 43 JavaScript and 13 Python |
+| API, simulator and operator runs | 30 synthetic recordings | 52 JavaScript and 13 Python |
+
+[Day 4 release gates](DAY_4_VALIDATION_REPORT.md) · [Security checks](SECURITY_VALIDATION.md) · [Demo script](DEMO_SCRIPT.md)
 
 ## Follow one report
 
@@ -99,6 +101,8 @@ One scripted example per language cannot establish dialect coverage, native-spea
 | Automated tests passed | 17 | 40 | 56 |
 | Repeated synthetic extraction | Not measured | 21/30 | 28/30 |
 
+**Day 4** added nine regression tests and improved curated normalization from 12/16 to 16/16 on [eight authored text probes](evaluation/day4-checks.json). These supply the quoted fields. No new speech benchmark was run.
+
 The familiar set initially regressed to 18/30. Separating leaf terms from crop names and restoring adjacent symptom wording brought it to **28/30**. The final ten workflows returned 60 HTTP 200 responses. Speech recognition had 10.26% word error rate and 1.46% character error rate.
 
 **Held out separately · 4/6.** Two unseen synthetic reports were scored before the boundary correction. Recognition missed the Telugu crop and extraction omitted the Hindi symptom. WER was 10.00% and CER 1.69%. The two samples cannot estimate generalization. The Day 3 speech harness reserved ₹6.440 across both familiar runs and the unseen pair. Reservations are estimates, not invoiced costs.
@@ -136,7 +140,7 @@ node build.mjs
 
 ## Trust boundaries
 
-The public demo lets **one visitor switch among all four roles**. It enforces the review sequence without authenticating staff qualifications. Use synthetic inputs only. A production partner would need consent, independent identities, verified agronomists and retention controls.
+The public demo lets **one visitor switch among all four roles**. It enforces the review sequence without authenticating staff qualifications. Use synthetic inputs only. A [separate organization mode](ARCHITECTURE.md#day-4-access-modes) has local authorization tests. A production partner would need consent, independent identities, verified agronomists and retention controls.
 
 The system preserves original evidence separately from corrections. Inspection leads are unverified. The software neither diagnoses disease nor recommends pesticides. Only an expert-role approval exposes an update to the farmer role. A failed voice request leaves approved text available.
 
@@ -163,10 +167,12 @@ verify_live.py     Opt-in provider probes that consume credits
 
 | Milestone | Engineering change |
 |---|---|
+| [Prior work](BASELINE.md) | Earlier recording screens, reports and pest analytics |
 | Day 1 | [Persistent sessions, offline reporting and concurrency controls](https://github.com/balapraharsha/krishivoice/commit/59b1a92) |
 | Day 2 | [Ten-language checkpoint and extraction baseline](https://github.com/balapraharsha/krishivoice/commit/19be59a) |
 | Day 3 | [Geographic review](https://github.com/balapraharsha/krishivoice/commit/b080a92), [inspection evidence](https://github.com/balapraharsha/krishivoice/commit/b64b331), [dubbing and operations](https://github.com/balapraharsha/krishivoice/commit/6009fa1) and [Samvaad persistence](https://github.com/balapraharsha/krishivoice/commit/b45fd4c) |
+| Day 4 | [Access controls](https://github.com/balapraharsha/krishivoice/commit/b6a3d44), [workload and evidence review](https://github.com/balapraharsha/krishivoice/commit/930569e) and [Workspace redesign](https://github.com/balapraharsha/krishivoice/commit/356b217) |
 
-[Changelog](CHANGELOG.md) · [Submission draft](DAY_3_SUBMISSION.md) · [Brand guide](BRAND_GUIDELINES.md)
+[Changelog](CHANGELOG.md) · [Submission draft](DAY_4_SUBMISSION.md) · [Brand guide](BRAND_GUIDELINES.md)
 
-**Codorithm** 
+**Codorithm** · [MIT License](LICENSE)

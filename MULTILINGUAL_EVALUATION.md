@@ -48,3 +48,6 @@ For authorized reproduction only, use Node 24, copy the ten original input WAVs 
 ## Follow-up
 
 This page preserves the Day 2 baseline. Compare the [Day 3 replay and separate unseen set](EVALUATION.md) with the [language recordings](README.md#listen-to-the-evidence). Synthetic playback has no native-speaker sign-off.
+
+
+The [Day 4 text probes](EVALUATION.md#day-4--targeted-deterministic-checks) cover vocabulary only. The same 30 language recordings and two approved instructional clips loaded in Edge. No language gained a native-speaker or field validation label.

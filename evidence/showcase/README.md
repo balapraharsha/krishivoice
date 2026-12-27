@@ -2,6 +2,8 @@
 
 [KrishiVoice](../../README.md) · [Open the deployed desk](https://krishivoice-vercel.vercel.app/desk.html)
 
+[Day 4 validation](../../DAY_4_VALIDATION_REPORT.md) · [Mobile lab](../d4-360-lab.png) · [Desktop lab](../d4-1440-lab.png)
+
 These are Edge captures from the deployed application. Desktop views use 1200 × 760. Mobile uses a 390 × 844 viewport. All data is synthetic. Select a screenshot to inspect it at full size.
 
 | Start a visit | Record or upload |

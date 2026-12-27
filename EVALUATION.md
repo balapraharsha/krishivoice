@@ -60,3 +60,19 @@ The first preview test switched to the old cached JavaScript on reload. A contro
 ## Reproduce without provider calls
 
 Use Node 24. Run `node evaluation/score.mjs` for Day 2, then `node evaluation/grade.mjs` and `node evaluation/grade.mjs --held` for Day 3. These commands rewrite the score JSON from recorded outputs. They do not rerun model inference. See the [clean-clone results](VALIDATION.md) and [Samvaad persistence check](evaluation/samvaad-persistence.json).
+
+
+## Day 4 · targeted deterministic checks
+
+Run `node evaluation/vocabulary.mjs`. The eight [authored fixtures](evaluation/day4-checks.json) were frozen in d600843 before scoring. Crop and symptom labels matched 12/16 on Day 3 and 16/16 on Day 4. All 24 supplied quotations survived on both versions. The old domain and locale blobs were identical at b45fd4c and d8edd14. This is a vocabulary coverage check with pre-supplied spans, designed around the changed aliases. It is neither an independent semantic evaluation nor additional WER, CER or model extraction evidence.
+
+| Risk | Handling |
+|---|---|
+| Wrong crop from speech recognition | Keep original wording. Request human correction. No inference from a nearby report. |
+| Missing symptom or plant part | Flag absent evidence. Separate plant references from crop text and retain literal offsets. |
+| Unsupported inference or inflection boundary | Discard unsupported text. Preserve a literal inflected crop substring with a review warning. |
+| Vague time or locality | Flag selected ambiguous terms. Never infer coordinates. |
+| Code mixing and vocabulary variation | Test transliterated rice and maize plus Tamil and Kannada aliases. Unknown terms remain literal. |
+| Translation drift | Check crop, symptoms and numbers. Preserve the source. |
+
+The two old unseen scripts were not used as a new test of Day 4 generalization. No human recordings were collected. [Day 4 measurements](DAY_4_VALIDATION_REPORT.md).

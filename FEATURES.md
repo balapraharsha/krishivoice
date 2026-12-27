@@ -23,3 +23,10 @@ The [integration lab](https://krishivoice-vercel.vercel.app/lab.html) works from
 
 
 [Open the illustrated walkthrough](evidence/showcase/README.md) · [Inspect the separate Samvaad simulator path](evaluation/samvaad-v4.md) · [Return to the project](README.md)
+
+
+## Day 4 workspace
+
+Use **Find a case** with a reference, crop or symptom. Filter by stage or territory. North and South use a demonstration latitude split at 20°, not administrative boundaries. The supervisor queue scores overdue follow-up +4, high reported severity +2 and escalation +1, then sorts by due date. Severity is a limited vocabulary signal. Review separately from verified findings.
+
+The local map hides raw coordinates from marker descriptions. Expand **Filter by crop, location or time** to switch from examples to session records. The distinct-farm count identifies inspection leads. The verified subset is shown separately. The OCR view pairs the known sample page with fields on desktop and stacks them on mobile. **End session** revokes judge access and clears hosted demo records. Sync or explicitly delete unsent drafts first.

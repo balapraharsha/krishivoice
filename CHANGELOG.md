@@ -15,3 +15,8 @@ Added separate Dictate inspection drafts and confirmation, direct Document AI sa
 - [6009fa1](https://github.com/balapraharsha/krishivoice/commit/6009fa1) added reviewed dubbing and external operations evidence.
 - [b45fd4c](https://github.com/balapraharsha/krishivoice/commit/b45fd4c) verified a farmer-confirmed simulator case after three 422 responses. [Trace](evaluation/samvaad-v4.md).
 - [Documentation checks](VALIDATION.md) cover the clean installation, gallery, diagrams and release evidence.
+
+
+### Day 4 · judge release
+
+Preserved [Day 3](https://github.com/balapraharsha/krishivoice/tree/day3-d8edd14). Added a separate provisioned access path, session revocation, recording conflict handling, territory and priority filters, revised product surfaces, an updated local server allowlist and reproducible text probes. [Release report](DAY_4_VALIDATION_REPORT.md) · [Demo](DEMO_SCRIPT.md).

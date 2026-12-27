@@ -32,3 +32,10 @@ Eleven verified product paths, including simulated intake, operator-run and exte
 [Agent workflows](AGENT_WORKFLOWS.md) describes exact permissions, endpoints, private setup and test boundaries. [Dubbing](evaluation/dub.py) ran through the API. The [Daily Operations Agent](evaluation/operations.py) ran through Managed Agents and separately inside Cowork. The [Samvaad suite](evaluation/samvaad.py) exposed an erroneous spoken reference on the second run. See the [v4 follow-up](evaluation/samvaad-v4.md). A successful behavior grade does not prove a database write.
 
 The public [hackathon FAQ](https://www.sarvam.ai/year-end-hackathon/faq) describes public-code usage. Actual product credit remains subject to organizer review, particularly the separate Token Factory evaluation script.
+
+
+## Day 4 registry
+
+[Interactive catalog](https://krishivoice-vercel.vercel.app/lab.html#products) · [Implementation table](README.md#eleven-sarvam-workflows) · [Agent permissions](AGENT_WORKFLOWS.md)
+
+The [catalog data](docs/proof.js) supplies status, access boundary, example evidence and fallback for each entry. The five core services use the posted Worker allowance. Dictate and Document AI use the same cap. On failure, keep the original, use manual review or resume the known page job. Token Factory comparisons and Dubbing API exports run separately with operator approval. Samvaad requires a saved workspace agent and short grant. Cowork receives a manual synthetic export. Day 4 replayed media and exercised local contracts. Original API receipts retain their earlier dates.

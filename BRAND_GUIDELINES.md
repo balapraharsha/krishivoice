@@ -21,3 +21,6 @@ Name the actor and the next action. Say “Worker confirmed the observation” o
 ## Repository artwork
 
 The [banner](evidence/showcase/banner.svg) combines the existing dark wordmark and original terrace illustration in a wide composition. The [social preview](evidence/showcase/social.png) is 1280 × 640. Use the [capture gallery](evidence/showcase/README.md) for product views. Keep photographs and illustrative artwork separate from execution evidence.
+
+
+Day 4 uses the original terrace illustration on the public story, reduced-motion alternatives, system sans-serif and available Indic fonts in the desk, and native audio controls in the lab. Compare [desktop](evidence/d4-1440-home.png) and [mobile](evidence/d4-360-home.png). The workspace uses no scroll animation.

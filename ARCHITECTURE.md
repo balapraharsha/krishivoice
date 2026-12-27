@@ -223,3 +223,12 @@ sequenceDiagram
 ```
 
 The [voice-to-case diagram](README.md#how-a-case-moves) shows the ordinary worker path. The [Samvaad trace](evaluation/samvaad-v4.md) covers the separate simulator route.
+
+
+## Day 4 access modes
+
+The public deployment retains the [isolated judge model](SECURITY_VALIDATION.md). The separate Worker setting `KV_MODE=organization` requires an independently provisioned `KV_ACCOUNTS` server secret and a separate origin and database. An empty roster denies login. Never configure a real roster on the public demo. The SQLite reference does not implement organization mode.
+
+Each roster entry has `actor`, `org`, `role`, `digest` and optionally `records` for farmer case UUIDs. Provision a unique cryptographically random 32-byte access key per test identity, encoded as 64 lowercase hex characters. Store only SHA-256 over the UTF-8 key string in the digest field as lowercase hex. Use a private access channel. Shared or human-chosen passwords are unsuitable. Verify each identity and role outside the application. This limited evaluation mechanism is not SSO.
+
+In this mode POST /api/switch accepts a credential instead of a requested role. The server rotates a one-hour HttpOnly session, looks up the roster on each request and derives the case namespace. Anonymous GET /api/list returns 401. A worker submits reports, a supervisor coordinates them and an expert records a finding and approves an update. A farmer is restricted to the listed records and approved projection. An administrator can read an aggregate count. POST /api/admin only accepts logout. All roles can submit a logout action with a UUID to their own role endpoint. Public intake grants, reset, synthetic seeding and judge role changes are disabled for organization mode. The 10-case and provider allowance design remains a demonstration constraint.
