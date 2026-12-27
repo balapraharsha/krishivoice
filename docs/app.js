@@ -60,6 +60,7 @@ async function refresh(){
 }
 function render(){
  $('roles').innerHTML=roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
+ $('toolKey').type='password';$('toolKey').value=''
  $('guided').hidden=!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
  $('heading').textContent={worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
@@ -80,7 +81,7 @@ function render(){
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
- <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.helpRequested?'Human follow-up requested':''}
+ <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote>${esc(c.source)}</blockquote>
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
@@ -182,6 +183,11 @@ document.onclick=async e=>{
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
+  if(b.id==='copyKey'){if(!$('toolKey').value)throw Error('Create a temporary key first');await navigator.clipboard.writeText($('toolKey').value);say('Copied. Clear clipboard after configuring the private secret.');return}
+  if(b.id==='grant'){
+   $('toolKey').value=(await api({action:'grant',id:crypto.randomUUID()})).token
+   say('Temporary credential ready. Copy only to the private workspace secret.');return
+  }
   if(['guideSubmit','previewReport'].includes(b.id))return await intake(b.id==='guideSubmit')
   if(b.dataset.tool)return await operate(b)
   if(r){

@@ -15,6 +15,7 @@ function check(ok,detail,status=422){if(!ok)throw Response.json({detail},{status
 let initialized
 async function start(db){
  await db.batch([
+ 'CREATE TABLE IF NOT EXISTS kv_grant (sid TEXT PRIMARY KEY,digest TEXT UNIQUE,id TEXT,expiry INTEGER,calls INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_lock (sid TEXT,id TEXT,owner TEXT,expiry INTEGER,PRIMARY KEY(sid,id))',
  'CREATE TABLE IF NOT EXISTS kv_session (sid TEXT PRIMARY KEY,role TEXT,expiry INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_case (sid TEXT,id TEXT,rev INTEGER,body TEXT,audio TEXT,PRIMARY KEY(sid,id))',
@@ -35,7 +36,7 @@ function wavSize(s){
 async function handle(req,env){
  const url=new URL(req.url),path=url.pathname
  if(!path.startsWith('/api/')){
-  if(/^\/proof\/[a-z]{2}-IN(-worker|-farmer)?\.wav$/.test(path))return Response.redirect('https://krishivoice-vercel.vercel.app'+path)
+  if(['/proof/instruction-source.wav','/proof/instruction-dub.wav'].includes(path)||/^\/proof\/[a-z]{2}-IN(-worker|-farmer)?\.wav$/.test(path))return Response.redirect('https://krishivoice-vercel.vercel.app'+path)
   const asset=Object.hasOwn(assets,path)&&assets[path]
   return asset?new Response(asset[2]?Uint8Array.from(atob(asset[1]),v=>v.charCodeAt(0)):asset[1],{headers:{'Content-Type':asset[0],'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache','Content-Security-Policy':"default-src 'self'; media-src 'self' https://krishivoice-vercel.vercel.app data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"}}):new Response('Missing',{status:404})
  }
@@ -44,6 +45,45 @@ async function handle(req,env){
  const stmt=(sql,...v)=>v.length?db.prepare(sql).bind(...v):db.prepare(sql)
  const now=Math.floor(Date.now()/1000)
  const send=(x,h={})=>Response.json(x,{headers:{'cache-control':'private, no-store',...h}})
+ const tokenHash=async token=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('')
+ if(path==='/api/intake'){
+  const token=req.headers.get('authorization')?.match(/^Bearer ([a-f0-9-]{36})$/)?.[1]
+  check(req.method==='POST'&&token,'Scoped tool credential required',401)
+  check(Number(req.headers.get('content-length')||Infinity)<=4096,'Tool input too large',413)
+  const grant=await stmt('UPDATE kv_grant SET calls=calls+1 WHERE digest=? AND expiry>? AND calls<20 AND EXISTS (SELECT 1 FROM kv_session s WHERE s.sid=kv_grant.sid AND s.expiry>?) RETURNING sid,id',await tokenHash(token),now,now).first()
+  check(grant,'Expired or unavailable tool grant',403)
+  const {sid:space,id:ref}=grant
+  let input
+  try{input=await req.json()}catch{check(false,'Invalid JSON')}
+  check(input&&typeof input==='object'&&['draft','confirm','status','escalate'].includes(input.action),'Unsupported tool')
+  const current=await stmt('SELECT body,rev FROM kv_case WHERE sid=? AND id=?',space,ref).first()
+  let item=current&&JSON.parse(current.body)
+  const receipt=()=>send({reference:ref,state:item.state,farmerConfirmed:!!item.farmerConfirmed,helpRequested:!!item.helpRequested})
+  if(input.action==='draft'){
+   check(input.consent===true&&Object.hasOwn(KV,input.lang),'Consent and language required')
+   const fieldsAllowed=['crop','symptoms','part','time','location']
+   check(fieldsAllowed.every(k=>typeof (input[k]??'')==='string'&&(input[k]??'').length<=100)&&input.crop?.trim()&&input.symptoms?.trim()&&(!input.location||input.locationConsent===true),'Clarify crop, symptoms or location consent')
+   const raw=Object.fromEntries(keys.map(k=>[k,fieldsAllowed.includes(k)?input[k]?.trim()||null:null]))
+   const source=fieldsAllowed.map(k=>raw[k]).filter(Boolean).join(' · ')
+   check(!issues({},source).some(v=>v.includes('instructions')),'Observations only')
+   if(item){check(item.source===source&&item.lang===input.lang,'Draft already exists',409);return receipt()}
+   item={id:ref,lang:input.lang,state:'received',sample:true,source,...analyse(source,raw,input.lang),model:'tool-draft',history:[{at:now,role:'worker',action:'draft',note:'Synthetic tool intake · worker review required'}]}
+   const result=await stmt('INSERT OR IGNORE INTO kv_case SELECT ?,?,0,?,NULL WHERE EXISTS (SELECT 1 FROM kv_grant WHERE sid=? AND id=? AND expiry>?)',space,ref,JSON.stringify(item),space,ref,now).run()
+   check(result.meta.changes===1,'Retry draft',409)
+   return receipt()
+  }
+  check(item&&input.reference===ref,'Unknown reference',404)
+  if(input.action==='status')return receipt()
+  const flag=input.action==='confirm'?'farmerConfirmed':'helpRequested'
+  check(input.action==='escalate'||input.confirmed===true,'Explicit confirmation required')
+  if(item[flag])return receipt()
+  check(item.state==='received'&&item.model==='tool-draft','Worker already reviewing',409)
+  item[flag]=true
+  item.history.push({at:now,role:'worker',action:input.action,note:'Tool intake · '+flag})
+  const changed=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=?',JSON.stringify(item),space,ref,current.rev).run()
+  check(changed.meta.changes===1,'Refresh draft',409)
+  return receipt()
+ }
  let sid=(req.headers.get('cookie')||'').match(/(?:^|; *)__Host-kv=([a-f0-9-]{36})(?:;|$)/)?.[1]
  const session=sid&&await stmt('SELECT role FROM kv_session WHERE sid=? AND expiry>?',sid,now).first()
  const role=session?.role||'worker'
@@ -86,8 +126,15 @@ async function handle(req,env){
  check(path==='/api/'+role,'Select the active demo role first',403)
  const {id,action:a,lang}=b
  check(typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id),'Invalid report ID')
+ if(a==='grant'){
+  check(role==='worker','Worker required',403)
+  await budget(sid+':cases',1,10)
+  const token=crypto.randomUUID()
+  await db.batch([stmt('DELETE FROM kv_grant WHERE expiry<=?',now),stmt('INSERT OR REPLACE INTO kv_grant VALUES(?,?,?,?,0)',sid,await tokenHash(token),crypto.randomUUID(),now+1800)])
+  return send({token})
+ }
  if(a==='reset'){
-  await db.batch(['kv_voice','kv_case'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
+  await db.batch(['kv_grant','kv_voice','kv_case'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
   return send({})
  }
  const call=async(endpoint,payload,cost)=>{

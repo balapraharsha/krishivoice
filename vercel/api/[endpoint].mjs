@@ -1,5 +1,5 @@
 const upstream = 'https://krishivoice-field.balapraharshabsamrsr.chatgpt.site'
-const allowed = new Set(['list', 'switch', 'worker', 'supervisor', 'expert', 'farmer'])
+const allowed = new Set(['intake','list', 'switch', 'worker', 'supervisor', 'expert', 'farmer'])
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store')
@@ -10,13 +10,21 @@ export default async function handler(req, res) {
   if (req.method !== (write ? 'POST' : 'GET')) return fail(405, 'Unsupported method')
   const headers = {}
   const session = req.headers.cookie?.match(/(?:^|; *)__Host-kv=[a-f0-9-]{36}(?=;|$)/)?.[0].trim().replace(/^; */, '')
-  if (session) headers.cookie = session
+  if (session && endpoint!=='intake') headers.cookie = session
   let body
   if (write) {
-    if (req.headers.origin !== 'https://' + req.headers.host || req.headers['x-field'] !== '1')
+    if (endpoint==='intake') {
+      const auth=req.headers['x-kv-grant']||req.headers.authorization||''
+      const token=typeof auth==='string'&&auth.trim().match(/^(?:Bearer\s+)?([a-f0-9-]{36})$/i)?.[1]
+      if (!token) return fail(401,auth?'Invalid tool authorization format':'Missing tool authorization')
+      headers.authorization='Bearer '+token
+    } else if (req.headers.origin !== 'https://' + req.headers.host || req.headers['x-field'] !== '1')
       return fail(403, 'Reload the demo and try again')
     if (!req.headers['content-type']?.startsWith('application/json')) return fail(415, 'Expected JSON')
-    body = JSON.stringify(req.body)
+    // The Samvaad editor posts form test values as strings.
+    if(endpoint==='intake' && req.body?.action==='draft' && req.body.consent==='true'){
+      body=JSON.stringify({...req.body,consent:true})
+    }else body = JSON.stringify(req.body)
     if (!body || Buffer.byteLength(body) > 1300000) return fail(413, 'Check recording length')
     Object.assign(headers, {'content-type':'application/json', 'x-field':'1', origin:upstream})
   }

@@ -87,16 +87,16 @@ function handoffs(c){
  const script=c.script,rec=c.recommendation
  if(!['supervisor','expert'].includes(role))return ''
  const button=(tool,title)=>'<button data-tool="'+tool+'">'+title+'</button> '
- return '<details><summary>Communication studio · manual handoff</summary><p>Prepare a script for external production. Content Studio is not connected. No media is generated or sent.</p>'+
+ return '<details><summary>Communication studio · manual handoff</summary><p>Prepare a script for operator processing. <a href="lab.html#studio">Play the approved Hindi and Telugu example</a>. No automatic distribution.</p>'+
  (role==='supervisor'?'<label>Purpose<select class="topic"><option value="report">Report an observation</option><option value="visit">Prepare for inspection</option></select></label> <label>Intended language<select class="target">'+options+'</select></label> '+button('prepareContent','Prepare script'):'')+
  (script?'<blockquote>'+esc(script.text)+' · '+esc(script.target)+'</blockquote>'+(script.approved?button('exportScript','Export approved script'):role==='expert'?button('approveContent','Approve original script'):'Awaiting expert review'):'')+'</details>'+
- (role==='supervisor'&&c.sample?'<details><summary>Operations · external review</summary><p>Manual export for Cowork or human review. No connector. Reference '+c.id+'</p>'+button('packet','Export status only')+
+ (role==='supervisor'&&c.sample?'<details><summary>Operations · external review</summary><p>Manual export for Cowork or human review. The queue excludes narratives and uses an approximate north/south split at 20° N. <a href="lab.html#operations">Daily operations sample</a>. No Cowork connector. Reference '+c.id+'</p>'+button('packet','Export synthetic queue')+
  '<label>Returned case ID<input class="reference" maxlength="36"></label><label>Suggested next step<select class="task"><option>check context</option><option>review evidence</option><option>follow up</option></select></label> '+button('recommend','Stage recommendation')+
  (rec?'<blockquote>'+esc(rec.task+' · '+rec.status)+'</blockquote>'+(rec.status==='pending'?button('accept','Accept recommendation')+button('dismiss','Dismiss recommendation'):''):'')+'</details>':'')
 }
 async function handoff(tool,p,c){
  if(tool==='exportScript'&&c.script?.approved)return download(JSON.stringify(c.script,null,2),'reviewed-script.json')
- if(tool==='packet')return download(JSON.stringify({reference:c.id,state:c.state,due:c.due,synthetic:true,request:'Return this reference and one of check context, review evidence, follow up.'},null,2),'status.json')
+ if(tool==='packet')return download(JSON.stringify(rows.filter(t=>t.sample).map(t=>({reference:t.id,state:t.state,territory:t.geo?(t.geo.lat>=20?'North':'South'):'Unknown',overdue:!!t.due&&t.state!=='resolved'&&t.due<Date.now()/1000})),null,2),'operations.json')
  const params=tool==='prepareContent'?{target:p.querySelector('.target').value,topic:p.querySelector('.topic').value}:tool==='approveContent'?{topic:c.script.topic,target:c.script.target}:tool==='recommend'?{reference:p.querySelector('.reference').value.trim(),task:p.querySelector('.task').value}:{choice:tool,task:c.recommendation.task}
  await api({id:c.id,action:params.choice?'reviewRecommendation':tool,...params})
  await refresh();say('Recorded · open the panel to review')

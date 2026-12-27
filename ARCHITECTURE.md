@@ -66,4 +66,4 @@ All new commands use the existing POST /api/{role} boundary, session, origin che
 | prepareContent / approveContent | Supervisor / expert | Fixed source scripts and target language. Export only after expert review |
 | recommend / reviewRecommendation | Supervisor | Synthetic record, exact ID and enumerated tasks. Acceptance records an outcome without assignment |
 
-No agent webhook, delegated tool endpoint, external publication or Cowork API has been enabled. A draft flag requests human attention inside the sandbox. Each Dictate clip and new Parse job consumes a provider-call slot. The ₹4.60 lifetime reservation ceiling and eight-call session cap are unchanged. Cases are demonstration records, not authenticated staff identities.
+The scoped /api/intake tool endpoint and the operator-run integrations are described in [Agent workflows](AGENT_WORKFLOWS.md). A draft flag requests human attention inside the sandbox. Each Dictate clip and new Parse job consumes a provider-call slot. The ₹4.60 lifetime reservation ceiling and eight-call session cap are unchanged. Cases are demonstration records, not authenticated staff identities.

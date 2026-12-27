@@ -18,3 +18,9 @@ A translation warning blocks verbatim approval of a flagged expert draft. Patter
 Use invented farm IDs and approximate synthetic locations only. Exports may contain unredacted case text, coordinates and history. Treat exports as sensitive and discard them after rehearsal. An imported page is untrusted even if the digest matches. The desk accepts only a digest-pinned synthetic PNG for Document AI. Custom synthetic forms require the isolated operator script. Use synthetic data outside Git, verify the provider job before retrying and never publish job links.
 
 The assistant accepts only a case-matching response and a fixed focus enumeration. Rejection and explicit acceptance are separate from execution. Manual assignment remains possible. Neither provider output nor role switching establishes that a qualified person performed an inspection. Do not use the sandbox for real decisions. Account-level abuse protection, encrypted device storage and authenticated organizations are pending.
+
+### Simulator access
+
+An isolated worker can mint a 30-minute one-draft credential. Store the value only as a private Samvaad secret and clear the clipboard after copying. Only a digest is saved in D1. Reset or mint again to revoke. The token cannot approve advice, dispatch tasks or read other reports. Draft confirmation in the tool is a caller signal only. Confirm against the desk before relying on any spoken reference. Never run these demonstration tools on real farmer data.
+
+Operator scripts store private job metadata in a sibling directory. Never commit signed URLs, subscriber keys, workspace identifiers, raw test dumps or job credentials. Publish only reviewed synthetic media and scrubbed artifacts.

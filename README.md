@@ -8,7 +8,7 @@
 
 A worker records an observation without connectivity. A supervisor assigns the case, an agronomist approves a reply and the team sees whether the farmer acknowledged it. The public sandbox uses invented observations. One visitor can rehearse all four roles.
 
-| 10 languages | 28/30 exact fields | 4/6 unseen fields | 53 offline tests |
+| 10 languages | 28/30 exact fields | 4/6 unseen fields | 55 offline tests |
 |---|---|---|---|
 | [Listen to 30 clips](https://krishivoice-vercel.vercel.app/lab.html) | [Familiar synthetic reports](evaluation/day3-score.json) | [Two new reports](evaluation/unseen-score.json) | [Validation notes](DAY_3_VALIDATION_REPORT.md) |
 
@@ -24,13 +24,25 @@ A worker records an observation without connectivity. A supervisor assigns the c
 
 [Field guide](FEATURES.md) · [Integration matrix](SARVAM_INTEGRATIONS.md) · [Geographic method](GEOSPATIAL_INTELLIGENCE.md) · [Document AI](DOCUMENT_AI_EVALUATION.md) · [API](ARCHITECTURE.md) · [Security](SECURITY.md) · [Brand](BRAND_GUIDELINES.md) · [Roadmap](ROADMAP.md)
 
-## Eight live-tested Sarvam paths
+## Ten verified workflows and one partial integration
+
+| New evidence | What happened |
+|---|---|
+| [Content Studio playback](https://krishivoice-vercel.vercel.app/lab.html#studio) | Hindi instruction dubbed to Telugu via the Dubbing API. Both clips were reviewed and approved. |
+| [Cowork briefing](evaluation/cowork.md) | A signed-in run with four synthetic records identified three open cases, two awaiting expert review and one overdue. Reviewers must still check the suggested next steps. |
+| [Samvaad test](evaluation/voice-review.json) | Both simulator runs passed their recorded behavioral checks. Neither saved a verified case. The separate tool editor request did persist a draft. |
+
+![Approved instructional audio in the deployed lab](evidence/studio-nine.png)
+
+[Agent setup and access](AGENT_WORKFLOWS.md) · [API briefing](evaluation/operations-report.md) · [Direct tool test](evidence/intake-nine.png)
+
+## Field desk
 
 [Field inspection](evidence/dictation.png) starts from an existing case. Select **Field inspection · Dictate** and choose an invented narration in the case language. Check the original, save a draft and attach the reviewed version. Supervisors and experts see the reviewed record. Dictate is separate from the Saaras reporting microphone.
 
 [Document AI](DOCUMENT_AI_EVALUATION.md) now runs in the desk. Open **Inspection document**, download the synthetic form, upload that same PNG and select **Run Document AI**. Correct the extracted values before attaching. Each new job spends shared demo credit. **Load saved OCR** avoids a provider call.
 
-Voice Agents, Content Studio and Cowork are **not connected**. Guided intake, source-script approval and case-referenced task review are manual features. [Review the eleven-product register](SARVAM_INTEGRATIONS.md).
+The public desk retains manual guided intake. Operator scripts and external workspace tests are documented separately. [Review the eleven-product register](SARVAM_INTEGRATIONS.md).
 
 ## What changed on Day 3
 
@@ -145,9 +157,9 @@ The [local reference](field.py) retains the Day 1 two-language, five-field workf
 | Document AI | Parse inspection evidence | [Direct sample upload](evidence/direct-ocr.png) and [operator import](DOCUMENT_AI_EVALUATION.md) |
 | Token Factory | Compare independent extraction | [Two live Gemma 4 checks](evaluation/compare.json). Review disagreements manually |
 | Dictate | Professional notes | [Live Hindi note](evidence/dictation.png) · saved and reviewed in the desk |
-| Voice Agents | Conversational intake | Pending agent and authorized number |
-| Content Studio | Localized media | Pending authorized studio workflow |
-| Cowork | Daily operations | Pending scoped workspace |
+| Voice Agents | Conversational intake | Samvaad simulations completed. End-to-end persistence failed |
+| Content Studio | Localized media | [Dubbing API export](evaluation/dubbing.json) · preset speaker |
+| Cowork | Daily operations | Signed-in export-and-review task plus a separately tested Managed Agents API |
 
 See the [eleven-product register](SARVAM_INTEGRATIONS.md) for actual access and failure behavior. The [Day 3 update](DAY_3_SUBMISSION.md) is a draft.
 
@@ -208,7 +220,7 @@ node build.mjs
 
 | Check | Verified result |
 | --- | --- |
-| Automated regression suite | 13 Python and 40 JavaScript tests passed. No live provider requests |
+| Automated regression suite | 13 Python and 42 JavaScript tests passed. No live provider requests |
 | Day 2 live probes | 58 HTTP 200 responses across 12 attempts. Eight languages completed on the first attempt and two after a schema change |
 | Hosted browser | Hindi capture, offline restart, extraction retry, approval, playback, acknowledgement, resolution and persistence verified |
 | Agricultural field validation | No representative human speech corpus or field pilot |

@@ -1,0 +1,26 @@
+[
+  {
+    "reference": "KV-101",
+    "territory": "North",
+    "state": "assigned",
+    "overdue": true
+  },
+  {
+    "reference": "KV-102",
+    "territory": "North",
+    "state": "confirmed",
+    "overdue": false
+  },
+  {
+    "reference": "KV-103",
+    "territory": "South",
+    "state": "resolved",
+    "overdue": false
+  },
+  {
+    "reference": "KV-104",
+    "territory": "South",
+    "state": "assigned",
+    "overdue": false
+  }
+]

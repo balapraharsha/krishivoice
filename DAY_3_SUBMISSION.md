@@ -17,10 +17,12 @@ This is a synthetic judge sandbox. No pilot, external message delivery, addition
 4. A second model agreed with an incorrect Telugu crop transcription. Agreement alone cannot replace checking the recording.
 5. Three farm IDs can prompt a field inspection in our demo. Two visits to the same farm count once. The map makes no outbreak prediction.
 
-## Extended release update
+## Latest progress update · review before submission
 
-KrishiVoice now has eight live-tested Sarvam product paths. We added a separate Dictate workflow for field inspections and moved the synthetic Document AI test into the public desk. The Hindi clip became a saved, reviewed inspection. The cotton form became editable evidence. Both appeared in the supervisor and expert views after reload.
+We exercised all eleven requested Sarvam products. Ten have a verified working path and one is partial. Our Content Studio Dubbing job localized an original Hindi instruction into Telugu using a preset voice. The operator reviewed the result before publication. The Daily Operations Agent ran through the Managed Agents API and inside Indus Cowork with four synthetic cases. It identified one overdue inspection and two assigned cases. We flagged a premature closure suggestion for human review.
 
-[Inspection evidence](evidence/dictation.png) · [Document review](evidence/direct-ocr.png) · [Integration register](SARVAM_INTEGRATIONS.md)
+Two Samvaad simulations passed their recorded behavior checks but did not persist a verified case. The HTTP tool editor saved a separate draft. We disabled spoken-reference claims in the next prompt version, which awaits testing. No telephone deployment or automatic delivery is claimed.
 
-**Product selections supported by this repository** — Sarvam 105B, Token Factory (Gemma 4 comparison), Sarvam Prism, Saaras, Bulbul, Mayura / Sarvam Translate, Document AI and Dictate. Select only where the corresponding option is available and the organizer accepts the documented use. Token Factory is an evaluation path. Leave Voice Agents, Content Studio and Cowork unselected. No submission has been sent.
+**Documented product use** — Sarvam 105B, Token Factory, Sarvam Prism, Saaras, Bulbul, Mayura / Sarvam Translate, Document AI, Dictate, Content Studio and Cowork. Describe Token Factory as an evaluation script and Cowork as an agent run with a controlled JSON handoff. If the form requires fully functioning end-to-end integrations, leave Voice Agents unselected. No organizer decision on eligibility is recorded here.
+
+[Listen to the dub](https://krishivoice-vercel.vercel.app/lab.html#studio) · [Cowork output](evaluation/cowork.md) · [Simulator findings](evaluation/voice-review.json)
