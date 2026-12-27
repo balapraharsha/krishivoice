@@ -1,5 +1,5 @@
-const shell='krishivoice-v17'
-const files=['./','./ops.js','./desk.html','./locales.js','./results.js','./app.js','./sandbox.js','./icon.svg','./manifest.webmanifest']
+const shell='krishivoice-v19'
+const files=['./','./workspace.css','./ops.js','./desk.html','./locales.js','./results.js','./app.js','./sandbox.js','./icon.svg','./manifest.webmanifest']
 self.oninstall=e=>e.waitUntil(caches.open(shell).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{

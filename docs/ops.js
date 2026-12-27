@@ -20,7 +20,7 @@ function rankCase(c,now){
 function territory(){
  const now=Math.floor(Date.now()/1000)
  const demo=['A','B','C','A','D'].map((farm,i)=>({farm,id:'Scenario '+(i+1),lat:16.31+[0,.006,-.004,.001,.009][i],lon:80.43+i*.003,observed:now-i*7200,synced:now,accuracy:40,status:i===1?'verified':'reported',crop:i===4?'Cotton':'Rice',symptoms:'Yellow leaves'}))
- const points=rows.filter(c=>c.geo&&c.facts).map(c=>({...c.geo,id:c.id,crop:c.facts.crop,symptoms:c.facts.symptoms,status:({verify:'verified',reject:'rejected',uncertain:'inconclusive'})[c.finding]||'reported'}))
+ const points=rows.filter(c=>c.geo&&c.facts&&c.state!=='clarify').map(c=>({...c.geo,id:c.id,crop:c.facts.crop,symptoms:c.facts.symptoms,status:({verify:'verified',reject:'rejected',uncertain:'inconclusive'})[c.finding]||'reported'}))
  const form=$('filters'),q=Object.fromEntries(new FormData(form))
  const raw=q.source==='demo'?demo:points
  q.from=Date.parse(q.from)/1000||0;q.to=Date.parse(q.to)/1000+86399||Infinity
@@ -36,7 +36,7 @@ function territory(){
  const group=neighborhood(list.filter(t=>t.status!=='rejected'),p,km,hours)
  const count=new Set(group.map(t=>t.farm.toUpperCase())).size
  return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc(p.crop+' · '+p.symptoms+' · '+p.status)+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
- (p.status==='rejected'?'Excluded after review':count+' independent farms within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports'))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
+ (p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' verified) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports'))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
  }).join('')
 }
 function download(data,name){
@@ -101,7 +101,7 @@ function handoffs(c){
  (script?'<blockquote>'+esc(script.text)+' · '+esc(script.target)+'</blockquote>'+(script.approved?button('exportScript','Export approved script'):role==='expert'?button('approveContent','Approve original script'):'Awaiting expert review'):'')+'</details>'+
  (role==='supervisor'&&c.sample?'<details><summary>Operations · external review</summary><p>Manual export for Cowork or human review. The queue excludes narratives and uses an approximate north/south split at 20° N. <a href="lab.html#operations">Daily operations sample</a>. No Cowork connector. Reference '+c.id+'</p>'+button('packet','Export synthetic queue')+
  '<label>Returned case ID<input class="reference" maxlength="36"></label><label>Suggested next step<select class="task"><option>check context</option><option>review evidence</option><option>follow up</option></select></label> '+button('recommend','Stage recommendation')+
- (rec?'<blockquote>'+esc(rec.task+' · '+rec.status)+'</blockquote>'+(rec.status==='pending'?button('accept','Accept recommendation')+button('dismiss','Dismiss recommendation'):''):'')+'</details>':'')
+ (rec?'<blockquote>'+esc(rec.task+' · '+rec.status+' · '+(rec.reason||'Review the supplied case evidence'))+'</blockquote>'+(rec.status==='pending'?button('accept','Accept recommendation')+button('dismiss','Dismiss recommendation'):''):'')+'</details>':'')
 }
 async function handoff(tool,p,c){
  if(tool==='exportScript'&&c.script?.approved)return download(JSON.stringify(c.script,null,2),'reviewed-script.json')

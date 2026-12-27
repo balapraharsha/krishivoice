@@ -49,7 +49,7 @@ async function api(body){
  const data=await r.json()
  if(r.status===401){
   $('signin').hidden=false
-  rows=[];serverReady=false
+  rows=[];serverReady=false;$('cases').replaceChildren();$('daily').replaceChildren();$('map').replaceChildren();$('casebar').hidden=true
   for(const id of ['capture','outbox','cases','roles','regional','guided','logout','reset'])$(id).hidden=true
  }
  if(!r.ok) throw Error(typeof data.detail==='string'?data.detail:'Check the report fields')
@@ -82,6 +82,7 @@ function render(){
  $('capture').hidden=$('outbox').hidden=role!=='worker'
  $('heading').textContent={admin:'Organization summary',worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
  $('regional').hidden=role!=='supervisor'
+ if(role!=='supervisor'){$('daily').replaceChildren();$('map').replaceChildren()}
  if(role==='supervisor'){
   const now=Date.now()/1000
   const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>rankCase(b,now).score-rankCase(a,now).score||(a.due||Infinity)-(b.due||Infinity))
@@ -113,7 +114,7 @@ function render(){
  ${edit&&advanced?`<label>${esc(c.asks?.join('  ')||l.question)} · Add context<input data-answer maxlength="300" placeholder="Optional clarification"></label>
  <button class="secondary" data-answer-voice>Voice clarification · ${l.record}</button><small> Up to 10s online. Check the answer before confirming.</small>`:''}
  ${(c.clarifications||[]).map(q=>'<blockquote>'+esc(q.text)+'</blockquote>').join('')}
- <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${h.role} · ${h.action} ${esc(h.note)}</li>`).join('')}</ol></details>`}
+ <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${esc(h.actor||h.role)} · ${esc(h.role)} · ${esc(h.action)} ${esc(h.note)}</li>`).join('')}</ol></details>`}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${s==='clarify'?esc(c.history.at(-1).note):''}
  ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
@@ -176,14 +177,29 @@ async function answerVoice(box,b){
   say('Review the clarification and confirm to save.')
  }finally{mic.getTracks().forEach(t=>t.stop());b.textContent='Voice clarification'}
 }
+function microphonePlot(mic){
+ const canvas=$('wave')
+ if(!window.AudioContext)return ()=>{}
+ const audio=new AudioContext(),meter=audio.createAnalyser(),pen=canvas.getContext('2d')
+ audio.createMediaStreamSource(mic).connect(meter)
+ const values=new Uint8Array(512)
+ canvas.hidden=false
+ const handle=setInterval(()=>{
+  meter.getByteTimeDomainData(values);pen.clearRect(0,0,860,68)
+  pen.strokeStyle='#d6ed87';pen.lineWidth=2;pen.beginPath()
+  values.forEach((v,i)=>pen.lineTo(i*860/511,34+(v-128)*.4));pen.stroke()
+ },80)
+ return ()=>{clearInterval(handle);canvas.hidden=true;audio.close().catch(()=>{})}
+}
 async function record(){
  if(rec?.state==='recording'){rec.stop();return}
  const chunks=[],lang=$('lang').value
  stream=await navigator.mediaDevices.getUserMedia({audio:true})
  rec=new MediaRecorder(stream)
+ let stopPlot=()=>{}
  rec.ondataavailable=e=>chunks.push(e.data)
  rec.onstop=async()=>{
-  clearTimeout(timer)
+  clearTimeout(timer);stopPlot()
   stream.getTracks().forEach(t=>t.stop())
   $('lang').disabled=false;$('record').classList.remove('live');$('lang').onchange()
   try{
@@ -192,7 +208,7 @@ async function record(){
    await outbox();say('Saved on device. Sync when connected.')
   }catch(e){say('Could not save recording: '+e.message)}
  }
- rec.start();$('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
+ rec.start();try{stopPlot=microphonePlot(stream)}catch{};$('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},29500)
 }
 $('guide').oninput=()=>{
@@ -223,6 +239,7 @@ document.onclick=async e=>{
  try{
   const {role:r,sync,action}=b.dataset
   if(b.id==='logout'){
+   if(!confirm('End this session? Judge cases will be erased.'))return
    if((await store('getAll')).length)throw Error('Sync or delete local drafts before ending this session.')
    await api({action:'logout',id:crypto.randomUUID()})
    location.replace('./desk.html');return
@@ -262,7 +279,10 @@ document.onclick=async e=>{
   if(action){
    const box=b.closest('article')
    const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea:not(.note)')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
-   if(action!=='voice')clearFilters()
+   if(action!=='voice'){
+    clearFilters()
+    if(result.state)say('Case '+box.id.slice(0,8)+' · '+result.state.replaceAll('_',' '))
+   }
    if(action==='translate'||action==='review'){
     const text=box.querySelector('textarea:not(.note)')?.value
     await refresh()

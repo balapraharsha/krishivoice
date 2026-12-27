@@ -10,7 +10,7 @@ for(const row of trials){
  for(const [suffix,title] of [['','Observation'],['-worker','Confirmed summary'],['-farmer','Approved reply']]){
   add(left,'b',title)
   const a=add(left,'audio','')
-  a.controls=true;a.preload='none';a.src='proof/'+lang+suffix+'.wav'
+  a.setAttribute('aria-label',l.name+' · '+title);a.controls=true;a.preload='none';a.src='proof/'+lang+suffix+'.wav'
  }
  add(left,'span',l.update).lang=lang==='od-IN'?'or-IN':lang
  add(right,'b','Saaras transcript')
@@ -32,10 +32,17 @@ const register=[
  ['Content Studio','Live-tested','Dubbing REST API · Hindi to Telugu using Ishita. Approved playback above. Incomplete exports stay private.','evaluation/dubbing.json'],
  ['Cowork','Live-tested','Signed-in Cowork run with four synthetic cases. Agent created by API, export supplied manually. Review before taking any action.','evaluation/cowork.md']
 ]
+const delivery={
+ 'Token Factory':'Operator script · separate API key allowance · two comparison requests. Keep original extraction on disagreement.',
+ 'Voice Agents':'Provisioned simulator · one authorized run at a time · check the saved case before acting. Guided reporting is available separately.',
+ 'Cowork':'Workspace access · controlled export · supervisor checks each recommendation. Use the desk queue if unavailable.',
+ 'Content Studio':'Operator job · one approved language pair · no automatic retries or distribution. Retain the original on failure.'
+}
 for(const [name,status,note,path] of register){
- const box=add(document.querySelector('#catalog'),'details','')
+ const box=add(document.querySelector('#catalog'),'details','');box.id=name.toLowerCase().replaceAll(' ','-')
  add(box,'summary',name+' · '+status)
  add(box,'p',note)
+ add(box,'p',delivery[name]||'Workspace API · server key and shared credit ceiling. Use saved examples if live processing is unavailable.')
  add(box,'a','View implementation or evidence ↗').href='https://github.com/balapraharsha/krishivoice/blob/main/'+path
 }
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()

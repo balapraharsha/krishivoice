@@ -293,7 +293,8 @@ async function handle(req,env){
    check(role==='supervisor'&&c.sample,'Select a synthetic case',403)
    if(a==='recommend'){
     check(b.reference===id&&['check context','review evidence','follow up'].includes(b.task),'Check case ID and recommendation')
-    c.recommendation={task:b.task,reference:id,at:now,status:'pending'}
+    const reason=c.due&&c.due<now&&c.state!=='resolved'?'Past follow-up target':!c.facts?.time||!c.facts?.location?'Incomplete time or location':'Review current '+c.state+' evidence'
+    c.recommendation={task:b.task,reference:id,at:now,status:'pending',reason}
    }else{
     check(c.recommendation?.status==='pending'&&b.task===c.recommendation.task&&['accept','dismiss'].includes(b.choice),'Check current recommendation',409)
     c.recommendation.status=b.choice
