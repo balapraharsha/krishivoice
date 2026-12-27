@@ -70,7 +70,7 @@ def proof_audio(clip:str):
 
 @app.get('/{asset}')
 def assets(asset:str):
-    check(asset in ['desk.html','ops.js','lab.html','brand.css','wordmark-light.svg','proof.js','locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
+    check(asset in ['desk.html','workspace.css','document.png','ops.js','lab.html','brand.css','wordmark-light.svg','proof.js','locales.js','results.js','app.js','sandbox.js','sw.js','manifest.webmanifest','icon.svg'],'Missing',404)
     return FileResponse('docs/'+asset,media_type='application/javascript' if asset.endswith('.js') else None)
 
 @app.get('/api/list')

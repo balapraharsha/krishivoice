@@ -37,6 +37,9 @@ class TestDesk(unittest.TestCase):
         self.assertEqual(self.client.get('/api/list').json()['cases'],[])
 
     def test_workflow(self):
+        for asset in ('workspace.css','document.png','sw.js'):
+            self.assertEqual(self.client.get('/'+asset).status_code,200)
+        self.assertEqual(self.client.get('/.env').status_code,404)
         self.send('sample',lang='hi-IN')
         self.send('confirm',facts=self.facts)
         self.send('assign','supervisor')
