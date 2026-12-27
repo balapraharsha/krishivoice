@@ -1,5 +1,6 @@
-fastapi==0.115.0
-pydantic==2.9.2
-uvicorn==0.30.6
-httpx==0.27.2
-python-dotenv==1.0.1
+fastapi==0.169.0
+starlette==1.11.2
+httpx==0.29.0
+pydantic==2.14.4
+python-dotenv==1.2.5
+uvicorn==0.58.0

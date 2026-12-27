@@ -14,11 +14,15 @@ if(score){
  <p>Exact crop, plant part and symptom matches per recording</p><div class="grid">${score.languages.map(r=>`<div>${KV[r.lang].name} · ${r.matched}/3 · ${r.attempts} attempt(s)</div>`).join('')}</div>
  <p>Before reviewer edits. No human field recordings. <a href="https://github.com/balapraharsha/krishivoice/blob/main/MULTILINGUAL_EVALUATION.md">Method and errors</a></p>`
 }
-let hosted=false
+let hosted=false, managed=false, serverReady=false
 let role='worker', rows=[], rec, timer, db, stream, busy=false
 function say(s){$('message').textContent=s}
 function connectivity(){$('net').textContent=navigator.onLine?'Online':chosen().offline+' · Offline'}
-ononline=onoffline=connectivity
+onoffline=connectivity
+ononline=()=>{
+ connectivity()
+ if(db&&!localDemo&&!serverReady&&!busy)refresh().catch(()=>say('Reconnected. Refresh before syncing. Your draft remains on this device.'))
+}
 connectivity()
 $('lang').onchange=()=>{
  const l=chosen()
@@ -36,18 +40,31 @@ function store(method,item){
  })
 }
 async function outbox(){
- const items=await store('getAll')
+ const items=(await store('getAll')).filter(d=>KV[d.lang]&&/^[a-f0-9-]{36}$/.test(d.id)&&/^[a-zA-Z0-9+/=]+$/.test(d.audio))
  $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
 }
 async function api(body){
  if(localDemo)return sandbox(body,role)
  const r=await fetch(body?'/api/'+role:'/api/list',body?{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify(body)}:{})
  const data=await r.json()
+ if(r.status===401){
+  $('signin').hidden=false
+  rows=[];serverReady=false
+  for(const id of ['capture','outbox','cases','roles','regional','guided','logout','reset'])$(id).hidden=true
+ }
  if(!r.ok) throw Error(typeof data.detail==='string'?data.detail:'Check the report fields')
  return data
 }
 async function refresh(){
  const r=await api()
+ serverReady=true;managed=!!r.managed
+ $('signin').hidden=true
+ $('cases').hidden=false
+ $('roles').hidden=managed
+ $('reset').hidden=managed
+ $('logout').hidden=localDemo||!r.role
+ $('sample').hidden=managed
+ if(managed)$('mode').textContent=r.role==='admin'?'Organization administrator · '+r.count+' cases · aggregate access only':r.actor+' · '+r.role+' · organization workspace'
  rows=r.cases;advanced=r.features==='agri-2'
  if(!localDemo&&!r.role&&$('lang').options.length>2){
   $('lang').options.length=2
@@ -61,9 +78,9 @@ async function refresh(){
 function render(){
  $('roles').innerHTML=roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
  $('toolKey').type='password';$('toolKey').value=''
- $('guided').hidden=!hosted||localDemo||role!=='worker'
+ $('guided').hidden=managed||!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
- $('heading').textContent={worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
+ $('heading').textContent={admin:'Organization summary',worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
  $('regional').hidden=role!=='supervisor'
  if(role==='supervisor'){
   const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>(a.due||Infinity)-(b.due||Infinity))
@@ -177,12 +194,17 @@ const intake=async submit=>{
 }
 document.onclick=async e=>{
  const b=e.target.closest('button')
- if(!b)return
+ if(!b||b.closest('#signin'))return
  if(busy){say('Please wait for the current action to finish.');return}
  if(rec?.state==='recording'&&b.id!=='record')return say('Stop recording first')
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
+  if(b.id==='logout'){
+   if((await store('getAll')).length)throw Error('Sync or delete local drafts before ending this session.')
+   await api({action:'logout',id:crypto.randomUUID()})
+   location.replace('./desk.html');return
+  }
   if(b.id==='copyKey'){if(!$('toolKey').value)throw Error('Create a temporary key first');await navigator.clipboard.writeText($('toolKey').value);say('Copied. Clear clipboard after configuring the private secret.');return}
   if(b.id==='grant'){
    $('toolKey').value=(await api({action:'grant',id:crypto.randomUUID()})).token
@@ -200,8 +222,14 @@ document.onclick=async e=>{
   }
   if(b.hasAttribute('data-answer-voice'))return await answerVoice(b.closest('article'),b)
   if(b.id==='record'){say('');return await record()}
-  if(b.dataset.delete){await store('delete',b.dataset.delete);await outbox();return}
-  if(sync){say('Uploading…');try{await api(await store('get',sync))}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received')}
+  if(b.dataset.delete){if(!confirm('Delete this unsent recording from this device?'))return;await store('delete',b.dataset.delete);await outbox();return}
+  if(sync){
+   if(!navigator.onLine)throw Error('Offline. Connect before sending.')
+   if(!serverReady)await refresh()
+   if(role!=='worker')throw Error('Select Worker before sync.')
+   if(!confirm('Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
+   say('Uploading…')
+   try{const result=await api(await store('get',sync));if(result.id!==sync||!result.evidence)throw Error('Missing case receipt')}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received · '+sync.slice(0,8)+' · verify the evidence')}
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
    if(!confirm('Erase this demo and device drafts?'))return
@@ -231,7 +259,7 @@ $('upload').onchange=async e=>{
  const file=e.target.files[0],lang=chosen().id
  if(!file)return
  try{
-  if(file.size>4000000)throw Error('Maximum 4 MB')
+  if(file.size>4000000||!file.type.startsWith('audio/'))throw Error('Maximum 4 MB')
   await store('put',{id:crypto.randomUUID(),lang,audio:await wav(file),action:'sync'})
   await outbox();say('Saved on device')
  }catch{say('Use a valid audio clip up to 30 seconds and 4 MB')}
@@ -245,6 +273,16 @@ document.addEventListener('change',async e=>{
   review(e.target.closest('article'),JSON.parse(await f.text()),false)
  }catch{say('Choose one valid operator JSON file')}
 })
+$('signin').onsubmit=async e=>{
+ e.preventDefault()
+ const credential=$('access').value
+ $('access').value=''
+ try{
+  const r=await fetch('/api/switch',{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({credential})})
+  if(!r.ok)throw Error('Sign in failed. Check access or try later.')
+  await refresh();say('Signed in')
+ }catch(error){say(error.message)}
+}
 const openDB=indexedDB.open(localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})
 openDB.onsuccess=async()=>{db=openDB.result;await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}

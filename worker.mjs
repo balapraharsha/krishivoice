@@ -15,6 +15,7 @@ function check(ok,detail,status=422){if(!ok)throw Response.json({detail},{status
 let initialized
 async function start(db){
  await db.batch([
+ 'CREATE TABLE IF NOT EXISTS kv_identity (sid TEXT PRIMARY KEY,digest TEXT,expiry INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_grant (sid TEXT PRIMARY KEY,digest TEXT UNIQUE,id TEXT,expiry INTEGER,calls INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_lock (sid TEXT,id TEXT,owner TEXT,expiry INTEGER,PRIMARY KEY(sid,id))',
  'CREATE TABLE IF NOT EXISTS kv_session (sid TEXT PRIMARY KEY,role TEXT,expiry INTEGER)',
@@ -46,7 +47,10 @@ async function handle(req,env){
  const now=Math.floor(Date.now()/1000)
  const send=(x,h={})=>Response.json(x,{headers:{'cache-control':'private, no-store',...h}})
  const tokenHash=async token=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('')
+ const managed=env.KV_MODE==='organization'
+ check((!env.KV_ACCOUNTS||managed)&&(!env.KV_MODE||managed||env.KV_MODE==='judge'),'Invalid deployment mode',503)
  if(path==='/api/intake'){
+  check(!managed,'Judge tools disabled',403)
   const token=req.headers.get('authorization')?.match(/^Bearer ([a-f0-9-]{36})$/)?.[1]
   check(req.method==='POST'&&token,'Scoped tool credential required',401)
   check(Number(req.headers.get('content-length')||Infinity)<=4096,'Tool input too large',413)
@@ -99,9 +103,34 @@ async function handle(req,env){
   return receipt()
  }
  let sid=(req.headers.get('cookie')||'').match(/(?:^|; *)__Host-kv=([a-f0-9-]{36})(?:;|$)/)?.[1]
- const session=sid&&await stmt('SELECT role FROM kv_session WHERE sid=? AND expiry>?',sid,now).first()
+ let authSid=sid,principal
+ if(managed){
+  const accounts=JSON.parse(env.KV_ACCOUNTS||'[]')
+  const find=digest=>accounts.find(x=>x.digest===digest&&/^[a-z0-9_-]{1,60}$/i.test(x.org)&&/^[a-z0-9_-]{1,60}$/i.test(x.actor)&&[...roles,'admin'].includes(x.role))
+  if(path==='/api/switch'){
+   check(req.method==='POST'&&req.headers.get('origin')===url.origin&&req.headers.get('x-field')==='1','Same origin required',403)
+   check(Number(req.headers.get('content-length')||Infinity)<=512,'Invalid login',413)
+   const input=await req.json().catch(()=>null)
+   check(typeof input?.credential==='string'&&/^[a-f0-9]{64}$/.test(input.credential),'Provisioned access required',403)
+   const bucket='auth:'+await tokenHash((req.headers.get('cf-connecting-ip')||'shared')+':'+Math.floor(now/60))
+   const tries=await stmt('INSERT INTO kv_cost VALUES(?,1) ON CONFLICT(key) DO UPDATE SET n=n+1 RETURNING n',bucket).first()
+   check(tries.n<=20,'Wait before signing in again',429)
+   const digest=await tokenHash(input.credential),account=find(digest)
+   check(account,'Invalid access key',403)
+   const fresh=crypto.randomUUID()
+   await db.batch([stmt('DELETE FROM kv_identity WHERE expiry<=? OR sid=?',now,sid||''),stmt('INSERT INTO kv_identity VALUES(?,?,?)',fresh,digest,now+3600)])
+   return send({role:account.role},{'set-cookie':'__Host-kv='+fresh+'; Secure; SameSite=Strict; HttpOnly; Path=/; Max-Age=3600'})
+  }
+  const identity=sid&&await stmt('SELECT digest FROM kv_identity WHERE sid=? AND expiry>?',sid,now).first()
+  principal=identity&&find(identity.digest)
+  check(principal,'Sign in with your organization access key',401)
+  sid='org:'+principal.org
+ }
+ const session=principal||(sid&&await stmt('SELECT role FROM kv_session WHERE sid=? AND expiry>?',sid,now).first())
  const role=session?.role||'worker'
- const project=c=>role==='farmer'?{id:c.id,lang:c.lang,sample:c.sample,state:c.state,update:c.update}:role==="worker"?c:{...c,inspections:c.inspections?.filter(d=>d.reviewed)}
+ const actor=principal?.actor||'judge'
+ const permitted=id=>!managed||role!=='farmer'||(Array.isArray(principal.records)&&principal.records.includes(id))
+ const project=c=>role==='farmer'?{id:c.id,delivery:c.delivery,lang:c.lang,sample:c.sample,state:c.state,update:c.update}:role==="worker"?c:{...c,inspections:c.inspections?.filter(d=>d.reviewed)}
  if(path==='/api/list'&&req.method==='GET'){
   let headers={}
   if(!session){
@@ -118,9 +147,10 @@ async function handle(req,env){
    await stmt("INSERT INTO kv_session VALUES(?,'worker',?)",sid,now+86400).run()
    headers['set-cookie']='__Host-kv='+sid+'; HttpOnly; Secure; Path=/; SameSite=Strict; Max-Age=86400'
   }
-  const rows=await stmt('SELECT body FROM kv_case WHERE sid=? ORDER BY rowid DESC LIMIT 10',sid).all()
+  const rows=role==='admin'?{results:[]}:await stmt('SELECT body FROM kv_case WHERE sid=? ORDER BY rowid DESC LIMIT 10',sid).all()
+  if(role==='admin')return send({role,managed,actor,cases:[],count:(await stmt('SELECT COUNT(*) AS n FROM kv_case WHERE sid=?',sid).first()).n},headers)
   const spent=(await stmt("SELECT n FROM kv_cost WHERE key='free-v1'").first())?.n||0
-  return send({role,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,cases:rows.results.map(x=>project(JSON.parse(x.body)))},headers)
+  return send({role,managed,actor,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,cases:rows.results.map(x=>JSON.parse(x.body)).filter(c=>permitted(c.id)&&(role!=='farmer'||c.update)).map(project)},headers)
  }
  check(req.method==='POST'&&session&&req.headers.get('x-field')==='1'&&req.headers.get('origin')===url.origin,'Reload this demo to start a session',403)
  check(Number(req.headers.get('content-length')||Infinity)<=1300000,'Too large',413)
@@ -140,6 +170,13 @@ async function handle(req,env){
  check(path==='/api/'+role,'Select the active demo role first',403)
  const {id,action:a,lang}=b
  check(typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id),'Invalid report ID')
+ if(a==='logout'){
+  if(managed)await stmt('DELETE FROM kv_identity WHERE sid=?',authSid).run()
+  else await db.batch(['kv_session','kv_grant','kv_voice','kv_case'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
+  return send({signedOut:true},{'set-cookie':'__Host-kv=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
+ }
+ check(role!=='admin'&&permitted(id),'Access denied',403)
+ check(!managed||!['grant','reset','sample','guided','recommend','reviewRecommendation'].includes(a),'Unavailable in organization mode',403)
  if(a==='grant'){
   check(role==='worker','Worker required',403)
   await budget(sid+':cases',1,10)
@@ -160,6 +197,7 @@ async function handle(req,env){
   if(!form)headers['content-type']='application/json'
   let res
   try{res=await fetch('https://api.sarvam.ai/'+endpoint,{method:'POST',headers,body:form?payload:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(30000)})}catch{}
+  check(res?.status!==429,'Provider rate limited. Retry later.',429)
   check(res?.ok,endpoint+' unavailable. Draft retained or read the text.',502)
   return res.json()
  }
@@ -172,9 +210,10 @@ async function handle(req,env){
  try{
  let row=await stmt('SELECT rev,body FROM kv_case WHERE sid=? AND id=?',sid,id).first()
  let c=row&&JSON.parse(row.body)
- const event=note=>c.history.push({at:now,action:a,role,note})
+ const event=note=>c.history.push({at:now,action:a,role,actor,note})
  const save=async()=>{
-  const r=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM kv_session WHERE sid=? AND role=? AND expiry>?)',JSON.stringify(c),sid,id,row.rev,sid,role,now).run()
+  const guard=managed?'kv_identity WHERE sid=? AND digest=?':'kv_session WHERE sid=? AND role=?'
+  const r=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',JSON.stringify(c),sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
   check(r.meta.changes===1,'Case changed. Refresh.',409)
   row.rev++
  }
@@ -218,6 +257,10 @@ async function handle(req,env){
    const r=await stmt('INSERT OR IGNORE INTO kv_case VALUES(?,?,0,?,?)',sid,id,JSON.stringify(c),sample?null:b.audio).run()
    check(r.meta.changes===1,'Report received concurrently. Retry.',409)
    row={rev:0}
+  }
+  if(a==='sync'&&!c.sample&&row?.body){
+   const same=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND audio=?',sid,id,b.audio||'').first()
+   check(same,'Recording differs from original. Keep both drafts.',409)
   }
   check(c.model!=='guided'&&c.lang===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
   if(!c.evidence){
@@ -419,7 +462,7 @@ async function handle(req,env){
  }
  check(typeof a==='string'&&Object.hasOwn(flow,a)&&flow[a][0]===role,'Role cannot perform this action',403)
  const [,states,next]=flow[a]
- check(states.split(' ').includes(c.state)&&c.history.length<50,'Refresh this case',409)
+ check(states.split(' ').includes(c.state),'Refresh this case',409)
  let note=typeof b.note==='string'?b.note.trim():''
  check(note.length<=400,'Shorten note')
  if(['approve','verify','uncertain','reject','clarify'].includes(a))check(note,'Enter review details')
@@ -442,9 +485,11 @@ async function handle(req,env){
  if(a==='approve'){
   check(!issues({},note).some(x=>x.includes('instructions')),'Remove diagnostic or chemical instructions')
   if(c.translations?.some(t=>t.purpose==='draft'&&t.text===note&&t.warnings.length))check(false,'Correct translation warnings before approval')
+  c.delivery='available-in-desk'
   c.versions=[...(c.versions||[]),{at:now,text:note}];c.update=note
  }
- if(a==='reopen'){delete c.finding;delete c.plan;c.due=now+86400;delete c.update;delete c.review;delete c.translation}
+ if(a==='acknowledge')c.delivery='acknowledged'
+ if(a==='reopen'){delete c.owner;delete c.delivery;delete c.finding;delete c.plan;c.due=now+86400;delete c.update;delete c.review;delete c.translation}
  if(['verify','uncertain','reject'].includes(a))c.finding=a
  event(note)
  c.state=next

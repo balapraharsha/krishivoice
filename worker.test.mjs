@@ -339,3 +339,69 @@ test('Samvaad readback through Vercel persists one audited received case per gra
  assert.equal((await submit()).status,403)
  assert.equal((await submit({action:'status',reference:first.reference},next)).status,404)
 })
+
+
+test('Provisioned identities enforce organization, actor, recipient, role and revocation',async t=>{
+ const accounts=[],secure={...env,KV_MODE:'organization'}
+ const request=(cookie,path,data)=>{
+  const body=data&&JSON.stringify(data)
+  return worker.fetch(new Request(origin+'/api/'+path,{method:body?'POST':'GET',headers:{cookie,origin,'x-field':'1','content-length':String(body?.length||0)},body}),secure)
+ }
+ const provision=async(org,role,records=[])=>{
+  const credential=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('hex')
+  const digest=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(credential))).toString('hex')
+  accounts.push({digest,org,role,actor:role+'-one',records})
+  secure.KV_ACCOUNTS=JSON.stringify(accounts)
+  const login=await request('','switch',{credential,role:'admin',org:'forged'})
+  assert.equal((await login.json()).role,role)
+  const cookie=login.headers.get('set-cookie').split(';')[0]
+  return (path,data)=>request(cookie,path,data)
+ }
+ assert.equal((await request('','list')).status,401)
+ const a=await provision('a','worker'),b=await provision('b','worker')
+ const item=fixture(),id=item.id
+ t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('speech-to-text')?{transcript:'धान पीला'}:{choices:[{message:{content:JSON.stringify({crop:'धान',symptoms:'पीला',time:null,location:null,severity:null})}}]}))
+ assert.equal((await a('switch',{role:'expert'})).status,403)
+ assert.equal((await a('expert',{id,action:'approve'})).status,403)
+ const saved=await (await a('worker',{...item,actor:'admin',org:'b'})).json()
+ assert.equal(saved.history[0].actor,'worker-one')
+ assert.equal((await a('worker',{...item,audio:item.audio+'AA'})).status,409)
+ assert.equal((await b('worker',{id,action:'confirm'})).status,404)
+ assert.equal((await (await b('list')).json()).cases.length,0)
+ const other=await provision('a','farmer',[])
+ assert.equal((await other('farmer',{action:'voice',id})).status,403)
+ const admin=await provision('a','admin')
+ assert.equal((await (await admin('list')).json()).count,1)
+ assert.equal((await admin('admin',{action:'confirm',id})).status,403)
+ assert.equal((await a('worker',{action:'logout',id})).status,200)
+ assert.equal((await a('list')).status,401)
+ secure.KV_ACCOUNTS='[]'
+ assert.equal((await b('list')).status,401)
+})
+test('Judge logout revokes scoped access and session',async()=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ const {token}=await (await send('worker',{id,action:'grant'})).json()
+ assert.equal((await send('worker',{id,action:'logout'})).status,200)
+ assert.equal((await send('worker',{id,action:'sample',lang:'hi-IN'})).status,403)
+ const r=await worker.fetch(new Request(origin+'/api/intake',{method:'POST',headers:{authorization:'Bearer '+token,'content-length':'2'},body:'{}'}),env)
+ assert.equal(r.status,403)
+})
+test('Rate limited provider never creates evidence',async t=>{
+ const send=await visitor()
+ t.mock.method(globalThis,'fetch',async()=>new Response('',{status:429}))
+ assert.equal((await send('worker',fixture())).status,429)
+})
+test('Long prior history still allows acknowledgement and resolution',async()=>{
+ const send=await visitor(),id=crypto.randomUUID()
+ await send('worker',{id,action:'sample',lang:'hi-IN'})
+ const row=sql.prepare('SELECT body FROM kv_case WHERE id=?').get(id)
+ const c=JSON.parse(row.body)
+ c.history=Array(51).fill(c.history[0]);c.state='approved';c.update='Reviewed'
+ sql.prepare('UPDATE kv_case SET body=? WHERE id=?').run(JSON.stringify(c),id)
+ await send('switch',{role:'supervisor'})
+ assert.equal((await send('supervisor',{id,action:'resolve'})).status,409)
+ await send('switch',{role:'farmer'})
+ assert.equal((await send('farmer',{id,action:'acknowledge'})).status,200)
+ await send('switch',{role:'supervisor'})
+ assert.equal((await send('supervisor',{id,action:'resolve'})).status,200)
+})

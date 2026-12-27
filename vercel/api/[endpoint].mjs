@@ -1,5 +1,5 @@
 const upstream = 'https://krishivoice-field.balapraharshabsamrsr.chatgpt.site'
-const allowed = new Set(['intake','list', 'switch', 'worker', 'supervisor', 'expert', 'farmer'])
+const allowed = new Set(['intake','admin','list', 'switch', 'worker', 'supervisor', 'expert', 'farmer'])
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store')
