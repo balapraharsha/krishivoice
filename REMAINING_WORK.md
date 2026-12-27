@@ -1,0 +1,328 @@
+# Original roadmap · 98 outstanding baseline items
+
+- 20-10 · BLOCKED · Confirm official track — Organizer ruling not supplied
+- 20-11 · BLOCKED · Confirm prior-work eligibility — No organizer receipt
+- 20-14 · UNVERIFIED · Submit before deadline — No final receipt
+- 03-12 · PARTIAL · Native-language report confirmation — Localized buttons and audio, English field editing labels
+- 07-22 · PARTIAL · Human cluster review — Individual decisions only. No cluster-level review record
+- 08-08 · NOT IMPLEMENTED · Efficient visit sequencing — No route optimizer or ordered visits
+- 08-13 · PARTIAL · Unresolved case escalation — Help flag and overdue sort, no timed policy escalation
+- 13-01 · PARTIAL · Authentication — Optional pre-provisioned keys tested locally, public desk is a judge session
+- 13-22 · PARTIAL · Sensitive-data minimization — Audio, location and transcript retained, no verified minimization policy
+- 19-08 · PARTIAL · Block unverified symptom-to-diagnosis promotion — Guard patterns and expert approval, no comprehensive diagnostic validator
+- 19-68 · PARTIAL · Worker assignment ownership — Demo agronomist labels, no roster
+- 20-07 · NOT IMPLEMENTED · Record final end-to-end demo — Script only
+- 20-08 · PARTIAL · Complete presentation — Outline only
+- 02-03 · PARTIAL · Prism · review route — Prism selects clarification vs routine. No independent evidence-consistency benchmark
+- 02-07 · PARTIAL · Mayura · translations — English report reference evidenced for ten, no ten-language approved-message translation proof
+- 03-02 · PARTIAL · Interface localization — English role, field labels and review controls remain
+- 03-03 · NOT IMPLEMENTED · Automatic language detection where supported — language_code is forced to the selected value
+- 03-07 · PARTIAL · Code-mixed speech handling — Code-mixed text replay only. No mixed speech result
+- 03-08 · PARTIAL · Agricultural terminology normalization — Small hand-coded alias set without expert assessment
+- 04-06 · PARTIAL · Observation dates — Free time string and optional observed map date only
+- 04-09 · PARTIAL · Quantities and units — Area and unit fields only, no general quantities
+- 04-10 · UNVERIFIED · Farmer-reported severity — Severity scoring tested, no per-language severity extraction benchmark
+- 04-12 · PARTIAL · First-hand versus forwarded observations — Origin string and forwarded text probe, no independent first-hand classification test
+- 07-13 · PARTIAL · Field worker territories — Latitude split only, no worker boundaries
+- 07-14 · NOT IMPLEMENTED · Pending inspection visualization — No pending-inspection layer
+- 07-15 · PARTIAL · Expert-verified findings — Scenario and status logic only, no verified field evidence
+- 07-16 · PARTIAL · Observation age — UTC timestamp only, no elapsed age
+- 07-17 · NOT IMPLEMENTED · Urgency indicators — Queue severity not mapped
+- 07-19 · PARTIAL · Missing coordinate handling — Missing coordinates excluded, no dedicated missing-location map layer
+- 08-05 · PARTIAL · Field-worker recommendations — Fixed demo agronomist, no worker selection logic
+- 08-07 · NOT IMPLEMENTED · Worker workload awareness — No capacity or availability records
+- 08-09 · PARTIAL · Follow-up task recommendations — Focus and manually imported tasks only
+- 08-12 · PARTIAL · Approved farmer update preparation — Human-authored response, no grounded draft generator
+- 08-14 · PARTIAL · SLA and deadline tracking — Fixed 24 h due time, no configurable SLA
+- 12-01 · PARTIAL · Field representative — Worker can record and inspect, no worker assignment inbox
+- 12-02 · PARTIAL · Supervisor — Agenda and assignment but no workload or escalation engine
+- 12-03 · PARTIAL · Agronomist — Expert decisions use shared judge roles, no verified agronomist identity
+- 12-04 · PARTIAL · Farmer — Farmer gets approved text and status, intake needs worker or simulator
+- 13-17 · NOT IMPLEMENTED · Background retries — No durable retry worker
+- 13-20 · PARTIAL · Credential hygiene — Sample and tracked scan only. No rotation validation
+- 13-25 · UNVERIFIED · Persistence after redeployment — Reload passed. No controlled redeployment round trip in audit
+- 13-26 · PARTIAL · Rollback capability — Release tags, no restore drill
+- 13-27 · PARTIAL · Separation of judge data and real records — Synthetic instructions and mode switch, no real tenant trial
+- 14-01 · PARTIAL · 50 multilingual extraction scenarios — 12 unique speech inputs, 50 supplied-span replays do not test model extraction
+- 14-02 · PARTIAL · 20 evidence-grounding and hallucination scenarios — No 20-case independent adversarial corpus
+- 14-03 · PARTIAL · 15 spatial clustering scenarios — No 15 evaluated neighborhoods
+- 14-04 · PARTIAL · 15 case lifecycle and authorization scenarios — Positive and negative traces, no 15 independent scenario manifest
+- 14-05 · PARTIAL · 10 offline synchronization and concurrency scenarios — Restart and concurrency tested, no ten independent fault schedules
+- 14-06 · PARTIAL · 10 provider failure and recovery scenarios — No ten independent recovery traces
+- 14-15 · PARTIAL · Unsupported field generation rate — 0 ungrounded retained spans. Discarded raw model proposals are not counted
+- 14-18 · PARTIAL · Latency distribution — Medians and raw samples, no tail report
+- 14-19 · UNVERIFIED · Duplicate creation rate — One concurrent pair, no aggregate duplicate metric
+- 14-20 · UNVERIFIED · Offline recovery rate — One restart, no multi-run rate
+- 14-21 · UNVERIFIED · Authorization violations — Negative tests without a violation-rate denominator
+- 14-22 · PARTIAL · Cost per completed case — Reservations only, no billing reconciliation
+- 14-23 · PARTIAL · Human approval enforcement — Guards tested but no aggregate enforcement metric
+- 19-03 · PARTIAL · Per-field confirmation status — Single case confirmation, no per-field status
+- 19-04 · PARTIAL · Per-field correction history — Latest delta and whole facts snapshots, no per-field actor chain
+- 19-05 · PARTIAL · Per-field extraction model version — Case model alias and agri-2, no immutable per-field revision
+- 19-06 · PARTIAL · Per-field human verification — Expert finding applies to case
+- 19-07 · PARTIAL · Authorized expert-reviewed vocabulary — Hand-coded terms only. No expert sign-off
+- 19-09 · PARTIAL · Normalize crop before grouping — Raw lowercase comparison misses cross-language aliases
+- 19-10 · PARTIAL · Normalize symptom before grouping — Exact lowercase wording only
+- 19-11 · PARTIAL · Deduplicate repeat reports — Repeated reports still visible. Distinct-farm counts exclude repeat farm IDs
+- 19-12 · PARTIAL · List all members per candidate — Anchor counts visible, no member list per group
+- 19-13 · PARTIAL · Identify remaining unverified cluster evidence — Verified count only, no outstanding evidence list
+- 19-14 · PARTIAL · Deterministic worker assignment constraints — Role and stage checks, fixed demo owner
+- 19-16 · PARTIAL · Dashboard bound to actual outputs — Day 2 results snapshot, hardcoded Lab bars. No dynamic scorecard
+- 19-17 · PARTIAL · Median full processing latency — Endpoint medians only
+- 19-20 · UNVERIFIED · Verify free allowance before new live tests — No current account balance check. No new spend
+- 19-25 · PARTIAL · Farmer status — Farmer projection returns status, but render filters out records without an approved update
+- 19-26 · PARTIAL · Verified intervention — Expert decision and optional note, no proof of real inspection
+- 19-27 · UNVERIFIED · Silence transcription challenge — No silence-scored result
+- 19-28 · UNVERIFIED · Noise transcription challenge — No noise-scored result
+- 19-29 · PARTIAL · 100 or more meaningful scenarios — No deduplicated 100-scenario result
+- 19-35 · PARTIAL · Stress-test duplicate bursts — Concurrent pair only
+- 19-80 · PARTIAL · Approve localized update translation — English reference route tested, not complete approved message translation
+- 20-01 · UNVERIFIED · Freeze final scope — No final signed scope freeze
+- 20-02 · PARTIAL · Close high-impact defects — Print and offline evidence gaps
+- 20-03 · PARTIAL · Clean public installation — Build on clone, dependencies reused
+- 20-05 · PARTIAL · Verify all product and language claims — Evidence replay only, no fresh external calls
+- 20-06 · PARTIAL · Finalize documentation — Print boundary outstanding
+- 20-09 · PARTIAL · Audit history for unauthorized data — Secret scan and sample inspection do not establish all rights
+- 20-12 · PARTIAL · Five-day genuine commit streak — Four author dates in baseline
+- 20-13 · UNVERIFIED · Publish Day 5 posts — No publication receipts
+- 20-18 · UNVERIFIED · 25 qualifying posts — No 25 receipts
+- 20-22 · UNVERIFIED · Day 1 · Five milestone posts published — Draft ≠ public receipt
+- 20-23 · PARTIAL · Day 1 · Deployment evidence — Historic reports only. Current alias independently tested
+- 20-26 · UNVERIFIED · Day 2 · Five milestone posts published — Draft ≠ public receipt
+- 20-27 · PARTIAL · Day 2 · Deployment evidence — Historic reports only. Current alias independently tested
+- 20-30 · UNVERIFIED · Day 3 · Five milestone posts published — Draft ≠ public receipt
+- 20-31 · PARTIAL · Day 3 · Deployment evidence — Historic reports only. Current alias independently tested
+- 20-34 · UNVERIFIED · Day 4 · Five milestone posts published — Draft ≠ public receipt
+- 20-35 · PARTIAL · Day 4 · Deployment evidence — Historic reports only. Current alias independently tested
+- 16-06 · NOT IMPLEMENTED · Matched manual versus KrishiVoice reporting test — No matching behaviour found in the audited tree
+- 16-07 · NOT IMPLEMENTED · Actual reporting duration measurements — No matching behaviour found in the audited tree
+- 16-08 · NOT IMPLEMENTED · Correction and rework measurements — No matching behaviour found in the audited tree
+- 16-10 · DEFERRED · Agricultural organization pilot — Outside the judge release. No implementation evidence
+
+## Full audit including additional requirements
+
+
+See [ranked actions, dependencies and checks](REQUIREMENTS_GAP_ANALYSIS.md). [Local corrections](FINAL_SUBMISSION_READINESS.md) do not change the public baseline.
+
+- P0 · 19-74 · BLOCKED · Registered intake eligibility — No registration record available to auditor. This does not mean ineligible
+- P0 · 20-10 · BLOCKED · Confirm official track — Organizer ruling not supplied
+- P0 · 20-11 · BLOCKED · Confirm prior-work eligibility — No organizer receipt
+- P0 · 20-14 · UNVERIFIED · Submit before deadline — No final receipt
+- P1 · 03-12 · PARTIAL · Native-language report confirmation — Localized buttons and audio, English field editing labels
+- P1 · 05-12 · NOT IMPLEMENTED · Original observation timestamps — No original timestamp in offline envelope. Manual location observation is independent
+- P1 · 07-22 · PARTIAL · Human cluster review — Individual decisions only. No cluster-level review record
+- P1 · 08-08 · NOT IMPLEMENTED · Efficient visit sequencing — No route optimizer or ordered visits
+- P1 · 08-13 · PARTIAL · Unresolved case escalation — Help flag and overdue sort, no timed policy escalation
+- P1 · 11-06 · PARTIAL · Farmer playback — Approved voice endpoint and Lab playback tested separately. No new end-to-end farmer audio click
+- P1 · 11-13 · NOT IMPLEMENTED · Printable case report — Control exists but print hides main. E6 returned zero height. No earlier working print established
+- P1 · 13-01 · PARTIAL · Authentication — Optional pre-provisioned keys tested locally, public desk is a judge session
+- P1 · 13-22 · PARTIAL · Sensitive-data minimization — Audio, location and transcript retained, no verified minimization policy
+- P1 · 13-23 · PARTIAL · Consent management — Consent dialogs and guided confirmations, no separate retained consent ledger for recordings
+- P1 · 13-24 · PARTIAL · Data deletion — Judge reset and expiry, no granular erasure log
+- P1 · 19-08 · PARTIAL · Block unverified symptom-to-diagnosis promotion — Guard patterns and expert approval, no comprehensive diagnostic validator
+- P1 · 19-66 · PARTIAL · Policy-based triage separates suspicion from verification — Expert state separate but no comprehensive prohibited-diagnosis filter
+- P1 · 19-68 · PARTIAL · Worker assignment ownership — Demo agronomist labels, no roster
+- P1 · 19-70 · PARTIAL · Farmer voice acknowledgement — Button acknowledgement. Spoken reply to farmer is different from voice acknowledgement by farmer
+- P1 · 20-07 · NOT IMPLEMENTED · Record final end-to-end demo — Script only
+- P1 · 20-08 · PARTIAL · Complete presentation — Outline only
+- P2 · 02-03 · PARTIAL · Prism · review route — Prism selects clarification vs routine. No independent evidence-consistency benchmark
+- P2 · 02-07 · PARTIAL · Mayura · translations — English report reference evidenced for ten, no ten-language approved-message translation proof
+- P2 · 03-02 · PARTIAL · Interface localization — English role, field labels and review controls remain
+- P2 · 03-03 · NOT IMPLEMENTED · Automatic language detection where supported — language_code is forced to the selected value
+- P2 · 03-04 · UNVERIFIED · Audio recording — Mic recovery tested once, not ten spoken inputs
+- P2 · 03-05 · UNVERIFIED · Audio upload — No per-language upload/restart checks
+- P2 · 03-07 · PARTIAL · Code-mixed speech handling — Code-mixed text replay only. No mixed speech result
+- P2 · 03-08 · PARTIAL · Agricultural terminology normalization — Small hand-coded alias set without expert assessment
+- P2 · 03-17 · PARTIAL · Correct script rendering — Ten labels fit 360 px, conjuncts and reader comprehension not reviewed
+- P2 · 04-06 · PARTIAL · Observation dates — Free time string and optional observed map date only
+- P2 · 04-07 · PARTIAL · Observation duration — Duration shares untyped time
+- P2 · 04-09 · PARTIAL · Quantities and units — Area and unit fields only, no general quantities
+- P2 · 04-10 · UNVERIFIED · Farmer-reported severity — Severity scoring tested, no per-language severity extraction benchmark
+- P2 · 04-11 · NOT IMPLEMENTED · Farmer-reported suspected cause — No suspected-cause key
+- P2 · 04-12 · PARTIAL · First-hand versus forwarded observations — Origin string and forwarded text probe, no independent first-hand classification test
+- P2 · 04-15 · PARTIAL · Location precision — Text precision and separate GPS radius, no reconciliation
+- P2 · 05-04 · PARTIAL · Local case drafts — Audio envelope only, no offline editable structured report
+- P2 · 05-06 · PARTIAL · Synchronization status — Outbox, receipt and error shown. No per-item durable attempt state
+- P2 · 05-07 · UNVERIFIED · Network restoration — Online indicator and refresh. No separate reconnect success trace without restart
+- P2 · 05-09 · NOT IMPLEMENTED · Background synchronization where supported — Manual foreground sync only
+- P2 · 05-18 · PARTIAL · Upload interruption recovery — Whole WAV retry. No mid-transfer disconnect trace
+- P2 · 05-19 · PARTIAL · Storage failure handling — Abort and open errors surfaced. No quota exhaustion or recovery evidence
+- P2 · 05-20 · UNVERIFIED · Service-worker update behavior — Install and skipWaiting exist. No upgrade with pending draft tested
+- P2 · 06-05 · PARTIAL · Candidate review — Candidate is a client-side label. No review state or event
+- P2 · 06-07 · PARTIAL · Field inspection — Inspection is an attachment rather than a tracked state
+- P2 · 06-12 · NOT IMPLEMENTED · Delivery pending — No delivery queue
+- P2 · 06-13 · PARTIAL · Delivered — Available in desk only, no delivery proof
+- P2 · 06-14 · NOT IMPLEMENTED · Delivery failed — No failed delivery event
+- P2 · 06-16 · PARTIAL · Follow-up due — Due time scored but no follow-up state
+- P2 · 06-18 · PARTIAL · Reopened — Reopen returns to confirmed with history, no distinct reopened state
+- P2 · 07-13 · PARTIAL · Field worker territories — Latitude split only, no worker boundaries
+- P2 · 07-14 · NOT IMPLEMENTED · Pending inspection visualization — No pending-inspection layer
+- P2 · 07-15 · PARTIAL · Expert-verified findings — Scenario and status logic only, no verified field evidence
+- P2 · 07-16 · PARTIAL · Observation age — UTC timestamp only, no elapsed age
+- P2 · 07-17 · NOT IMPLEMENTED · Urgency indicators — Queue severity not mapped
+- P2 · 07-19 · PARTIAL · Missing coordinate handling — Missing coordinates excluded, no dedicated missing-location map layer
+- P2 · 07-21 · UNVERIFIED · Underlying case drill-down — Case anchors exist but filter-hidden target not verified
+- P2 · 08-05 · PARTIAL · Field-worker recommendations — Fixed demo agronomist, no worker selection logic
+- P2 · 08-06 · PARTIAL · Territory awareness — Zone labels not assignment constraints
+- P2 · 08-07 · NOT IMPLEMENTED · Worker workload awareness — No capacity or availability records
+- P2 · 08-09 · PARTIAL · Follow-up task recommendations — Focus and manually imported tasks only
+- P2 · 08-11 · PARTIAL · Expert review queue — Assigned list without expert-specific ownership
+- P2 · 08-12 · PARTIAL · Approved farmer update preparation — Human-authored response, no grounded draft generator
+- P2 · 08-14 · PARTIAL · SLA and deadline tracking — Fixed 24 h due time, no configurable SLA
+- P2 · 09-02 · PARTIAL · Image upload — One digest-allowlisted PNG
+- P2 · 09-06 · PARTIAL · Original document preview — Known sample only, imported JSON has no original preview
+- P2 · 09-07 · PARTIAL · Structured agricultural extraction — Template fields, no general multilingual extraction
+- P2 · 09-08 · PARTIAL · Page-level evidence references — Page fixed at 1, no multipage citations
+- P2 · 09-09 · UNVERIFIED · Missing-field detection — Unknown labels, no missing-field fixture run
+- P2 · 09-13 · PARTIAL · Persistent document storage — Extracted text and hash only. Original bytes not archived
+- P2 · 09-15 · NOT IMPLEMENTED · New case draft creation — Requires existing case
+- P2 · 09-18 · PARTIAL · Deletion and retention behavior — Session cleanup, no per-document deletion or retention controls
+- P2 · 09-19 · PARTIAL · Authorized document access — Session-scoped text but imported document provenance is caller-supplied
+- P2 · 10-05 · UNVERIFIED · Clarification — No saved incomplete-answer dialogue followed by recovery
+- P2 · 10-11 · PARTIAL · Human escalation — Grant sets helpRequested, dispatch not established
+- P2 · 11-08 · PARTIAL · Delivery status — Available and acknowledged only
+- P2 · 11-09 · PARTIAL · Failure visibility — Sync and speech errors surfaced. No delivery failure state
+- P2 · 11-10 · PARTIAL · Follow-up reminders — Overdue list only, no scheduled reminders
+- P2 · 11-15 · PARTIAL · Content review and approval — Source review and owner approval, no per-export approval binding
+- P2 · 12-01 · PARTIAL · Field representative — Worker can record and inspect, no worker assignment inbox
+- P2 · 12-02 · PARTIAL · Supervisor — Agenda and assignment but no workload or escalation engine
+- P2 · 12-03 · PARTIAL · Agronomist — Expert decisions use shared judge roles, no verified agronomist identity
+- P2 · 12-04 · PARTIAL · Farmer — Farmer gets approved text and status, intake needs worker or simulator
+- P2 · 13-02 · UNVERIFIED · Secure sessions — Cookie handling present, no full production session audit
+- P2 · 13-03 · UNVERIFIED · Session expiration — Expiry predicates exist. No elapsed time trial
+- P2 · 13-08 · PARTIAL · Verified actor identity — Configured actor labels, no independent identity proof
+- P2 · 13-10 · PARTIAL · Secure media access — Scoped audio access, local drafts share device origin
+- P2 · 13-11 · PARTIAL · Secure document access — Scoped text, no private original file store
+- P2 · 13-17 · NOT IMPLEMENTED · Background retries — No durable retry worker
+- P2 · 13-18 · PARTIAL · Input validation — Per-action checks, no complete malformed input suite
+- P2 · 13-20 · PARTIAL · Credential hygiene — Sample and tracked scan only. No rotation validation
+- P2 · 13-25 · UNVERIFIED · Persistence after redeployment — Reload passed. No controlled redeployment round trip in audit
+- P2 · 13-26 · PARTIAL · Rollback capability — Release tags, no restore drill
+- P2 · 13-27 · PARTIAL · Separation of judge data and real records — Synthetic instructions and mode switch, no real tenant trial
+- P2 · 14-01 · PARTIAL · 50 multilingual extraction scenarios — 12 unique speech inputs, 50 supplied-span replays do not test model extraction
+- P2 · 14-02 · PARTIAL · 20 evidence-grounding and hallucination scenarios — No 20-case independent adversarial corpus
+- P2 · 14-03 · PARTIAL · 15 spatial clustering scenarios — No 15 evaluated neighborhoods
+- P2 · 14-04 · PARTIAL · 15 case lifecycle and authorization scenarios — Positive and negative traces, no 15 independent scenario manifest
+- P2 · 14-05 · PARTIAL · 10 offline synchronization and concurrency scenarios — Restart and concurrency tested, no ten independent fault schedules
+- P2 · 14-06 · PARTIAL · 10 provider failure and recovery scenarios — No ten independent recovery traces
+- P2 · 14-15 · PARTIAL · Unsupported field generation rate — 0 ungrounded retained spans. Discarded raw model proposals are not counted
+- P2 · 14-18 · PARTIAL · Latency distribution — Medians and raw samples, no tail report
+- P2 · 14-19 · UNVERIFIED · Duplicate creation rate — One concurrent pair, no aggregate duplicate metric
+- P2 · 14-20 · UNVERIFIED · Offline recovery rate — One restart, no multi-run rate
+- P2 · 14-21 · UNVERIFIED · Authorization violations — Negative tests without a violation-rate denominator
+- P2 · 14-22 · PARTIAL · Cost per completed case — Reservations only, no billing reconciliation
+- P2 · 14-23 · PARTIAL · Human approval enforcement — Guards tested but no aggregate enforcement metric
+- P2 · 15-03 · PARTIAL · Professional navigation — Main destinations work. No full navigation or assistive UX review
+- P2 · 15-05 · PARTIAL · Working calls to action — Demo anchor and desk routes exercised, not every CTA
+- P2 · 15-08 · UNVERIFIED · Recording waveform — Canvas hidden in reduced motion. No waveform assertion
+- P2 · 15-09 · PARTIAL · Submission receipts — ID and evidence checked, no standalone receipt export
+- P2 · 15-14 · PARTIAL · Action assistant — Focus recommendation only
+- P2 · 15-19 · PARTIAL · Accessible forms — Axe initial states only. Dynamic forms not certified
+- P2 · 15-20 · PARTIAL · Keyboard navigation — Tab and Enter checked, no complete keyboard workflow
+- P2 · 15-22 · PARTIAL · Loading states — Working text, no full loading-state inventory
+- P2 · 15-25 · PARTIAL · Proper Indian-script rendering — Localized labels fit, no native-reader review
+- P2 · 17-01 · PARTIAL · Functional deliverables — See day-specific gaps
+- P2 · 17-07 · PARTIAL · Social media materials — Drafts only. No publication receipts
+- P2 · 17-08 · PARTIAL · Demo videos — Script, no final recording
+- P2 · 17-09 · PARTIAL · Presentation preparation — Outline only
+- P2 · 17-12 · PARTIAL · Remaining Day 5 requirements — Final checklist remains open
+- P2 · 18-01 · UNVERIFIED · README matches implemented functionality — README does not promise print. Field guide print action failed. Full README correspondence not established
+- P2 · 18-02 · UNVERIFIED · Architecture diagrams match the actual system — Diagrams reviewed as documentation, no automated topology comparison
+- P2 · 18-03 · PARTIAL · Feature lists distinguish completed and planned items — FEATURES.md describes printing but the selected article is hidden
+- P2 · 18-04 · PARTIAL · Setup instructions reproduce the application — Fresh clone build and tests using provisioned Python environment, no pristine dependency install
+- P2 · 18-06 · PARTIAL · All documentation links work — Internal path checks only. External URLs and fragments not exhaustively verified
+- P2 · 18-11 · PARTIAL · Deployment matches the documented commit — 12 selected files match. Full backend revision not attested
+- P2 · 18-13 · PARTIAL · License and contributor information are accurate — MIT text present, no independent rights or contributor verification
+- P2 · 19-03 · PARTIAL · Per-field confirmation status — Single case confirmation, no per-field status
+- P2 · 19-04 · PARTIAL · Per-field correction history — Latest delta and whole facts snapshots, no per-field actor chain
+- P2 · 19-05 · PARTIAL · Per-field extraction model version — Case model alias and agri-2, no immutable per-field revision
+- P2 · 19-06 · PARTIAL · Per-field human verification — Expert finding applies to case
+- P2 · 19-07 · PARTIAL · Authorized expert-reviewed vocabulary — Hand-coded terms only. No expert sign-off
+- P2 · 19-09 · PARTIAL · Normalize crop before grouping — Raw lowercase comparison misses cross-language aliases
+- P2 · 19-10 · PARTIAL · Normalize symptom before grouping — Exact lowercase wording only
+- P2 · 19-11 · PARTIAL · Deduplicate repeat reports — Repeated reports still visible. Distinct-farm counts exclude repeat farm IDs
+- P2 · 19-12 · PARTIAL · List all members per candidate — Anchor counts visible, no member list per group
+- P2 · 19-13 · PARTIAL · Identify remaining unverified cluster evidence — Verified count only, no outstanding evidence list
+- P2 · 19-14 · PARTIAL · Deterministic worker assignment constraints — Role and stage checks, fixed demo owner
+- P2 · 19-16 · PARTIAL · Dashboard bound to actual outputs — Day 2 results snapshot, hardcoded Lab bars. No dynamic scorecard
+- P2 · 19-17 · PARTIAL · Median full processing latency — Endpoint medians only
+- P2 · 19-20 · UNVERIFIED · Verify free allowance before new live tests — No current account balance check. No new spend
+- P2 · 19-21 · UNVERIFIED · Physical Android recovery — Only desktop Edge emulation
+- P2 · 19-22 · NOT IMPLEMENTED · Offline AI inference — Capture only. Not a roadmap commitment
+- P2 · 19-23 · PARTIAL · Farmer submission — Worker-assisted or simulator only
+- P2 · 19-24 · PARTIAL · Farmer receipt — Case ID and status, no separate farmer receipt
+- P2 · 19-25 · PARTIAL · Farmer status — Farmer projection returns status, but render filters out records without an approved update
+- P2 · 19-26 · PARTIAL · Verified intervention — Expert decision and optional note, no proof of real inspection
+- P2 · 19-27 · UNVERIFIED · Silence transcription challenge — No silence-scored result
+- P2 · 19-28 · UNVERIFIED · Noise transcription challenge — No noise-scored result
+- P2 · 19-29 · PARTIAL · 100 or more meaningful scenarios — No deduplicated 100-scenario result
+- P2 · 19-30 · UNVERIFIED · Variety extraction — Variety string key, no positive variety extraction trial
+- P2 · 19-31 · PARTIAL · Location text extraction — Location is exercised in the supplied-span and clarification tests, no multi-site benchmark
+- P2 · 19-35 · PARTIAL · Stress-test duplicate bursts — Concurrent pair only
+- P2 · 19-36 · PARTIAL · Generate case summaries — Templated report and controlled Cowork digest only
+- P2 · 19-37 · PARTIAL · Delivery comprehension — Acknowledgement does not establish understanding
+- P2 · 19-38 · PARTIAL · Inspection scheduling — Due timestamp only
+- P2 · 19-39 · UNVERIFIED · Independent rollback exercise — Tags present, no restore performed
+- P2 · 19-40 · PARTIAL · Secure authorized judge access to live calls — Server budget gates, no fresh credit-consuming probe
+- P2 · 19-63 · NOT IMPLEMENTED · Background retry of provider jobs — Manual continuation only
+- P2 · 19-64 · UNVERIFIED · Test code-mixed speech — Text replay only
+- P2 · 19-71 · PARTIAL · Document source authorization — Allowlisted sample, no per-import license proof
+- P2 · 19-72 · UNVERIFIED · Supervisor briefing refresh on case changes — No stale-briefing challenge
+- P2 · 19-75 · PARTIAL · Present competitor and partner comparison — Blueprint market research, no comparative pilot
+- P2 · 19-77 · PARTIAL · Retain SMS-compatible text export — Structured files only
+- P2 · 19-78 · NOT IMPLEMENTED · Field reporting time and rework comparison — No paired baseline
+- P2 · 19-79 · PARTIAL · Document evidence by source page — Single hardcoded page
+- P2 · 19-80 · PARTIAL · Approve localized update translation — English reference route tested, not complete approved message translation
+- P2 · 20-01 · UNVERIFIED · Freeze final scope — No final signed scope freeze
+- P2 · 20-02 · PARTIAL · Close high-impact defects — Print and offline evidence gaps
+- P2 · 20-03 · PARTIAL · Clean public installation — Build on clone, dependencies reused
+- P2 · 20-05 · PARTIAL · Verify all product and language claims — Evidence replay only, no fresh external calls
+- P2 · 20-06 · PARTIAL · Finalize documentation — Print boundary outstanding
+- P2 · 20-09 · PARTIAL · Audit history for unauthorized data — Secret scan and sample inspection do not establish all rights
+- P2 · 20-12 · PARTIAL · Five-day genuine commit streak — Four author dates in baseline
+- P2 · 20-13 · UNVERIFIED · Publish Day 5 posts — No publication receipts
+- P2 · 20-15 · UNVERIFIED · Organizer Shipped status — No ruling
+- P2 · 20-16 · UNVERIFIED · Product feedback submission — Drafts do not prove sending
+- P2 · 20-17 · UNVERIFIED · Project review points — No score receipt
+- P2 · 20-18 · UNVERIFIED · 25 qualifying posts — No 25 receipts
+- P2 · 20-19 · NOT IMPLEMENTED · Final captions — No caption file located
+- P2 · 20-22 · UNVERIFIED · Day 1 · Five milestone posts published — Draft ≠ public receipt
+- P2 · 20-23 · PARTIAL · Day 1 · Deployment evidence — Historic reports only. Current alias independently tested
+- P2 · 20-26 · UNVERIFIED · Day 2 · Five milestone posts published — Draft ≠ public receipt
+- P2 · 20-27 · PARTIAL · Day 2 · Deployment evidence — Historic reports only. Current alias independently tested
+- P2 · 20-30 · UNVERIFIED · Day 3 · Five milestone posts published — Draft ≠ public receipt
+- P2 · 20-31 · PARTIAL · Day 3 · Deployment evidence — Historic reports only. Current alias independently tested
+- P2 · 20-34 · UNVERIFIED · Day 4 · Five milestone posts published — Draft ≠ public receipt
+- P2 · 20-35 · PARTIAL · Day 4 · Deployment evidence — Historic reports only. Current alias independently tested
+- P3 · 09-01 · NOT IMPLEMENTED · PDF upload — Only sample PNG, no PDF intake
+- P3 · 10-13 · DEFERRED · Production telephone deployment status — Simulator only. No provisioned telephone service
+- P3 · 11-18 · DEFERRED · Actual WhatsApp integration — No approved WhatsApp adapter or test number
+- P3 · 11-19 · DEFERRED · Official webhook verification — No callback route
+- P3 · 11-20 · DEFERRED · WhatsApp delivery receipts — No delivery events
+- P3 · 11-21 · NOT IMPLEMENTED · SMS integration or export if originally planned — CSV and JSON only, no SMS handoff
+- P3 · 16-01 · NOT IMPLEMENTED · Interviews with field representatives — No matching behaviour found in the audited tree
+- P3 · 16-02 · NOT IMPLEMENTED · Farmer interviews — No matching behaviour found in the audited tree
+- P3 · 16-03 · NOT IMPLEMENTED · Agricultural expert consultation — No matching behaviour found in the audited tree
+- P3 · 16-04 · NOT IMPLEMENTED · Consented native-speaker recordings — No matching behaviour found in the audited tree
+- P3 · 16-05 · NOT IMPLEMENTED · Observation of an existing agricultural workflow — No matching behaviour found in the audited tree
+- P3 · 16-06 · NOT IMPLEMENTED · Matched manual versus KrishiVoice reporting test — No matching behaviour found in the audited tree
+- P3 · 16-07 · NOT IMPLEMENTED · Actual reporting duration measurements — No matching behaviour found in the audited tree
+- P3 · 16-08 · NOT IMPLEMENTED · Correction and rework measurements — No matching behaviour found in the audited tree
+- P3 · 16-09 · NOT IMPLEMENTED · Farmer comprehension testing — No matching behaviour found in the audited tree
+- P3 · 16-10 · DEFERRED · Agricultural organization pilot — Outside the judge release. No implementation evidence
+- P3 · 16-11 · NOT IMPLEMENTED · Expert verification of geographic cluster relevance — No matching behaviour found in the audited tree
+- P3 · 16-12 · NOT IMPLEMENTED · Actual operational cost measurements — No matching behaviour found in the audited tree
+- P3 · 19-32 · DEFERRED · Encrypt device drafts — Origin IndexedDB only
+- P3 · 19-33 · DEFERRED · Per-organization budget — No separate tenant billing policy
+- P3 · 19-41 · DEFERRED · generic chatbot — Explicit scope exclusion. Keep excluded
+- P3 · 19-42 · DEFERRED · unvalidated diagnosis — Explicit scope exclusion. Keep excluded
+- P3 · 19-43 · DEFERRED · autonomous pesticide advice — Explicit scope exclusion. Keep excluded
+- P3 · 19-44 · DEFERRED · fake national dashboard — Explicit scope exclusion. Keep excluded
+- P3 · 19-45 · DEFERRED · blockchain — Explicit scope exclusion. Keep excluded
+- P3 · 19-46 · DEFERRED · unnecessary IoT — Explicit scope exclusion. Keep excluded
+- P3 · 19-47 · DEFERRED · unconnected AI demos — Explicit scope exclusion. Keep excluded
+- P3 · 19-48 · DEFERRED · marketplace — Explicit scope exclusion. Keep excluded
+- P3 · 19-49 · DEFERRED · product sales — Explicit scope exclusion. Keep excluded
+- P3 · 19-50 · DEFERRED · national weather — Explicit scope exclusion. Keep excluded
+- P3 · 19-51 · DEFERRED · large CRM — Explicit scope exclusion. Keep excluded
+- P3 · 19-76 · DEFERRED · Active messaging consent and opt-out — No production channel
