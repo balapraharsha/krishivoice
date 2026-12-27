@@ -1,0 +1,74 @@
+[
+  {
+    "lang": "hi-IN",
+    "source": "मक्का में पत्ते पीले हैं",
+    "crop": "मक्का",
+    "part": "पत्ते",
+    "symptoms": "पीले",
+    "cropClass": "maize",
+    "symptomClass": "yellowing"
+  },
+  {
+    "lang": "te-IN",
+    "source": "పత్తి ఆకులు వాడి పోయాయి",
+    "crop": "పత్తి",
+    "part": "ఆకులు",
+    "symptoms": "వాడి",
+    "cropClass": "cotton",
+    "symptomClass": "wilting"
+  },
+  {
+    "lang": "hi-IN",
+    "source": "dhan के पत्ते पर spots",
+    "crop": "dhan",
+    "part": "पत्ते",
+    "symptoms": "spots",
+    "cropClass": "rice",
+    "symptomClass": "spots"
+  },
+  {
+    "lang": "ta-IN",
+    "source": "மக்காச்சோளம் இலை சேதம்",
+    "crop": "மக்காச்சோளம்",
+    "part": "இலை",
+    "symptoms": "சேதம்",
+    "cropClass": "maize",
+    "symptomClass": null
+  },
+  {
+    "lang": "kn-IN",
+    "source": "ಮೆಕ್ಕೆಜೋಳ leaves yellow",
+    "crop": "ಮೆಕ್ಕೆಜೋಳ",
+    "part": "leaves",
+    "symptoms": "yellow",
+    "cropClass": "maize",
+    "symptomClass": "yellowing"
+  },
+  {
+    "lang": "te-IN",
+    "source": "vari leaf wilting near canal",
+    "crop": "vari",
+    "part": "leaf",
+    "symptoms": "wilting",
+    "cropClass": "rice",
+    "symptomClass": "wilting"
+  },
+  {
+    "lang": "hi-IN",
+    "source": "कपास पत्ते धब्बे",
+    "crop": "कपास",
+    "part": "पत्ते",
+    "symptoms": "धब्बे",
+    "cropClass": "cotton",
+    "symptomClass": "spots"
+  },
+  {
+    "lang": "hi-IN",
+    "source": "tomato leaves curled today",
+    "crop": "tomato",
+    "part": "leaves",
+    "symptoms": "curled",
+    "cropClass": null,
+    "symptomClass": null
+  }
+]
