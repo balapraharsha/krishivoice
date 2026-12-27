@@ -55,3 +55,19 @@ test('Instructions, treatment and unsupported diagnosis fields cannot become tru
  }
  for(const bad of [{diagnosis:'rust'},{severity:7},{part:[]},{unit:{}},{location:'x'.repeat(121)}])assert.throws(()=>inspect('test',bad))
 })
+
+
+test('Ambiguous timing and locality trigger separate review',()=>{
+ assert.equal(issues({time:'recently',location:'nearby'}).length,2)
+})
+test('Mixed crop context is flagged without inventing a symptom',()=>{
+ const result=inspect('makka and rice',{crop:'makka'})
+ assert.equal(result.refs.crop.normalized,'maize')
+ assert.ok(result.flags.some(f=>f.includes('Multiple crops')))
+ assert.equal(result.evidence.symptoms,null)
+})
+test('Indic inflections retain original spans and raise a boundary warning',()=>{
+ const r=inspect('ধানের পাতা',{crop:'ধান'})
+ assert.equal(r.refs.crop.quote,'ধান')
+ assert.ok(r.flags.some(f=>f.includes('inflection')))
+})

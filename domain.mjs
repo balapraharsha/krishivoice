@@ -1,8 +1,8 @@
 import './docs/locales.js'
 export const keys=['crop','symptoms','time','location','severity','variety','stage','part','precision','area','unit','origin','uncertain']
 const aliases={
- rice:['rice','paddy','వడ్లు','चावल','भात','நெல்','ನೆಲ್ಲು','നെല്ലിലെ','ਝੋਨੇ','ਧਾਨ',...Object.values(KV).map(l=>l.crop)],
- maize:['maize','corn','మొక్కజొన్న','मक्का'],
+ rice:['rice','paddy','dhan','vari','వడ్లు','चावल','भात','நெல்','ನೆಲ್ಲು','നെല്ലിലെ','ਝੋਨੇ','ਧਾਨ',...Object.values(KV).map(l=>l.crop)],
+ maize:['maize','corn','makka','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','మొక్కజొన్న','मक्का'],
  cotton:['cotton','పత్తి','कपास','பருத்தி','ಹತ್ತಿ'],
  leaf:['leaves','leaf','పత్రాలు','पत्तियां','पत्ते','पत्तों','ఆకులపై','ఆకు','পাতার','पानां','ఆకులు','இலை',...Object.values(KV).map(l=>l.part)],
  yellowing:['yellow','chlorosis','yellowing','yellowish','पीला','पीली','పసుపు','पीले','పసుపుగా','પીળા',...Object.values(KV).map(l=>l.color)],
@@ -29,13 +29,17 @@ export function issues(f,source=''){
  if(f.area&&source&&!source.includes(f.area))flags.push('Area changed by reviewer')
  if(new Set([...source.matchAll(/(\p{Nd}+(?:[.,]\p{Nd}+)?)\s*(?:acres?|ha\b|एकड़|ఎకరాలు)/giu)].map(m=>m[1])).size>1)flags.push('Conflicting area reports')
  if(/no damage.*damage|no yellow.*yellow|healthy.*wilt/i.test(source))flags.push('Contradictory observations')
- if(risky.test(source))flags.push('Review possible instructions or diagnosis')
+ if(f.location&&/^(nearby|here|there|near me|यहाँ|यहां|ఇక్కడ)$/iu.test(f.location.trim()))flags.push('Clarify locality without requesting precise coordinates')
+ if(f.time&&/^(recently|lately|हाल में|ఇటీవల)$/iu.test(f.time.trim()))flags.push('Confirm observation date')
+ if(risky.test(source.normalize('NFKC').replace(/[\u200B-\u200F\uFEFF]/g,'')))flags.push('Review possible instructions or diagnosis')
  return flags
 }
 export function analyse(source,raw,lang){
  if(!KV[lang]||!source.trim()||!raw||typeof raw!=='object'||Array.isArray(raw)||
     keys.slice(0,5).some(k=>!Object.hasOwn(raw,k))||Object.keys(raw).some(k=>!keys.includes(k)))throw Error('schema')
  const evidence={},refs={},flags=[],missing=[]
+ const boundaries=new Set([...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(source)].map(t=>t.index))
+ boundaries.add(source.length)
  for(const k of keys){
   let v=raw[k]??null
   if(v!==null&&(typeof v!=='string'||!v.trim()||v.length>120))throw Error('type')
@@ -60,6 +64,9 @@ export function analyse(source,raw,lang){
   }
   if(k==='unit'&&v&&!units.test(v)){flags.push('Unsupported measurement unit');v=null}
   if(k==='area'&&v&&!/^\p{Nd}+(?:[.,]\p{Nd}+)?$/u.test(v)){flags.push('Invalid area');v=null}
+  if(v&&(!boundaries.has(source.indexOf(v))||!boundaries.has(source.indexOf(v)+v.length))){
+   flags.push('Check quote ending or inflection in '+k)
+  }
   evidence[k]=v
   if(!v){missing.push(k);continue}
   const start=source.indexOf(v)
@@ -69,6 +76,8 @@ export function analyse(source,raw,lang){
  }
  if(evidence.crop&&findTerm(evidence.crop,['leaf']))flags.push('Crop quote includes plant part. Check boundaries.')
  if(evidence.area&&evidence.unit&&!source.includes(evidence.area+' '+evidence.unit)&&!source.includes(evidence.area+evidence.unit))flags.push('Check area and unit pairing')
+ if(!evidence.crop||!evidence.symptoms)flags.push('Insufficient quoted evidence. Confirm crop and symptoms with the reporter.')
+ if(['rice','maize','cotton'].filter(group=>findTerm(source,[group])).length>1)flags.push('Multiple crops mentioned. Confirm which crop has the reported symptom.')
  const asks=['part','location','time'].filter(k=>!evidence[k]).map(k=>KV[lang][{part:'question',location:'where',time:'when'}[k]])
  return {evidence,refs,flags:[...flags,...issues(evidence,source)],missing,asks,version:'agri-2',model:'sarvam-105b'}
 }

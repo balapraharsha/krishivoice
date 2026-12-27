@@ -4,10 +4,18 @@ function nearby(a,b){
 }
 function eligible(points,q){
  return points.filter(p=>p.accuracy<=100&&p.accuracy>0&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&p.farm&&p.crop&&p.symptoms&&p.observed>=q.from&&p.observed<=q.to&&
- ['crop','symptoms','farm','status'].every(k=>!q[k]||p[k].toLowerCase().includes(q[k].toLowerCase())))
+ (!q.zone||q.zone===zoneOf(p))&&['crop','symptoms','farm','status'].every(k=>!q[k]||p[k].toLowerCase().includes(q[k].toLowerCase())))
 }
 function neighborhood(points,p,km,hours){
  return points.filter(t=>t.crop.toLowerCase()===p.crop.toLowerCase()&&t.symptoms.toLowerCase()===p.symptoms.toLowerCase()&&Math.abs(t.observed-p.observed)<=hours*3600&&nearby(t,p)<=km)
+}
+function zoneOf(point){return !Number.isFinite(point?.lat)?'Unknown':point.lat>=20?'North':'South'}
+function rankCase(c,now){
+ const late=c.due&&c.due<now&&c.state!=='resolved'
+ const severe=/high|severe|urgent|गंभीर|తీవ్ర/i.test(c.facts?.severity||'')
+ const score=(late?4:0)+(severe?2:0)+(c.helpRequested?1:0)
+ const reason=[late?'Overdue':null,severe?'High reported severity':null,c.helpRequested?'Escalation requested':null].filter(Boolean).join(' · ')||'Standard follow-up'
+ return {score,reason}
 }
 function territory(){
  const now=Math.floor(Date.now()/1000)
@@ -17,16 +25,17 @@ function territory(){
  const raw=q.source==='demo'?demo:points
  q.from=Date.parse(q.from)/1000||0;q.to=Date.parse(q.to)/1000+86399||Infinity
  const list=eligible(raw,q),km=Number(q.radius),hours=Number(q.hours)
+ if(!Number.isFinite(km)||!Number.isFinite(hours)||km<=0||hours<=0||q.from>q.to){$('map').textContent='Check the dates and enter positive distance and time limits.';return}
  const min=k=>Math.min(...list.map(t=>t[k])),max=k=>Math.max(...list.map(t=>t[k]))
  const x= (min('lon')+max('lon'))/2,y=(min('lat')+max('lat'))/2
  const cos=Math.cos(y*Math.PI/180),span=Math.max(.02,(max('lon')-min('lon'))*cos,(max('lat')-min('lat'))*1.7)
  const stamp=s=>new Date(s*1000).toISOString().slice(0,16).replace('T',' ')
  $('map').innerHTML='<p>'+list.length+' of '+raw.length+' located reports · ≤100 m uncertainty · UTC · North ↑</p>'+
- (list.length?'<div class="plot">'+list.map((p,i)=>'<a href="#marker'+i+'" style="left:'+(50+(p.lon-x)*cos*84/span)+'%;top:'+(50-(p.lat-y)*140/span)+'%">'+(i+1)+'</a>').join('')+'</div><small>Coordinate grid · '+(111*span/.84).toFixed(1)+' km across · synthetic locations</small>':'No comparable reports.')+
+ (list.length?'<div class="plot" aria-label="Local grid. Select a marker for evidence.">'+list.map((p,i)=>'<a aria-label="Report '+(i+1)+'" href="#marker'+i+'" style="left:'+(50+(p.lon-x)*cos*84/span)+'%;top:'+(50-(p.lat-y)*140/span)+'%">'+(i+1)+'</a>').join('')+'</div><small>Local grid · inspection leads only · '+(111*span/.84).toFixed(1)+' km across · synthetic locations</small>':'No comparable reports.')+
  list.map((p,i)=>{
  const group=neighborhood(list.filter(t=>t.status!=='rejected'),p,km,hours)
- const count=new Set(group.map(t=>t.farm)).size
- return '<p id="marker'+i+'"><b>'+(i+1)+' / '+esc(p.crop+' · '+p.symptoms+' · '+p.status)+'</b><br>'+esc(p.farm)+' · '+p.lat+', '+p.lon+' ±'+p.accuracy+' m · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
+ const count=new Set(group.map(t=>t.farm.toUpperCase())).size
+ return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc(p.crop+' · '+p.symptoms+' · '+p.status)+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
  (p.status==='rejected'?'Excluded after review':count+' independent farms within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports'))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
  }).join('')
 }
@@ -60,7 +69,7 @@ async function extension(b,box,id,tool){
  }
  if(tool==='dictate'){
   const file=panel.querySelector('.clip').files[0]||panel.clip
-  if(!file||file.size>4000000||panel.mic?.state==='recording')throw Error('Stop or choose a clip first · 4 MB max')
+  if(!file||!file.type.startsWith('audio/')||file.size>4000000||panel.mic?.state==='recording')throw Error('Stop or choose a clip first · 4 MB max')
   say('Processing inspection…')
   await api({id,action:tool,audio:await wav(file)})
  }else if(tool==='parsePage'||tool==='resumePage'){

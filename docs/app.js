@@ -83,10 +83,15 @@ function render(){
  $('heading').textContent={admin:'Organization summary',worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
  $('regional').hidden=role!=='supervisor'
  if(role==='supervisor'){
-  const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>(a.due||Infinity)-(b.due||Infinity))
-  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><p>Earliest deadline first · 24 h from confirmation</p>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+(c.due&&c.due<Date.now()/1000?'Follow up now · overdue':'Next step below')+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
+  const now=Date.now()/1000
+  const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>rankCase(b,now).score-rankCase(a,now).score||(a.due||Infinity)-(b.due||Infinity))
+  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><div class="stats">'+[['Overdue',open.filter(c=>c.due<now).length],['Expert queue',open.filter(c=>c.state==='assigned').length],['Awaiting approval',open.filter(c=>['verified','rejected','inconclusive'].includes(c.state)).length]].map(([title,n])=>'<div><strong>'+n+'</strong>'+title+'</div>').join('')+'</div><p>'+(!open.length?'No outstanding reports. Confirm a case as Worker to begin.':'Priority, then due date · 24 h from confirmation')+'</p><small>'+[...new Set(open.map(c=>c.owner||'Unassigned'))].map(name=>esc(name)+' · '+open.filter(c=>(c.owner||'Unassigned')===name).length).join(' / ')+'</small>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+zoneOf(c.geo)+' · '+rankCase(c,now).reason+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
   territory()
  }
+ const stage=$('stage'),prior=stage.value
+ stage.innerHTML='<option value="">All stages</option>'+[...new Set(rows.map(c=>c.state))].map(s=>'<option>'+esc(s)+'</option>').join('')
+ stage.value=rows.some(c=>c.state===prior)?prior:''
+ $('casebar').hidden=!rows.length||role==='farmer'
  $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update).map(c=>{
  const l=KV[c.lang], f=c.facts||c.evidence||{}, s=c.state
  const actions={worker:{received:['confirm'],clarify:['confirm'],confirmed:['voice']},supervisor:{confirmed:['assign','clarify'],acknowledged:['resolve']},expert:{assigned:['verify','reject','uncertain'],verified:['approve'],inconclusive:['approve'],rejected:['approve']},farmer:{approved:['voice','acknowledge'],acknowledged:['voice','reopen'],resolved:['voice','reopen']}}[role][s]||[]
@@ -98,9 +103,10 @@ function render(){
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
- <h2>${esc(f.crop||'Observation')} · ${s}</h2><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
+ <h2>${esc(f.crop||'Observation')} · ${s}</h2><div class="status">${role==='farmer'?'Expert-approved update':c.finding?({verify:'Expert verified',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
- ${role==='farmer'?'':`<blockquote>${esc(c.source)}</blockquote>
+ ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
+ ${edit?'<small>Check against the original · '+Object.keys(c.refs||{}).length+' quoted fields · unknowns need review</small>':''}
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
  ${active.length>5?`<details><summary>Field details · ${f.part?esc(f.part):'plant part unknown'} · ${active.filter(k=>!f[k]).length} unknown</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
  ${[...(c.flags||[]),...(c.reviewFlags||[])].map(x=>'<p class="warn">'+esc(x)+'</p>').join('')}
@@ -119,7 +125,23 @@ function render(){
  ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'English reference only. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p><button class="secondary" data-action="translate">Mayura · translate</button>`:''}
  </details>`:''}</article>`
  }).join('')||'<article>No cases here yet.</article>'
+ filterCases()
 }
+function filterCases(){
+ const q=$('find').value.trim().toLocaleLowerCase(),zone=$('zone').value,stage=$('stage').value
+ let n=0
+ for(const c of rows){
+  const item=$(c.id)
+  if(!item)continue
+  item.hidden=role!=='farmer'&&!!((stage&&stage!==c.state)||(zone&&zone!==zoneOf(c.geo))||!([c.id,c.source,...Object.values(c.facts||c.evidence||{})].join(' ').toLocaleLowerCase().includes(q)))
+  if(!item.hidden)n++
+ }
+ $('matches').textContent=n?n+' shown':'No matches'
+}
+$('casebar').oninput=filterCases
+function clearFilters(){$('find').value=$('stage').value=$('zone').value='';filterCases()}
+$('daily').onclick=clearFilters
+$('map').onclick=e=>{if(e.target.closest('a')?.textContent==='View case')clearFilters()}
 async function wav(blob){
  const ctx=new OfflineAudioContext(1,480000,16000)
  const decoded=await ctx.decodeAudioData(await blob.arrayBuffer())
@@ -213,6 +235,7 @@ document.onclick=async e=>{
   if(['guideSubmit','previewReport'].includes(b.id))return await intake(b.id==='guideSubmit')
   if(b.dataset.tool)return await operate(b)
   if(r){
+   clearFilters()
    if(hosted){
     const response=await fetch('/api/switch',{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({role:r})})
     if(!response.ok)throw Error('Cannot switch role. Refresh or try later.')
@@ -221,7 +244,7 @@ document.onclick=async e=>{
    return
   }
   if(b.hasAttribute('data-answer-voice'))return await answerVoice(b.closest('article'),b)
-  if(b.id==='record'){say('');return await record()}
+  if(b.id==='record'){if(!db)throw Error('Storage unavailable. Enable browser storage before recording.');say('');return await record()}
   if(b.dataset.delete){if(!confirm('Delete this unsent recording from this device?'))return;await store('delete',b.dataset.delete);await outbox();return}
   if(sync){
    if(!navigator.onLine)throw Error('Offline. Connect before sending.')
@@ -230,6 +253,7 @@ document.onclick=async e=>{
    if(!confirm('Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
    say('Uploading…')
    try{const result=await api(await store('get',sync));if(result.id!==sync||!result.evidence)throw Error('Missing case receipt')}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received · '+sync.slice(0,8)+' · verify the evidence')}
+  if(b.id==='sample'||sync)clearFilters()
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
    if(!confirm('Erase this demo and device drafts?'))return
@@ -238,6 +262,7 @@ document.onclick=async e=>{
   if(action){
    const box=b.closest('article')
    const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea:not(.note)')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
+   if(action!=='voice')clearFilters()
    if(action==='translate'||action==='review'){
     const text=box.querySelector('textarea:not(.note)')?.value
     await refresh()

@@ -34,3 +34,19 @@ test('Release recordings are WAV audio and all routes completed',()=>{
   for(const tail of ['','-worker','-farmer'])assert.equal(readFileSync('docs/proof/'+row.lang+tail+'.wav').toString('ascii',0,4),'RIFF')
  }
 })
+
+
+test('Independent farms, evidence filter and late uploads',()=>{
+ const points=[base,{...base,status:'verified'}, {...base,farm:'B',observed:-500000,synced:1000}]
+ const group=ctx.neighborhood(points,base,2,72)
+ assert.equal(group.length,2)
+ assert.equal(new Set(group.map(r=>r.farm)).size,1)
+ assert.equal(ctx.eligible(points,{...q,status:'verified',zone:'South'}).length,1)
+ assert.equal(ctx.eligible(points,{...q,zone:'North'}).length,0)
+})
+test('High severity isolated reports and overdue inspections remain visible',()=>{
+ assert.equal(ctx.rankCase({facts:{severity:'high'}},200).score,2)
+ assert.equal(ctx.rankCase({due:100,state:'assigned'},200).score,4)
+ assert.equal(ctx.rankCase({due:100,state:'resolved'},200).score,0)
+ assert.equal(ctx.zoneOf(null),'Unknown')
+})
