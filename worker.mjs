@@ -245,6 +245,13 @@ async function handle(req,env){
     const obs=analyse(c.source,{crop,symptoms:c.source.slice(c.source.indexOf(l.part)),time:null,location:null,severity:null,part:l.part},lang)
     Object.assign(c,obs,{model:'synthetic'})
    }else{
+    // A device timestamp is optional for old drafts and is not observation time.
+    check(b.capturedAt===undefined||b.importedAt===undefined,'Choose one device time')
+    for(const key of ['capturedAt','importedAt']){
+     if(b[key]===undefined)continue
+     check(Number.isSafeInteger(b[key])&&b[key]>0&&b[key]<=8640000000000000,'Invalid device time')
+     c[key]=b[key]
+    }
     const [audio,seconds]=wavSize(b.audio),form=new FormData()
     form.set('model','saaras:v4');form.set('mode','transcribe');form.set('language_code',lang)
     form.set('file',new Blob([audio],{type:'audio/wav'}),'field.wav')

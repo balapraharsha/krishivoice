@@ -39,9 +39,15 @@ function store(method,item){
   tx.onabort=()=>reject(tx.error)
  })
 }
+// Device clock is for provenance only. It never drives a deadline or cluster.
+function deviceStamp(item){
+ const t=item.capturedAt??item.importedAt
+ if(!Number.isSafeInteger(t)||t<=0||t>8640000000000000)return ''
+ return '<br><small>Device '+(item.capturedAt?'recording started':'file imported')+' · '+esc(new Date(t).toISOString())+'</small>'
+}
 async function outbox(){
  const items=(await store('getAll')).filter(d=>KV[d.lang]&&/^[a-f0-9-]{36}$/.test(d.id)&&/^[a-zA-Z0-9+/=]+$/.test(d.audio))
- $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
+ $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
 }
 async function api(body){
  if(localDemo)return sandbox(body,role)
@@ -103,7 +109,7 @@ function render(){
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
- return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>
+ return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}
  <h2>${esc(f.crop||'Observation')} · ${s}</h2><div class="status">${role==='farmer'?'Expert-approved update':c.finding?({verify:'Expert verified',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
@@ -196,6 +202,7 @@ async function record(){
  const chunks=[],lang=$('lang').value
  stream=await navigator.mediaDevices.getUserMedia({audio:true})
  rec=new MediaRecorder(stream)
+ const capturedAt=Date.now()
  let stopPlot=()=>{}
  rec.ondataavailable=e=>chunks.push(e.data)
  rec.onstop=async()=>{
@@ -204,7 +211,7 @@ async function record(){
   $('lang').disabled=false;$('record').classList.remove('live');$('lang').onchange()
   try{
    const audio=await wav(new Blob(chunks))
-   await store('put',{id:crypto.randomUUID(),lang,audio,action:'sync'})
+   await store('put',{id:crypto.randomUUID(),lang,audio,capturedAt,action:'sync'})
    await outbox();say('Saved on device. Sync when connected.')
   }catch(e){say('Could not save recording: '+e.message)}
  }
@@ -305,7 +312,7 @@ $('upload').onchange=async e=>{
  if(!file)return
  try{
   if(file.size>4000000||!file.type.startsWith('audio/'))throw Error('Maximum 4 MB')
-  await store('put',{id:crypto.randomUUID(),lang,audio:await wav(file),action:'sync'})
+  await store('put',{id:crypto.randomUUID(),lang,importedAt:Date.now(),audio:await wav(file),action:'sync'})
   await outbox();say('Saved on device')
  }catch{say('Use a valid audio clip up to 30 seconds and 4 MB')}
  e.target.value=''

@@ -405,3 +405,33 @@ test('Long prior history still allows acknowledgement and resolution',async()=>{
  await send('switch',{role:'supervisor'})
  assert.equal((await send('supervisor',{id,action:'resolve'})).status,200)
 })
+
+test('Expert rejection requires an assignment and a reason, then permits reviewed communication',async()=>{
+ const {call,sw}=await confirmed()
+ await sw('expert')
+ assert.equal((await call('expert','reject',{note:'Wrong stage'})).status,409)
+ await sw('supervisor')
+ assert.equal((await call('supervisor','assign')).status,200)
+ await sw('expert')
+ assert.equal((await call('expert','reject')).status,422)
+ const r=await (await call('expert','reject',{note:'Observation duplicated'})).json()
+ assert.equal(r.state,'rejected')
+ assert.equal(r.history.at(-1).action,'reject')
+ assert.equal((await call('expert','verify',{note:'Overwrite'})).status,409)
+ assert.equal((await (await call('expert','approve',{note:'Please check the earlier report'})).json()).state,'approved')
+})
+test('Device capture provenance survives retry and never supplies observation time',async t=>{
+ const send=await visitor(),b={...fixture(),capturedAt:1700000000000}
+ const api=t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('speech-to-text')?
+  {transcript:'rice yellow leaves'}:{choices:[{message:{content:JSON.stringify({crop:'rice',symptoms:'yellow leaves',time:null,location:null,severity:null})}}]}))
+ for(const bad of [{capturedAt:'yesterday'},{capturedAt:-1},{importedAt:b.capturedAt}]){
+  assert.equal((await send('worker',{...b,...bad})).status,422)
+ }
+ assert.equal(api.mock.callCount(),0)
+ for(const capturedAt of [b.capturedAt,b.capturedAt+10]){
+  const result=await (await send('worker',{...b,capturedAt})).json()
+  assert.equal(result.capturedAt,b.capturedAt)
+  assert.equal(result.geo,undefined)
+ }
+ assert.equal(api.mock.callCount(),2)
+})

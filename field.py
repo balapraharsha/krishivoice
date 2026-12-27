@@ -35,6 +35,8 @@ class Command(BaseModel):
     id: UUID
     lang: Literal['hi-IN','te-IN']='te-IN'
     audio: str=''
+    capturedAt: int | None=Field(None,strict=True,gt=0,le=8640000000000000)
+    importedAt: int | None=Field(None,strict=True,gt=0,le=8640000000000000)
     note: str=Field('',max_length=400)
     facts: dict[str,str]=Field(default_factory=dict)
 
@@ -135,6 +137,7 @@ def act(role:str,b:Command,req:Request):
                 if a=='sample':
                     source='धान में पीले पत्ते' if b.lang=='hi-IN' else 'వరిలో పసుపు ఆకులు'
                 else:
+                    check(b.capturedAt is None or b.importedAt is None,"Choose one device time")
                     try:
                         audio=base64.b64decode(b.audio,validate=True)
                         with wave.open(io.BytesIO(audio)) as f:
@@ -148,6 +151,10 @@ def act(role:str,b:Command,req:Request):
                     source=result.get('transcript') if isinstance(result,dict) else None
                     check(isinstance(source,str) and source.strip() and len(source)<=3000,'No usable transcript',502)
                 c=dict(id=uid,lang=b.lang,sample=a=='sample',source=source,state='received',history=[],evidence=None)
+                if a=='sync':
+                    for key in ('capturedAt','importedAt'):
+                        if getattr(b,key) is not None:
+                            c[key]=getattr(b,key)
                 event(c,role,'received')
                 save(org,c,audio)
             if c['evidence'] is None:

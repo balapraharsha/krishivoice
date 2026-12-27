@@ -135,7 +135,9 @@ async function operate(b){
  if(['exportScript','packet','prepareContent','approveContent','recommend','accept','dismiss'].includes(tool))return handoff(tool,b.closest('details'),c)
  if(tool==='fixture')return review(box,await (await fetch('./inspection.json')).json(),true)
  if(tool==='print'){
-  box.classList.add('printing');window.print();box.classList.remove('printing');return
+  box.classList.add('printing')
+  try{window.print()}finally{box.classList.remove('printing')}
+  return
  }
  if(tool==='json')return download(JSON.stringify(c,null,2),id+'.json')
  if(tool==='csv'){

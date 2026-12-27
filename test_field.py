@@ -71,6 +71,15 @@ class TestDesk(unittest.TestCase):
     def test_audio_format(self):
         self.send('sync',audio='wrong',status=422)
 
+    def test_device_time(self):
+        self.send('sync',audio=wav(),capturedAt=-1,status=422)
+        self.send('sync',audio=wav(),capturedAt=1,importedAt=2,status=422)
+        with patch('field.provider',side_effect=[{'transcript':'yellow leaves'},
+              {'choices':[{'message':{'content':json.dumps(dict.fromkeys(field.keys))}}]}]):
+            report=self.send('sync',audio=wav(),importedAt=1700000000000)
+            self.assertEqual(report['importedAt'],1700000000000)
+            self.assertNotIn('capturedAt',report)
+
     def test_retry(self):
         facts=dict.fromkeys(field.keys)
         facts['symptoms']='yellow leaves'
