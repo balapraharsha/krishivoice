@@ -21,10 +21,23 @@ export default async function handler(req, res) {
     } else if (req.headers.origin !== 'https://' + req.headers.host || req.headers['x-field'] !== '1')
       return fail(403, 'Reload the demo and try again')
     if (!req.headers['content-type']?.startsWith('application/json')) return fail(415, 'Expected JSON')
-    // The Samvaad editor posts form test values as strings.
-    if(endpoint==='intake' && req.body?.action==='draft' && req.body.consent==='true'){
-      body=JSON.stringify({...req.body,consent:true})
-    }else body = JSON.stringify(req.body)
+    // Accept the six dynamic Hindi arguments as well as the full editor payload.
+    // Never invent consent, confirmation, or a farmer observation.
+    const input=req.body
+    if(endpoint==='intake' && input && typeof input==='object' && !Array.isArray(input)){
+      const fields=['crop','part','symptoms','time','consent','confirmed']
+      const submission=fields.every(k=>Object.hasOwn(input,k)) &&
+        Object.keys(input).every(k=>fields.includes(k)||k==='action'||k==='lang') &&
+        (!Object.hasOwn(input,'action')||input.action==='submit_confirmed') &&
+        (!Object.hasOwn(input,'lang')||input.lang==='hi-IN')
+      const boolean=v=>v==='true'||v==='True'?true:v
+      if(submission){
+        body=JSON.stringify({...input,action:'submit_confirmed',lang:'hi-IN',
+          consent:boolean(input.consent),confirmed:boolean(input.confirmed)})
+      }else if(input.action==='draft' && input.consent==='true'){
+        body=JSON.stringify({...input,consent:true})
+      }else body=JSON.stringify(input)
+    }else body = JSON.stringify(input)
     if (!body || Buffer.byteLength(body) > 1300000) return fail(413, 'Check recording length')
     Object.assign(headers, {'content-type':'application/json', 'x-field':'1', origin:upstream})
   }
@@ -36,7 +49,15 @@ export default async function handler(req, res) {
       return fail(502, 'Service unavailable. Keep the draft and retry.')
     const cookie = result.headers.getSetCookie().find(value=>value.startsWith('__Host-kv='))
     if (cookie) res.setHeader('Set-Cookie', cookie)
-    return res.status(result.status).json(await result.json())
+    const data=await result.json()
+    if(endpoint==='intake' && !result.ok){
+      // Only categorical diagnostics. Never log grants, request bodies or identifiers.
+      const reasons=['Unsupported tool','Explicit consent and readback confirmation required',
+        'Four separate observations required','Consent and language required',
+        'Clarify crop, symptoms or location consent','Draft already exists']
+      console.warn('intake rejected',result.status,reasons.includes(data.detail)?data.detail:'other')
+    }
+    return res.status(result.status).json(data)
   } catch {
     return fail(502, 'Connection interrupted. Keep the draft and retry.')
   }

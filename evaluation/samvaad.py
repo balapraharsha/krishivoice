@@ -19,7 +19,9 @@ def request(method,url,**args):
 if __name__=='__main__':
     folder=Path('../kv-dub-private')
     folder.mkdir(mode=0o700,exist_ok=True)
-    state=folder/('sim2.json' if os.getenv('KV_TEST_STATE')=='sim2.json' else 'sim.json')
+    name=os.getenv('KV_TEST_STATE','sim.json')
+    if name not in ('sim.json','sim2.json','sim4.json','sim4b.json'):sys.exit('Invalid test state')
+    state=folder/name
     mode=sys.argv[1] if len(sys.argv)>1 else 'check'
     if mode=='check':
         request('GET',root,params={'limit':1})
@@ -50,5 +52,5 @@ if __name__=='__main__':
         if output['status']=='completed':
             detail=request('GET',url+'/runs/'+s['run']+'/test-cases/'+output['test_cases'][0]['test_case_id'])
             case=detail['executions'][0]
-            (folder/'test-output.json').write_text(json.dumps(case,ensure_ascii=False),encoding='utf8')
+            (folder/('test-v4b.json' if name=='sim4b.json' else 'test-v4.json' if name=='sim4.json' else 'test-output.json')).write_text(json.dumps(case,ensure_ascii=False),encoding='utf8')
             print('turns',len(case['transcript']),[t.get('role') for t in case['transcript']])

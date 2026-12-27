@@ -62,7 +62,7 @@ No direct upload of arbitrary PDFs in the public desk, standalone document draft
 
 ## Ecosystem follow-up · current evidence
 
-The earlier eight-product status is historical. Ten paths have verified outputs. The eleventh, Voice Agents, was exercised but failed the integrated save check. The original 93/100 sandbox score stays unchanged. The Voice Agents gate remains open. There is no leaderboard claim.
+At release 6009fa1, ten paths had verified outputs. The eleventh, Voice Agents, was exercised but failed the integrated save check. The original 93/100 sandbox score stays unchanged. The Voice Agents gate remains open. There is no leaderboard claim.
 
 - 55 offline tests passed (13 Python and 42 JavaScript). Two new tests verify scoped draft capabilities including replay, wrong reference, permission denial, escalation, status and reset. A new browser session against Vercel also verified four successful calls and a persistent case after reload. [Direct API check](evidence/intake-nine.png).
 - [Dubbing event log](evaluation/dubbing.json) records real job creation, upload, processing, separate export poll and WAV retrieval. Browser metadata returned 1.621 seconds for the original and 1.864 seconds for the Telugu version. [Deployed playback](evidence/studio-nine.png).
@@ -70,3 +70,8 @@ The earlier eight-product status is historical. Ten paths have verified outputs.
 - [Samvaad v1](evaluation/samvaad-v1.json) and [v2](evaluation/samvaad-result.json) completed with one provider pass each. The [actual excerpts](evaluation/voice-review.json) explain why neither counts as a verified case. The tool editor separately created one persistent synthetic draft. Version 3 is an untested instruction change. No more runs were authorized.
 - Vercel `dpl_95MFVq2RvdswQShec162ZrJfArRM`. No violations on axe scans of three initial views. Mermaid parsed both README diagrams.
 - Pricing basis for a conservative two-second allocation at [₹40/min](https://docs.sarvam.ai/creative/api/dubbing/faq) is ₹1.34 rounded up, plus about ₹0.08 for source speech before tax. Agent usage and simulated conversations were not itemized in responses. The extra ₹20 authorization was a ceiling, not a cost measurement. No paid purchases, top-ups or calls were initiated.
+
+
+## Samvaad follow-up · eleven verified workflows
+
+The [fourth Hindi simulation](evaluation/samvaad-v4.md) produced a genuine UUID receipt and one farmer-confirmed report in a fresh worker session. The [stored observations and audit events](evaluation/samvaad-persistence.json) survived reload. The first three executions returned 422. All 43 JavaScript and 13 Python tests passed. This result covers the simulator, with no phone calls or automatic human approval.

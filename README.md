@@ -24,13 +24,13 @@ A worker records an observation without connectivity. A supervisor assigns the c
 
 [Field guide](FEATURES.md) · [Integration matrix](SARVAM_INTEGRATIONS.md) · [Geographic method](GEOSPATIAL_INTELLIGENCE.md) · [Document AI](DOCUMENT_AI_EVALUATION.md) · [API](ARCHITECTURE.md) · [Security](SECURITY.md) · [Brand](BRAND_GUIDELINES.md) · [Roadmap](ROADMAP.md)
 
-## Ten verified workflows and one partial integration
+## Eleven verified workflows
 
 | New evidence | What happened |
 |---|---|
 | [Content Studio playback](https://krishivoice-vercel.vercel.app/lab.html#studio) | Hindi instruction dubbed to Telugu via the Dubbing API. Both clips were reviewed and approved. |
 | [Cowork briefing](evaluation/cowork.md) | A signed-in run with four synthetic records identified three open cases, two awaiting expert review and one overdue. Reviewers must still check the suggested next steps. |
-| [Samvaad test](evaluation/voice-review.json) | Both simulator runs passed their recorded behavioral checks. Neither saved a verified case. The separate tool editor request did persist a draft. |
+| [Samvaad simulator](evaluation/samvaad-v4.md) | After three HTTP 422 failures, the fourth Hindi conversation created one persistent cotton report. The worker session matched all four observations and both audit events. |
 
 ![Approved instructional audio in the deployed lab](evidence/studio-nine.png)
 
@@ -157,7 +157,7 @@ The [local reference](field.py) retains the Day 1 two-language, five-field workf
 | Document AI | Parse inspection evidence | [Direct sample upload](evidence/direct-ocr.png) and [operator import](DOCUMENT_AI_EVALUATION.md) |
 | Token Factory | Compare independent extraction | [Two live Gemma 4 checks](evaluation/compare.json). Review disagreements manually |
 | Dictate | Professional notes | [Live Hindi note](evidence/dictation.png) · saved and reviewed in the desk |
-| Voice Agents | Conversational intake | Samvaad simulations completed. End-to-end persistence failed |
+| Voice Agents | Conversational intake | Samvaad v4 simulator saved one farmer-confirmed report for worker review |
 | Content Studio | Localized media | [Dubbing API export](evaluation/dubbing.json) · preset speaker |
 | Cowork | Daily operations | Signed-in export-and-review task plus a separately tested Managed Agents API |
 

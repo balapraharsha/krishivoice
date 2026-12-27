@@ -28,7 +28,7 @@ const register=[
  ['Document AI','Live-tested','Worker → Inspection document. One approved synthetic PNG via Parse, then human correction. Resume a pending job instead of resubmitting.','DOCUMENT_AI_EVALUATION.md'],
  ['Token Factory','Live-tested','Gemma 4 compared two transcripts via a separate evaluation script. Hindi disagreement needs human review.','evaluation/compare.json'],
  ['Dictate','Live-tested','Worker → Field inspection. Hindi audio → edited note → reviewer access. Four 30-second clips maximum. Degraded responses cannot become finished notes.','evidence/dictation.png'],
- ['Voice Agents','Partial · simulator tested','Samvaad · Hindi simulator and separate HTTP tool test. The tool editor created a persistent synthetic draft. Both simulations passed their rubrics but failed the persistence check. Never rely on a spoken receipt. No phone deployment.','evaluation/voice-review.json'],
+ ['Voice Agents','Simulator verified','Samvaad v4 · one Hindi conversation saved one matching case with draft and confirmation events. Three earlier attempts returned HTTP 422. Worker review pending. No phone deployment.','evaluation/samvaad-v4.md'],
  ['Content Studio','Live-tested','Dubbing REST API · Hindi to Telugu using Ishita. Approved playback above. Incomplete exports stay private.','evaluation/dubbing.json'],
  ['Cowork','Live-tested','Signed-in Cowork run with four synthetic cases. Agent created by API, export supplied manually. Review before taking any action.','evaluation/cowork.md']
 ]

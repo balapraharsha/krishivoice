@@ -299,3 +299,43 @@ test('Only worker can issue an intake credential',async()=>{
  await send('switch',{role:'supervisor'})
  assert.equal((await send('supervisor',{action:'grant',id:crypto.randomUUID()})).status,403)
 })
+
+
+test('Samvaad readback through Vercel persists one audited received case per grant',async t=>{
+ const proxy=(await import('./vercel/api/[endpoint].mjs')).default
+ const send=await visitor()
+ const issue=async()=> (await (await send('worker',{action:'grant',id:crypto.randomUUID()})).json()).token
+ const grant=await issue()
+ t.mock.method(globalThis,'fetch',(url,options)=>worker.fetch(new Request(url,{...options,headers:{...options.headers,'content-length':String(Buffer.byteLength(options.body))}}),env))
+ const submit=async(overrides={},key=grant)=>{
+  const body={action:'submit_confirmed',consent:'true',confirmed:true,lang:'hi-IN',crop:'cotton',symptoms:'spots',part:'leaves',time:'today',...overrides}
+  if(overrides.action===undefined && Object.hasOwn(overrides,'action'))delete body.action
+  if(overrides.lang===undefined && Object.hasOwn(overrides,'lang'))delete body.lang
+  return proxy({method:'POST',query:{endpoint:'intake'},headers:{'content-type':'application/json','x-kv-grant':key},body},
+   {setHeader(){},status(status){return {json:data=>({status,...data})}}})
+ }
+ assert.equal((await submit({},'')).status,401)
+ assert.equal((await submit({},crypto.randomUUID())).status,403)
+ for(const change of [{confirmed:'false'},{consent:false},{confirmed:undefined},{reference:'HTTP STAT'},{part:''},{location:'town'},{time:[]}]){
+  assert.equal((await submit(change)).status,422)
+ }
+ const args={action:undefined,lang:undefined,consent:true,confirmed:true}
+ assert.equal((await submit({...args,confirmed:'False'})).status,422)
+ assert.equal((await submit({...args,lang:'en-IN'})).status,422)
+ const first=await submit(args)
+ assert.equal(first.status,200)
+ assert.deepEqual(await submit({...args,confirmed:'True',consent:'True'}),first)
+ assert.equal(first.farmerConfirmed,true)
+ assert.equal(first.state,'received')
+ assert.match(first.reference,/^[a-f0-9-]{36}$/)
+ assert.deepEqual(await submit(),first)
+ assert.equal((await submit({crop:'rice'})).status,409)
+ const rows=sql.prepare('SELECT body FROM kv_case WHERE id=?').all(first.reference)
+ assert.equal(rows.length,1)
+ const record=JSON.parse(rows[0].body)
+ assert.equal(record.source,'cotton · spots · leaves · today')
+ assert.deepEqual(record.history.map(e=>e.action),['draft','confirm'])
+ const next=await issue()
+ assert.equal((await submit()).status,403)
+ assert.equal((await submit({action:'status',reference:first.reference},next)).status,404)
+})
