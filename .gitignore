@@ -8,3 +8,7 @@ __pycache__/
 dist/
 .day2-reserve
 .day3-reserve
+
+.venv/
+.env.*
+!.env.example

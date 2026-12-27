@@ -16,3 +16,8 @@ The [terraced landscape](docs/terraces.svg) follows the rhythm of furrows and a 
 Set editorial headlines in Georgia with a serif fallback. Use system UI for controls and Nirmala UI or installed script fonts for local languages. Avoid tight tracking on Indic scripts. Start at 16 px for body copy, with 1.6 line spacing and a 46 px target for primary controls. Use 6–7% page gutters. The hero enters once over 700 ms unless reduced motion is active.
 
 Name the actor and the next action. Say “Worker confirmed the observation” or “Expert approved the reply”. Never imply that a reported symptom establishes a diagnosis.
+
+
+## Repository artwork
+
+The [banner](evidence/showcase/banner.svg) combines the existing dark wordmark and original terrace illustration in a wide composition. The [social preview](evidence/showcase/social.png) is 1280 × 640. Use the [capture gallery](evidence/showcase/README.md) for product views. Keep photographs and illustrative artwork separate from execution evidence.

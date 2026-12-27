@@ -24,7 +24,7 @@ Edge at 375 pixels loaded the cached shell offline, saved a microphone draft, cl
 
 ## Cost and limitations
 
-The local probes reserved ₹0.722 plus ₹0.087 for the browser fixture. The deployed D1 counter showed ₹0.473 reserved after the public test. Total reserved at that check was ₹1.282. These are conservative request allowances computed from [published rates](https://www.sarvam.ai/api-pricing), not provider invoices. No paid top-up. The server caps its own cumulative reservations at ₹1.100. Ledger reservations include failed requests. No additional live runs are scheduled. Dashboard debit remains unverified.
+The local probes reserved ₹0.722 plus ₹0.087 for the browser fixture. The deployed D1 counter showed ₹0.473 reserved after the public test. Total reserved at that check was ₹1.282. These are conservative request allowances computed from [published rates](https://www.sarvam.ai/api-pricing), not provider invoices. No paid top-up. At the Day 1 checkpoint the server capped cumulative reservations at ₹1.100. Ledger reservations include failed requests. No additional live runs are scheduled. Dashboard debit remains unverified.
 
 13 Python tests and four Worker tests passed. The Worker tests use a local SQLite D1 adapter and stubbed provider responses for concurrency, provider outage, session boundaries and quota denial. Desktop Edge emulation does not establish Android microphone compatibility. Human speech, noisy fields and production-scale workloads remain untested.
 
@@ -55,3 +55,8 @@ The final ten reports completed on their first attempt, 60 HTTP 200 responses ac
 A fresh Vercel browser session uploaded [the synthetic cotton narration](docs/proof/held-hi-IN.wav) as an inspection clip, separate from farmer intake. Sarvam Dictate returned “कपास के पत्तों पर धब्बे हैं।” in 2,482 ms through the application. The worker entered plant part, saved a draft, reloaded and confirmed it. Both reviewer roles then saw the inspection. This is one functional test of Hindi clip mode, not a long-form dictation benchmark. [Draft screenshot](evidence/dictation.png) · [Direct OCR verification](DOCUMENT_AI_EVALUATION.md).
 
 The first preview test switched to the old cached JavaScript on reload. A controlled preview without the service worker and then an independent public browser with the service worker both completed. Dictate was exercised three times and direct OCR twice across these tests. The first preview did not reach OCR. No synthetic provider responses are included in those counts.
+
+
+## Reproduce without provider calls
+
+Use Node 24. Run `node evaluation/score.mjs` for Day 2, then `node evaluation/grade.mjs` and `node evaluation/grade.mjs --held` for Day 3. These commands rewrite the score JSON from recorded outputs. They do not rerun model inference. See the [clean-clone results](VALIDATION.md) and [Samvaad persistence check](evaluation/samvaad-persistence.json).

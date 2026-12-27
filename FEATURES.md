@@ -20,3 +20,6 @@ The [integration lab](https://krishivoice-vercel.vercel.app/lab.html) works from
 - **Guided report** is a manual fallback. It collects consent, shows a text readback and returns a draft reference. It cannot converse, call a farmer or query an external agent.
 - **Communication studio** prepares a fixed English onboarding or inspection script and intended language. An expert reviews the original before JSON export. An operator-run Dubbing API example is available in the lab. No automatic distribution.
 - **Operations → external review** exports synthetic references, states, approximate territories and overdue flags. An operator can stage a matching returned task for acceptance or dismissal. Cowork was exercised with a controlled export. No automatic execution.
+
+
+[Open the illustrated walkthrough](evidence/showcase/README.md) · [Inspect the separate Samvaad simulator path](evaluation/samvaad-v4.md) · [Return to the project](README.md)

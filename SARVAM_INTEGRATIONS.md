@@ -1,5 +1,7 @@
 # Sarvam integration register
 
+[Source and evidence matrix](README.md#eleven-sarvam-workflows) · [Access and operator setup](AGENT_WORKFLOWS.md) · [Validation](VALIDATION.md)
+
 27 December 2026 · [Saved examples](https://krishivoice-vercel.vercel.app/lab.html#products) · [Live case desk](https://krishivoice-vercel.vercel.app/desk.html) · [API pricing](https://www.sarvam.ai/api-pricing)
 
 The first five rows use [the Worker](worker.mjs). The [live exercise](evaluation/day3.mjs) ran that handler with an in-memory SQLite adapter and the real provider. The public Hindi test also used the deployed D1 service. Each row describes technical usage. Organizer approval is separate.

@@ -8,3 +8,10 @@
 ### 27 December · extended inspection release
 
 Added separate Dictate inspection drafts and confirmation, direct Document AI sample upload with job resumption, guided manual intake, approved source-script export, manual operations review and an eleven-product evidence register. Added six regression tests. No third-party agent or studio account was connected.
+
+
+### Conversational intake and release documentation
+
+- [6009fa1](https://github.com/balapraharsha/krishivoice/commit/6009fa1) added reviewed dubbing and external operations evidence.
+- [b45fd4c](https://github.com/balapraharsha/krishivoice/commit/b45fd4c) verified a farmer-confirmed simulator case after three 422 responses. [Trace](evaluation/samvaad-v4.md).
+- [Documentation checks](VALIDATION.md) cover the clean installation, gallery, diagrams and release evidence.

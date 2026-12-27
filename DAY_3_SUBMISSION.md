@@ -4,7 +4,7 @@
 
 We took KrishiVoice from a two-language field desk to a replayable ten-language case workflow. A worker can capture offline, correct quoted evidence and attach a reviewed inspection page. Supervisors can inspect nearby reports and accept or dismiss an AI recommendation. Expert approval and farmer acknowledgement remain separate steps.
 
-On ten familiar synthetic clips, exact crop, plant part and symptom matches moved from 21/30 to 28/30. Two unseen reports scored 4/6. A fresh Hindi browser session recovered an offline recording after restart and reached resolution. Document AI parsed one synthetic page through an operator script. An independent Gemma 4 check through Token Factory disagreed on a Hindi symptom.
+On ten familiar synthetic clips, exact crop, plant part and symptom matches moved from 21/30 to 28/30. Two unseen reports scored 4/6. A fresh Hindi browser session recovered an offline recording after restart and reached resolution. Document AI parsed a synthetic page through both an operator script and the hosted desk. An independent Gemma 4 check through Token Factory disagreed on a Hindi symptom.
 
 [Website](https://krishivoice-vercel.vercel.app/) · [Field desk](https://krishivoice-vercel.vercel.app/desk.html) · [Replay the recordings](https://krishivoice-vercel.vercel.app/lab.html) · [Source](https://github.com/balapraharsha/krishivoice) · [Validation](DAY_3_VALIDATION_REPORT.md) · [Demo script](DEMO_SCRIPT.md)
 

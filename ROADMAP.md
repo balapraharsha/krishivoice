@@ -1,6 +1,13 @@
-# Before a pilot
+# Roadmap
 
-1. Replace role switching with named staff, organization membership and independently authenticated farmer recipients. Add verified deletion, encrypted local drafts and per-tenant cost accounting.
-2. Test affordable Android devices, screen readers, dialects, noisy fields and evidence correction with informed consent. Publish a larger untouched evaluation before any quality claim.
-3. Add page selection, verified document provenance, territory capacity, separate inspection visits and delivery receipts.
-4. Review permissions, consent, product pricing and official messaging credentials before any agent call, dubbing, dictation or WhatsApp work.
+## Remaining hackathon work
+
+- Review [sandbox security](SECURITY.md), rate limits, clipboard handling and provider failures.
+- Recruit consenting native speakers for dialect and translation checks. Repeat offline restart tests on affordable Android devices and under storage pressure.
+- Rehearse the [demo](DEMO_SCRIPT.md), refresh the [validation record](VALIDATION.md), check the final documentation and submit only after reviewing [eligibility and evidence](DAY_3_SUBMISSION.md).
+
+## After the hackathon
+
+- Establish a consenting agricultural partner pilot. Introduce independent identities, organization isolation, encrypted drafts, deletion controls and per-tenant budgets before production deployment.
+- Evaluate additional document types, inspection scheduling and approved messaging integrations. Verify consent and delivery before enabling WhatsApp or telephone service.
+- Compare correction burden, time to assignment, missed follow-ups and acknowledgement rates against the partner’s current process. Publish denominators and failures alongside results.

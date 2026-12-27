@@ -25,7 +25,7 @@ The [security notes](SECURITY.md) explain demo identity and retention. A draft i
 
 [clusters.py](clusters.py) accepts farm identifiers, canonical crop and symptom labels, observation timestamps, coordinates, accuracy and review tier. Each eligible observation anchors a backward-looking neighborhood. Defaults are 72 hours, 2 km Haversine distance, at least three distinct farms and at most 100 m reported position error.
 
-The algorithm keeps the latest qualifying observation per farm, separates reported and verified tiers and returns membership with a reason. Neighborhoods may overlap. The hosted form does not supply the required geospatial inputs. These candidates have no demonstrated predictive or biological validity.
+The algorithm keeps the latest qualifying observation per farm, separates reported and verified tiers and returns membership with a reason. Neighborhoods may overlap. The deployed desk uses a separate [client-side grid](GEOSPATIAL_INTELLIGENCE.md) with optional worker-entered coordinates and a symmetric time window. These candidates have no demonstrated predictive or biological validity.
 
 ## Day 2 data path
 
@@ -67,3 +67,159 @@ All new commands use the existing POST /api/{role} boundary, session, origin che
 | recommend / reviewRecommendation | Supervisor | Synthetic record, exact ID and enumerated tasks. Acceptance records an outcome without assignment |
 
 The scoped /api/intake tool endpoint and the operator-run integrations are described in [Agent workflows](AGENT_WORKFLOWS.md). A draft flag requests human attention inside the sandbox. Each Dictate clip and new Parse job consumes a provider-call slot. The ₹4.60 lifetime reservation ceiling and eight-call session cap are unchanged. Cases are demonstration records, not authenticated staff identities.
+
+
+## Deployment procedure
+
+1. Run `node build.mjs` and `node --check dist/server/index.js` with Node 24. The bundle embeds the desk and domain code. Provision a separate D1 database for staging, bind it as `DB` and inject `SARVAM_API_KEY` through the host secret store. Deploy the module entry point with the host's Worker runtime. First access initializes the tables. Keep the database binding stable across releases.
+2. For the Vercel frontend, stage **only** the contents of `docs/` under `public/`, `vercel/api/` under `api/` and `vercel/vercel.json` at the deployment root. Configure the proxy's fixed upstream for your own Worker before deploying. Review recording redirects in `worker.mjs` for a fork. Never publish the checkout root as a static directory.
+3. Use an authenticated Vercel project with no framework preset. Check the selected project and deploy the staged directory with `vercel deploy`. Test a synthetic case in preview before `vercel deploy --prod`. Verify the same session after reload and a separate visitor's empty list. Preview and production have separate cookies. Production deployment requires authorized hosting accounts, not just a local build.
+
+## API examples
+
+[Worker implementation](worker.mjs) · [Executable request examples](worker.test.mjs) · [Access limits](SECURITY.md)
+
+A browser on the desk origin can create a synthetic case with the following sequence. The browser supplies Origin and the HttpOnly cookie. Keep the same ID on a retry. The response shown is a projection of the full record.
+
+```js
+const session = await fetch('/api/list').then(r => r.json())
+if (session.role !== 'worker') throw new Error('Select Worker first')
+const id = crypto.randomUUID()
+const result = await fetch('/api/worker', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json', 'X-Field': '1'},
+  body: JSON.stringify({id, action: 'sample', lang: 'hi-IN'})
+})
+const record = await result.json()
+if (!result.ok) throw new Error(record.detail)
+console.log(record.id === id, record.state, record.sample) // true, received, true
+```
+
+`GET /api/list` returns `{role, features, online, cases}` on the Worker. `online` indicates configured allowance, not a network probe. For live sync, use `action: 'sync'` and add `audio` as base64 WAV. A successful retry may reuse a stored transcript. Do not retry 403 or 422 blindly. Refresh after a conflict and check quota before retrying a 429.
+
+`POST /api/intake` uses an isolated grant via `X-KV-Grant` or bearer authorization on Vercel. The proxy forwards a bearer token without a session cookie. Missing authorization returns 401, expired grants 403. The request below uses invented data.
+
+```json
+{"action":"submit_confirmed","lang":"hi-IN","crop":"cotton","part":"leaves","symptoms":"spots","time":"today","consent":true,"confirmed":true}
+```
+
+The receipt contains `reference` (UUID), `state`, `farmerConfirmed` and `helpRequested`. The server records draft and confirmation atomically under one grant. Same evidence replays the receipt. Changed evidence returns 409. The case remains received until a worker checks it. See [other tool actions and access](AGENT_WORKFLOWS.md).
+
+## System architecture
+
+```mermaid
+flowchart TD
+    Browser[Desk PWA] --> Drafts[(IndexedDB)]
+    Browser --> Proxy[Vercel API proxy]
+    Proxy --> Worker[Sites Worker]
+    Worker --> DB[(D1 cases and voice cache)]
+    Worker --> Provider[Sarvam APIs]
+    Browser -. local reference .-> Local[FastAPI]
+    Local --> SQL[(SQLite)]
+    Local --> Provider
+```
+
+## Sarvam product interaction
+
+```mermaid
+flowchart TD
+    Desk[Hosted desk] --> Saaras --> Model[105B extraction]
+    Model --> Check[Worker review]
+    Check --> Prism[Prism routing]
+    Check --> Mayura[Mayura translation]
+    Check --> Bulbul[Bulbul summary]
+    Desk --> Dictate --> Check
+    Desk --> Parse[Document AI] --> Check
+    Voice[Samvaad simulator] --> Check
+    Script[Evaluation script] --> Gemma[Token Factory comparison]
+    Operator[Operator] --> Studio[Content Studio dubbing]
+    Operator --> Cowork[Cowork operations report]
+    Studio --> Review[Human review]
+    Cowork --> Review
+```
+
+## Offline synchronization
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant L as IndexedDB
+    participant W as Worker
+    participant D as D1
+    B->>L: Save stopped WAV and UUID
+    B->>W: Manual sync with session and UUID
+    W->>D: Check case and acquire lock
+    alt Completed case
+        W-->>B: Existing case
+    else Transcription succeeded
+        W->>D: Save transcript before extraction
+        W-->>B: Case or retryable failure
+    end
+    B->>L: Remove only after success
+```
+
+## Case lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> received
+    received --> confirmed
+    confirmed --> clarify
+    clarify --> confirmed
+    confirmed --> assigned
+    assigned --> verified
+    assigned --> rejected
+    assigned --> inconclusive
+    verified --> approved
+    rejected --> approved
+    inconclusive --> approved
+    approved --> acknowledged
+    acknowledged --> resolved
+    acknowledged --> confirmed : reopen
+    resolved --> confirmed : reopen
+```
+
+## Document evidence
+
+```mermaid
+flowchart LR
+    Page[Sample PNG] --> Hash{Digest matches}
+    Hash -->|Yes| Parse[Submit Parse job]
+    Hash -->|No| Stop[Reject]
+    Parse --> Poll[Resume stored job]
+    Poll --> OCR[Page one text]
+    OCR --> Edit[Human correction]
+    Edit --> Save[Attach once per digest]
+```
+
+## Geographic intelligence
+
+```mermaid
+flowchart TD
+    A[Scenario or confirmed observations] --> B[Check accuracy and evidence state]
+    B --> C[Match crop and symptom per anchor]
+    C --> D[Filter Haversine distance and time]
+    D --> E[Count distinct farm codes]
+    E -->|Three or more| F[Suggest inspection]
+    F --> G[Supervisor decides]
+```
+
+## Voice Agent tool execution
+
+```mermaid
+sequenceDiagram
+    participant F as Simulated farmer
+    participant A as Samvaad
+    participant P as Vercel proxy
+    participant W as Worker
+    F->>A: Consent and four observations
+    A->>F: Read back facts
+    F->>A: Explicit confirmation
+    A->>P: report_observation with grant
+    P->>W: Validate shape and forward grant
+    W->>W: Check scope and persist two audit events in D1
+    W-->>P: UUID and farmerConfirmed
+    P-->>A: Receipt for worker review
+```
+
+The [voice-to-case diagram](README.md#how-a-case-moves) shows the ordinary worker path. The [Samvaad trace](evaluation/samvaad-v4.md) covers the separate simulator route.

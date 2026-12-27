@@ -1,0 +1,27 @@
+name: Regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements.txt
+      - run: python -B -m unittest -q
+      - run: node --test worker.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs
+      - run: node build.mjs && node --check dist/server/index.js
+      - run: |
+          node evaluation/score.mjs
+          node evaluation/grade.mjs
+          node evaluation/grade.mjs --held
+          git diff --exit-code -- evaluation/metrics.json evaluation/day3-score.json evaluation/unseen-score.json

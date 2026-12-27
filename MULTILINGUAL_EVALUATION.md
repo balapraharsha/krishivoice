@@ -43,3 +43,8 @@ The optional [probe](evaluation/live.mjs) consumes credits. Use a separate worki
 Open the [language lab](https://krishivoice-vercel.vercel.app/lab.html). Each row pairs the original synthetic recording with its transcript, three proposed fields, an English translation after scripted review, a confirmed summary and an approved update. These are stored test artifacts. All ten cases reached resolution with a Prism route and a translation. Bengali crop inflection and Gujarati symptom spelling missed exact match. The [full score](evaluation/day3-score.json) and [unseen errors](evaluation/unseen-score.json) are separate.
 
 For authorized reproduction only, use Node 24, copy the ten original input WAVs from docs/proof into the repository root as `.fixture-LANG.wav` where LANG includes the region, then run `node --env-file=.env evaluation/day3.mjs --free` in an isolated checkout. It consumes credits and overwrites test outputs. The local ledger does not monitor other integrations. Use the offline scorer for routine review.
+
+
+## Follow-up
+
+This page preserves the Day 2 baseline. Compare the [Day 3 replay and separate unseen set](EVALUATION.md) with the [language recordings](README.md#listen-to-the-evidence). Synthetic playback has no native-speaker sign-off.

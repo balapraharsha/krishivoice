@@ -24,3 +24,6 @@ The assistant accepts only a case-matching response and a fixed focus enumeratio
 An isolated worker can mint a 30-minute one-draft credential. Store the value only as a private Samvaad secret and clear the clipboard after copying. Only a digest is saved in D1. Reset or mint again to revoke. The token cannot approve advice, dispatch tasks or read other reports. Draft confirmation in the tool is a caller signal only. Confirm against the desk before relying on any spoken reference. Never run these demonstration tools on real farmer data.
 
 Operator scripts store private job metadata in a sibling directory. Never commit signed URLs, subscriber keys, workspace identifiers, raw test dumps or job credentials. Publish only reviewed synthetic media and scrubbed artifacts.
+
+
+The [v4 tool](evaluation/samvaad-v4.md) accepts a single post-readback submission. Both Boolean permissions come from the agent. Check the separate utterance before treating that assertion as verified. Use one fresh grant per synthetic conversation. See the [API contract](ARCHITECTURE.md#api-examples).
