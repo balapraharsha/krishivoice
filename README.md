@@ -161,8 +161,6 @@ verify_live.py     Opt-in provider probes that consume credits
 
 ## Development history
 
-[Before the hackathon](BASELINE.md), the prototype already included recording screens, reports and pest analytics. The public history begins with a [sanitized import](https://github.com/balapraharsha/krishivoice/commit/6d4a2e7).
-
 | Milestone | Engineering change |
 |---|---|
 | Day 1 | [Persistent sessions, offline reporting and concurrency controls](https://github.com/balapraharsha/krishivoice/commit/59b1a92) |
