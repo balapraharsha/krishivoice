@@ -1,3 +1,7 @@
+# [Release closure](CLOSURE.md)
+
+The server accepts only quoted observation fields from extraction. An exact reported-cause quote remains unverified. Expert decisions carry a closed observation code and cycle. Review notes, routing, inspection records, manual recommendations and translation drafts carry no decision authority. Farmer text and speech require agreement with the current expert version. Legacy messages without that metadata are withheld and need re-review or a new synthetic case. An operator can still approve wrong text or switch roles in this rehearsal. Never use it for treatment or real patient or farm data.
+
 # Judge sandbox boundaries
 
 Use invented observations only. The public Worker creates an anonymous session with a random Secure, HttpOnly, SameSite cookie. The cookie authenticates a 24-hour rehearsal session. A visitor may deliberately switch among four roles in that session. Every action checks the active role and current state on the server. Farmer responses omit raw transcripts and review notes. There is no production organization, identity proof or independent expert account. The demo cannot establish actual farmer acknowledgement.

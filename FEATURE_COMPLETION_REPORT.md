@@ -1,14 +1,16 @@
-# Remediation sprint
+# Closure from c56efda
+
+[Final evidence](CLOSURE.md). Sprint retests below are historical.
 
 |Scope|Frozen N|Before|After|After %|
 |---|---|---|---|---|
-|Original roadmap|204|106|130|63.7|
-|Blueprint §4 unconditional MVP|58|52|57|98.3|
-|Extended Day 3 product paths|11|9|9|81.8|
-|Frontend|27|18|20|74.1|
-|Security and reliability|27|12|14|51.9|
+|Original roadmap|204|130|134|65.7|
+|Blueprint §4 unconditional MVP|58|57|58|100.0|
+|Extended Day 3 product paths|11|9|11|100.0|
+|Frontend|27|20|20|74.1|
+|Security and reliability|27|14|14|51.9|
 |Field research|12|0|0|0.0|
-|Production prerequisites|37|12|15|40.5|
+|Production prerequisites|37|15|15|40.5|
 
 [Verification](SPRINT_VERIFICATION.md) · [Remaining](REMAINING_WORK.md). Each denominator uses the ID sets below without substitutions. Local fixtures qualify only for the explicitly bounded engineering criteria.
 
@@ -56,13 +58,13 @@ Scope was selected by requirement ID before scoring. Complete only counts as 1. 
 
 |Scope|N|COMPLETE|PARTIAL|NOT IMPLEMENTED|UNVERIFIED|BLOCKED|DEFERRED|REGRESSION|Verified|
 |---|---|---|---|---|---|---|---|---|---|
-|Original roadmap|204|106|69|10|16|2|1|0|52.0%|
-|Blueprint §4 unconditional MVP|58|52|6|0|0|0|0|0|89.7%|
-|Extended Day 3 product paths|11|9|2|0|0|0|0|0|81.8%|
-|Frontend|27|18|8|0|1|0|0|0|66.7%|
-|Security and reliability|27|12|11|1|3|0|0|0|44.4%|
-|Field research|12|0|0|11|0|0|1|0|0.0%|
-|Production prerequisites|37|12|13|3|6|0|3|0|32.4%|
+|Original roadmap|204|130|134|65.7|
+|Blueprint §4 unconditional MVP|58|57|58|100.0|
+|Extended Day 3 product paths|11|9|11|100.0|
+|Frontend|27|20|20|74.1|
+|Security and reliability|27|14|14|51.9|
+|Field research|12|0|0|0.0|
+|Production prerequisites|37|15|15|40.5|
 |All audit checks|418|196|133|31|36|3|19|0|46.9%|
 
 The original vision is an auditable decomposition of the eight pillars, outcomes and dated commitments. Repeated targets map once. The wider inventory also includes later audit criteria, earlier blueprint requirements and explicit exclusions. MVP is an engineering interpretation of unconditional Musts in blueprint §4 (private planning document). Conditional WhatsApp is outside that subset. Production is a prerequisite checklist, not a probability. No maturity estimate or leaderboard points enter these ratios.

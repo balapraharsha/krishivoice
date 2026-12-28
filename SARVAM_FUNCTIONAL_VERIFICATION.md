@@ -1,3 +1,7 @@
+# [Release closure](CLOSURE.md)
+
+Eleven extended sandbox workflows now have execution evidence. Four advisory routes and twenty translations were exercised live. The historical limitations below describe earlier releases.
+
 # Sarvam functional verification
 
 ## Sprint outcome

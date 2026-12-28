@@ -1,3 +1,7 @@
+# [Release closure](CLOSURE.md)
+
+Prism flagged all four inputs, including the complete control. Mayura returned ten update drafts and ten English references. A separate expert action is required for publication inside the case.
+
 # Sarvam integration register
 
 [Source and evidence matrix](README.md#eleven-sarvam-workflows) · [Access and operator setup](AGENT_WORKFLOWS.md) · [Validation](VALIDATION.md)

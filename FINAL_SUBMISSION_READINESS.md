@@ -1,8 +1,6 @@
-# Remediation decision
+# [Release closure](CLOSURE.md)
 
-Ready for a supervised synthetic demonstration. Retain Building status. The [release evidence](SPRINT_VERIFICATION.md) records deployment and the new tests. The earlier local-only statement below describes the original audit.
-
-57 of 58 engineering MVP checks pass within the documented limits. 19-08 remains partial because the free-text guard cannot guarantee that every phrasing of a diagnosis will be detected. Show staff review and uncertainty. Do not present the product as diagnostic or independently certified. Collect native-speaker and domain review, test approved translations and Prism against authorized live fixtures, verify organizer terms and prepare the final video before claiming submission. No participant or organizer outcomes are inferred.
+**Building · supervised synthetic demo only.** All 58 mandatory engineering checks have sandbox evidence. Independent reviewers, native-language validation, the final video and organizer acceptance are outstanding. No submission, points or Shipped claim.
 
 # Historical submission readiness · baseline 84ea531
 
