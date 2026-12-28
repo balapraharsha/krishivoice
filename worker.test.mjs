@@ -435,3 +435,168 @@ test('Device capture provenance survives retry and never supplies observation ti
  }
  assert.equal(api.mock.callCount(),2)
 })
+
+
+test('Organization dispatch validates worker, region, availability, owner and SLA with independent sessions',async t=>{
+ let clock=Date.now()
+ t.mock.method(Date,'now',()=>clock)
+ const cfg={...env,KV_MODE:'organization',KV_SLA_HOURS:'{"east":2}'},people=[]
+ async function login(actor,role,zones=['South'],available=true,org='east'){
+  const credential=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('hex')
+  people.push({actor,role,zones,available,org,digest:Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(credential))).toString('hex')})
+  cfg.KV_ACCOUNTS=JSON.stringify(people)
+  let cookie=''
+  const send=(path,cmd)=>{
+   const body=cmd&&JSON.stringify(cmd)
+   return worker.fetch(new Request(origin+'/api/'+path,{method:body?'POST':'GET',headers:{origin,cookie,'x-field':'1','content-length':String(Buffer.byteLength(body||''))},body}),cfg)
+  }
+  const session=await send('switch',{credential})
+  cookie=session.headers.get('set-cookie').split(';')[0]
+  return send
+ }
+ const a=await login('a','worker'),b=await login('b','worker'),sup=await login('s','supervisor')
+ await login('north','worker',['North']);await login('off','worker',['South'],false)
+ const foreign=await login('outside','worker',['South'],true,'west')
+ t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('speech-to-text')?{transcript:'rice yellow leaves'}:{choices:[{message:{content:JSON.stringify({crop:'rice',symptoms:'yellow leaves',time:null,location:null,severity:null})}}]}))
+ const input=fixture(),id=input.id
+ const run=(action,extra={})=>sup('supervisor',{action,id,...extra})
+ assert.equal((await a('worker',input)).status,200)
+ assert.equal((await a('worker',{id,action:'locate',farm:'A',lat:16,lon:80,accuracy:12,observed:Math.floor(clock/1000)-60})).status,200)
+ const c=await (await a('worker',{id,action:'confirm',facts:{crop:'rice',symptoms:'yellow leaves'}})).json()
+ assert.equal(c.due,Math.floor(clock/1000)+7200)
+ for(const worker of ['north','off','outside','forged'])assert.equal((await run('assign',{worker})).status,409)
+ assert.equal((await run('assign',{worker:'b',actor:'a'})).status,200)
+ assert.equal((await (await a('list')).json()).cases.length,0)
+ assert.equal((await a('worker',{action:'inspection',id})).status,404)
+ assert.equal((await (await foreign('list')).json()).cases.length,0)
+ const assigned=(await (await b('list')).json()).cases[0]
+ assert.equal(assigned.assignments[0].actor,'s')
+ assert.equal(assigned.lineage.crop[0].actor,'a')
+ const route=(await (await sup('list')).json()).routes.find(r=>r.worker==='b')
+ assert.equal((await run('approveRoute',{route})).status,200)
+ assert.equal((await run('reassign',{worker:'a'})).status,200)
+ assert.equal((await run('approveRoute',{route})).status,409)
+ assert.equal((await (await b('list')).json()).cases.length,0)
+ clock+=7200000
+ assert.equal((await sup('list')).status,401)
+ const fresh=await login('lead','supervisor')
+ for(let i=0;i<2;i++){
+  const late=(await (await fresh('list')).json()).cases[0]
+  assert.equal(late.escalations.length,1)
+  assert.equal(late.assignments.length,2)
+  assert.equal(late.escalations[0].recommend,'b')
+ }
+})
+test('Versioned farmer events, no silent acknowledgement, reopened status and field review',async()=>{
+ const {sw,call}=await confirmed()
+ await sw('supervisor');await call('supervisor','assign')
+ await sw('expert')
+ assert.equal((await call('expert','verify',{note:'Evidence checked',checkedFields:['crop']})).status,200)
+ const approved=await (await call('expert','approve',{note:'Please confirm receipt'})).json()
+ assert.equal(approved.lineage.crop[0].caseReview.fieldChecked,true)
+ assert.equal(approved.lineage.part[0].caseReview.fieldChecked,false)
+ await sw('farmer')
+ for(const action of ['opened','played']){
+  assert.equal((await call('farmer',action,{version:2})).status,409)
+  const seen=await (await call('farmer',action,{version:1})).json()
+  assert.equal(seen.state,'approved')
+  assert.equal(seen.lineage,undefined)
+ }
+ const bytes=Buffer.alloc(32044);raw.copy(bytes,0,0,44)
+ bytes.writeUInt32LE(32036,4);bytes.writeUInt32LE(32000,40)
+ const input={version:1,consent:true,confirmed:true,audio:bytes.toString('base64')}
+ assert.equal((await call('farmer','voiceAck',input)).status,422)
+ for(let i=44;i<bytes.length;i+=2)bytes.writeInt16LE(Math.round(Math.sin(i/10)*5000),i)
+ input.audio=bytes.toString('base64')
+ assert.equal((await call('farmer','voiceAck',{...input,confirmed:false})).status,409)
+ assert.equal((await (await call('farmer','voiceAck',input)).json()).state,'acknowledged')
+ assert.equal((await call('farmer','voiceAck',input)).status,409)
+ const reopened=await (await call('farmer','reopen')).json()
+ assert.equal(reopened.state,'confirmed')
+ assert.equal(reopened.playedAt,undefined)
+})
+
+
+test('Cluster decisions require the current three distinct session farms and never verify a case',async()=>{
+ const send=await visitor(),members=[]
+ for(const farm of ['x','X','y','z']){
+  const id=crypto.randomUUID();members.push(id)
+  assert.equal((await send('worker',{id,action:'sample',lang:'hi-IN'})).status,200)
+  assert.equal((await send('worker',{id,action:'locate',farm,lat:16,lon:80,accuracy:30,observed:Math.floor(Date.now()/1000)-10})).status,200)
+  assert.equal((await send('worker',{id,action:'confirm',facts:{crop:'rice',symptoms:'yellow leaves'}})).status,200)
+ }
+ const input={action:'clusterDecision',id:members[0],decision:'inspect',reason:'Compare evidence',members:members.sort()}
+ assert.equal((await send('worker',input)).status,403)
+ await send('switch',{role:'supervisor'})
+ assert.equal((await send('supervisor',{...input,members:members.slice(1)})).status,409)
+ for(const decision of ['inspect','reject','inconclusive']){
+  const c=await (await send('supervisor',{...input,decision})).json()
+  assert.equal(c.clusterReviews.at(-1).decision,decision)
+  assert.equal(c.state,'confirmed')
+  assert.equal(c.finding,undefined)
+ }
+})
+test('Detected mixed report uses the supported returned language on retry',async t=>{
+ const send=await visitor(),input={...fixture(),mixed:true,detect:true}
+ t.mock.method(globalThis,'fetch',async(url,{body})=>{
+  if(url.endsWith('speech-to-text')){
+   assert.equal(body.get('language_code'),'unknown');assert.equal(body.get('mode'),'codemix')
+   return Response.json({language_code:'or-IN',transcript:'ଧାନ leaf spots'})
+  }
+  return Response.json({choices:[{message:{content:JSON.stringify({crop:'ଧାନ',symptoms:'spots',location:null,time:null,severity:null})}}]})
+ })
+ for(let n=0;n<2;n++)assert.equal((await (await send('worker',input)).json()).lang,'od-IN')
+})
+test('Advisory route preserves missing evidence and approval translation history',async t=>{
+ const {sw,call}=await confirmed()
+ await sw('supervisor')
+ t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('systemone')?{answers:{route:{choice:'routine'}}}:{translated_text:'Review field'}))
+ const c=await (await call('supervisor','review')).json()
+ assert.equal(c.review.providerRoute,'routine');assert.equal(c.review.route,'clarify')
+ assert.equal(c.reviewHistory[0].source,c.source)
+ await call('supervisor','assign');await sw('expert')
+ await call('expert','uncertain',{note:'Review required'})
+ const drafted=await (await call('expert','translate',{note:'Check field'})).json()
+ assert.equal(drafted.update,undefined)
+ assert.equal((await call('expert','approve',{note:'confirmed infection'})).status,422)
+ await call('expert','approve',{note:'పరిశీలించండి'})
+ const translated=await (await call('expert','translate',{target:'hi-IN'})).json()
+ assert.equal(translated.translation.version,1)
+ assert.equal(translated.translation.target,'hi-IN')
+ assert.equal(translated.versions[0].translation.original,'Check field')
+ assert.equal(translated.update,'పరిశీలించండి')
+})
+for(const [name,response] of [
+ ['non-JSON upstream',()=>new Response('<html>offline</html>')],
+ ['empty transcript',()=>Response.json({transcript:'   '})],
+ ['upstream rejects media',()=>new Response('',{status:415})],
+ ['invalid transcription response',()=>Response.json({transcript:[]})]
+])test('Speech failure and safe retry / '+name,async t=>{
+ const send=await visitor(),input=fixture()
+ const mock=t.mock.method(globalThis,'fetch',async()=>response())
+ assert.equal((await send('worker',input)).status,502)
+ mock.mock.mockImplementation(async url=>Response.json(url.endsWith('speech-to-text')?{transcript:'rice spots'}:{choices:[{message:{content:JSON.stringify({crop:'rice',symptoms:'spots',time:null,location:null,severity:null})}}]}))
+ assert.equal((await send('worker',input)).status,200)
+})
+
+
+test('No permission to commit a transcript after a session ends in flight',async t=>{
+ const send=await visitor(),b=fixture()
+ t.mock.method(globalThis,'fetch',async()=>{
+  assert.equal((await send('worker',{id:b.id,action:'logout'})).status,200)
+  return Response.json({transcript:'test'})
+ })
+ assert.equal((await send('worker',b)).status,409)
+ assert.equal(sql.prepare('SELECT count(*) n FROM kv_case WHERE id=?').get(b.id).n,0)
+})
+test('Quoted suspicion never promotes a case to a diagnosis decision',async()=>{
+ const {sw,call}=await confirmed()
+ await sw('supervisor')
+ assert.equal((await call('supervisor','assign')).status,200)
+ await sw('expert')
+ assert.equal((await call('expert','verify',{note:'confirmed disease'})).status,422)
+ const decision=await (await call('expert','verify',{note:'Visual symptoms only'})).json()
+ assert.equal(decision.findingScope,'reported-observation-only')
+ assert.equal(decision.diagnosis,undefined)
+ assert.equal((await call('expert','approve',{note:'spray pesticide'})).status,422)
+})

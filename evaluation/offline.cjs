@@ -1,0 +1,82 @@
+const {chromium}=require(require.resolve('playwright-core',{paths:[process.env.KV_BROWSER_DIR||process.cwd()]})),assert=require('node:assert/strict')
+const root='http://127.0.0.1:49673/',profile=require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'kv-offline-'))
+const server=require('http').createServer((req,res)=>{
+ if(req.url==='/api/list'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({online:true,cases:[],role:'worker',features:'agri-2'}));return}
+ let f=req.url==='/'?'index.html':req.url.slice(1)
+ if(!/^[a-zA-Z0-9_.-]+$/.test(f)||f.startsWith('.')||!require('fs').existsSync('docs/'+f)){res.writeHead(404);res.end();return}
+ res.setHeader('Content-Type',({html:'text/html; charset=UTF-8',js:'application/javascript',css:'text/css',woff2:'font/woff2'})[f.split('.').pop()]||'application/octet-stream')
+ res.end(require('fs').readFileSync('docs/'+f))
+}).listen(49673,'127.0.0.1')
+let ctx,p
+const launch=async offline=>{
+ ctx=await chromium.launchPersistentContext(profile,{channel:'msedge',headless:true,permissions:['microphone'],offline,
+ args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+require('path').resolve('docs/proof/hi-IN.wav'),'--disk-cache-size=1000000'],viewport:{width:375,height:840}})
+ p=ctx.pages()[0]||await ctx.newPage()
+ p.setDefaultTimeout(12000)
+ p.on('pageerror',e=>console.log('page error',e.message))
+ p.on('response',async r=>{if(r.url().includes('/api/')&&r.request().method()==='POST'){
+  const data=await r.json().catch(()=>({}))
+  console.log(r.request().postDataJSON().action||'switch',r.status(),data.detail||data.state||'',data.translation?.text||'',data.review?.route||'')
+ }})
+ const res=await p.goto(root+'desk.html')
+ console.log(res.status(),await p.title(),offline?'offline':'online')
+ assert.equal(res.status(),200)
+ await p.getByRole('button',{name:'Worker'}).waitFor()
+}
+const button=name=>p.getByRole('button',{name,exact:!['Confirm report','Sync report','Play voice'].includes(name)}).click()
+const state=s=>p.getByRole('heading',{name:new RegExp('· '+s+'$')}).waitFor()
+;(async()=>{
+ await launch(false)
+ await p.getByText(/Sarvam enabled/).waitFor()
+ await p.evaluate(async()=>{await navigator.serviceWorker.ready})
+
+ await p.reload()
+ await p.getByText(/Sarvam enabled/).waitFor()
+ await ctx.setOffline(true)
+ await p.locator('#lang').selectOption('hi-IN')
+ await p.getByRole('button',{name:/Record observation/}).click()
+ await p.getByText(/Stop & save/).waitFor()
+ await p.waitForTimeout(1610)
+ await p.getByText(/Stop & save/).click()
+ await p.getByText(/Saved · hi-IN/).waitFor()
+ const stamp=await p.locator('#outbox small').innerText()
+ assert.match(stamp,/recording started/)
+ const id=await p.locator('[data-sync]').getAttribute('data-sync')
+ await ctx.close()
+ await launch(true)
+ await p.getByText(/Saved · hi-IN/).waitFor()
+ assert.equal(await p.locator('[data-sync]').getAttribute('data-sync'),id)
+ p.on('dialog',d=>d.accept())
+ await ctx.setOffline(false)
+ await p.getByText(/Sarvam enabled/).waitFor()
+ let calls=0
+ await ctx.route('**/api/worker',route=>{
+ const data=route.request().postDataJSON()
+ assert.equal(new Date(data.capturedAt).toISOString(),stamp.split(' ').at(-1));assert.equal(data.id,id);calls++
+ if(calls===2)return route.abort('connectionreset')
+ if(calls===3)return route.fulfill({json:{id:'wrong',evidence:{}}})
+ if(calls===4)return route.fulfill({json:{id}})
+ return route.fulfill({status:calls===1?503:200,json:calls===1?{detail:'Provider outage'}:{id,evidence:{crop:'fixture'}}})
+ })
+ await button('Sync report')
+ await p.getByText(/draft retained/).waitFor()
+ assert.equal(await p.locator('[data-sync]').count(),1)
+ for(let i=2;i<=4;i++){
+  await button('Sync report')
+  await p.waitForFunction(()=>document.body.getAttribute('aria-busy')!=='true')
+  assert.equal(await p.locator('[data-sync]').getAttribute('data-sync'),id)
+  assert.match(await p.locator('#message').innerText(),/draft retained/)
+ }
+ await button('Sync report')
+ await p.locator('[data-sync]').waitFor({state:'detached'})
+ assert.equal(calls,5)
+ await ctx.setOffline(true)
+ await p.setInputFiles('#upload','docs/proof/te-IN.wav')
+ await p.getByText(/file imported/).waitFor()
+ await p.click('[data-delete]')
+ await p.locator('[data-delete]').waitFor({state:'detached'})
+ await p.setInputFiles('#upload',{name:'broken.wav',mimeType:'audio/wav',buffer:Buffer.from('bad')})
+ await p.getByText(/valid audio clip/).waitFor()
+ assert.equal(await p.locator('[data-sync]').count(),0)
+ console.log('Browser recovery OK; simulated worker 503 then receipt',calls)
+})().catch(e=>{console.error(e.message.slice(0,360));process.exitCode=1}).finally(async()=>{server.close();await ctx?.close()})

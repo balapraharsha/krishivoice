@@ -1,4 +1,5 @@
-import {keys,analyse,issues,prompt,checkTranslation} from './domain.mjs'
+import './docs/policy.js'
+import {triage,keys,analyse,issues,prompt,checkTranslation} from './domain.mjs'
 // Build embeds the reviewed static shell. No production tenant exists here.
 const assets=/*STATIC*/{}
 const roles=['worker','supervisor','expert','farmer']
@@ -103,9 +104,9 @@ async function handle(req,env){
   return receipt()
  }
  let sid=(req.headers.get('cookie')||'').match(/(?:^|; *)__Host-kv=([a-f0-9-]{36})(?:;|$)/)?.[1]
- let authSid=sid,principal
+ let authSid=sid,principal,accounts=[]
  if(managed){
-  const accounts=JSON.parse(env.KV_ACCOUNTS||'[]')
+  accounts=JSON.parse(env.KV_ACCOUNTS||'[]')
   const find=digest=>accounts.find(x=>x.digest===digest&&/^[a-z0-9_-]{1,60}$/i.test(x.org)&&/^[a-z0-9_-]{1,60}$/i.test(x.actor)&&[...roles,'admin'].includes(x.role))
   if(path==='/api/switch'){
    check(req.method==='POST'&&req.headers.get('origin')===url.origin&&req.headers.get('x-field')==='1','Same origin required',403)
@@ -130,7 +131,14 @@ async function handle(req,env){
  const role=session?.role||'worker'
  const actor=principal?.actor||'judge'
  const permitted=id=>!managed||role!=='farmer'||(Array.isArray(principal.records)&&principal.records.includes(id))
- const project=c=>role==='farmer'?{id:c.id,delivery:c.delivery,lang:c.lang,sample:c.sample,state:c.state,update:c.update}:role==="worker"?c:{...c,inspections:c.inspections?.filter(d=>d.reviewed)}
+ const team=managed?accounts.filter(x=>x.org===principal.org&&x.role==='worker'&&/^[a-z0-9_-]{1,60}$/i.test(x.actor)&&/^[a-f0-9]{64}$/.test(x.digest))
+  .map(x=>({id:x.actor,zones:Array.isArray(x.zones)?x.zones:[],available:x.available===true})):
+  ['Demo agronomist','Relief agronomist'].map(id=>({id,zones:['*'],available:true}))
+ const hours=managed?JSON.parse(env.KV_SLA_HOURS||'{}')[principal.org]??24:24
+ check(Number.isInteger(hours)&&hours>=1&&hours<=720,'Invalid SLA configuration',503)
+ const visible=c=>!managed||role!=='worker'||((c.owner||c.createdBy)===actor&&(!c.owner||team.some(w=>w.id===actor&&(w.zones.includes('*')||w.zones.includes(KVPolicy.zone(c.geo))))))
+ const allCases=async()=>(await stmt('SELECT body FROM kv_case WHERE sid=? ORDER BY rowid DESC',sid).all()).results.map(x=>JSON.parse(x.body))
+ const project=c=>role==='farmer'?{id:c.id,delivery:c.delivery,due:c.due,playedAt:c.playedAt,openedAt:c.openedAt,version:c.versions?.length,lang:c.lang,sample:c.sample,state:c.state,update:c.update}:role==="worker"?c:{...c,inspections:c.inspections?.filter(d=>d.reviewed)}
  if(path==='/api/list'&&req.method==='GET'){
   let headers={}
   if(!session){
@@ -147,10 +155,21 @@ async function handle(req,env){
    await stmt("INSERT INTO kv_session VALUES(?,'worker',?)",sid,now+86400).run()
    headers['set-cookie']='__Host-kv='+sid+'; HttpOnly; Secure; Path=/; SameSite=Strict; Max-Age=86400'
   }
-  const rows=role==='admin'?{results:[]}:await stmt('SELECT body FROM kv_case WHERE sid=? ORDER BY rowid DESC LIMIT 10',sid).all()
+  const list=role==='admin'?[]:await allCases()
+  if(role==='supervisor'){
+   for(const item of list.filter(x=>KVPolicy.deadline(x,now))){
+    const original=JSON.stringify(item)
+    const next=KVPolicy.choices(team,list,item).find(w=>w.id!==item.owner)?.id
+    const entry={at:now,due:item.due,cycle:item.cycle||0,recommend:next||null}
+    ;(item.escalations??=[]).push(entry)
+    item.history.push({at:now,actor:'policy',role:'system',action:'overdue',note:'Supervisor follow-up due'})
+    const change=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND body=?',JSON.stringify(item),sid,item.id,original).run()
+    check(change.meta.changes===1,'Case changed. Refresh.',409)
+   }
+  }
   if(role==='admin')return send({role,managed,actor,cases:[],count:(await stmt('SELECT COUNT(*) AS n FROM kv_case WHERE sid=?',sid).first()).n},headers)
   const spent=(await stmt("SELECT n FROM kv_cost WHERE key='free-v1'").first())?.n||0
-  return send({role,managed,actor,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,cases:rows.results.map(x=>JSON.parse(x.body)).filter(c=>permitted(c.id)&&(role!=='farmer'||c.update)).map(project)},headers)
+  return send({role,managed,actor,dispatch:true,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
  }
  check(req.method==='POST'&&session&&req.headers.get('x-field')==='1'&&req.headers.get('origin')===url.origin,'Reload this demo to start a session',403)
  check(Number(req.headers.get('content-length')||Infinity)<=1300000,'Too large',413)
@@ -199,7 +218,7 @@ async function handle(req,env){
   try{res=await fetch('https://api.sarvam.ai/'+endpoint,{method:'POST',headers,body:form?payload:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(30000)})}catch{}
   check(res?.status!==429,'Provider rate limited. Retry later.',429)
   check(res?.ok,endpoint+' unavailable. Draft retained or read the text.',502)
-  return res.json()
+  return res.json().catch(()=>check(false,'Provider response unreadable. Retry.',502))
  }
  const exclusive=['dictate','inspection','parsePage','resumePage','sync','voice','translate','review','answer','brief'].includes(b.action)
  const owner=crypto.randomUUID()
@@ -210,9 +229,18 @@ async function handle(req,env){
  try{
  let row=await stmt('SELECT rev,body FROM kv_case WHERE sid=? AND id=?',sid,id).first()
  let c=row&&JSON.parse(row.body)
+ check(!c||visible(c),'Unknown case',404)
+ const assignWorker=async()=>{
+  const options=KVPolicy.choices(team,await allCases(),c)
+  const choice=b.worker??(!managed?options.find(w=>w.id!==c.owner)?.id:null)
+  check(choice&&options.some(w=>w.id===choice)&&choice!==c.owner,'Choose a different available worker covering this territory',409)
+  c.owner=choice
+  c.assignments=[...(c.assignments||[]),{at:now,actor,worker:choice,due:c.due}]
+  delete c.visitPlan
+ }
  const event=note=>c.history.push({at:now,action:a,role,actor,note})
+ const guard=managed?'kv_identity WHERE sid=? AND digest=?':'kv_session WHERE sid=? AND role=?'
  const save=async()=>{
-  const guard=managed?'kv_identity WHERE sid=? AND digest=?':'kv_session WHERE sid=? AND role=?'
   const r=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',JSON.stringify(c),sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
   check(r.meta.changes===1,'Case changed. Refresh.',409)
   row.rev++
@@ -237,7 +265,7 @@ async function handle(req,env){
   if(!c){
    await budget(sid+':cases',1,10)
    const sample=a==='sample'
-   c={id,lang,sample,history:[],state:'received',source:'',evidence:null}
+   c={id,lang,sample,createdBy:actor,history:[],state:'received',source:'',evidence:null}
    if(sample){
     const l=KV[lang]
     c.source=l.source
@@ -253,15 +281,22 @@ async function handle(req,env){
      c[key]=b[key]
     }
     const [audio,seconds]=wavSize(b.audio),form=new FormData()
-    form.set('model','saaras:v4');form.set('mode','transcribe');form.set('language_code',lang)
+    form.set('model','saaras:v4');form.set('mode',b.mixed===true?'codemix':'transcribe');form.set('language_code',b.detect===true?'unknown':lang)
     form.set('file',new Blob([audio],{type:'audio/wav'}),'field.wav')
     const result=await call('speech-to-text',form,seconds*10+12)
-    check(result.transcript?.trim()&&result.transcript.length<=1200,'No usable speech',502)
+    check(typeof result.transcript==='string'&&result.transcript.trim()&&result.transcript.length<=1200,'No usable speech',502)
     c.source=result.transcript
+    c.requestedLang=lang
+    c.mixed=b.mixed===true;c.detect=b.detect===true
+    if(c.detect){
+     const code=result.language_code==='or-IN'?'od-IN':result.language_code
+     c.detected=typeof code==='string'?code.slice(0,12):null
+     if(Object.hasOwn(KV,code))c.lang=code
+    }
     c.audioRef=id
    }
    event('Received')
-   const r=await stmt('INSERT OR IGNORE INTO kv_case VALUES(?,?,0,?,?)',sid,id,JSON.stringify(c),sample?null:b.audio).run()
+   const r=await stmt('INSERT OR IGNORE INTO kv_case SELECT ?,?,0,?,? WHERE EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,JSON.stringify(c),sample?null:b.audio,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
    check(r.meta.changes===1,'Report received concurrently. Retry.',409)
    row={rev:0}
   }
@@ -269,7 +304,7 @@ async function handle(req,env){
    const same=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND audio=?',sid,id,b.audio||'').first()
    check(same,'Recording differs from original. Keep both drafts.',409)
   }
-  check(c.model!=='guided'&&c.lang===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
+  check(c.model!=='guided'&&(c.requestedLang||c.lang)===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
   if(!c.evidence){
    const result=await call('v2/chat/completions',{model:'sarvam-105b',max_tokens:1000,response_format:{
     type:'json_schema',json_schema:{name:'field_observation',strict:true,schema:{
@@ -279,13 +314,50 @@ async function handle(req,env){
    },messages:[
     {role:'system',content:prompt},
     {role:'user',content:c.source}]},100)
-   try{Object.assign(c,analyse(c.source,JSON.parse(result.choices[0].message.content),lang))}
+   try{Object.assign(c,analyse(c.source,JSON.parse(result.choices[0].message.content),c.lang))}
    catch{check(false,'Invalid extraction. Retry the saved report.',502)}
    await save()
   }
   return send(c)
  }
  check(c,'Unknown case',404)
+ if(a==='approveRoute'||a==='clusterDecision'){
+  check(role==='supervisor','Supervisor required',403)
+  check(c.history.length<48,'Review history limit',409)
+  const list=await allCases()
+  if(a==='approveRoute'){
+   const route=KVPolicy.itinerary(team,list,now).find(r=>r.stops[0]?.id===id)
+   check(route&&JSON.stringify(route)===JSON.stringify(b.route),'Visit order changed. Refresh.',409)
+   c.visitPlan={...route,actor,at:now}
+   event('Reviewed visit order '+route.stops.map(s=>s.id).join(', '))
+  }else{
+   const members=KVPolicy.cohort(list,c)
+   check(new Set(members.map(m=>m.geo.farm.toUpperCase())).size>=3&&JSON.stringify(b.members)===JSON.stringify(members.map(m=>m.id)),'Review current membership',409)
+   check(['inspect','reject','inconclusive'].includes(b.decision)&&typeof b.reason==='string'&&b.reason.trim()&&b.reason.length<=240,'Choose a decision and reason')
+   const entry={actor,at:now,decision:b.decision,reason:b.reason,members:b.members}
+   ;(c.clusterReviews??=[]).push(entry)
+   event('Inspection lead · '+entry.decision)
+  }
+  await save();return send(project(c))
+ }
+ if(['opened','played','voiceAck'].includes(a)){
+  check(role==='farmer'&&c.update&&['approved','acknowledged','resolved'].includes(c.state),'Approved recipient only',403)
+  check(b.version===c.versions?.length,'Update changed. Refresh.',409)
+  if(a==='voiceAck'){
+   check(c.state==='approved'&&b.consent===true&&b.confirmed===true,'Listen back and confirm explicitly',409)
+   const [bytes,seconds]=wavSize(b.audio)
+   check(seconds<=8&&bytes.length>=16044&&bytes.subarray(44).some((v,i)=>i%2===1&&v>1&&v<254),'Record a short audible response')
+   c.voiceReceipt={at:now,version:b.version,seconds,digest:await tokenHash(b.audio),actor}
+   c.delivery='acknowledged';c.state='acknowledged'
+   event('Voice acknowledgement confirmed by recipient')
+  }else{
+   const key=a==='opened'?'openedAt':'playedAt'
+   if(c[key])return send(project(c))
+   c[key]=now
+   event('Browser reported '+a+' for version '+b.version)
+  }
+  await save();return send(project(c))
+ }
  if(['prepareContent','approveContent','recommend','reviewRecommendation'].includes(a)){
   check(c.history.length<48,'History full',409)
   if(a==='prepareContent'){
@@ -391,7 +463,7 @@ async function handle(req,env){
    check(role==='supervisor','Supervisor required',403)
    if(a==='reassign'){
     check(c.state==='assigned','Assignment required',409)
-    c.owner=c.owner==='Relief agronomist'?'Demo agronomist':'Relief agronomist'
+    await assignWorker()
     event(c.owner)
    }else{
     check(c.state==='confirmed','Confirmed case required',409)
@@ -410,7 +482,7 @@ async function handle(req,env){
      check(c.plan&&c.plan.status===(a==='executePlan'?'accepted':'pending'),'Check recommendation status',409)
      c.plan.status={acceptPlan:'accepted',dismissPlan:'dismissed',executePlan:'executed'}[a]
      if(a==='executePlan'){
-      c.state='assigned';c.owner='Demo agronomist'
+      await assignWorker();c.state='assigned'
      }
     }
     event(c.plan.focus+' · '+c.plan.status+(a==='executePlan'?' · '+c.owner:''))
@@ -435,8 +507,10 @@ async function handle(req,env){
     criteria:{clarify:'Missing context or inconsistent evidence',routine:'Ready for normal human review'}}}},20)
   const route=result?.answers?.route?.choice
   check(['clarify','routine'].includes(route),'No advisory decision. Review manually.',502)
-  c.review={route,model:'sarvam-prism'}
-  event(route);await save();return send(c)
+  const reasons=triage(c)
+  c.review={route:reasons.length?'clarify':route,providerRoute:route,reasons,model:'sarvam-prism'}
+  ;(c.reviewHistory??=[]).push({...c.review,at:now,actor,source:c.source})
+  event(c.review.route);await save();return send(c)
  }
  if(a==='translate'){
   const draft=role==='expert'&&['verified','rejected','inconclusive'].includes(c.state)
@@ -451,8 +525,8 @@ async function handle(req,env){
   const result=await call('translate',{model:'mayura:v1',input:original,source_language_code:from,target_language_code:target,mode:'formal'},Math.ceil(original.length*2.5))
   const text=result.translated_text
   check(typeof text==='string'&&text.trim()&&text.length<=400,'Translation unavailable',502)
-  c.translation={original,text,from,target,warnings:checkTranslation(original,text),purpose:draft?'draft':approved?'reference':b.note?.trim()?'question':'report'}
-  c.translations=[...(c.translations||[]),c.translation].slice(-8)
+  c.translation={at:now,actor,version:c.versions?.length||0,original,text,from,target,warnings:checkTranslation(original,text),purpose:draft?'draft':approved?'reference':b.note?.trim()?'question':'report'}
+  c.translations=[...(c.translations||[]),c.translation]
   event('Translation for review only');await save();return send(c)
  }
  if(a==='voice'){
@@ -464,7 +538,9 @@ async function handle(req,env){
   check(msg.length<=120,'Read the text. Audio is limited to 120 characters.',422)
   const result=await call('text-to-speech',{model:'bulbul:v3',speaker:'shubh',target_language_code:c.lang,text:msg},Math.ceil(msg.length*3.6))
   const sound=result.audios?.[0]
-  check(sound&&sound.length<1700000,'No usable audio. Read the text.',502)
+  check(typeof sound==='string'&&sound&&sound.length<1700000,'No usable audio. Read the text.',502)
+  const valid=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).first()
+  check(valid,'Session or approved version changed. Refresh.',409)
   await stmt('INSERT OR IGNORE INTO kv_voice VALUES(?,?,?,?)',sid,id,msg,sound).run()
   return send({audio:sound,cached:false})
  }
@@ -485,20 +561,32 @@ async function handle(req,env){
    c.clarifications=[...(c.clarifications||[]),{text:b.answer,at:now,role}]
   }
   c.corrections=Object.fromEntries(fields.filter(k=>facts[k]!== (c.evidence[k]||'')).map(k=>[k,facts[k]]))
-  c.facts=facts;c.confirmedAt=now;c.due=now+86400;delete c.plan;c.reviewFlags=problems
+  for(const key of fields){
+   const revisions=(c.lineage??={})[key]??=[]
+   revisions.push({at:now,actor,role,original:c.refs?.[key]?.quote??null,extracted:c.evidence[key],model:c.model,parser:c.version,previous:c.facts?.[key]??null,value:facts[key],status:'confirmed'})
+  }
+  c.facts=facts;c.confirmedAt=now;c.cycle=(c.cycle||0)+1;c.due=now+hours*3600;delete c.plan;c.reviewFlags=problems
   delete c.review;delete c.translation
   note=JSON.stringify(c.facts)
  }
- if(a==='assign'){note=c.owner='Demo agronomist';delete c.plan}
+ if(a==='assign'){await assignWorker();note=c.owner;delete c.plan}
  if(a==='approve'){
   check(!issues({},note).some(x=>x.includes('instructions')),'Remove diagnostic or chemical instructions')
   if(c.translations?.some(t=>t.purpose==='draft'&&t.text===note&&t.warnings.length))check(false,'Correct translation warnings before approval')
   c.delivery='available-in-desk'
-  c.versions=[...(c.versions||[]),{at:now,text:note}];c.update=note
+  c.versions=[...(c.versions||[]),{actor,at:now,text:note,lang:c.lang,translation:c.translation?.purpose==='draft'?c.translation:null}];c.update=note
  }
- if(a==='acknowledge')c.delivery='acknowledged'
- if(a==='reopen'){delete c.owner;delete c.delivery;delete c.finding;delete c.plan;c.due=now+86400;delete c.update;delete c.review;delete c.translation}
- if(['verify','uncertain','reject'].includes(a))c.finding=a
+ if(a==='acknowledge'){if(b.version!==undefined)check(b.version===c.versions?.length,'Refresh the update',409);c.delivery='acknowledged'}
+ if(a==='reopen'){if(c.voiceReceipt)(c.priorReceipts??=[]).push(c.voiceReceipt);delete c.voiceReceipt;delete c.playedAt;delete c.openedAt;delete c.owner;delete c.delivery;delete c.finding;delete c.findingScope;delete c.plan;c.cycle=(c.cycle||0)+1;c.due=now+hours*3600;delete c.update;delete c.review;delete c.translation}
+ if(['verify','uncertain','reject'].includes(a)){
+  check(!issues({},note).some(x=>x.includes('instructions')),'Verify the observation only. Keep diagnoses and treatments outside this workflow.')
+  c.finding=a
+  c.findingScope='reported-observation-only'
+  for(const key of fields){
+   const revisions=c.lineage?.[key]
+   if(revisions?.length)revisions.at(-1).caseReview={actor,at:now,decision:a,fieldChecked:b.checkedFields?.includes?.(key)===true&&Array.isArray(b.checkedFields)}
+  }
+ }
  event(note)
  c.state=next
  await save()

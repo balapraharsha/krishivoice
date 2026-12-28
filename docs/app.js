@@ -71,6 +71,8 @@ async function refresh(){
  $('logout').hidden=localDemo||!r.role
  $('sample').hidden=managed
  if(managed)$('mode').textContent=r.role==='admin'?'Organization administrator · '+r.count+' cases · aggregate access only':r.actor+' · '+r.role+' · organization workspace'
+ workforce=r.team||[];visits=r.routes||[];sla=r.hours||24;enhanced=!!r.dispatch
+ $('speechOptions').hidden=!enhanced
  rows=r.cases;advanced=r.features==='agri-2'
  if(!localDemo&&!r.role&&$('lang').options.length>2){
   $('lang').options.length=2
@@ -92,44 +94,47 @@ function render(){
  if(role==='supervisor'){
   const now=Date.now()/1000
   const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>rankCase(b,now).score-rankCase(a,now).score||(a.due||Infinity)-(b.due||Infinity))
-  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><div class="stats">'+[['Overdue',open.filter(c=>c.due<now).length],['Expert queue',open.filter(c=>c.state==='assigned').length],['Awaiting approval',open.filter(c=>['verified','rejected','inconclusive'].includes(c.state)).length]].map(([title,n])=>'<div><strong>'+n+'</strong>'+title+'</div>').join('')+'</div><p>'+(!open.length?'No outstanding reports. Confirm a case as Worker to begin.':'Priority, then due date · 24 h from confirmation')+'</p><small>'+[...new Set(open.map(c=>c.owner||'Unassigned'))].map(name=>esc(name)+' · '+open.filter(c=>(c.owner||'Unassigned')===name).length).join(' / ')+'</small>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+zoneOf(c.geo)+' · '+rankCase(c,now).reason+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
+  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><div class="stats">'+[['Overdue',open.filter(c=>c.due<now).length],['Expert queue',open.filter(c=>c.state==='assigned').length],['Awaiting approval',open.filter(c=>['verified','rejected','inconclusive'].includes(c.state)).length]].map(([title,n])=>'<div><strong>'+n+'</strong>'+title+'</div>').join('')+'</div><p>'+(!open.length?'No outstanding reports. Confirm a case as Worker to begin.':'Priority, then due date · '+sla+' h from confirmation')+'</p><small>'+[...new Set(open.map(c=>c.owner||'Unassigned'))].map(name=>esc(name)+' · '+open.filter(c=>(c.owner||'Unassigned')===name).length).join(' / ')+'</small>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+zoneOf(c.geo)+' · '+rankCase(c,now).reason+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
+  if(enhanced)$('daily').insertAdjacentHTML('beforeend',dispatchPanel())
   territory()
  }
  const stage=$('stage'),prior=stage.value
  stage.innerHTML='<option value="">All stages</option>'+[...new Set(rows.map(c=>c.state))].map(s=>'<option>'+esc(s)+'</option>').join('')
  stage.value=rows.some(c=>c.state===prior)?prior:''
  $('casebar').hidden=!rows.length||role==='farmer'
- $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update).map(c=>{
+ $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update||enhanced).map(c=>{
  const l=KV[c.lang], f=c.facts||c.evidence||{}, s=c.state
  const actions={worker:{received:['confirm'],clarify:['confirm'],confirmed:['voice']},supervisor:{confirmed:['assign','clarify'],acknowledged:['resolve']},expert:{assigned:['verify','reject','uncertain'],verified:['approve'],inconclusive:['approve'],rejected:['approve']},farmer:{approved:['voice','acknowledge'],acknowledged:['voice','reopen'],resolved:['voice','reopen']}}[role][s]||[]
  const hint={received:'Worker · check the transcript and confirm',confirmed:'Supervisor · assign for review',assigned:'Expert · review evidence and record a decision',verified:'Expert · approve an update',rejected:'Expert · approve an update',inconclusive:'Expert · approve an update',approved:'Farmer · read or listen and acknowledge',acknowledged:'Supervisor · resolve or let the farmer reopen',resolved:'Farmer · reopen if needed',clarify:'Worker · answer the clarification'}[s]
  const active=advanced||localDemo?fields:fields.slice(0,5)
- const input=(k,i)=>`<label>${names[i]}${!f[k]?' · unknown':''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`
- const detail=(k,i)=>`<p><small>${names[i]}</small><br>${esc(f[k]||'Unknown')}</p>`
+ const terms=l.labels||names,language=c.lang==='od-IN'?'or-IN':c.lang
+ const input=(k,i)=>`<label lang="${language}">${terms[i]}${!f[k]?' · '+terms[13]:''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`
+ const detail=(k,i)=>`<p><small lang="${language}">${terms[i]}</small><br>${esc(f[k]||'Unknown')}</p>`
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
- return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}
- <h2>${esc(f.crop||'Observation')} · ${s}</h2><div class="status">${role==='farmer'?'Expert-approved update':c.finding?({verify:'Expert verified',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${hint}</b> ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
+ return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
+ <h2>${esc(f.crop||'Observation')} · ${s}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
+ ${role==='farmer'&&enhanced?'<p>'+(c.state!=='resolved'&&c.due?'Follow-up due '+new Date(c.due*1000).toLocaleString():'')+(c.openedAt?' · Opened':'')+(c.playedAt?' · Playback completed':'')+'</p>'+(c.update&&!c.openedAt?'<button data-action="opened">Mark as read</button>':'')+(s==='approved'?'<button data-record-receipt>Record spoken acknowledgement</button><div data-preview></div>':''):''} ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
  ${edit?'<small>Check against the original · '+Object.keys(c.refs||{}).length+' quoted fields · unknowns need review</small>':''}
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
- ${active.length>5?`<details><summary>Field details · ${f.part?esc(f.part):'plant part unknown'} · ${active.filter(k=>!f[k]).length} unknown</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
+ ${active.length>5?`<details><summary>${terms[14]} · ${f.part?esc(f.part):terms[13]} · ${active.filter(k=>!f[k]).length} ${terms[13]}</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
  ${[...(c.flags||[]),...(c.reviewFlags||[])].map(x=>'<p class="warn">'+esc(x)+'</p>').join('')}
- ${edit&&advanced?`<label>${esc(c.asks?.join('  ')||l.question)} · Add context<input data-answer maxlength="300" placeholder="Optional clarification"></label>
+ ${edit&&advanced?`<label>${esc(c.asks?.join('  ')||l.question)} · ${terms[15]}<input data-answer maxlength="300" placeholder="Optional clarification"></label>
  <button class="secondary" data-answer-voice>Voice clarification · ${l.record}</button><small> Up to 10s online. Check the answer before confirming.</small>`:''}
  ${(c.clarifications||[]).map(q=>'<blockquote>'+esc(q.text)+'</blockquote>').join('')}
  <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${esc(h.actor||h.role)} · ${esc(h.role)} · ${esc(h.action)} ${esc(h.note)}</li>`).join('')}</ol></details>`}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
- ${s==='clarify'?esc(c.history.at(-1).note):''}
+ ${role!=='farmer'&&s==='clarify'?esc(c.history.at(-1).note):''}
  ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
- ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only</p>`:''}
+ ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
  ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small></details>`:''}
- <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
+ <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:enhanced?'Assign selected worker':'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
  ${showTools&&((role==='supervisor'&&s==='confirmed')||(role==='expert'&&['assigned','verified','rejected','inconclusive','approved'].includes(s)))?`<details><summary>Language and evidence tools</summary>
  ${['assigned','confirmed'].includes(s)?'<button class="secondary" data-action="review">Prism · check gaps</button>':''}
- ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'English reference only. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p><button class="secondary" data-action="translate">Mayura · translate</button>`:''}
+ ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'Choose a reference language. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p>${s==='approved'&&enhanced?'<label>Reference language<select data-reference><option value="en-IN">English</option>'+options+'</select></label>':''}<button class="secondary" data-action="translate">Mayura · translate</button>`:''}
  </details>`:''}</article>`
  }).join('')||'<article>No cases here yet.</article>'
  filterCases()
@@ -148,6 +153,7 @@ function filterCases(){
 $('casebar').oninput=filterCases
 function clearFilters(){$('find').value=$('stage').value=$('zone').value='';filterCases()}
 $('daily').onclick=clearFilters
+$('cases').addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))clearFilters()})
 $('map').onclick=e=>{if(e.target.closest('a')?.textContent==='View case')clearFilters()}
 async function wav(blob){
  const ctx=new OfflineAudioContext(1,480000,16000)
@@ -197,12 +203,15 @@ function microphonePlot(mic){
  },80)
  return ()=>{clearInterval(handle);canvas.hidden=true;audio.close().catch(()=>{})}
 }
+function speechPreferences(){
+ return enhanced?{detect:$('detect').checked,mixed:$('mixed').checked}:{}
+}
 async function record(){
  if(rec?.state==='recording'){rec.stop();return}
  const chunks=[],lang=$('lang').value
  stream=await navigator.mediaDevices.getUserMedia({audio:true})
  rec=new MediaRecorder(stream)
- const capturedAt=Date.now()
+ const capturedAt=Date.now(),preferences=speechPreferences()
  let stopPlot=()=>{}
  rec.ondataavailable=e=>chunks.push(e.data)
  rec.onstop=async()=>{
@@ -211,7 +220,7 @@ async function record(){
   $('lang').disabled=false;$('record').classList.remove('live');$('lang').onchange()
   try{
    const audio=await wav(new Blob(chunks))
-   await store('put',{id:crypto.randomUUID(),lang,audio,capturedAt,action:'sync'})
+   await store('put',{id:crypto.randomUUID(),lang,audio,capturedAt,...preferences,action:'sync'})
    await outbox();say('Saved on device. Sync when connected.')
   }catch(e){say('Could not save recording: '+e.message)}
  }
@@ -245,6 +254,12 @@ document.onclick=async e=>{
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
+  if(b.hasAttribute('data-record-receipt'))return await recordReceipt(b.closest('article'))
+  if(b.hasAttribute('data-route')){
+   const route=visits[Number(b.dataset.route)]
+   await api({id:route.stops[0].id,action:'approveRoute',route})
+   await refresh();say('Visit order approved');return
+  }
   if(b.id==='logout'){
    if(!confirm('End this session? Judge cases will be erased.'))return
    if((await store('getAll')).length)throw Error('Sync or delete local drafts before ending this session.')
@@ -276,7 +291,8 @@ document.onclick=async e=>{
    if(role!=='worker')throw Error('Select Worker before sync.')
    if(!confirm('Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
    say('Uploading…')
-   try{const result=await api(await store('get',sync));if(result.id!==sync||!result.evidence)throw Error('Missing case receipt')}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received · '+sync.slice(0,8)+' · verify the evidence')}
+   try{const body=await store('get',sync)
+   const result=await api(hosted?body:{id:body.id,lang:body.lang,action:body.action,audio:body.audio,capturedAt:body.capturedAt,importedAt:body.importedAt});if(result.id!==sync||!result.evidence)throw Error('Missing case receipt')}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received · '+sync.slice(0,8)+' · verify the evidence')}
   if(b.id==='sample'||sync)clearFilters()
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
@@ -285,7 +301,12 @@ document.onclick=async e=>{
   }
   if(action){
    const box=b.closest('article')
-   const result=await api({id:box.id,action,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea:not(.note)')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
+   const current=rows.find(c=>c.id===box.id)
+   const extra=enhanced?{worker:box.querySelector('[data-owner]')?.value,version:current.version,target:box.querySelector('[data-reference]')?.value,
+    checkedFields:[...box.querySelectorAll('[data-checked]:checked')].map(el=>el.dataset.checked)}:{}
+   if(action==='clusterDecision')Object.assign(extra,{members:KVPolicy.cohort(rows,current).map(c=>c.id),decision:box.querySelector('[data-decision]').value,reason:box.querySelector('[data-reason]').value})
+   if(action==='voiceAck')Object.assign(extra,{audio:box._receipt,consent:true,confirmed:true})
+   const result=await api({id:box.id,action,...extra,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea:not(.note)')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
    if(action!=='voice'){
     clearFilters()
     if(result.state)say('Case '+box.id.slice(0,8)+' · '+result.state.replaceAll('_',' '))
@@ -299,6 +320,10 @@ document.onclick=async e=>{
    }
    if(action==='voice'){
     const player=new Audio('data:audio/wav;base64,'+result.audio)
+    if(role==='farmer'&&enhanced)player.onended=async()=>{
+     try{await api({id:box.id,action:'played',version:current.version});say('Playback completed. Acknowledge separately.')}
+     catch{say('Played locally. Could not save playback status.')}
+    }
     player.controls=true;box.append(player);say(result.cached?'Cached speech':'Generated speech');player.play().catch(()=>say('Press play on the audio control.'));return
    }
   }
@@ -312,7 +337,7 @@ $('upload').onchange=async e=>{
  if(!file)return
  try{
   if(file.size>4000000||!file.type.startsWith('audio/'))throw Error('Maximum 4 MB')
-  await store('put',{id:crypto.randomUUID(),lang,importedAt:Date.now(),audio:await wav(file),action:'sync'})
+  await store('put',{id:crypto.randomUUID(),lang,...speechPreferences(),importedAt:Date.now(),audio:await wav(file),action:'sync'})
   await outbox();say('Saved on device')
  }catch{say('Use a valid audio clip up to 30 seconds and 4 MB')}
  e.target.value=''

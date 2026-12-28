@@ -7,7 +7,8 @@ function eligible(points,q){
  (!q.zone||q.zone===zoneOf(p))&&['crop','symptoms','farm','status'].every(k=>!q[k]||p[k].toLowerCase().includes(q[k].toLowerCase())))
 }
 function neighborhood(points,p,km,hours){
- return points.filter(t=>t.crop.toLowerCase()===p.crop.toLowerCase()&&t.symptoms.toLowerCase()===p.symptoms.toLowerCase()&&Math.abs(t.observed-p.observed)<=hours*3600&&nearby(t,p)<=km)
+ const norm=globalThis.KVPolicy?.canonical||((v)=>v.toLowerCase())
+ return points.filter(t=>norm(t.crop)===norm(p.crop)&&norm(t.symptoms)===norm(p.symptoms)&&Math.abs(t.observed-p.observed)<=hours*3600&&nearby(t,p)<=km)
 }
 function zoneOf(point){return !Number.isFinite(point?.lat)?'Unknown':point.lat>=20?'North':'South'}
 function rankCase(c,now){
@@ -20,7 +21,7 @@ function rankCase(c,now){
 function territory(){
  const now=Math.floor(Date.now()/1000)
  const demo=['A','B','C','A','D'].map((farm,i)=>({farm,id:'Scenario '+(i+1),lat:16.31+[0,.006,-.004,.001,.009][i],lon:80.43+i*.003,observed:now-i*7200,synced:now,accuracy:40,status:i===1?'verified':'reported',crop:i===4?'Cotton':'Rice',symptoms:'Yellow leaves'}))
- const points=rows.filter(c=>c.geo&&c.facts&&c.state!=='clarify').map(c=>({...c.geo,id:c.id,crop:c.facts.crop,symptoms:c.facts.symptoms,status:({verify:'verified',reject:'rejected',uncertain:'inconclusive'})[c.finding]||'reported'}))
+ const points=rows.filter(c=>c.geo&&c.facts&&c.state!=='clarify').map(c=>({...c.geo,id:c.id,crop:c.facts.crop,symptoms:c.facts.symptoms,priority:rankCase(c,now).reason,pending:c.state==='assigned',status:({verify:'verified',reject:'rejected',uncertain:'inconclusive'})[c.finding]||'reported'}))
  const form=$('filters'),q=Object.fromEntries(new FormData(form))
  const raw=q.source==='demo'?demo:points
  q.from=Date.parse(q.from)/1000||0;q.to=Date.parse(q.to)/1000+86399||Infinity
@@ -30,13 +31,13 @@ function territory(){
  const x= (min('lon')+max('lon'))/2,y=(min('lat')+max('lat'))/2
  const cos=Math.cos(y*Math.PI/180),span=Math.max(.02,(max('lon')-min('lon'))*cos,(max('lat')-min('lat'))*1.7)
  const stamp=s=>new Date(s*1000).toISOString().slice(0,16).replace('T',' ')
- $('map').innerHTML='<p>'+list.length+' of '+raw.length+' located reports · ≤100 m uncertainty · UTC · North ↑</p>'+
+ $('map').innerHTML='<p>'+list.length+' of '+raw.length+' located reports · '+(q.source==='demo'?0:rows.filter(r=>!r.geo).length)+' without coordinates · ≤100 m uncertainty · UTC · North ↑</p>'+
  (list.length?'<div class="plot" aria-label="Local grid. Select a marker for evidence.">'+list.map((p,i)=>'<a aria-label="Report '+(i+1)+'" href="#marker'+i+'" style="left:'+(50+(p.lon-x)*cos*84/span)+'%;top:'+(50-(p.lat-y)*140/span)+'%">'+(i+1)+'</a>').join('')+'</div><small>Local grid · inspection leads only · '+(111*span/.84).toFixed(1)+' km across · synthetic locations</small>':'No comparable reports.')+
  list.map((p,i)=>{
  const group=neighborhood(list.filter(t=>t.status!=='rejected'),p,km,hours)
  const count=new Set(group.map(t=>t.farm.toUpperCase())).size
- return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc(p.crop+' · '+p.symptoms+' · '+p.status)+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
- (p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' verified) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports'))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
+ return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc(p.crop+' · '+p.symptoms+' · '+p.status)+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · '+esc(p.priority||'Scenario')+(p.pending?' · Inspection pending':'')+' · '+Math.max(0,Math.floor((now-p.observed)/3600))+' h old · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
+ (p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' verified) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports')+' · Members '+group.map(t=>esc(t.id.slice(0,10))).join(', '))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
  }).join('')
 }
 function download(data,name){
@@ -113,9 +114,9 @@ async function handoff(tool,p,c){
 function caseTools(c){
  const p=c.plan,s=c.state
  const btn=(k,t)=>'<button data-action="'+k+'">'+t+'</button> '
- return inspections(c)+handoffs(c)+(c.due?'<p>'+esc(c.owner||'Unassigned')+' · '+(s==='resolved'?'Closed':Date.now()>c.due*1000?'Overdue':'Due')+' · '+new Date(c.due*1000).toLocaleString()+'</p>':'')+
- (role==='supervisor'&&s==='confirmed'?'<details '+(p?'open':'')+'><summary>Plan inspection · 105B</summary>Proposed owner · Demo agronomist. '+(!p?btn('brief','Request focus'):esc(p.focus==='context'?'Check missing context before visiting':'Inspect reported symptoms')+' · '+p.status+' '+(p.status==='pending'?btn('acceptPlan','Accept plan')+btn('dismissPlan','Dismiss plan'):p.status==='accepted'?btn('executePlan','Execute assignment'):''))+'</details>':'')+
- (role==='supervisor'&&s==='assigned'?btn('reassign','Switch agronomist'):'')+
+ return (enhanced?workflowTools(c):'')+inspections(c)+handoffs(c)+(c.due?'<p>'+esc(c.owner||'Unassigned')+' · '+(s==='resolved'?'Closed':Date.now()>c.due*1000?'Overdue':'Due')+' · '+new Date(c.due*1000).toLocaleString()+'</p>':'')+
+ (role==='supervisor'&&s==='confirmed'?'<details '+(p?'open':'')+'><summary>Plan inspection · 105B</summary>Review the selected worker before execution. '+(!p?btn('brief','Request focus'):esc(p.focus==='context'?'Check missing context before visiting':'Inspect reported symptoms')+' · '+p.status+' '+(p.status==='pending'?btn('acceptPlan','Accept plan')+btn('dismissPlan','Dismiss plan'):p.status==='accepted'?btn('executePlan','Execute assignment'):''))+'</details>':'')+
+ (role==='supervisor'&&s==='assigned'?btn('reassign','Reassign worker'):'')+
  (c.documents||[]).map(d=>'<details><summary>Inspection · page 1 · '+esc(d.crop)+'</summary>'+esc(d.symptoms+' · '+d.location)+'<pre>'+esc(d.text)+'</pre></details>').join('')+
  (role==='worker'&&['received','clarify','confirmed'].includes(s)?`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><p><a href="./inspection.png" download>Download synthetic form</a> · This is the only page accepted by live OCR in this public demo.</p><label>Upload sample PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button> <button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
  <details><summary>Locate observation</summary><form class="geo grid">`+['farm','lat','lon','accuracy','observed'].map((k,i)=>'<label>'+['Synthetic farm ID','Latitude','Longitude','Accuracy (m)','Observed locally'][i]+'<input required name="'+k+'" type="'+(i===4?'datetime-local':i?'number':'text')+'" step="any"></label>').join('')+'<button type="button" data-tool="locate">Save location</button></form></details>':'')+
@@ -157,4 +158,56 @@ async function operate(b){
   await api({id,action:'attach',document:{...d,sha256:box._page.sha256,text:box._page.text}})
  }
  await refresh();say('Saved')
+}
+
+let workforce=[],visits=[],sla=24,enhanced=false
+function dispatchPanel(){
+ const jump=id=>'<a href="#'+id+'">'+id.slice(0,8)+'</a>'
+ return '<h3>Visit sequence</h3><p>Assigned inspections only. Priority, then due hour, then nearest next stop. Distances are straight lines between reports.</p>'+visits.map((r,i)=>{
+  const w=workforce.find(x=>x.id===r.worker)
+  const plan=rows.find(x=>x.id===r.stops[0]?.id)?.visitPlan
+  const accepted=plan&&plan.worker===r.worker&&JSON.stringify(plan.stops)===JSON.stringify(r.stops)&&JSON.stringify(plan.excluded)===JSON.stringify(r.excluded)
+  return '<details><summary>'+esc(r.worker)+' · '+(w.available?'Available':'Unavailable')+' · '+esc(w.zones.join(', '))+' · '+(r.stops.length+r.excluded.length)+' assigned</summary><ol>'+
+   r.stops.map(s=>'<li>'+jump(s.id)+' · '+s.priority+' points · '+new Date(s.due*1000).toLocaleString()+(s.km===null?'':' · '+s.km+' km')+'</li>').join('')+'</ol>'+
+   (r.excluded.length?'<p>Check availability, territory or location precision before routing '+r.excluded.map(jump).join(', ')+'</p>':'')+
+   (!r.stops.length?'':accepted?'Reviewed order':'<button data-route="'+i+'">Approve visit order</button>')+'</details>'
+ }).join('')
+}
+function workflowTools(c){
+ const opts=KVPolicy.choices(workforce,rows,c).filter(w=>w.id!==c.owner)
+ let html=''
+ if(c.lineage)html+='<details><summary>Field revisions</summary><pre>'+esc(JSON.stringify(c.lineage,null,2))+'</pre></details>'
+ if(c.state==='assigned'&&role==='expert')html+='<details><summary>Fields checked individually</summary>'+fields.filter(k=>c.facts[k]).map(k=>'<label><input type="checkbox" data-checked="'+k+'">'+esc(k+' · '+c.facts[k])+'</label>').join('<br>')+'</details>'
+ if(c.translations?.length)html+='<details><summary>Translation history</summary>'+c.translations.map(t=>'<p>'+esc(t.from+' → '+t.target+' · '+t.purpose+' · v'+(t.version||0))+'<br>'+esc(t.original)+'<br>'+esc(t.text)+'</p>').join('')+'</details>'
+ if(role==='worker'&&c.owner)html+='<p>Inspection owner · '+esc(c.owner)+' · '+(c.inspections?.some(x=>x.reviewed)?'Reviewed note attached':'Check inspection history')+'</p>'
+ if(role!=='supervisor')return html
+ if(['confirmed','assigned'].includes(c.state))html+=opts.length?'<label>Worker · least busy first<select data-owner>'+opts.map(w=>'<option value="'+esc(w.id)+'">'+esc(w.id)+' · '+w.load+' assigned</option>').join('')+'</select></label>':'<p>No other eligible worker. Check availability and territory.</p>'
+ if(c.escalations?.length&&c.state!=='resolved'&&c.due<=Date.now()/1000)html+='<p class="warn">Overdue · contact the owner. '+(opts.length?'Consider '+esc(opts[0].id):'Review manually')+'</p>'
+ const group=KVPolicy.cohort(rows,c)
+ if(new Set(group.map(m=>m.geo.farm.toUpperCase())).size>=3)html+='<details><summary>Review inspection lead · fixed 2 km / ±72 h</summary>'+group.map(m=>'<p><a href="#'+m.id+'">'+m.id.slice(0,8)+'</a> · '+esc(m.finding||'unverified')+'</p>').join('')+
+ '<label>Lead decision<select data-decision><option value="inspect">Recommend inspection</option><option value="reject">Reject candidate</option><option value="inconclusive">Inconclusive</option></select></label><label>Reason<input data-reason maxlength="240"></label><button data-action="clusterDecision">Save lead review</button></details>'
+ if(c.clusterReviews?.length)html+='<details><summary>Inspection lead history</summary><pre>'+esc(JSON.stringify(c.clusterReviews,null,2))+'</pre></details>'
+ return html
+}
+async function recordReceipt(box){
+ if(!confirm('Record a four-second synthetic acknowledgement? Replay it before confirming. Only a fingerprint and duration are retained.'))return
+ const mic=await navigator.mediaDevices.getUserMedia({audio:true})
+ try{
+  const recorder=new MediaRecorder(mic),parts=[]
+  recorder.ondataavailable=e=>parts.push(e.data)
+  say('Recording acknowledgement · speak now')
+  await new Promise((ok,fail)=>{
+   recorder.onstop=ok;recorder.onerror=fail;recorder.start()
+   setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},4000)
+  })
+  const audio=await wav(new Blob(parts))
+  const preview=new Audio('data:audio/wav;base64,'+audio)
+  preview.controls=true
+  const send=document.createElement('button')
+  send.disabled=true;send.dataset.action='voiceAck';send.textContent='Confirm my recorded acknowledgement'
+  preview.onended=()=>{send.disabled=false}
+  box._receipt=audio
+  box.querySelector('[data-preview]').replaceChildren(preview,send)
+  say('Listen to your recording before confirming.')
+ }finally{mic.getTracks().forEach(t=>t.stop())}
 }
