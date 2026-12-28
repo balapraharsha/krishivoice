@@ -248,3 +248,16 @@ test('KV-04 ten simultaneous isolated synthetic runs behind one proxy IP',async(
   assert.ok(workerRequests<=300)
  }finally{loadMode=false}
 })
+
+for(const lang of Object.keys(KV))test('Embedded synthetic lifecycle '+lang,async()=>{
+ const v=visitor(),b={...input(),lang,mode:'synthetic'}
+ const count=calls.length
+ await v('config')
+ const result=await drive(v,b,await v('run',b))
+ assert.equal(result.state,'Completed',result.error)
+ assert.equal(result.caseState,'resolved')
+ assert.equal(result.source,KV[lang].source)
+ assert.equal(result.outputLanguage,lang)
+ assert.ok(result.update)
+ assert.equal(calls.length,count)
+})

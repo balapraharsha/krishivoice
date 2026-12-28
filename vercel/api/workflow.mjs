@@ -23,11 +23,18 @@ function validAudio(s){
  ensure(b.length>=3244&&b.length<=960044&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,16)==='WAVEfmt '&&b.readUInt32LE(24)===16000&&b.readUInt16LE(22)===1&&b.readUInt16LE(34)===16&&b.readUInt32LE(40)===b.length-44,'Expected mono 16 kHz PCM, 0.1–30 seconds')
  return Math.ceil((b.length-44)/32000)
 }
+const acknowledgements={
+ 'ta-IN':'அறிக்கை பெறப்பட்டது.', 'kn-IN':'ವರದಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ.',
+ 'ml-IN':'റിപ്പോർട്ട് ലഭിച്ചു.', 'mr-IN':'अहवाल मिळाला.',
+ 'bn-IN':'রিপোর্ট পাওয়া গেছে।', 'gu-IN':'અહેવાલ મળ્યો.',
+ 'pa-IN':'ਰਿਪੋਰਟ ਮਿਲੀ।', 'od-IN':'ରିପୋର୍ଟ ମିଳିଲା।'
+}
 function receiptFor(language){
+ if(Object.hasOwn(acknowledgements,language))return acknowledgements[language]
  return language==='en-IN'?'Report received.':language==='te-IN'?'నివేదిక అందింది.':'रिपोर्ट मिली।'
 }
 function requiredMilli(seconds,lang,detect){
- const length=detect?Math.max(...['en-IN','te-IN','hi-IN'].map(l=>receiptFor(l).length)):receiptFor(lang).length
+ const length=detect?Math.max(...['en-IN','te-IN','hi-IN',...Object.keys(acknowledgements)].map(l=>receiptFor(l).length)):receiptFor(lang).length
  return (seconds?seconds*10+12:0)+100+Math.ceil(length*2.5)+Math.ceil(length*3.6)
 }
 const now=()=>Date.now()
@@ -133,7 +140,7 @@ export default async function workflow(req,res){
    const digest=hash(s.sid+b.key+JSON.stringify([b.kind,b.lang,b.mode,b.consent,b.mixed,b.english,b.audio,b.text]))
    if(s.id)ensure(digest===s.digest,'Reset the current execution first',409)
    else{
-    ensure(['live','synthetic','manual'].includes(b.mode)&&(['te-IN','hi-IN'].includes(b.lang)||s.native&&b.lang==='en-IN'&&b.kind!=='demo'),'Select a supported mode and output language')
+    ensure(['live','synthetic','manual'].includes(b.mode)&&(['te-IN','hi-IN'].includes(b.lang)||s.native&&(Object.hasOwn(acknowledgements,b.lang)||(b.lang==='en-IN'&&(b.mode==='synthetic'||b.kind!=='demo')))),'Select a supported mode and output language')
     ensure(['demo','upload','microphone','text'].includes(b.kind)&&b.consent===true,'Authorized demonstration data only')
     if(b.kind!=='demo'&&b.mode!=='synthetic')ensure(b.permission==='non-sensitive-v1','Explicit processing permission required',403)
     ensure(b.mode==='synthetic'?['demo','text'].includes(b.kind):b.kind!=='text'||s.native,'Live text requires the pending Worker upgrade')
@@ -200,7 +207,7 @@ export default async function workflow(req,res){
       }else row=await post('sample',{lang:s.lang})
      }
      ensure(row?.evidence&&row.source,'Extraction incomplete',502)
-     ensure(['hi-IN','te-IN','en-IN'].includes(row.lang),'Language mismatch. Select the spoken language or disable auto detection.',422)
+     ensure(['hi-IN','te-IN','en-IN',...Object.keys(acknowledgements)].includes(row.lang),'Language mismatch. Select the spoken language or disable auto detection.',422)
      const status=fixture?'Simulated':'Completed'
      const silent=fixture||s.kind==='text'
      mark(5,silent?'No speech service':'Saaras v4 · bundled sync',silent?'Skipped':status,t,operations)

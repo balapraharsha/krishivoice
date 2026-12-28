@@ -120,20 +120,23 @@ async function execute(fn){
  try{await fn()}catch(e){message(e.message);$('resume').hidden=!id;$('reset').hidden=false}
  finally{busy=false;$('run').disabled=false;$('demo').disabled=false}
 }
+for(const [code,l] of Object.entries(KV)){
+ if(![...$('lang').options].some(o=>o.value===code))$('lang').add(new Option(l.name,code))
+}
 function controls(){
  const kind=$('kind').value,custom=kind!=='demo',voice=custom&&kind!=='text'
  const synthetic=$('mode').value==='synthetic'
- $('en').disabled=$('en').hidden=!native||!custom||synthetic
+ $('en').disabled=$('en').hidden=!native||(!custom&&!synthetic)
  if($('en').disabled&&$('lang').value==='en-IN')$('lang').value='hi-IN'
  $('detectBox').hidden=!voice
  $('prompt').textContent=synthetic?'Enter crop | symptoms':native?'Enter the full observation for 105B':'Live text requires the Worker upgrade. Choose Synthetic Demo to enter guided fields.'
  $('text').disabled=!synthetic&&!native
- $('selected').textContent=!custom?($('lang').value==='hi-IN'?'धान की पत्तियाँ पीली हैं।':'వరి ఆకులు పసుపుగా ఉన్నాయి.')+' · Rice leaves are yellow.':voice?'Preview your recording before sending. Maximum 30 seconds, 4 MB.':'Review the text before sending.'
+ $('selected').textContent=!custom?KV[$('lang').value].source:voice?'Preview your recording before sending. Maximum 30 seconds, 4 MB.':'Review the text before sending.'
  $('expected').textContent=synthetic?'Previous no-credit examples took 18–19 seconds.':'Previous live examples took 23–26 seconds. Timing varies.'
  $('consent').checked=false
  $('record').hidden=kind!=='microphone';$('upload').hidden=kind!=='upload';$('typed').hidden=kind!=='text'
  $('terms').hidden=!custom;$('mixedBox').hidden=!voice;$('preview').hidden=custom||$('mode').value==='synthetic'
- if(!custom)$('preview').src='/proof/'+$('lang').value+'.wav'
+ if(!custom&&!synthetic)$('preview').src='/proof/'+$('lang').value+'.wav'
  else if(voice&&bufferURL&&clipKind===kind){$('preview').src=bufferURL;$('preview').hidden=false}
  products()
  $('scope').textContent=($('mode').value==='synthetic'?'No provider calls. Synthetic data.':$('mode').value==='manual'?'Real processing stops before staff confirmation. No staff identities are provisioned.':(custom?'Real APIs · your consented input · simulated human actions.':'Real APIs · authorized synthetic recording · simulated human actions.'))+' No real field intervention.'
