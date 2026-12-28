@@ -1,0 +1,464 @@
+// Interface strings only. Preserve report values, transcripts, scripts and approved messages.
+;(()=>{
+const catalog=`Home|मुख्य पृष्ठ|హోమ్
+Who are you?|आपकी भूमिका क्या है?|మీ పాత్ర ఏమిటి?
+Platform|प्लैटफ़ॉर्म|వేదిక
+Intelligence Lab|विश्लेषण प्रयोगशाला|విశ్లేషణ కేంద్రం
+Launch Workspace ↗|कार्यस्थल खोलें ↗|పని విభాగం తెరవండి ↗
+Launch Workspace|कार्यस्थल खोलें|పని విభాగం తెరవండి
+KrishiVoice Workspace|KrishiVoice कार्यस्थल|KrishiVoice పని విభాగం
+From Field Voice to Field Action.|खेत की आवाज़ से खेत में कार्रवाई तक।|పొలం నుంచి వినిపించే మాటకు క్షేత్రస్థాయి చర్య.
+Open your role with a staff key, or explore a separate demonstration.|अपनी भूमिका की कुंजी से प्रवेश करें या अलग डेमो देखें।|మీ సిబ్బంది కీతో ప్రవేశించండి లేదా విడిగా డెమో చూడండి.
+Field worker|क्षेत्र कर्मी|క్షేత్ర సిబ్బంది
+Worker|क्षेत्र कर्मी|క్షేత్ర సిబ్బంది
+Supervisor|पर्यवेक्षक|పర్యవేక్షకులు
+Expert|विशेषज्ञ|నిపుణులు
+Farmer|किसान|రైతు
+Run Complete Workflow|पूरी प्रक्रिया चलाएँ|పూర్తి ప్రక్రియ నడపండి
+Demo Mode · no credits|डेमो · क्रेडिट नहीं लगेंगे|డెమో · క్రెడిట్లు అవసరం లేదు
+Live Sandbox|लाइव परीक्षण|ప్రత్యక్ష పరీక్ష
+Install app|ऐप इंस्टॉल करें|యాప్ ఇన్‌స్టాల్ చేయండి
+Install from your browser menu|ब्राउज़र मेनू से इंस्टॉल करें|బ్రౌజర్ మెనూ నుంచి ఇన్‌స్టాల్ చేయండి
+Workspace|कार्यस्थल|పని విభాగం
+Skip to content|मुख्य जानकारी पर जाएँ|విషయానికి వెళ్లండి
+Personal access key|निजी प्रवेश कुंजी|వ్యక్తిగత ప్రవేశ కీ
+Sign in|प्रवेश करें|ప్రవేశించండి
+Sign in with a provisioned pilot key.|अपनी पायलट कुंजी से प्रवेश करें।|మీ పైలట్ కీతో ప్రవేశించండి.
+Sign in failed. Check access or try later.|प्रवेश नहीं हुआ। कुंजी जाँचें या बाद में प्रयास करें।|ప్రవేశం విఫలమైంది. కీ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.
+Private pilot|निजी परीक्षण|ప్రైవేట్ పరీక్ష
+Private pilot · server-assigned roles · no verified field advice|निजी परीक्षण · सर्वर से तय भूमिकाएँ · प्रमाणित कृषि सलाह नहीं|ప్రైవేట్ పరీక్ష · సర్వర్ నిర్ణయించిన పాత్రలు · ధృవీకరించిన వ్యవసాయ సలహా కాదు
+Non-sensitive observations only. Pilot accounts have assigned permissions.|सिर्फ गैर-संवेदनशील विवरण दें। पायलट खातों के अधिकार सीमित हैं।|సున్నితమైన సమాచారం ఇవ్వకండి. పైలట్ ఖాతాలకు నిర్దిష్ట అనుమతులు ఉంటాయి.
+Audio cleanup starts after 24 hours. Sign-in lasts one hour. Sign-out leaves shared pilot records in place. Do not submit personal information.|24 घंटे बाद ऑडियो हटाना शुरू होता है। सत्र एक घंटे का है। बाहर निकलने पर साझा रिकॉर्ड रहेंगे। निजी जानकारी न दें।|24 గంటల తర్వాత ఆడియో తొలగింపు మొదలవుతుంది. సెషన్ గంటపాటు ఉంటుంది. నిష్క్రమించినా ఉమ్మడి వివరాలు ఉంటాయి. వ్యక్తిగత సమాచారం ఇవ్వకండి.
+Judge sandbox · Switch roles to review one case · Synthetic inputs only|निर्णायक परीक्षण · भूमिका बदलकर एक मामला देखें · केवल काल्पनिक जानकारी|న్యాయనిర్ణేతల పరీక్ష · పాత్రలు మార్చి కేసు చూడండి · కల్పిత వివరాలు మాత్రమే
+Browser rehearsal · Switch roles to follow a synthetic case|ब्राउज़र अभ्यास · काल्पनिक मामले में भूमिकाएँ बदलें|బ్రౌజర్ సాధన · నమూనా కేసులో పాత్రలు మార్చండి
+Live Sandbox · roles are simulated|लाइव परीक्षण · भूमिकाएँ काल्पनिक हैं|ప్రత్యక్ష పరీక్ష · పాత్రలు అనుకరణ మాత్రమే
+Live workspace connected · shared credits apply.|लाइव कार्यस्थल जुड़ा है · साझा क्रेडिट लगेंगे।|ప్రత్యక్ష విభాగం అనుసంధానమైంది · ఉమ్మడి క్రెడిట్లు ఖర్చవుతాయి.
+Checking workspace availability…|कार्यस्थल जाँच रहे हैं…|అందుబాటు తనిఖీ చేస్తున్నాం…
+Record or type a crop observation. Switch roles in this browser to review it. All roles are simulated. No verified expert, external delivery or treatment advice.|फसल की स्थिति बोलें या लिखें। समीक्षा के लिए इसी ब्राउज़र में भूमिका बदलें। सभी भूमिकाएँ काल्पनिक हैं। प्रमाणित विशेषज्ञ, बाहरी संदेश या उपचार की सलाह उपलब्ध नहीं है।|పంట పరిస్థితిని చెప్పండి లేదా రాయండి. సమీక్షకు ఈ బ్రౌజర్‌లో పాత్ర మార్చండి. అన్ని పాత్రలు అనుకరణ మాత్రమే. ధృవీకరించిన నిపుణులు, బయటి సందేశాలు లేదా చికిత్స సూచనలు లేవు.
+I have permission from everyone recorded. I consent to sending my non-sensitive inputs to Sarvam and temporary storage in this workspace. I will exclude names, contact details, precise locations and private documents.|रिकॉर्ड किए गए सभी लोगों की अनुमति है। मैं गैर-संवेदनशील जानकारी Sarvam को भेजने और यहाँ अस्थायी रूप से रखने को सहमत हूँ। नाम, संपर्क, सटीक स्थान और निजी दस्तावेज़ नहीं दूँगा।|రికార్డులో ఉన్న అందరి అనుమతి తీసుకున్నాను. సున్నితమైనవి కాని వివరాలను Sarvamకు పంపడానికి, ఇక్కడ తాత్కాలికంగా ఉంచడానికి అంగీకరిస్తున్నాను. పేర్లు, సంప్రదింపు వివరాలు, కచ్చితమైన ప్రదేశాలు, వ్యక్తిగత పత్రాలు ఇవ్వను.
+Use a private browser. Unsent audio stays on this device until synced or deleted. Server access expires after 24 hours. Cleanup runs on new sessions. End session erases server cases. Provider retention is separate.|निजी ब्राउज़र का उपयोग करें। भेजने या मिटाने तक ऑडियो इसी उपकरण पर रहता है। सर्वर पहुँच 24 घंटे बाद समाप्त होती है। नए सत्रों पर सफ़ाई होती है। सत्र बंद करने पर सर्वर के मामले मिटेंगे। प्रदाता की नीति अलग है।|ప్రైవేట్ బ్రౌజర్ వాడండి. పంపే వరకు లేదా తొలగించే వరకు ఆడియో పరికరంలో ఉంటుంది. 24 గంటల తర్వాత సర్వర్ ప్రవేశం ముగుస్తుంది. కొత్త సెషన్లలో శుభ్రపరుస్తాం. సెషన్ ముగిస్తే సర్వర్ కేసులు తొలగుతాయి. ప్రదాత నిల్వ విధానం వేరు.
+Open the synthetic judge workspace|काल्पनिक परीक्षण खोलें|నమూనా పరీక్ష తెరవండి
+Use Demo Mode without cloud calls|क्लाउड के बिना डेमो चलाएँ|క్లౌడ్ లేకుండా డెమో వాడండి
+FIELD REPORT / 30 SECONDS MAX|क्षेत्र रिपोर्ट / अधिकतम 30 सेकंड|క్షేత్ర నివేదిక / గరిష్ఠంగా 30 సెకన్లు
+Record a field report|खेत की रिपोर्ट दर्ज करें|పొలం నివేదిక నమోదు చేయండి
+Record observation|रिकॉर्ड करें|రికార్డు చేయండి
+Stop & save|रोककर सहेजें|ఆపి భద్రపరచండి
+Listen|सुनें|వినండి
+Try synthetic case|काल्पनिक मामला आज़माएँ|నమూనా కేసు చూడండి
+Start synthetic case|काल्पनिक मामला शुरू करें|నమూనా కేసు ప్రారంభించండి
+Speech options · optional|आवाज़ के विकल्प · वैकल्पिक|మాటల ఎంపికలు · ఐచ్ఛికం
+Detect language with Saaras. Check the result against the selected fallback.|Saaras से भाषा पहचानें। नतीजे को चुनी हुई भाषा से मिलाएँ।|Saarasతో భాష గుర్తించండి. ఫలితాన్ని ఎంచుకున్న భాషతో పోల్చండి.
+Preserve English words in mixed speech|मिली-जुली भाषा में अंग्रेज़ी शब्द बनाए रखें|మిశ్రమ భాషలో ఆంగ్ల పదాలు అలాగే ఉంచండి
+Upload audio · 4 MB max|ऑडियो अपलोड करें · अधिकतम 4 MB|ఆడియో అప్‌లోడ్ చేయండి · గరిష్ఠంగా 4 MB
+Type an observation instead|विवरण लिखें|వివరాలు రాయండి
+Describe the crop, visible signs and timing|फसल, दिखाई देने वाले लक्षण और समय लिखें|పంట, కనిపించే లక్షణాలు, సమయం రాయండి
+Extract with 105B|105B से विवरण निकालें|105Bతో వివరాలు పొందండి
+Check your draft before sending it to Sarvam. No personal information.|Sarvam को भेजने से पहले मसौदा जाँचें। निजी जानकारी न दें।|Sarvamకు పంపే ముందు ముసాయిదా చూడండి. వ్యక్తిగత సమాచారం ఇవ్వకండి.
+Sync sends audio to Sarvam. Use invented details only. Demo access expires in 24 hours.|सिंक करने पर ऑडियो Sarvam को जाता है। काल्पनिक विवरण दें। प्रवेश 24 घंटे में समाप्त होगा।|సింక్ చేస్తే ఆడియో Sarvamకు వెళ్తుంది. కల్పిత వివరాలే ఇవ్వండి. ప్రవేశం 24 గంటల్లో ముగుస్తుంది.
+Send complete drafts automatically, including after closing the app where supported. I consent to Sarvam processing and shared credit use for each queued recording for one hour.|पूरे मसौदे अपने आप भेजें। जहाँ संभव है, ऐप बंद होने के बाद भी भेजें। मैं कतार की हर रिकॉर्डिंग के लिए एक घंटे तक Sarvam प्रसंस्करण और साझा क्रेडिट के उपयोग से सहमत हूँ।|పూర్తి ముసాయిదాలను స్వయంగా పంపండి. మద్దతు ఉంటే యాప్ మూసిన తర్వాత కూడా పంపండి. వరుసలోని ప్రతి రికార్డింగ్‌కు గంటపాటు Sarvam ప్రాసెసింగ్‌కి, ఉమ్మడి క్రెడిట్ల వినియోగానికి అంగీకరిస్తున్నాను.
+Cancel queued uploads|कतार में अपलोड रद्द करें|వరుసలోని అప్‌లోడ్లు రద్దు చేయండి
+Device outbox|भेजने के लिए सहेजे मसौदे|పంపాల్సిన ముసాయిదాలు
+Queued for sync|भेजने की कतार में|పంపే వరుసలో ఉంది
+Checking receipt|रसीद जाँच रहे हैं|రసీదు తనిఖీ చేస్తున్నాం
+Sync paused|सिंक रुका है|పంపడం ఆగింది
+Automatic sync enabled|अपने आप सिंक चालू है|స్వయంచాలక సింక్ ఆన్‌లో ఉంది
+Manual sync|खुद भेजें|మీరే పంపండి
+Sync check complete|सिंक की जाँच पूरी हुई|సింక్ తనిఖీ పూర్తయింది
+Offline · waiting for connection|ऑफ़लाइन · कनेक्शन की प्रतीक्षा है|ఆఫ్‌లైన్ · కనెక్షన్ కోసం వేచి ఉంది
+Waiting to retry|फिर प्रयास करने की प्रतीक्षा है|మళ్లీ ప్రయత్నించడానికి వేచి ఉంది
+Sync paused · check the saved case before retrying.|सिंक रुका है · दोबारा भेजने से पहले सहेजा मामला देखें।|సింక్ ఆగింది · మళ్లీ పంపే ముందు భద్రపరచిన కేసు చూడండి.
+Saved on device. Sync when connected.|उपकरण पर सहेजा गया। कनेक्शन मिलने पर भेजें।|పరికరంలో భద్రపరిచాం. కనెక్షన్ వచ్చాక పంపండి.
+Saved on device|उपकरण पर सहेजा गया|పరికరంలో భద్రపరిచాం
+Delete draft|मसौदा मिटाएँ|ముసాయిదా తొలగించండి
+Sync report|रिपोर्ट भेजें|నివేదిక పంపండి
+Online|ऑनलाइन|ఆన్‌లైన్
+Offline|ऑफ़लाइन|ఆఫ్‌లైన్
+End session|सत्र समाप्त करें|సెషన్ ముగించండి
+Refresh|फिर लोड करें|తాజాగా చూపించండి
+Reset demo|डेमो रीसेट करें|డెమో తిరిగి ప్రారంభించండి
+Delete live cases and drafts|लाइव मामले और मसौदे मिटाएँ|ప్రత్యక్ష కేసులు, ముసాయిదాలు తొలగించండి
+No cases here yet.|अभी कोई मामला नहीं है।|ఇంకా కేసులు లేవు.
+Field cases|खेत के मामले|పొలం కేసులు
+Operations|संचालन|కార్యకలాపాలు
+Agronomist review|कृषि विशेषज्ञ की समीक्षा|వ్యవసాయ నిపుణుల సమీక్ష
+Approved messages|स्वीकृत संदेश|ఆమోదించిన సందేశాలు
+Guided report · manual fallback|निर्देशित रिपोर्ट · हाथ से भरें|దశలవారీ నివేదిక · చేతితో పూరించండి
+Which crop?|कौन सी फसल?|ఏ పంట?
+What changed?|क्या बदला?|ఏం మారింది?
+Which part?|कौन सा भाग?|ఏ భాగం?
+When?|कब?|ఎప్పుడు?
+Include an invented area|काल्पनिक इलाका जोड़ें|కల్పిత ప్రాంతం చేర్చండి
+Approximate area|अनुमानित इलाका|సుమారు ప్రాంతం
+Flag for human follow-up|व्यक्ति द्वारा जाँच का अनुरोध करें|సిబ్బంది పరిశీలన కోరండి
+Read back details|विवरण दोहराएँ|వివరాలు తిరిగి చదవండి
+Confirm draft|मसौदे की पुष्टि करें|ముసాయిదా నిర్ధారించండి
+I agree to save this synthetic report|मैं यह काल्पनिक रिपोर्ट सहेजने के लिए सहमत हूँ|ఈ నమూనా నివేదిక భద్రపరచడానికి అంగీకరిస్తున్నాను
+Geographic intelligence|भौगोलिक विश्लेषण|భౌగోళిక విశ్లేషణ
+Filter by crop, location or time|फसल, स्थान या समय से छाँटें|పంట, ప్రదేశం లేదా సమయం ఆధారంగా వడపోయండి
+Territory|क्षेत्र|ప్రాంతం
+All territories|सभी क्षेत्र|అన్ని ప్రాంతాలు
+North|उत्तर|ఉత్తరం
+South|दक्षिण|దక్షిణం
+Dataset|डेटा समूह|సమాచార సమూహం
+Synthetic scenario|काल्पनिक स्थिति|నమూనా పరిస్థితి
+This session|यह सत्र|ఈ సెషన్
+Crop|फसल|పంట
+Symptoms|लक्षण|లక్షణాలు
+Farm ID|खेत का क्रमांक|పొలం గుర్తింపు
+Review status|समीक्षा की स्थिति|సమీక్ష స్థితి
+All|सभी|అన్నీ
+From|से|నుంచి
+Through|तक|వరకు
+Radius (km)|त्रिज्या (किमी)|పరిధి (కి.మీ.)
+Hours|घंटे|గంటలు
+Find a case|मामला खोजें|కేసు వెతకండి
+Stage|चरण|దశ
+All stages|सभी चरण|అన్ని దశలు
+Unknown|अज्ञात|తెలియదు
+Overdue|समय सीमा पार|గడువు దాటింది
+Expert queue|विशेषज्ञ की कतार|నిపుణుల వరుస
+Awaiting approval|स्वीकृति की प्रतीक्षा|ఆమోదం కోసం వేచి ఉంది
+Approved audio library|स्वीकृत ऑडियो संग्रह|ఆమోదించిన ఆడియోలు
+Day 2 baseline · synthetic speech|दिन 2 का आधार · कृत्रिम आवाज़|రెండో రోజు అంచనా · కృత్రిమ స్వరం
+Browser storage · no cloud calls|ब्राउज़र में संग्रह · क्लाउड उपयोग नहीं|బ్రౌజర్ నిల్వ · క్లౌడ్ వాడకం లేదు
+Working…|काम जारी है…|పని జరుగుతోంది…
+Uploading…|अपलोड हो रहा है…|అప్‌లోడ్ అవుతోంది…
+Confirm report|रिपोर्ट की पुष्टि करें|నివేదిక నిర్ధారించండి
+Assign selected worker|चुने हुए कर्मी को सौंपें|ఎంచుకున్న సిబ్బందికి అప్పగించండి
+Assign to demo agronomist|डेमो कृषि विशेषज्ञ को सौंपें|డెమో నిపుణులకు అప్పగించండి
+Acknowledge|प्राप्ति स्वीकार करें|అందినట్లు తెలియజేయండి
+Play voice|आवाज़ सुनें|స్వరం వినండి
+Approve message|संदेश स्वीकृत करें|సందేశం ఆమోదించండి
+Inconclusive|अनिर्णीत|నిర్ధారణ కాలేదు
+verify|अवलोकन जाँचें|పరిశీలన తనిఖీ చేయండి
+reject|अस्वीकार करें|తిరస్కరించండి
+resolve|मामला बंद करें|కేసు ముగించండి
+reopen|फिर खोलें|మళ్లీ తెరవండి
+clarify|स्पष्टीकरण माँगें|వివరణ అడగండి
+received|प्राप्त|అందింది
+confirmed|पुष्टि हुई|నిర్ధారించారు
+assigned|सौंपा गया|అప్పగించారు
+verified|जाँचा गया|తనిఖీ చేశారు
+reported|दर्ज हुआ|నమోదైంది
+rejected|अस्वीकृत|తిరస్కరించారు
+inconclusive|अनिर्णीत|నిర్ధారణ కాలేదు
+approved|स्वीकृत|ఆమోదించారు
+acknowledged|प्राप्ति स्वीकार हुई|అందినట్లు తెలిపారు
+resolved|बंद हुआ|ముగిసింది
+Record reviewed|रिकॉर्ड की समीक्षा हुई|రికార్డు పరిశీలించారు
+Observation only|केवल अवलोकन|పరిశీలన మాత్రమే
+Spots|धब्बे|మచ్చలు
+Discoloration|रंग बदलना|రంగు మార్పు
+Wilting|मुरझाना|వాడిపోవడం
+Evidence & history|प्रमाण और इतिहास|ఆధారాలు, చరిత్ర
+Suspected cause, if reported · exact quote|बताया गया संभावित कारण · मूल शब्द|అనుమానిత కారణం చెబితే అదే మాటల్లో
+Language and evidence tools|भाषा और प्रमाण के साधन|భాష, ఆధారాల సాధనాలు
+Prism · check gaps|Prism · कमियाँ जाँचें|Prism · లోటుపాట్లు చూడండి
+Expert-approved update|विशेषज्ञ द्वारा स्वीकृत संदेश|నిపుణులు ఆమోదించిన సందేశం
+Report received|रिपोर्ट मिली|నివేదిక అందింది
+Listen to reviewed translation|समीक्षित अनुवाद सुनें|సమీక్షించిన అనువాదం వినండి
+Optional clarification|वैकल्पिक स्पष्टीकरण|అదనపు వివరణ
+Review notes or update|समीक्षा टिप्पणी या संदेश|సమీక్ష గమనిక లేదా సందేశం
+Worker · check the transcript and confirm|कर्मी · लिखित रिकॉर्ड जाँचकर पुष्टि करें|సిబ్బంది · లిప్యంతరణ చూసి నిర్ధారించండి
+Supervisor · assign for review|पर्यवेक्षक · समीक्षा के लिए सौंपें|పర్యవేక్షకులు · సమీక్షకు అప్పగించండి
+Expert · review evidence and record a decision|विशेषज्ञ · प्रमाण जाँचकर निर्णय दर्ज करें|నిపుణులు · ఆధారాలు చూసి నిర్ణయం నమోదు చేయండి
+Expert · approve an update|विशेषज्ञ · संदेश स्वीकृत करें|నిపుణులు · సందేశం ఆమోదించండి
+Farmer · read or listen and acknowledge|किसान · पढ़कर या सुनकर प्राप्ति स्वीकार करें|రైతు · చదివి లేదా విని అందినట్లు తెలపండి
+Supervisor · resolve or let the farmer reopen|पर्यवेक्षक · बंद करें या किसान को फिर खोलने दें|పర్యవేక్షకులు · ముగించండి లేదా రైతు మళ్లీ తెరవనివ్వండి
+Farmer · reopen if needed|किसान · ज़रूरत हो तो फिर खोलें|రైతు · అవసరమైతే మళ్లీ తెరవండి
+Worker · answer the clarification|कर्मी · स्पष्टीकरण दें|సిబ్బంది · వివరణ ఇవ్వండి
+Workflow Lab|प्रक्रिया प्रयोगशाला|ప్రక్రియ కేంద్రం
+Manual desk ↗|खुद काम करें ↗|పని విభాగం ↗
+KRISHIVOICE / FIELD OPERATIONS|KRISHIVOICE / क्षेत्र संचालन|KRISHIVOICE / క్షేత్ర కార్యకలాపాలు
+Follow one crop observation from speech to a resolved case. Inspect the source, decisions and farmer audio as the work happens.|आवाज़ से मामला बंद होने तक की प्रक्रिया देखें। मूल जानकारी, निर्णय और किसान के लिए ऑडियो जाँचें।|మాట నుంచి కేసు ముగిసే వరకు చూడండి. మూల సమాచారం, నిర్ణయాలు, రైతు ఆడియో పరిశీలించండి.
+Checks the source report|मूल रिपोर्ट जाँचता है|మూల నివేదిక తనిఖీ చేస్తారు
+Assigns and closes the case|मामला सौंपता और बंद करता है|కేసు అప్పగించి ముగిస్తారు
+Reviews signs and approves a receipt|लक्षण जाँचकर पावती स्वीकृत करता है|లక్షణాలు చూసి రసీదు ఆమోదిస్తారు
+Hears and acknowledges the update|संदेश सुनकर प्राप्ति स्वीकार करता है|సందేశం విని అందినట్లు చెబుతారు
+All four roles are simulated in the automatic demonstration.|स्वचालित डेमो में चारों भूमिकाएँ काल्पनिक हैं।|స్వయంచాలక డెమోలో నాలుగు పాత్రలూ అనుకరణ మాత్రమే.
+FARMER UPDATE · SIMULATED DELIVERY|किसान का संदेश · काल्पनिक वितरण|రైతు సందేశం · అనుకరణ పంపిణీ
+View case evidence and downloads ↓|प्रमाण और डाउनलोड देखें ↓|ఆధారాలు, డౌన్‌లోడ్లు చూడండి ↓
+Run a case|मामला चलाएँ|కేసు నడపండి
+Checking availability…|उपलब्धता जाँच रहे हैं…|అందుబాటు తనిఖీ చేస్తున్నాం…
+Run no-credit demo|बिना क्रेडिट के डेमो चलाएँ|క్రెడిట్లు లేకుండా డెమో నడపండి
+Execution mode|प्रक्रिया का प्रकार|ప్రక్రియ విధానం
+Live API demonstration|लाइव API डेमो|ప్రత్యక్ష API డెమో
+Synthetic demo · no credits|काल्पनिक डेमो · बिना क्रेडिट|నమూనా డెమో · క్రెడిట్లు అవసరం లేదు
+Manual live · stops before confirmation|लाइव · पुष्टि से पहले रुकेगा|ప్రత్యక్షం · నిర్ధారణకు ముందు ఆగుతుంది
+Farmer language|किसान की भाषा|రైతు భాష
+Hindi · हिन्दी|हिन्दी|హిందీ
+Telugu · తెలుగు|तेलुगु|తెలుగు
+English|अंग्रेज़ी|ఆంగ్లం
+Observation|अवलोकन|పరిశీలన
+Authorized demo · rice leaves|अनुमत डेमो · धान की पत्तियाँ|అనుమతించిన డెమో · వరి ఆకులు
+Record demonstration|आवाज़ रिकॉर्ड करें|స్వరం రికార్డు చేయండి
+Upload audio|ऑडियो अपलोड करें|ఆడియో అప్‌లోడ్ చేయండి
+Typed observation|लिखित विवरण|రాసిన వివరాలు
+Start recording|रिकॉर्डिंग शुरू करें|రికార్డింగ్ ప్రారంభించండి
+Stop recording|रिकॉर्डिंग रोकें|రికార్డింగ్ ఆపండి
+Record again|फिर रिकॉर्ड करें|మళ్లీ రికార్డు చేయండి
+Detect spoken language, including English. The reply uses the detected language when available, otherwise the selected language.|अंग्रेज़ी सहित भाषा पहचानें। संभव हो तो पहचानी भाषा में उत्तर मिलेगा, अन्यथा चुनी हुई भाषा में।|ఆంగ్లంతో సహా భాష గుర్తించండి. వీలైతే గుర్తించిన భాషలో, లేకపోతే ఎంచుకున్న భాషలో జవాబు వస్తుంది.
+Mixed speech · pause to check fields|मिली-जुली भाषा · विवरण जाँचने के लिए रोकें|మిశ్రమ భాష · వివరాలు చూడటానికి ఆపండి
+I have permission from everyone recorded. I consent to temporary storage and Sarvam processing for this demonstration. I have excluded names, contact details, precise locations and sensitive information.|रिकॉर्ड किए गए सभी लोगों की अनुमति है। इस डेमो में अस्थायी संग्रह और Sarvam प्रसंस्करण की सहमति है। नाम, संपर्क, सटीक स्थान और संवेदनशील जानकारी हटा दी है।|రికార్డులో ఉన్న అందరి అనుమతి తీసుకున్నాను. డెమో కోసం తాత్కాలిక నిల్వ, Sarvam ప్రాసెసింగ్‌కు అంగీకరిస్తున్నాను. పేర్లు, సంప్రదింపు వివరాలు, కచ్చితమైన ప్రదేశాలు, సున్నిత సమాచారం తొలగించాను.
+Privacy and retention|गोपनीयता और संग्रह अवधि|గోప్యత, నిల్వ వ్యవధి
+Private access for up to 23 hours. Reset deletes this Worker session. Server session expiry is 24 hours with cleanup on later visits. Provider retention is separate.|निजी पहुँच 23 घंटे तक। रीसेट से यह सत्र मिटता है। सर्वर सत्र 24 घंटे में समाप्त होता है और अगली बार सफ़ाई होती है। प्रदाता की नीति अलग है।|ప్రైవేట్ ప్రవేశం 23 గంటల వరకు. రీసెట్ చేస్తే ఈ సెషన్ తొలగుతుంది. సర్వర్ సెషన్ 24 గంటల్లో ముగుస్తుంది. తదుపరి సందర్శనలో శుభ్రపరుస్తాం. ప్రదాత విధానం వేరు.
+Cancel|रद्द करें|రద్దు చేయండి
+Retry stage|फिर प्रयास करें|దశ మళ్లీ ప్రయత్నించండి
+Resume|जारी रखें|కొనసాగించండి
+Reset|रीसेट करें|రీసెట్ చేయండి
+Run again|फिर चलाएँ|మళ్లీ నడపండి
+Crop quote|फसल के मूल शब्द|పంట గురించి అసలు మాటలు
+Symptom quote|लक्षण के मूल शब्द|లక్షణాల గురించి అసలు మాటలు
+Confirm source quotes|मूल शब्दों की पुष्टि करें|అసలు మాటలు నిర్ధారించండి
+EXECUTION TIMELINE|प्रक्रिया क्रम|ప్రక్రియ క్రమం
+Ready for an observation|विवरण के लिए तैयार|వివరాలకు సిద్ధం
+Case evidence|मामले के प्रमाण|కేసు ఆధారాలు
+Download JSON|JSON डाउनलोड करें|JSON డౌన్‌లోడ్ చేయండి
+Download text report|लिखित रिपोर्ट डाउनलोड करें|వచన నివేదిక డౌన్‌లోడ్ చేయండి
+Copy private link|निजी लिंक कॉपी करें|ప్రైవేట్ లింక్ కాపీ చేయండి
+Core integrations|मुख्य सेवाएँ|ప్రధాన సేవలు
+Optional integrations|वैकल्पिक सेवाएँ|ఐచ్ఛిక సేవలు
+Explore archived evidence ↗|पुराने प्रमाण देखें ↗|పాత ఆధారాలు చూడండి ↗
+Archived runs · synthetic recordings|पुराने परीक्षण · कृत्रिम आवाज़ें|పాత పరీక్షలు · కృత్రిమ స్వరాలు
+Inspect original reports|मूल रिपोर्ट देखें|అసలు నివేదికలు చూడండి
+These products support separate workflows. They do not affect this case.|ये सेवाएँ अलग काम के लिए हैं। इस मामले पर प्रभाव नहीं डालतीं।|ఈ సేవలు ఇతర ప్రక్రియల కోసం. ఈ కేసుపై ప్రభావం లేదు.
+Worker HTTP timings include network and application work. Sarvam response details appear only when forwarded. Estimates exclude unreported usage and taxes.|Worker HTTP समय में नेटवर्क और ऐप का काम शामिल है। Sarvam के नतीजे मिलने पर ही दिखते हैं। अनुमान में अघोषित उपयोग और कर शामिल नहीं हैं।|Worker HTTP సమయంలో నెట్‌వర్క్, యాప్ పని ఉంటాయి. అందినప్పుడే Sarvam స్పందన చూపుతాం. అంచనాల్లో తెలియని వినియోగం, పన్నులు లేవు.
+Intake|जानकारी लेना|వివరాల స్వీకరణ
+Transcription and extraction|लिप्यंतरण और विवरण|లిప్యంతరణ, వివరాల సేకరణ
+Evidence and confirmation|प्रमाण और पुष्टि|ఆధారాలు, నిర్ధారణ
+Inspection and approval|निरीक्षण और स्वीकृति|తనిఖీ, ఆమోదం
+Translation and speech|अनुवाद और आवाज़|అనువాదం, స్వరం
+Acknowledgement and closure|पावती और समापन|అందినట్లు నిర్ధారణ, ముగింపు
+Configuration|सेटिंग|అమరికలు
+Consent and input|सहमति और जानकारी|సమ్మతి, సమాచారం
+Private workspace|निजी कार्यस्थल|ప్రైవేట్ విభాగం
+Observation intake|विवरण दर्ज करना|పరిశీలన నమోదు
+Saaras transcription|Saaras लिप्यंतरण|Saaras లిప్యంతరణ
+Transcript review|लिखित विवरण की समीक्षा|లిప్యంతరణ సమీక్ష
+105B extraction|105B से विवरण|105B వివరాల సేకరణ
+Structured observation|क्रमबद्ध विवरण|క్రమబద్ధమైన పరిశీలన
+Source validation|स्रोत की जाँच|మూలం తనిఖీ
+Missing information|अधूरी जानकारी|లేని సమాచారం
+Worker confirmation|कर्मी की पुष्टि|సిబ్బంది నిర్ధారణ
+Case readback|मामला दोबारा पढ़ना|కేసు మళ్లీ చదవడం
+Duplicates and priority|दोहराव और प्राथमिकता|పునరావృతం, ప్రాధాన్యం
+Assign inspection|निरीक्षण सौंपें|తనిఖీ అప్పగించండి
+Review record|रिकॉर्ड जाँचें|రికార్డు చూడండి
+Draft receipt|पावती का मसौदा|రసీదు ముసాయిదా
+Approve source message|मूल संदेश स्वीकृत करें|అసలు సందేశం ఆమోదించండి
+Translate receipt|पावती का अनुवाद|రసీదు అనువాదం
+Generate farmer speech|किसान के लिए ऑडियो बनाएँ|రైతు కోసం ఆడియో సృష్టించండి
+Verify audio storage|ऑडियो संग्रह जाँचें|ఆడియో నిల్వ తనిఖీ
+Farmer dashboard|किसान का पृष्ठ|రైతు విభాగం
+Acknowledge|प्राप्ति स्वीकार करें|అందినట్లు తెలియజేయండి
+Resolve|मामला बंद करें|కేసు ముగించండి
+Database readback|डेटाबेस से फिर पढ़ें|డేటాబేస్ నుంచి మళ్లీ చదవండి
+Execution report|प्रक्रिया रिपोर्ट|ప్రక్రియ నివేదిక
+Awaiting execution|शुरू होने की प्रतीक्षा|ప్రారంభం కోసం వేచి ఉంది
+Awaiting input|जानकारी की प्रतीक्षा|సమాచారం కోసం వేచి ఉంది
+Awaiting human approval|मानवीय स्वीकृति की प्रतीक्षा|వ్యక్తి ఆమోదం కోసం వేచి ఉంది
+Running|जारी है|నడుస్తోంది
+Completed|पूरा हुआ|పూర్తయింది
+Rate limited|उपयोग सीमा पूरी हुई|వినియోగ పరిమితి చేరింది
+Failed|विफल|విఫలమైంది
+Blocked by upstream failure|पिछला चरण विफल होने से रुका|ముందరి దశ విఫలమవడంతో ఆగింది
+Cancelled|रद्द हुआ|రద్దయింది
+Simulated|काल्पनिक|అనుకరణ
+Not required for this run|इस बार आवश्यक नहीं|ఈసారి అవసరం లేదు
+Stages|चरण|దశలు
+Case|मामला|కేసు
+Duration|समय|వ్యవధి
+Sarvam receipts|Sarvam की रसीदें|Sarvam రసీదులు
+Live API steps|लाइव API चरण|ప్రత్యక్ష API దశలు
+Estimated cost|अनुमानित खर्च|అంచనా ఖర్చు
+Est. excl. 105B|105B के बिना अनुमान|105B లేకుండా అంచనా
+Awaiting creation|बनने की प्रतीक्षा|నమోదు కోసం వేచి ఉంది
+Not confirmed|पुष्टि नहीं हुई|నిర్ధారణ కాలేదు
+Synthetic demonstration completed|काल्पनिक डेमो पूरा हुआ|నమూనా డెమో పూర్తయింది
+Live API Demonstration Completed — Human Actions Simulated|लाइव API डेमो पूरा हुआ · मानवीय निर्णय काल्पनिक हैं|ప్రత్యక్ష API డెమో పూర్తయింది · మానవ నిర్ణయాలు అనుకరణ మాత్రమే
+Synthetic demo · no speech requested.|काल्पनिक डेमो · ऑडियो नहीं माँगा गया।|నమూనా డెమో · ఆడియో కోరలేదు.
+Bulbul speech · approved original. Acknowledgement was simulated.|Bulbul ऑडियो · स्वीकृत मूल संदेश। पावती काल्पनिक थी।|Bulbul ఆడియో · ఆమోదించిన అసలు సందేశం. అందినట్లు చూపడం అనుకరణ మాత్రమే.
+Real APIs · authorized synthetic recording · simulated human actions. No real field intervention.|वास्तविक API · अधिकृत कृत्रिम आवाज़ · काल्पनिक भूमिकाएँ। खेत में कोई कार्रवाई नहीं।|నిజమైన APIలు · అనుమతించిన కృత్రిమ స్వరం · పాత్రల అనుకరణ. పొలంలో చర్యలు ఉండవు.
+Real APIs · your consented input · simulated human actions. No real field intervention.|वास्तविक API · आपकी सहमति से दी जानकारी · काल्पनिक भूमिकाएँ। खेत में कोई कार्रवाई नहीं।|నిజమైన APIలు · మీ సమ్మతితో సమాచారం · పాత్రల అనుకరణ. పొలంలో చర్యలు ఉండవు.
+No provider calls. Synthetic data. No real field intervention.|कोई API कॉल नहीं। काल्पनिक जानकारी। खेत में कोई कार्रवाई नहीं।|API కాల్స్ లేవు. నమూనా సమాచారం. పొలంలో చర్యలు ఉండవు.
+Real processing stops before staff confirmation. No staff identities are provisioned. No real field intervention.|कर्मी की पुष्टि के पहले प्रक्रिया रुकेगी। यहाँ कर्मी की पहचान या खेत में कार्रवाई नहीं है।|సిబ్బంది నిర్ధారణకు ముందే ఆగుతుంది. ఇక్కడ సిబ్బంది గుర్తింపు లేదా పొలంలో చర్యలు లేవు.
+Previous live examples took 23–26 seconds. Timing varies.|पिछले लाइव उदाहरणों में 23–26 सेकंड लगे। समय बदल सकता है।|మునుపటి ప్రత్యక్ష పరీక్షలకు 23–26 సెకన్లు పట్టింది. సమయం మారవచ్చు.
+Previous no-credit examples took 18–19 seconds.|बिना क्रेडिट के उदाहरणों में 18–19 सेकंड लगे।|క్రెడిట్లు లేని నమూనాలకు 18–19 సెకన్లు పట్టింది.
+Enter the full observation for 105B|105B के लिए पूरा विवरण लिखें|105B కోసం పూర్తి వివరాలు రాయండి
+Review the text before sending.|भेजने से पहले लिखी बात जाँचें।|పంపే ముందు వివరాలు చూడండి.
+Preview your recording before sending. Maximum 30 seconds, 4 MB.|भेजने से पहले सुनें। अधिकतम 30 सेकंड, 4 MB।|పంపే ముందు వినండి. గరిష్ఠంగా 30 సెకన్లు, 4 MB.
+Rice leaves are yellow.|धान की पत्तियाँ पीली हैं।|వరి ఆకులు పసుపుగా ఉన్నాయి.
+Live quota unavailable. Run the no-credit demo.|लाइव कोटा उपलब्ध नहीं। बिना क्रेडिट का डेमो चलाएँ।|ప్రత్యక్ష కోటా అందుబాటులో లేదు. క్రెడిట్లు లేని డెమో నడపండి.
+Live service connected|लाइव सेवा जुड़ी है|ప్రత్యక్ష సేవ అనుసంధానమైంది
+INR shared allowance remaining|रुपये साझा शेष|రూపాయల ఉమ్మడి మిగులు
+Sarvam enabled|Sarvam उपलब्ध|Sarvam అందుబాటులో ఉంది
+Confirm permission first.|पहले अनुमति की पुष्टि करें।|ముందు అనుమతి నిర్ధారించండి.
+Confirm processing consent first.|पहले प्रसंस्करण की अनुमति दें।|ముందు ప్రాసెసింగ్‌కు అనుమతి ఇవ్వండి.
+Confirm recording permission first.|पहले रिकॉर्डिंग की अनुमति दें।|ముందు రికార్డింగ్‌కు అనుమతి ఇవ్వండి.
+Microphone unavailable. Upload a clip instead.|माइक्रोफ़ोन उपलब्ध नहीं है। ऑडियो अपलोड करें।|మైక్రోఫోన్ అందుబాటులో లేదు. ఆడియో అప్‌లోడ్ చేయండి.
+Delete this run and its private case?|इस प्रक्रिया और इसके निजी मामले को मिटाएँ?|ఈ ప్రక్రియ, ప్రైవేట్ కేసు తొలగించాలా?
+Delete this unsent recording from this device?|उपकरण से यह बिना भेजी रिकॉर्डिंग मिटाएँ?|పంపని ఈ రికార్డింగ్ పరికరం నుంచి తొలగించాలా?
+Send this consented, non-sensitive recording for transcription and extraction?|अनुमत गैर-संवेदनशील रिकॉर्डिंग लिप्यंतरण और विवरण के लिए भेजें?|అనుమతి ఉన్న ఈ రికార్డింగ్ లిప్యంతరణ, వివరాల సేకరణకు పంపాలా?
+End this session and erase its cases?|सत्र बंद करके इसके मामले मिटाएँ?|సెషన్ ముగించి కేసులు తొలగించాలా?
+Delete this live workspace’s cases and local drafts?|इस कार्यस्थल के मामले और स्थानीय मसौदे मिटाएँ?|ఈ విభాగం కేసులు, స్థానిక ముసాయిదాలు తొలగించాలా?
+Report language|रिपोर्ट की भाषा|నివేదిక భాష
+Listen to recording instructions|रिकॉर्डिंग के निर्देश सुनें|రికార్డింగ్ సూచనలు వినండి
+Execution progress|प्रक्रिया की प्रगति|ప్రక్రియ పురోగతి
+Source recording|मूल रिकॉर्डिंग|అసలు రికార్డింగ్
+Generated farmer message|किसान के लिए संदेश|రైతు కోసం సందేశం
+Field conditions / 01|खेत की परिस्थितियाँ / 01|పొలం పరిస్థితులు / 01
+The signal drops.|सिग्नल चला जाए।|సిగ్నల్ పోయినా
+The report stays.|रिपोर्ट सुरक्षित रहती है।|నివేదిక ఉంటుంది.
+Watch the demo ↓|डेमो देखें ↓|డెమో చూడండి ↓
+When observations travel through calls, paper and chat, a worker can end up repeating the same details at every handoff. KrishiVoice saves a stopped recording on the device. Once online, the team can follow one case from the original words to the reply.|फ़ोन, कागज़ और चैट में वही जानकारी बार-बार बतानी पड़ती है। KrishiVoice रिकॉर्डिंग रुकते ही उसे उपकरण पर सहेजता है। ऑनलाइन होने पर टीम मूल बात से जवाब तक मामला देख सकती है।|ఫోన్, కాగితం, చాట్‌లో అదే వివరాలు మళ్లీ చెప్పాల్సి వస్తుంది. రికార్డింగ్ ఆపగానే KrishiVoice పరికరంలో భద్రపరుస్తుంది. ఆన్‌లైన్‌లో బృందం అసలు మాటల నుంచి జవాబు వరకు కేసు చూడగలదు.
+In 2024, 48% of rural residents worldwide used the internet, compared with 83% of urban residents.|2024 में विश्व में 48% ग्रामीण और 83% शहरी निवासियों ने इंटरनेट इस्तेमाल किया।|2024లో ప్రపంచవ్యాప్తంగా గ్రామీణ ప్రజల్లో 48%, పట్టణ ప్రజల్లో 83% ఇంటర్నెట్ వాడారు.
+Workspace demo / 02|कार्यस्थल का डेमो / 02|పని విభాగం డెమో / 02
+Follow a field report.|खेत की रिपोर्ट देखें।|పొలం నివేదిక చూడండి.
+Scroll through the sandbox screens or|परीक्षण के पन्ने देखें या|పరీక్ష తెరలు చూడండి లేదా
+try the guided demo|निर्देशित डेमो चलाएँ|సూచనలతో డెమో చూడండి
+. All examples use synthetic data.|। सभी उदाहरण काल्पनिक हैं।|. అన్ని ఉదాహరణలు కల్పితం.
+Listen.|सुनें।|వినండి.
+Record an observation in the field.|खेत में विवरण रिकॉर्ड करें।|పొలంలో వివరాలు నమోదు చేయండి.
+Hear the Telugu report|तेलुगु रिपोर्ट सुनें|తెలుగు నివేదిక వినండి
+Understand.|समझें।|అర్థం చేసుకోండి.
+Inspect extraction results|निकाले गए विवरण जाँचें|సేకరించిన వివరాలు చూడండి
+Coordinate.|तालमेल बनाएँ।|సమన్వయం చేయండి.
+Open the supervisor queue|पर्यवेक्षक की कतार खोलें|పర్యవేక్షకుల వరుస తెరవండి
+Act.|कार्रवाई करें।|చర్య తీసుకోండి.
+Play the Hindi update|हिन्दी संदेश सुनें|హిందీ సందేశం వినండి
+Powered by Sarvam|Sarvam की मदद से|Sarvam సహకారంతో
+Eleven workflows.|ग्यारह प्रक्रियाएँ।|పదకొండు ప్రక్రియలు.
+One evidence trail.|प्रमाण का एक क्रम।|ఒకే ఆధారాల క్రమం.
+Measured on synthetic reports|काल्पनिक रिपोर्ट पर मापन|నమూనా నివేదికలపై కొలత
+What survived extraction?|क्या सही निकला?|ఏ వివరాలు సరిపోయాయి?
+Review the evaluation and offline checks|मूल्यांकन और ऑफ़लाइन जाँच देखें|మూల్యాంకనం, ఆఫ్‌లైన్ తనిఖీలు చూడండి
+Repeated development set|दोहराया विकास समूह|పునరావృత పరీక్ష సమూహం
+Separate unseen set|अलग नए उदाहरण|వేరుగా కొత్త ఉదాహరణలు
+Better information.|बेहतर जानकारी।|మెరుగైన సమాచారం.
+Better coordination.|बेहतर तालमेल।|మెరుగైన సమన్వయం.
+Accountable field action.|खेत में ज़िम्मेदार कार्रवाई।|బాధ్యతతో క్షేత్రస్థాయి చర్య.
+Explore the Demo|डेमो देखें|డెమో చూడండి
+Explore the platform|प्लैटफ़ॉर्म देखें|వేదిక చూడండి
+AI-generated landscape|AI से बना दृश्य|AI సృష్టించిన దృశ్యం
+Intelligence Lab / Recorded evidence|विश्लेषण प्रयोगशाला / सहेजे प्रमाण|విశ్లేషణ కేంద్రం / నమోదైన ఆధారాలు
+Listen. Inspect. Verify.|सुनें। जाँचें। पुष्टि करें।|వినండి. పరిశీలించండి. నిర్ధారించండి.
+Evaluation|मूल्यांकन|మూల్యాంకనం
+11 integrations|11 एकीकरण|11 అనుసంధానాలు
+Dubbing|डबिंग|డబ్బింగ్
+Agent receipt|एजेंट की रसीद|ఏజెంట్ రసీదు
+Choose a language|भाषा चुनें|భాష ఎంచుకోండి
+Exact fields before correction|सुधार से पहले सही विवरण|సవరణకు ముందు సరిపోయిన వివరాలు
+Three fields per report.|हर रिपोर्ट में तीन विवरण।|నివేదికకు మూడు వివరాలు.
+Read the scoring method|अंक देने की विधि पढ़ें|స్కోరింగ్ విధానం చదవండి
+Review access checks|पहुँच की जाँच देखें|ప్రవేశ తనిఖీలు చూడండి
+Check the original.|मूल दस्तावेज़ जाँचें।|అసలు పత్రం చూడండి.
+One instruction, two languages.|एक निर्देश, दो भाषाएँ।|ఒక సూచన, రెండు భాషలు.
+Hindi · original narration|हिन्दी · मूल आवाज़|హిందీ · అసలు స్వరం
+Telugu · dubbed with Ishita|तेलुगु · Ishita की आवाज़|తెలుగు · ఇషిత స్వరం
+Daily operations|दैनिक कामकाज|రోజువారీ పనులు
+Inspect the source records|मूल रिकॉर्ड देखें|అసలు రికార్డులు చూడండి
+Read the API briefing|API सारांश पढ़ें|API సారాంశం చదవండి
+From test to receipt|परीक्षण से पावती तक|పరీక్ష నుంచి రసీదు వరకు
+Check the proposed crop, affected part and symptom against the transcript. Compare a scanned inspection sheet with the extracted text.|फसल, प्रभावित भाग और लक्षण मूल शब्दों से मिलाएँ। स्कैन की गई जाँच शीट की तुलना निकाले गए पाठ से करें।|పంట, ప్రభావిత భాగం, లక్షణం అసలు మాటలతో పోల్చండి. స్కాన్ చేసిన తనిఖీ పత్రం నుంచి వచ్చిన వచనం చూడండి.
+Check nearby reports before prioritizing visits. A supervisor assigns the inspection from the case queue.|दौरे तय करने से पहले आसपास की रिपोर्ट देखें। पर्यवेक्षक कतार से निरीक्षण सौंपता है।|సందర్శనలకు ప్రాధాన్యం ఇచ్చే ముందు సమీప నివేదికలు చూడండి. పర్యవేక్షకులు వరుస నుంచి తనిఖీ అప్పగిస్తారు.
+An expert reviews the evidence and approves the wording. A farmer can listen, acknowledge the reply or reopen the case.|विशेषज्ञ प्रमाण जाँचकर संदेश स्वीकृत करता है। किसान सुन सकता है, प्राप्ति स्वीकार कर सकता है या मामला फिर खोल सकता है।|నిపుణులు ఆధారాలు చూసి సందేశం ఆమోదిస్తారు. రైతు విని, అందినట్లు చెప్పవచ్చు లేదా కేసు మళ్లీ తెరవవచ్చు.
+Reporting, inspection and communication use different tools. The lab separates native calls from simulator tests and operator-led work.|रिपोर्ट, निरीक्षण और संवाद के साधन अलग हैं। प्रयोगशाला प्रत्यक्ष कॉल, सिमुलेशन और संचालक के काम का भेद बताती है।|నివేదిక, తనిఖీ, సమాచారానికి వేర్వేరు సాధనాలు ఉన్నాయి. ప్రత్యక్ష కాల్స్, అనుకరణ పరీక్షలు, సిబ్బంది పనులు వేర్వేరుగా చూపుతాం.
+Ten languages. Three fields each. The repeated set improved from 21 to 28 exact matches. Two new scripts exposed errors in crop recognition and symptom extraction.|दस भाषाएँ, हर भाषा में तीन विवरण। दोहराए समूह में सही मिलान 21 से 28 हुए। दो नए उदाहरणों में फसल और लक्षण की पहचान में गलतियाँ मिलीं।|పది భాషలు. ఒక్కో భాషలో మూడు వివరాలు. పునరావృత పరీక్షలో సరైనవి 21 నుంచి 28కి పెరిగాయి. రెండు కొత్త ఉదాహరణల్లో పంట, లక్షణం గుర్తింపులో తప్పులు కనిపించాయి.
+Ten synthetic voices. One rice observation per language. These saved recordings use no live credits. Report audio follows scripted corrections. An expert role approved the reply in a test session.|दस कृत्रिम आवाज़ें। प्रति भाषा धान की एक रिपोर्ट। सहेजे ऑडियो पर क्रेडिट नहीं लगते। रिपोर्ट में तय सुधार हैं। परीक्षण में विशेषज्ञ की भूमिका ने उत्तर स्वीकृत किया।|పది కృత్రిమ స్వరాలు. ప్రతి భాషలో వరి నివేదిక ఒకటి. భద్రపరచిన ఆడియోకు క్రెడిట్లు అవసరం లేదు. నివేదికలో ముందుగా నిర్ణయించిన సవరణలు ఉన్నాయి. పరీక్షలో నిపుణుడి పాత్ర జవాబు ఆమోదించింది.
+Crop, affected part and symptom. The first two rows reuse the same ten scripts. The two unseen examples used the earlier pipeline. No field accuracy estimate.|फसल, प्रभावित भाग और लक्षण। पहली दो पंक्तियों में वही दस उदाहरण हैं। दो नए उदाहरण पुरानी प्रक्रिया से जाँचे गए। यह खेत की सटीकता का अनुमान नहीं है।|పంట, ప్రభావిత భాగం, లక్షణం. మొదటి రెండు వరుసల్లో అవే పది ఉదాహరణలు. కొత్త రెండింటికి పాత ప్రక్రియ వాడారు. ఇది క్షేత్రస్థాయి ఖచ్చితత్వ అంచనా కాదు.
+Check one incident. In mixed speech, only the two verified quotes will be carried forward.|एक घटना जाँचें। मिली-जुली भाषा में केवल दो जाँचे हुए मूल वाक्यांश आगे जाएँगे।|ఒక సంఘటనను పరిశీలించండి. మిశ్రమ భాషలో నిర్ధారించిన రెండు అసలు వాక్యభాగాలు మాత్రమే ముందుకు వెళ్తాయి.
+Report received.|रिपोर्ट मिली।|నివేదిక అందింది.
+25 stages · expand a stage to inspect its evidence.|25 चरण · प्रमाण देखने के लिए चरण खोलें।|25 దశలు · ఆధారాలు చూడటానికి దశ తెరవండి.
+Live API demonstrations with simulated roles, recorded on 28 December 2026 (UTC). These are historical results.|काल्पनिक भूमिकाओं के साथ 28 दिसंबर 2026 (UTC) के लाइव API डेमो। ये पुराने नतीजे हैं।|అనుకరణ పాత్రలతో 28 డిసెంబర్ 2026 (UTC)న నమోదు చేసిన ప్రత్యక్ష API డెమోలు. ఇవి పాత ఫలితాలు.`
+const clean=s=>s.trim().replace(/\s+/g,' ')
+const messages=new Map(catalog.split('\n').map(line=>line.trim().split('|')).map(([en,hi,te])=>[en,{hi,te}]))
+const langs=['en','hi','te']
+let lang='en'
+try{lang=localStorage.getItem('kv-interface')||'en'}catch{}
+if(!langs.includes(lang))lang='en'
+const t=s=>messages.get(clean(s))?.[lang]||s
+const original=new WeakMap()
+function translate(s){
+ if(lang==='en')return s
+ const key=clean(s)
+ const direct=t(key)
+ if(direct!==key)return s.replace(s.trim(),direct)
+ const stage=key.match(/^(\d\d) (.+)$/)
+ if(stage&&messages.has(stage[2]))return stage[1]+' '+t(stage[2])
+ if(/^(Worker|Supervisor|Expert|Farmer) sign in$/.test(key))return t(key.split(' ')[0])+' · '+t('Sign in')
+ const done=key.match(/^Case resolved · ([\d.]+) seconds$/)
+ if(done)return t('resolved')+' · '+done[1]+(lang==='hi'?' सेकंड':' సెకన్లు')
+ if(/^(Live service connected|Sarvam enabled) · /.test(key))return key.split(' · ').map(x=>t(x).replace('INR shared allowance remaining',t('INR shared allowance remaining'))).join(' · ')
+ if(key.includes(' · '))return s.split(' · ').map(x=>t(x)).join(' · ')
+ return s
+}
+function apply(node){
+ const el=node.parentElement
+ if(!el||el.closest('script,style,pre,code,blockquote,textarea,svg,[data-original],#update,#quoteSource,#readback,#interface,#lang,.grid [lang]'))return
+ if(el.closest('#cases')&&!el.closest('button,summary,label,option,.status,small'))return
+ if(el.closest('#cases summary')&&node.data.includes(' · '))return
+ if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.text
+ const memo=original.get(node)
+ const source=memo?.shown===node.data?memo.source:node.data
+ const shown=translate(source)
+ original.set(node,{source,shown})
+ if(shown!==node.data)node.data=shown
+}
+function render(root){
+ if(root.nodeType===3){apply(root);return}
+ if(root.nodeType!==1)return
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode())apply(walker.currentNode)
+ for(const el of [root,...root.querySelectorAll('[aria-label],[placeholder],[title]')]){
+  for(const name of ['aria-label','placeholder','title']){
+   if(!el.hasAttribute(name))continue
+   const key='data-ui-'+name
+   if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(name))
+   el.setAttribute(name,t(el.getAttribute(key)))
+  }
+ }
+}
+const host=document.querySelector('header')||document.body
+const view=document.createElement('div')
+view.id='interface'
+view.innerHTML='<select aria-label="Interface language / भाषा / భాష"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select><button type="button" hidden></button>'
+host.append(view)
+const picker=view.querySelector('select'),install=view.querySelector('button')
+const style=document.createElement('style')
+style.textContent='#interface{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}#interface select,#interface button{margin:0;width:auto;min-height:44px;max-width:100%;font:500 16px system-ui;padding:7px 10px;color:#173c2c;background:#fdfdf7;border:1px solid #82966a;border-radius:10px}#interface button[hidden]{display:none}header{flex-wrap:wrap}html:not(:lang(en)) :is(h1,h2,h3,small,p,a,button,summary,label){letter-spacing:normal;line-height:1.45;overflow-wrap:anywhere}html:not(:lang(en)) :is(h1,h2,h3,a,button,summary,label,select,section,article,div){min-width:0;max-width:100%}html:not(:lang(en)) .hero h1{font-size:clamp(34px,5vw,72px)}'
+document.head.append(style)
+function change(){
+ document.documentElement.lang=lang
+ dispatchEvent(new Event('kv-language'))
+ picker.value=lang
+ install.textContent=t('Install app')
+ render(document.body)
+}
+picker.onchange=()=>{
+ lang=picker.value
+ try{localStorage.setItem('kv-interface',lang)}catch{}
+ change()
+}
+change()
+new MutationObserver(changes=>{
+ for(const c of changes){
+  if(c.type==='characterData')apply(c.target)
+  else for(const node of c.addedNodes)render(node)
+ }
+}).observe(document.body,{subtree:true,childList:true,characterData:true})
+const confirmOriginal=window.confirm.bind(window)
+window.confirm=message=>confirmOriginal(translate(String(message)))
+let prompt
+addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();prompt=event;install.hidden=false
+})
+install.onclick=async event=>{
+ event.stopPropagation()
+ if(!prompt)return
+ await prompt.prompt()
+ await prompt.userChoice
+ prompt=null;install.hidden=true
+}
+addEventListener('appinstalled',()=>{install.hidden=true})
+if('serviceWorker' in navigator&&location.pathname.endsWith('/'))navigator.serviceWorker.register('./sw.js').catch(()=>{})
+})()

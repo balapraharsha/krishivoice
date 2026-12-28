@@ -18,7 +18,7 @@ jobs:
           node-version: '24'
       - run: python -m pip install -r requirements.txt
       - run: python -B -m unittest -q
-      - run: node --test worker.test.mjs evaluation/deployment.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs evaluation/field-policy.test.mjs evaluation/live-sandbox.test.mjs evaluation/workflow.test.mjs
+      - run: node --test evaluation/phase3.test.mjs worker.test.mjs evaluation/deployment.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs evaluation/field-policy.test.mjs evaluation/live-sandbox.test.mjs evaluation/workflow.test.mjs
       - run: node build.mjs
       - run: |
           node evaluation/score.mjs

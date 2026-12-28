@@ -51,7 +51,7 @@ ononline=()=>{
 }
 connectivity()
 function localizeCapture(){
- const lang=$('lang').value
+ const lang=({te:'te-IN',hi:'hi-IN',en:'en-IN'})[document.documentElement.lang]||$('lang').value
  const prompts={
   'te-IN':['పంట వివరాలు నమోదు చేయండి','వినండి','పంట పేరు, కనిపించిన లక్షణాలు, అవి ఎప్పుడు మొదలయ్యాయో చెప్పండి. వ్యక్తిగత వివరాలు చెప్పకండి.','నమోదు చేసిన వివరాలు'],
   'hi-IN':['फसल की जानकारी दर्ज करें','सुनें','फसल का नाम, दिख रहे लक्षण और वे कब शुरू हुए बताएं। निजी जानकारी न दें।','खेत की रिपोर्ट'],
@@ -80,6 +80,7 @@ $('lang').onchange=()=>{
  $('record').textContent=l.record+' · Record observation'
  connectivity()
 }
+addEventListener('kv-language',localizeCapture)
 $('lang').addEventListener('change',localizeCapture)
 $('lang').onchange()
 localizeCapture()
@@ -102,8 +103,14 @@ async function outbox(){
  const active=await activeRecordings()
  const saved=(await store('getAll')).filter(d=>!active.has(d.id))
  const items=saved.filter(validDraft)
- if(items.length&&$('automatic').checked)scheduleSync()
- $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>${d.partial?'<strong>Recovered partial recording · listen before syncing</strong><br>':''}Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
+ const queued=items.filter(d=>d.delivery&&d.delivery.state!=='paused')
+ $('pauseQueue').hidden=!queued.length
+ if(queued.length){
+  const next=Math.min(...queued.map(d=>d.delivery.next||0))
+  scheduleSync(Math.max(0,next-Date.now()))
+ }
+ if(items.some(d=>d.delivery?.state==='paused'))$('syncStatus').textContent='Sync paused · check the saved case before retrying.'
+ $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>${d.delivery?'<strong>'+({sending:'Checking receipt',paused:'Sync paused',queued:'Queued for sync'}[d.delivery.state]||'')+'</strong><br>':''}${d.partial?'<strong>Recovered partial recording · listen before syncing</strong><br>':''}Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
  for(const d of saved.filter(d=>!items.includes(d))){
   const panel=document.createElement('article')
   panel.className='warn'
@@ -368,7 +375,7 @@ async function record(){
    $('lang').disabled=false;$('record').classList.remove('live');$('lang').onchange()
    try{
     const audio=await wav(new Blob(chunks))
-    await store('put',{...draft,audio})
+    await store('put',{...draft,audio,...deliveryPermission()})
     say('Saved on device. Sync when connected.')
    }catch(e){say('Could not save recording: '+e.message)}
    finally{await release();await outbox()}
@@ -407,7 +414,7 @@ document.onclick=async e=>{
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
-  if(consentMode&&!b.dataset.delete&&!['logout','reset','refresh'].includes(b.id)&&rec?.state!=='recording')consent()
+  if(consentMode&&!b.dataset.delete&&!['logout','reset','refresh','pauseQueue'].includes(b.id)&&rec?.state!=='recording')consent()
   if(b.id==='extract'&&consentMode){
    const text=$('observation').value.trim(),lang=chosen().id
    if(!textDraft||textDraft.text!==text||textDraft.lang!==lang)textDraft={text,lang,action:'text',id:crypto.randomUUID()}
@@ -448,8 +455,11 @@ document.onclick=async e=>{
   }
   if(b.hasAttribute('data-answer-voice'))return await answerVoice(b.closest('article'),b)
   if(b.id==='record'){if(!db)throw Error('Storage unavailable. Enable browser storage before recording.');say('');return await record()}
+  if(b.id==='pauseQueue'){automatic.checked=false;await setQueue(false);return}
   if(b.dataset.delete){if(!confirm('Delete this unsent recording from this device?'))return;await store('delete',b.dataset.delete);await outbox();return}
   if(sync){
+   const saved=await store('get',sync)
+   if(saved?.delivery&&saved.delivery.state!=='paused')throw Error('Cancel queued uploads before manual sync.')
    if(!navigator.onLine)throw Error('Offline. Connect before sending.')
    if(!serverReady)await refresh()
    if(role!=='worker')throw Error('Select Worker before sync.')
@@ -505,7 +515,7 @@ $('upload').onchange=async e=>{
  try{
   consent()
   if(file.size>4000000||!file.type.startsWith('audio/'))throw Error('Maximum 4 MB')
-  await store('put',{id:crypto.randomUUID(),lang,...speechPreferences(),importedAt:Date.now(),audio:await wav(file),action:'sync'})
+  await store('put',{id:crypto.randomUUID(),lang,...speechPreferences(),...deliveryPermission(),importedAt:Date.now(),audio:await wav(file),action:'sync'})
   await outbox();say('Saved on device')
  }catch(err){say(liveMode&&!$('allowLive').checked?err.message:'Use a valid audio clip up to 30 seconds and 4 MB')}
  e.target.value=''
@@ -529,55 +539,61 @@ $('signin').onsubmit=async e=>{
   await refresh();say('Signed in')
  }catch(error){if(staffMode)$('staffStatus').textContent=error.message;else say(error.message)}
 }
-let syncTimer,syncAttempt=0
+let syncTimer
 const automatic=$('automatic')
-function scheduleSync(delay=1200){
+const queueMode=staffMode?'staff':'live'
+function deliveryPermission(){
+ return consentMode&&automatic.checked&&$('allowLive').checked?{delivery:KVDelivery.grant(Date.now())}:{}
+}
+async function setQueue(enabled){
+ if(!db||!consentMode)return
  clearTimeout(syncTimer)
- if(!consentMode||!automatic.checked||!$('allowLive').checked||!db||role!=='worker')return
+ for(const draft of await store('getAll')){
+  if(!validDraft(draft)||draft.partial)continue
+  if(enabled&&!draft.delivery)draft.delivery=KVDelivery.grant(Date.now())
+  else if(!enabled&&draft.delivery)delete draft.delivery
+  else continue
+  await store('put',draft)
+ }
+ $('syncStatus').textContent=enabled?'Automatic sync enabled':'Manual sync'
+ await outbox()
+}
+function scheduleSync(delay){
+ clearTimeout(syncTimer)
+ if(!consentMode||!db||role!=='worker')return
+ if(!delay&&navigator.locks&&navigator.serviceWorker){
+  navigator.serviceWorker.ready.then(reg=>reg.sync?.register(KVDelivery.tag(queueMode,activeSpace))).catch(()=>{})
+ }
  if(!navigator.onLine){$('syncStatus').textContent='Offline · waiting for connection';return}
- syncTimer=setTimeout(drainDrafts,delay)
+ syncTimer=setTimeout(drainDrafts,Math.max(1800,delay))
 }
 async function drainDrafts(){
- if(!automatic.checked||!$('allowLive').checked||!db||role!=='worker'||!navigator.onLine)return
- if(busy||rec?.state==='recording')return scheduleSync(2000)
+ if(!db||role!=='worker'||!navigator.onLine)return
+ if(busy||rec?.state==='recording'){syncTimer=setTimeout(drainDrafts,2000);return}
  busy=true
- let sent=false
  try{
-  const active=await activeRecordings()
-  const draft=(await store('getAll')).find(d=>validDraft(d)&&!d.partial&&!active.has(d.id))
-  if(!draft){$('syncStatus').textContent='No complete drafts waiting';return}
-  $('syncStatus').textContent='Checking workspace…'
+  const pending=await KVDelivery.process(queueMode,activeSpace,store,validDraft)
+  $('syncStatus').textContent=pending?'Waiting to retry':'Sync check complete'
   await refresh()
-  if(!automatic.checked||!$('allowLive').checked||role!=='worker')return
-  $('syncStatus').textContent='Sending '+draft.id.slice(0,8)
-  sent=true
-  const result=await api(draft)
-  if(result.id!==draft.id||!result.evidence)throw Error('No matching receipt')
-  await store('delete',draft.id)
-  syncAttempt=0
   await outbox()
-  $('syncStatus').textContent='Synced · '+draft.id.slice(0,8)
-  await refresh()
- }catch(error){
-  if(!sent&&syncAttempt<3&&error.delay!==null){
-   const wait=Math.max(error.delay||0,2000*2**syncAttempt++)
-   $('syncStatus').textContent='Workspace unavailable · retry in '+Math.ceil(wait/1000)+' s'
-   scheduleSync(wait)
-  }else{
-   automatic.checked=false
-   $('syncStatus').textContent='Sync paused · check cases and outbox before retrying. '+error.message
-  }
- }finally{busy=false}
+ }catch{ $('syncStatus').textContent='Check connection and outbox' }
+ finally{busy=false}
 }
 automatic.onchange=()=>{
  if(automatic.checked&&!$('allowLive').checked){automatic.checked=false;return say('Confirm processing consent first.')}
- syncAttempt=0
- $('syncStatus').textContent=automatic.checked?'Automatic sync enabled':'Manual sync'
- scheduleSync()
+ setQueue(automatic.checked).catch(()=>say('Check device storage'))
 }
 $('allowLive').onchange=()=>{if(!$('allowLive').checked){automatic.checked=false;automatic.onchange()}}
-addEventListener('online',()=>scheduleSync())
-let activeSpace
+addEventListener('online',()=>{if(db&&consentMode)outbox().catch(()=>{})})
+navigator.serviceWorker?.addEventListener('message',async event=>{
+ if(event.data?.type!=='kv-delivery'||event.data.workspace!==activeSpace||!db)return
+ clearTimeout(syncTimer)
+ try{
+  if(!busy&&rec?.state!=='recording'){await refresh();$('syncStatus').textContent='Sync check complete'}
+  await outbox()
+ }catch{say('Check connection and outbox')}
+})
+let activeSpace,restoredOffline=false
 async function boot(){
  if(staffMode){
   $('signin').hidden=false
@@ -600,7 +616,13 @@ async function boot(){
  }
  if(liveMode){
   if(navigator.onLine){
-   const r=await api()
+   let r
+   try{r=await api()}catch(error){
+    const last=localStorage.getItem('kv-last-live')
+    if(!(error instanceof TypeError)||!last||!/^[a-f0-9]{24}$/.test(last))throw error
+    r={workspace:last,live:true}
+    restoredOffline=true
+   }
    if(!r.live||!r.workspace)throw Error('Live Sandbox unavailable')
    activeSpace=r.workspace
    const old=localStorage.getItem('kv-last-live')
@@ -613,7 +635,7 @@ async function boot(){
   if(!activeSpace)throw Error('Connect once to set up offline recording')
  }
 if(liveMode){
- $('availability').textContent=navigator.onLine?'Workspace connected. Review the terms before recording.':'Offline · drafts stay on this device.'
+ $('availability').textContent=navigator.onLine&&!restoredOffline?'Workspace connected. Review the terms before recording.':'Offline · drafts stay on this device.'
  $('liveTerms').hidden=$('refresh').hidden=false
 }
 const openDB=indexedDB.open(staffMode?'kv-staff-'+activeSpace:liveMode?'kv-live-'+activeSpace:localDemo?'kv-rehearsal':'field',1)

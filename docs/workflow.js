@@ -129,7 +129,7 @@ function controls(){
  $('prompt').textContent=synthetic?'Enter crop | symptoms':native?'Enter the full observation for 105B':'Live text requires the Worker upgrade. Choose Synthetic Demo to enter guided fields.'
  $('text').disabled=!synthetic&&!native
  $('selected').textContent=!custom?($('lang').value==='hi-IN'?'धान की पत्तियाँ पीली हैं।':'వరి ఆకులు పసుపుగా ఉన్నాయి.')+' · Rice leaves are yellow.':voice?'Preview your recording before sending. Maximum 30 seconds, 4 MB.':'Review the text before sending.'
- $('expected').textContent=synthetic?'Previous no-credit example took 9 seconds.':'Previous live examples took 15–16 seconds. Timing varies.'
+ $('expected').textContent=synthetic?'Previous no-credit examples took 18–19 seconds.':'Previous live examples took 23–26 seconds. Timing varies.'
  $('consent').checked=false
  $('record').hidden=kind!=='microphone';$('upload').hidden=kind!=='upload';$('typed').hidden=kind!=='text'
  $('terms').hidden=!custom;$('mixedBox').hidden=!voice;$('preview').hidden=custom||$('mode').value==='synthetic'

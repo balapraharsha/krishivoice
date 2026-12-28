@@ -1,1 +1,41 @@
-{"name":"KrishiVoice","short_name":"KrishiVoice","id":"./desk.html","scope":"./","theme_color":"#173c2c","background_color":"#fdfdf7","description":"Capture field observations offline and review approved updates.","start_url":"./desk.html","display":"standalone","icons":[{"src":"./icon.svg","type":"image/svg+xml","sizes":"any"}]}
+{
+  "name": "KrishiVoice",
+  "short_name": "KrishiVoice",
+  "id": "./desk.html",
+  "scope": "./",
+  "theme_color": "#173c2c",
+  "background_color": "#fdfdf7",
+  "description": "Capture field observations offline and review approved updates.",
+  "start_url": "./desk.html",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Sandbox",
+      "url": "./desk.html?live"
+    },
+    {
+      "name": "Offline demo",
+      "url": "./desk.html?rehearse"
+    }
+  ],
+  "prefer_related_applications": false
+}
