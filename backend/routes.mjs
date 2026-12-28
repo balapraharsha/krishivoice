@@ -177,7 +177,9 @@ export async function handle(req, env) {
     check(ip, 'Missing client address', 403)
     const minute = Math.floor(now / 60)
     const lab = req.headers.get('x-kv-runner') === '1' && !req.headers.has('x-kv-mode')
-    const digest = await tokenHash(env.KV_PROXY_SECRET + ':' + minute + ':' + (lab ? 'lab:' : '') + ip)
+    const digest = await tokenHash(
+      env.KV_PROXY_SECRET + ':' + minute + ':' + (lab ? 'lab:' : '') + ip,
+    )
     const hit = await stmt(
       'INSERT INTO kv_ip VALUES(?,?,1) ON CONFLICT(digest) DO UPDATE SET n=n+1 WHERE n<? RETURNING n',
       digest,
@@ -322,8 +324,10 @@ export async function handle(req, env) {
           state: c.state,
           update: approvedMessage(c)?.text,
           localized:
-            approvedMessage(c) && c.localized?.version === c.versions.length &&
-            c.localized.original === c.update && !checkTranslation(c.update, c.localized.text).length
+            approvedMessage(c) &&
+            c.localized?.version === c.versions.length &&
+            c.localized.original === c.update &&
+            !checkTranslation(c.update, c.localized.text).length
               ? { target: c.localized.target, text: c.localized.text }
               : undefined,
         }
@@ -1559,7 +1563,8 @@ export async function handle(req, env) {
         check(
           c.localized &&
             c.localized.version === c.versions.length &&
-            c.localized.original === c.update && !checkTranslation(c.update, c.localized.text).length,
+            c.localized.original === c.update &&
+            !checkTranslation(c.update, c.localized.text).length,
           'Review this translation first',
           409,
         )
@@ -1672,8 +1677,12 @@ export async function handle(req, env) {
         fields.map((k) => [k, (b.facts[k] ?? c.facts?.[k] ?? c.evidence[k] ?? '').trim()]),
       )
       // Preserve an explicitly attributed allegation only in reportedCause.
-      if (b.cause && facts.symptoms === b.cause &&
-          issues({}, b.cause).some(x => x.includes('instructions'))) facts.symptoms = ''
+      if (
+        b.cause &&
+        facts.symptoms === b.cause &&
+        issues({}, b.cause).some((x) => x.includes('instructions'))
+      )
+        facts.symptoms = ''
       const problems = issues(facts, c.source)
       check(!problems.some((x) => /unit|area number/.test(x)), 'Check affected area and unit')
       check(
@@ -1783,8 +1792,12 @@ export async function handle(req, env) {
       delete c.translation
     }
     if (['verify', 'uncertain', 'reject'].includes(a)) {
-      if (note && note === c.reportedCause?.quote &&
-          issues({}, note).some(x => x.includes('instructions'))) note = 'Unverified report retained separately'
+      if (
+        note &&
+        note === c.reportedCause?.quote &&
+        issues({}, note).some((x) => x.includes('instructions'))
+      )
+        note = 'Unverified report retained separately'
       check(
         !issues({}, note).some((x) => x.includes('instructions')),
         'Verify the observation only. Keep diagnoses and treatments outside this workflow.',
