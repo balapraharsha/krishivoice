@@ -14,26 +14,30 @@ async function cf(path,body){
   method:body?'POST':'GET',headers:{authorization:'Bearer '+e.CLOUDFLARE_API_TOKEN,'content-type':'application/json'},
   body:body&&JSON.stringify(body),redirect:'error'})
  const json=await response.json()
- assert(response.ok&&json.success,'Cloudflare '+path+' HTTP '+response.status)
+ if(!response.ok||!json.success){
+  const codes=json.errors?.map(x=>x.code).join(',')
+  throw Error('Cloudflare '+path+' HTTP '+response.status+' codes '+codes)
+ }
  return json.result
 }
-const {subdomain}=await cf('/workers/subdomain')
-assert(/^[a-z0-9-]+$/.test(subdomain),'Enable workers.dev in Cloudflare')
-const url='https://krishivoice-api.'+subdomain+'.workers.dev'
+assert(/^[a-f0-9]{32}$/.test(e.CLOUDFLARE_ACCOUNT_ID),'Expected a 32 character Cloudflare account ID')
+let url
 const name='krishivoice-field'
 const db=(await cf('/d1/database?name='+name)).find(d=>d.name===name)||await cf('/d1/database',{name})
 assert(/^[0-9a-f-]{36}$/.test(db.uuid))
 const config='wrangler.release.toml'
 writeFileSync(config,readFileSync('wrangler.toml','utf8').replace(/0{8}-(0000-){3}0{12}/,db.uuid))
 function run(tool,args,options={}){
- execFileSync('npx',['--yes',tool,...args],{stdio:['pipe','inherit','inherit'],...options})
+ return execFileSync('npx',['--yes',tool,...args],{stdio:['pipe','inherit','inherit'],...options})
 }
 const wrangler='wrangler@4.177.0'
 run(wrangler,['d1','migrations','apply','DB','--remote','--config',config])
 const file=e.RUNNER_TEMP+'/kv-secrets.json'
 writeFileSync(file,JSON.stringify({SARVAM_API_KEY:e.SARVAM_API_KEY,KV_PROXY_SECRET:e.KV_PROXY_SECRET}),{mode:0o600})
 try{
- run(wrangler,['deploy','--config',config,'--secrets-file',file,'--var','KV_DEPLOYED:1','--var','KV_VERSION:'+e.GITHUB_SHA,'--var','KV_DAILY_MILLI:'+e.KV_DAILY_MILLI,'--var','KV_HARD_MILLI:'+e.KV_HARD_MILLI])
+ const output=run(wrangler,['deploy','--config',config,'--secrets-file',file,'--var','KV_DEPLOYED:1','--var','KV_VERSION:'+e.GITHUB_SHA,'--var','KV_DAILY_MILLI:'+e.KV_DAILY_MILLI,'--var','KV_HARD_MILLI:'+e.KV_HARD_MILLI],{encoding:'utf8',stdio:['pipe','pipe','inherit']})
+ url=output.match(/https:\/\/krishivoice-api\.[a-z0-9-]+\.workers\.dev/)?.[0]
+ assert(url,'Enable workers.dev in Cloudflare and verify the Worker URL')
 }finally{unlinkSync(file)}
 async function health(base){
  for(let i=0;i<12;i++){
