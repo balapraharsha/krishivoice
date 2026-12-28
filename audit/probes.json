@@ -5,7 +5,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 18.2085,
+    "ms": 32.250299999999996,
     "http": 429
   },
   {
@@ -14,7 +14,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.9262999999999977,
+    "ms": 5.22369999999998,
     "http": 502
   },
   {
@@ -23,7 +23,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.1673999999999864,
+    "ms": 2.2013000000000034,
     "http": 502
   },
   {
@@ -32,7 +32,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.5475000000000136,
+    "ms": 2.0246999999999957,
     "http": 502
   },
   {
@@ -41,7 +41,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.2328000000000259,
+    "ms": 5.5989999999999895,
     "http": 502
   },
   {
@@ -50,7 +50,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.1283000000000243,
+    "ms": 5.175400000000025,
     "http": 502
   },
   {
@@ -59,7 +59,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 2.160899999999998,
+    "ms": 1.7882999999999925,
     "http": 502
   },
   {
@@ -68,7 +68,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.3092000000000041,
+    "ms": 2.0663000000000125,
     "http": 502
   },
   {
@@ -77,7 +77,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.207899999999995,
+    "ms": 2.1444000000000187,
     "http": 502
   },
   {
@@ -86,7 +86,7 @@
     "expected": true,
     "actual": true,
     "status": "PASS",
-    "ms": 1.3882999999999868,
+    "ms": 1.826599999999985,
     "http": 502
   },
   {

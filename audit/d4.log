@@ -1,44 +1,44 @@
-home 320 320 1796 A 395 8
+home 320 320 1546 A 318 9
 axe []
-desk.html 320 320 640 A 153 1
+desk.html 320 320 335 A 153 1
 axe []
-lab.html 320 320 769 A 68 12
+lab.html 320 320 846 A 68 12
 axe []
-home 360 360 1257 A 2 8
+home 360 360 363 A 2 8
 axe []
-desk.html 360 360 252 A 4 1
+desk.html 360 360 359 A 4 1
 axe []
-lab.html 360 360 295 A 5 12
+lab.html 360 360 1362 A 5 12
 axe []
-home 390 390 295 A 2 8
+home 390 390 281 A 2 8
 axe []
-desk.html 390 390 234 A 4 1
+desk.html 390 390 231 A 4 1
 axe []
 lab.html 390 390 386 A 5 11
 axe []
-home 768 768 271 A 2 4
+home 768 768 226 A 2 4
 axe []
-desk.html 768 768 284 A 6 2
+desk.html 768 768 254 A 6 2
 axe []
-lab.html 768 768 556 A 5 4
+lab.html 768 768 485 A 5 4
 axe []
-home 1024 1024 316 A 2 4
+home 1024 1024 247 A 2 4
 axe []
-desk.html 1024 1024 272 A 6 2
+desk.html 1024 1024 245 A 6 2
 axe []
-lab.html 1024 1024 500 A 5 4
+lab.html 1024 1024 406 A 5 4
 axe []
-home 1440 1440 321 A 2 4
+home 1440 1440 314 A 2 4
 axe []
-desk.html 1440 1440 269 A 6 2
+desk.html 1440 1440 247 A 6 2
 axe []
-lab.html 1440 1440 392 A 5 4
+lab.html 1440 1440 450 A 5 4
 axe []
 registry 11
 playable 32
-home 1920 1920 367 A 2 4
+home 1920 1920 391 A 2 4
 axe []
-desk.html 1920 1920 269 A 6 2
+desk.html 1920 1920 226 A 6 2
 axe []
-lab.html 1920 1920 642 A 5 4
+lab.html 1920 1920 429 A 5 4
 axe []

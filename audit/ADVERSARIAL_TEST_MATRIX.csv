@@ -156,7 +156,7 @@ extra-69,L,local synthetic / mock,Recovery after DB restored,200,200,PASS,audit/
 extra-70,E,local synthetic / mock,No retranscription after database insertion failure,1,1,PASS,audit/extra.json
 extra-71,E,local synthetic / mock,Single case after recovery,1,1,PASS,audit/extra.json
 lifecycle-1,A,local synthetic / mock,Lost success response and old capture replay,200,200,PASS,audit/lifecycle.json
-lifecycle-2,E,local synthetic / mock,Original timestamp retained,1797689142149,1797689142149,PASS,audit/lifecycle.json
+lifecycle-2,E,local synthetic / mock,Original timestamp retained,1797690220240,1797690220240,PASS,audit/lifecycle.json
 lifecycle-3,E,local synthetic / mock,No inferred observation time,False,False,PASS,audit/lifecycle.json
 lifecycle-4,E,local synthetic / mock,No provider replay after lost receipt,2,2,PASS,audit/lifecycle.json
 lifecycle-5,A,local synthetic / mock,Exactly one stored ID,1,1,PASS,audit/lifecycle.json

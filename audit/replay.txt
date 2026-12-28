@@ -3,22 +3,14 @@
   requests: 38,
   http200: 38,
   schema: 38,
-  accepted: 35,
-  pairMatches: 31,
-  medianMs: 326.5,
-  minMs: 206,
-  maxMs: 603,
-  input: 6426,
-  output: 2836,
-  estimatedINR: 0.13516,
+  accepted: 38,
+  pairMatches: 38,
+  medianMs: 253,
+  minMs: 194,
+  maxMs: 746,
+  input: 9124,
+  output: 2890,
+  estimatedINR: 0.16349,
   reservedMilliINR: 3800,
-  scores: [
-    [ 29, 'unquoted area' ],
-    [ 30, 'unquoted area', 'unquoted unit' ],
-    [ 34, 'unquoted symptoms', 'unquoted part' ],
-    [ 37, 'crop mismatch' ],
-    [ 38, 'crop mismatch' ],
-    [ 43, 'symptoms mismatch' ],
-    [ 48, 'symptoms mismatch' ]
-  ]
+  scores: []
 }

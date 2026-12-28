@@ -1,8 +1,10 @@
-# Release audit · 240 checks
+# Release audit · 105B extraction update
+
+Implementation 22b10c3 updates the source-constrained request and quote validation. [Raw and stored results](EVALUATION.md) are measured separately from the 240-check matrix. No pass credit was added for rerunning a scenario.
 
 [Live desk](https://krishivoice-vercel.vercel.app/desk.html) · [Previous matrix](audit/p1-baseline.csv) · [Current matrix](audit/ADVERSARIAL_TEST_MATRIX.csv) · [Reconciliation](audit/reconcile.py)
 
-The implementation is 8254cc3, based on 55cda7f. **240/240 expectations met**, previously 222/240. All 18 failures changed to pass. These are check rows, including related assertions and repeated locale cases. They do not establish general agricultural accuracy.
+The previous implementation 8254cc3 closed the original 18 failures against 55cda7f. **240/240 expectations met**, previously 222/240. All 18 failures changed to pass. These are check rows, including related assertions and repeated locale cases. They do not establish general agricultural accuracy.
 
 |Previous failure|Count|Change and verification|
 |---|---:|---|
@@ -20,11 +22,11 @@ A checkpoint is a prefix, not an assurance of complete recovery. Abrupt closure 
 
 ## Reproduction
 
-- [113 Node](audit/node.txt) and [14 Python](audit/python.txt) tests passed. The separate browser recovery run is outside that 127 total. The Python TestClient deprecation warning remains. The Worker built and passed syntax checking. Historical model scores replayed without changes.
+- [131 Node](audit/node.txt) and [14 Python](audit/python.txt) tests passed. The separate browser recovery run is outside that 145 total. The Python TestClient deprecation warning remains. The Worker built and passed syntax checking. Historical model scores replayed without changes.
 - 201 synthetic local checks cover the application and provider doubles. Run node audit/probes.mjs, node audit/extra.mjs, node audit/delivery.mjs and node audit/lifecycle.mjs from a disposable checkout. The audit inputs and original assertions in those files were unchanged.
 - [15 read workloads](audit/PERFORMANCE_BENCHMARK.md) ran against local SQLite using node audit/load.mjs, with 543 list requests in all. No observed errors, duplicate IDs or count discrepancies. This is not a cloud capacity measurement.
 - [21 page-width checks](audit/d4.log) cover three public pages at seven widths. The three offline checks complete the denominator. Use node audit/recovery.cjs for the loopback reproduction or append --public for the existing site. Set KV_BROWSER_DIR to the directory containing node_modules/playwright-core and use Edge. The public logs are retained separately from the local mocked [case journey](audit/journey.log).
 - Run python audit/reconcile.py to compare saved observations against the frozen P1 expectations. It checks row identity, count and expected values, with a fresh capture timestamp compared exactly to its stored value and JSON null distinguished from an empty string. The script does not call providers. Reconciliation alone is not a fresh test run.
 - Supplementary checks covered [15 deployed assets and session isolation](audit/verifyBrand.log), [keyboard navigation](audit/keyboard.log), [sample lifecycle](audit/flow4.log), [saved media](audit/audio4.log), [mobile links](audit/cta.log), [offline retries](audit/offline4.log) and [local correction and playback](audit/localedge.log). These are outside the 240 rows.
 
-Vercel deployment dpl_FbR69SpH4ePpoFyUEAg6tqBh9amt and backend deployment appgdep_6b326d122d00819182b20354a4d1be1a (hosting source 5cdca47) succeeded. No new Sarvam credits consumed. Keep the supervised synthetic-demo boundary. The 38 historical live extraction attempts still include seven failed combined checks. The [model evaluation](EVALUATION.md) and [requirements ledger](audit/requirements.csv) have different denominators.
+Vercel deployment dpl_9ymB4bhpy5wtF3yBuCzoL6yJFUuU and backend deployment appgdep_6b327162f8288191a6ae23bb1e3b7b31 (hosting source ed62ec2) succeeded. The separate 38-call live text run used the confirmed ₹4 free-only allowance. Browser tests used synthetic samples and did not make additional billable calls. The [requirements ledger](audit/requirements.csv) retains the original denominators. Continue to use the site only for a supervised synthetic demonstration.
