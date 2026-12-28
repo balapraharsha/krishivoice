@@ -84,10 +84,10 @@ for(const lang of (process.env.LANGS?.split(',')||Object.keys(KV))){
   await act('assign')
   await act('switch',{role:'expert'})
   await act('uncertain',{note:'Synthetic reference only'})
-  await act('approve',{note:l.update})
+  await act('approve',{cycle:1,version:0,note:l.update})
   await act('switch',{role:'farmer'})
   await act('voice')
-  await act('acknowledge')
+  await act('acknowledge',{version:1})
   await act('switch',{role:'supervisor'})
   current.completed=(await act('resolve')).state==='resolved'
  }catch(e){current.failure=e.message.slice(0,150)}

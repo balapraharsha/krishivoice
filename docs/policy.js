@@ -46,5 +46,13 @@ globalThis.KVPolicy=(()=>{
   return rows.filter(c=>ok(c)&&['crop','symptoms'].every(k=>canonical(c.facts[k])===canonical(anchor.facts[k]))&&
    Math.abs(c.geo.observed-anchor.geo.observed)<=259200&&km(c.geo,anchor.geo)<=2).sort((a,b)=>a.id.localeCompare(b.id))
  }
- return {choices,itinerary,deadline,canonical,cohort,zone,priority}
+ function validDraft(d){
+  if(!d||!Object.hasOwn(KV,d.lang)||typeof d.id!=='string'||!/^[a-f0-9-]{36}$/.test(d.id)||d.action!=='sync'||typeof d.audio!=='string'||d.audio.length>1280100)return false
+  let raw
+  try{raw=atob(d.audio)}catch{return false}
+  const word=i=>raw.charCodeAt(i)+256*raw.charCodeAt(i+1)
+  const size=i=>word(i)+65536*word(i+2)
+  return raw.length>=3244&&raw.length<=960044&&raw.length%2===0&&raw.startsWith('RIFF')&&size(4)===raw.length-8&&raw.slice(8,16)==='WAVEfmt '&&size(16)===16&&word(20)===1&&word(22)===1&&size(24)===16000&&size(28)===32000&&word(32)===2&&word(34)===16&&raw.slice(36,40)==='data'&&size(40)===raw.length-44&&btoa(raw)===d.audio
+ }
+ return {validDraft,choices,itinerary,deadline,canonical,cohort,zone,priority}
 })()

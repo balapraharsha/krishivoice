@@ -59,7 +59,7 @@ for(const [i,lang] of Object.keys(KV).entries()){
  await send('switch',{role:'expert'})
  await act('expert','uncertain',{note:'Inspection pending'})
  row.draft=(await act('expert','translate',{note:'Report received'})).translation
- await act('expert','approve',{note:updates[i]})
+ await act('expert','approve',{cycle:1,version:0,note:updates[i]})
  row.reference=(await act('expert','translate',{target:'en-IN'})).translation
  await act('expert','approveTranslation',{translationId:row.reference.id,reviewedText:'Report received'})
  await send('switch',{role:'farmer'})

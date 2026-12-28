@@ -18,12 +18,39 @@ async function start(db){
  await db.batch([
  'CREATE TABLE IF NOT EXISTS kv_identity (sid TEXT PRIMARY KEY,digest TEXT,expiry INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_grant (sid TEXT PRIMARY KEY,digest TEXT UNIQUE,id TEXT,expiry INTEGER,calls INTEGER)',
+ 'CREATE TABLE IF NOT EXISTS kv_transcript (sid TEXT,id TEXT,fingerprint TEXT,body TEXT,expiry INTEGER,PRIMARY KEY(sid,id))',
  'CREATE TABLE IF NOT EXISTS kv_lock (sid TEXT,id TEXT,owner TEXT,expiry INTEGER,PRIMARY KEY(sid,id))',
  'CREATE TABLE IF NOT EXISTS kv_session (sid TEXT PRIMARY KEY,role TEXT,expiry INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_case (sid TEXT,id TEXT,rev INTEGER,body TEXT,audio TEXT,PRIMARY KEY(sid,id))',
  'CREATE TABLE IF NOT EXISTS kv_cost (key TEXT PRIMARY KEY,n INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_voice (sid TEXT,id TEXT,msg TEXT,sound TEXT,PRIMARY KEY(sid,id,msg))'
  ].map(sql=>db.prepare(sql)))
+}
+// Bulbul returns PCM WAV. Walk RIFF chunks rather than assuming a
+// 44-byte header, as encoders may include metadata before the data.
+function validSpeech(s){
+ if(typeof s!=='string'||s.length>=1700000||s.length<60||s.length%4||!/^[A-Za-z0-9+/]+={0,2}$/.test(s))return false
+ let raw
+ try{raw=atob(s)}catch{return false}
+ const word=i=>raw.charCodeAt(i)+256*raw.charCodeAt(i+1)
+ const size=i=>word(i)+65536*word(i+2)
+ if(!raw.startsWith('RIFF')||size(4)!==raw.length-8||raw.slice(8,12)!=='WAVE')return false
+ let fmt=false,data=false,i=12
+ while(i+8<=raw.length){
+  const tag=raw.slice(i,i+4),n=size(i+4)
+  i+=8
+  if(i+n>raw.length)return false
+  if(tag==='fmt '){
+   const rate=size(i+4)
+   if(fmt||n<16||word(i)!==1||word(i+2)!==1||rate<8000||rate>48000||size(i+8)!==2*rate||word(i+12)!==2||word(i+14)!==16)return false
+   fmt=true
+  }else if(tag==='data'){
+   if(!fmt||data||n<2||n%2)return false
+   data=true
+  }
+  i+=n+n%2
+ }
+ return data&&i===raw.length
 }
 function wavSize(s){
  check(typeof s==='string'&&s.length<=1280100&&/^[A-Za-z0-9+/]+={0,2}$/.test(s),'Invalid audio')
@@ -145,6 +172,7 @@ async function handle(req,env){
    if(Math.random()<0.1){
     await db.batch([
      stmt('DELETE FROM kv_lock WHERE expiry<=?',now),
+    stmt('DELETE FROM kv_transcript WHERE expiry<=?',now),
      stmt('DELETE FROM kv_voice WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now),
      stmt('DELETE FROM kv_case WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now),
      stmt("DELETE FROM kv_cost WHERE substr(key,1,36) IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)",now),
@@ -191,7 +219,7 @@ async function handle(req,env){
  check(typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id),'Invalid report ID')
  if(a==='logout'){
   if(managed)await stmt('DELETE FROM kv_identity WHERE sid=?',authSid).run()
-  else await db.batch(['kv_session','kv_grant','kv_voice','kv_case'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
+  else await db.batch(['kv_session','kv_grant','kv_voice','kv_case','kv_transcript'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
   return send({signedOut:true},{'set-cookie':'__Host-kv=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
  }
  check(role!=='admin'&&permitted(id),'Access denied',403)
@@ -204,7 +232,7 @@ async function handle(req,env){
   return send({token})
  }
  if(a==='reset'){
-  await db.batch(['kv_grant','kv_voice','kv_case'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
+  await db.batch(['kv_grant','kv_voice','kv_case','kv_transcript'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
   return send({})
  }
  const call=async(endpoint,payload,cost)=>{
@@ -263,7 +291,8 @@ async function handle(req,env){
  if(a==='sample'||a==='sync'){
   check(role==='worker'&&Object.hasOwn(KV,lang),'Worker and supported language required',403)
   if(!c){
-   await budget(sid+':cases',1,10)
+   const staged=a==='sync'&&await stmt('SELECT fingerprint,body FROM kv_transcript WHERE sid=? AND id=?',sid,id).first()
+   if(!staged)await budget(sid+':cases',1,10)
    const sample=a==='sample'
    c={id,lang,sample,createdBy:actor,history:[],state:'received',source:'',evidence:null}
    if(sample){
@@ -283,21 +312,40 @@ async function handle(req,env){
     const [audio,seconds]=wavSize(b.audio),form=new FormData()
     form.set('model','saaras:v4');form.set('mode',b.mixed===true?'codemix':'transcribe');form.set('language_code',b.detect===true?'unknown':lang)
     form.set('file',new Blob([audio],{type:'audio/wav'}),'field.wav')
-    const result=await call('speech-to-text',form,seconds*10+12)
-    check(typeof result.transcript==='string'&&result.transcript.trim()&&result.transcript.length<=1200,'No usable speech',502)
-    c.source=result.transcript
-    c.requestedLang=lang
-    c.mixed=b.mixed===true;c.detect=b.detect===true
-    if(c.detect){
-     const code=result.language_code==='or-IN'?'od-IN':result.language_code
-     c.detected=typeof code==='string'?code.slice(0,12):null
-     if(Object.hasOwn(KV,code))c.lang=code
+    // Keep the successful STT result independent of case insertion. An
+    // unresolved reservation must never silently trigger a second charge.
+    const fingerprint=await tokenHash(JSON.stringify([actor,lang,b.detect===true,b.mixed===true,b.audio]))
+    if(staged){
+     check(staged.fingerprint===fingerprint,'Recording or settings changed. Keep the original draft.',409)
+     check(staged.body,'Transcription outcome unknown. Keep the draft for reconciliation.',409)
+     c=JSON.parse(staged.body)
+    }else{
+     await stmt('INSERT INTO kv_transcript VALUES(?,?,?,NULL,?)',sid,id,fingerprint,now+86400).run()
+     let result
+     try{
+      result=await call('speech-to-text',form,seconds*10+12)
+      check(typeof result.transcript==='string'&&result.transcript.trim()&&result.transcript.length<=1200,'No usable speech',502)
+     }catch(error){
+      await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=? AND body IS NULL',sid,id).run()
+      throw error
+     }
+     c.source=result.transcript
+     c.requestedLang=lang
+     c.mixed=b.mixed===true;c.detect=b.detect===true
+     if(c.detect){
+      const code=result.language_code==='or-IN'?'od-IN':result.language_code
+      c.detected=typeof code==='string'?code.slice(0,12):null
+      if(Object.hasOwn(KV,code))c.lang=code
+     }
+     c.audioRef=id
+     const written=await stmt('UPDATE kv_transcript SET body=? WHERE sid=? AND id=? AND fingerprint=? AND body IS NULL AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',JSON.stringify(c),sid,id,fingerprint,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
+     check(written.meta.changes===1,'Session changed. Keep the draft.',409)
     }
-    c.audioRef=id
    }
    event('Received')
    const r=await stmt('INSERT OR IGNORE INTO kv_case SELECT ?,?,0,?,? WHERE EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,JSON.stringify(c),sample?null:b.audio,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
    check(r.meta.changes===1,'Report received concurrently. Retry.',409)
+   if(!sample)await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=?',sid,id).run()
    row={rev:0}
   }
   if(a==='sync'&&!c.sample&&row?.body){
@@ -543,11 +591,12 @@ async function handle(req,env){
   check(read||role==='farmer'&&approvedMessage(c),'Approval required',403)
   const msg=read?fields.slice(0,5).map(k=>c.facts[k]).filter(Boolean).join('। '):c.update
   const hit=await stmt('SELECT sound FROM kv_voice WHERE sid=? AND id=? AND msg=?',sid,id,msg).first()
-  if(hit)return send({audio:hit.sound,cached:true})
+  if(hit&&validSpeech(hit.sound))return send({audio:hit.sound,cached:true})
+  if(hit)await stmt('DELETE FROM kv_voice WHERE sid=? AND id=? AND msg=?',sid,id,msg).run()
   check(msg.length<=120,'Read the text. Audio is limited to 120 characters.',422)
   const result=await call('text-to-speech',{model:'bulbul:v3',speaker:'shubh',target_language_code:c.lang,text:msg},Math.ceil(msg.length*3.6))
   const sound=result.audios?.[0]
-  check(typeof sound==='string'&&sound&&sound.length<1700000,'No usable audio. Read the text.',502)
+  check(validSpeech(sound),'No usable audio. Read the text.',502)
   const valid=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).first()
   check(valid,'Session or approved version changed. Refresh.',409)
   await stmt('INSERT OR IGNORE INTO kv_voice VALUES(?,?,?,?)',sid,id,msg,sound).run()
@@ -587,13 +636,14 @@ async function handle(req,env){
  }
  if(a==='assign'){await assignWorker();note=c.owner;delete c.plan}
  if(a==='approve'){
+  check(b.cycle===c.cycle&&b.version===(c.versions?.length||0),'Review changed. Refresh before approving.',409)
   check(c.assessment?.kind==='observation-review'&&c.assessment.cycle===c.cycle&&c.assessment.outcome===c.finding,'Current expert review required',409)
   check(!issues({},note).some(x=>x.includes('instructions')),'Remove diagnostic or chemical instructions')
   if(c.translations?.some(t=>t.purpose==='draft'&&normalizedReviewText(t.text)===normalizedReviewText(note)&&t.warnings.length))check(false,'Correct translation warnings before approval')
   c.delivery='available-in-desk'
-  c.versions=[...(c.versions||[]),{authority:'expert',number:(c.versions?.length||0)+1,actor,at:now,text:note,lang:c.lang,translation:c.translation?.purpose==='draft'?c.translation:null}];c.update=note
+  c.versions=[...(c.versions||[]),{authority:'expert',cycle:c.cycle,number:(c.versions?.length||0)+1,actor,at:now,text:note,lang:c.lang,translation:c.translation?.purpose==='draft'?c.translation:null}];c.update=note
  }
- if(a==='acknowledge'){if(b.version!==undefined)check(b.version===c.versions?.length,'Refresh the update',409);c.delivery='acknowledged'}
+ if(a==='acknowledge'){check(approvedMessage(c)&&b.version===c.versions.length,'Refresh the update',409);c.delivery='acknowledged'}
  if(a==='reopen'){if(c.voiceReceipt)(c.priorReceipts??=[]).push(c.voiceReceipt);delete c.voiceReceipt;delete c.playedAt;delete c.openedAt;delete c.owner;delete c.delivery;delete c.assessment;delete c.localized;delete c.finding;delete c.findingScope;delete c.plan;c.cycle=(c.cycle||0)+1;c.due=now+hours*3600;delete c.update;delete c.review;delete c.translation}
  if(['verify','uncertain','reject'].includes(a)){
   check(!issues({},note).some(x=>x.includes('instructions')),'Verify the observation only. Keep diagnoses and treatments outside this workflow.')

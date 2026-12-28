@@ -63,6 +63,27 @@ try{
   await p.close()
  }
  console.log('10 corrected synthetic confirmation paths')
+ const drafts=await page(390)
+ await drafts.evaluate(async audio=>{
+  const r=indexedDB.open('field',1)
+  await new Promise((ok,bad)=>{r.onsuccess=ok;r.onerror=bad})
+  const tx=r.result.transaction('drafts','readwrite')
+  for(const clip of [audio,'corrupted!']){
+   tx.objectStore('drafts').put({id:crypto.randomUUID(),lang:'hi-IN',action:'sync',audio:clip})
+  }
+  await new Promise((ok,bad)=>{tx.oncomplete=ok;tx.onabort=bad})
+  r.result.close()
+ },readFileSync('docs/proof/hi-IN.wav','base64'))
+ await drafts.reload()
+ await drafts.getByRole('alert').filter({hasText:'Damaged draft'}).waitFor()
+ const validId=await drafts.locator('[data-sync]').getAttribute('data-sync')
+ await drafts.getByText('Delete damaged draft',{exact:true}).click()
+ await drafts.getByText('Delete damaged draft',{exact:true}).waitFor({state:'detached'})
+ await drafts.reload()
+ assert.equal(await drafts.locator('[data-sync]').getAttribute('data-sync'),validId)
+ assert.equal(await drafts.getByText('Delete damaged draft',{exact:true}).count(),0)
+ await drafts.close()
+ console.log('KV05 explicit removal preserved the neighboring valid draft')
  const p=await page(390)
  const click=async s=>{
   await p.locator(s).first().click()

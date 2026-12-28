@@ -45,9 +45,28 @@ function deviceStamp(item){
  if(!Number.isSafeInteger(t)||t<=0||t>8640000000000000)return ''
  return '<br><small>Device '+(item.capturedAt?'recording started':'file imported')+' · '+esc(new Date(t).toISOString())+'</small>'
 }
+const validDraft=KVPolicy.validDraft
 async function outbox(){
- const items=(await store('getAll')).filter(d=>KV[d.lang]&&/^[a-f0-9-]{36}$/.test(d.id)&&/^[a-zA-Z0-9+/=]+$/.test(d.audio))
+ const saved=await store('getAll')
+ const items=saved.filter(validDraft)
  $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
+ for(const d of saved.filter(d=>!items.includes(d))){
+  const panel=document.createElement('article')
+  panel.className='warn'
+  panel.setAttribute('role','alert')
+  panel.textContent='Damaged draft · kept on this device. Sync blocked. Record a replacement before deleting.'
+  const remove=document.createElement('button')
+  remove.textContent='Delete damaged draft'
+  remove.onclick=async e=>{
+   e.stopPropagation()
+   if(!confirm('Permanently delete this damaged draft?'))return
+   const latest=await store('get',d.id)
+   if(latest&&!validDraft(latest))await store('delete',d.id)
+   await outbox()
+  }
+  panel.append(remove)
+  $('outbox').append(panel)
+ }
 }
 async function api(body){
  if(localDemo)return sandbox(body,role)
@@ -296,6 +315,7 @@ document.onclick=async e=>{
    if(!confirm('Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
    say('Uploading…')
    try{const body=await store('get',sync)
+   if(!validDraft(body)){await outbox();throw Error('Missing or damaged draft. Refresh the outbox.')}
    const result=await api(hosted?body:{id:body.id,lang:body.lang,action:body.action,audio:body.audio,capturedAt:body.capturedAt,importedAt:body.importedAt});if(result.id!==sync||!result.evidence)throw Error('Missing case receipt')}catch(err){await refresh().catch(()=>{});throw err}await store('delete',sync);await outbox();say('Received · '+sync.slice(0,8)+' · verify the evidence')}
   if(b.id==='sample'||sync)clearFilters()
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
@@ -306,7 +326,7 @@ document.onclick=async e=>{
   if(action){
    const box=b.closest('article')
    const current=rows.find(c=>c.id===box.id)
-   const extra=enhanced?{worker:box.querySelector('[data-owner]')?.value,version:current.version,target:box.querySelector('[data-reference]')?.value,
+   const extra=enhanced?{worker:box.querySelector('[data-owner]')?.value,cycle:current.cycle,version:role==='farmer'?current.version:(current.versions?.length??0),target:box.querySelector('[data-reference]')?.value,
     sign:box.querySelector('[data-sign]')?.value,cause:box.querySelector('[data-cause]')?.value,
     translationId:current.translation?.id,reviewedText:box.querySelector('[data-localized]')?.value,
     checkedFields:[...box.querySelectorAll('[data-checked]:checked')].map(el=>el.dataset.checked)}:{}
