@@ -128,3 +128,54 @@ test('Vercel isolates cookies, blocks legacy responses and does not accept live 
   assert.equal(res.code,403)
  }finally{globalThis.fetch=old}
 })
+
+test('separate pilot identities enforce consent, incident confirmation and versioned translated playback',async()=>{
+ const id=crypto.randomUUID()
+ const roles=['worker','supervisor','expert','farmer','other']
+ const credentials=roles.map(()=>crypto.randomUUID().replaceAll('-','').repeat(2))
+ const accounts=await Promise.all(roles.map(async(actor,i)=>({
+  actor,org:'phase6',role:actor==='other'?'farmer':actor,available:true,zones:['*'],
+  records:actor==='farmer'?[id]:[],
+  digest:Buffer.from(await crypto.subtle.digest('SHA-256',Buffer.from(credentials[i]))).toString('hex')
+ })))
+ const pilot={...env,KV_STAFF:JSON.stringify(accounts)}
+ async function signIn(actor){
+  let cookie=''
+  async function api(path,data,expected=200){
+   const body=JSON.stringify(data)
+   const res=await worker.fetch(new Request(origin+'/api/'+path,{method:data?'POST':'GET',body,
+    headers:{cookie,origin,'x-field':'1','x-kv-mode':'staff','content-length':String(Buffer.byteLength(body||''))}}),pilot)
+   const row=await res.json()
+   assert.equal(res.status,expected,actor+' '+path+' '+(row.detail||''))
+   if(path==='switch')cookie=res.headers.get('set-cookie').split(';')[0]
+   return row
+  }
+  await api('switch',{credential:credentials[roles.indexOf(actor)]})
+  const {workspace,role}=await api('list')
+  return {list:()=>api('list'),post:(action,extra={},expected)=>api(role,{id,workspace,action,liveConsent:'review-v1',...extra},expected)}
+ }
+ const w=await signIn('worker')
+ await w.post('text',{...text,liveConsent:null},403)
+ const received=await w.post('sync',{...fixture(),id,mixed:true,lang:'en-IN'})
+ assert.equal(received.source,source)
+ const facts={crop:'Millet',symptoms:'curled'}
+ await w.post('confirm',{facts},422)
+ const c=await w.post('confirm',{facts,oneIncident:true})
+ const s=await signIn('supervisor')
+ await s.post('assign',{worker:'worker'})
+ const e=await signIn('expert')
+ await e.post('verify',{note:'Observation record reviewed'})
+ await e.post('approve',{note:'Inspection tomorrow',cycle:c.cycle,version:0})
+ const t=(await e.post('translate',{target:'hi-IN'})).translation
+ const f=await signIn('farmer')
+ const other=await signIn('other')
+ assert.equal((await other.list()).cases.length,0)
+ await f.post('voice',{localized:true},409)
+ await e.post('approveTranslation',{translationId:t.id,reviewedText:'a'.repeat(121)},422)
+ await e.post('approveTranslation',{translationId:t.id,reviewedText:t.text})
+ const visible=(await f.list()).cases[0]
+ assert.equal(visible.source,undefined)
+ assert.equal(visible.localized.text,t.text)
+ assert.equal((await f.post('voice',{localized:true})).cached,false)
+ assert.equal((await f.post('voice',{localized:true})).cached,true)
+})

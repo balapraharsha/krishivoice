@@ -6,7 +6,11 @@ const {chromium}=createRequire(resolve(process.env.KV_BROWSER_DIR||'.','package.
 import assert from 'node:assert/strict'
 
 const server=await stack(process.cwd())
-const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
+const browser=await chromium.launch({
+ ...(process.platform==='win32'?{channel:'msedge'}:{}),
+ args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
+       '--use-file-for-fake-audio-capture='+resolve('docs/proof/hi-IN.wav')]
+})
 try{
  const errors=[]
  for(const width of [390,1440]){
@@ -62,6 +66,33 @@ try{
  await p.waitForSelector('[data-action=confirm]')
  assert.equal(await p.locator('[data-sync]').count(),0)
  assert.equal(server.ctl.calls.filter(x=>x==='speech-to-text').length,2)
+ // Chromium virtual input only. No physical microphone or provider credentials.
+ const mic=await browser.newPage({viewport:{width:390,height:900}})
+ mic.on('pageerror',e=>errors.push(e.message))
+ mic.on('dialog',d=>d.accept())
+ await mic.goto(server.url+'/desk.html?live',{waitUntil:'networkidle'})
+ await mic.evaluate(async()=>{await navigator.serviceWorker.ready})
+ await mic.check('#allowLive')
+ await mic.selectOption('#lang','hi-IN')
+ await mic.context().setOffline(true)
+ const before=server.ctl.calls.length
+ await mic.click('#record')
+ await mic.waitForSelector('#record.live',{timeout:10000})
+ await mic.waitForTimeout(2100)
+ await mic.click('#record')
+ await mic.waitForSelector('[data-sync]')
+ const key=await mic.getAttribute('[data-sync]','data-sync')
+ await mic.reload()
+ await mic.waitForSelector('[data-sync]')
+ assert.equal(await mic.getAttribute('[data-sync]','data-sync'),key)
+ assert.equal(server.ctl.calls.length,before)
+ await mic.check('#allowLive')
+ await mic.context().setOffline(false)
+ await mic.click('[data-sync]')
+ await mic.waitForSelector('[data-action=confirm]')
+ assert.deepEqual(server.ctl.calls.slice(before),['speech-to-text','v2/chat/completions'])
+ assert.equal(await mic.locator('[data-sync]').count(),0)
+ await mic.close()
  assert.deepEqual(errors,[])
  console.log('Passed home runs, failed stage, reload and retry, offline reload and one reconnect sync (mock Sarvam)')
 }finally{

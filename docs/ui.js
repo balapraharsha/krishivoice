@@ -1,6 +1,9 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Choose your assigned role. A personal staff key is required to sign in.|अपनी निर्धारित भूमिका चुनें। साइन इन करने के लिए व्यक्तिगत स्टाफ़ कुंजी चाहिए।|మీకు కేటాయించిన పాత్రను ఎంచుకోండి. ప్రవేశించడానికి వ్యక్తిగత సిబ్బంది కీ అవసరం.
+const catalog=`What visible change did you observe?|आपने क्या बदलाव देखा?|మీరు ఏ మార్పు గమనించారు?
+Confirm that these details describe one incident.|पुष्टि करें कि ये विवरण एक ही घटना के हैं।|ఈ వివరాలన్నీ ఒకే ఘటనకు సంబంధించినవని నిర్ధారించండి.
+Reconnect before extraction. Keep this page open to retain your text.|पहले इंटरनेट से जुड़ें। अपना पाठ रखने के लिए पेज खुला रखें।|ముందు ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి. రాసినది పోకుండా ఈ పేజీ తెరిచి ఉంచండి.
+Choose your assigned role. A personal staff key is required to sign in.|अपनी निर्धारित भूमिका चुनें। साइन इन करने के लिए व्यक्तिगत स्टाफ़ कुंजी चाहिए।|మీకు కేటాయించిన పాత్రను ఎంచుకోండి. ప్రవేశించడానికి వ్యక్తిగత సిబ్బంది కీ అవసరం.
 Record observations and confirm evidence.|अवलोकन दर्ज करें और साक्ष्य की पुष्टि करें।|పరిశీలనలు నమోదు చేసి ఆధారాలను నిర్ధారించండి.
 Assign inspections and track overdue cases.|निरीक्षण सौंपें और लंबित मामलों पर नज़र रखें।|తనిఖీలు కేటాయించి గడువు దాటిన కేసులను చూడండి.
 Review evidence and approve updates.|साक्ष्य जाँचें और संदेश मंज़ूर करें।|ఆధారాలు పరిశీలించి సందేశాలను ఆమోదించండి.

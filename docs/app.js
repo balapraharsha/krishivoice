@@ -188,6 +188,7 @@ function render(){
  $('toolKey').type='password';$('toolKey').value=''
  $('guided').hidden=liveMode||managed||!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
+ $('typed').hidden=!consentMode||role!=='worker'
  $('autoPanel').hidden=!consentMode||role!=='worker'
  if(role!=='worker')$('automatic').checked=false
  $('heading').textContent={admin:'Organization summary',worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
@@ -218,13 +219,14 @@ function render(){
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
- return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${liveMode&&c.receipts?.length?'<details><summary>Sarvam requests · '+c.receipts.length+'</summary>'+c.receipts.map(x=>'<p>'+esc(x.endpoint)+' · HTTP '+x.status+' · '+x.elapsedMs+' ms · ₹'+(x.reservedMilli/1000).toFixed(3)+' reserved</p>').join('')+'</details>':''}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
+ return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${consentMode&&c.receipts?.length?'<details><summary>Sarvam requests · '+c.receipts.length+'</summary>'+c.receipts.map(x=>'<p>'+esc(x.endpoint)+' · HTTP '+x.status+' · '+x.elapsedMs+' ms · ₹'+(x.reservedMilli/1000).toFixed(3)+' reserved</p>').join('')+'</details>':''}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
  <h2>${s==='verified'?'Observation reviewed':'<span data-original>'+esc(f.crop||'Observation')+'</span> · <span data-label>'+s+'</span>'}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
  ${role==='farmer'&&enhanced?'<p>'+(c.state!=='resolved'&&c.due?'Follow-up due '+new Date(c.due*1000).toLocaleString():'')+(c.openedAt?' · Opened':'')+(c.playedAt?' · Playback completed':'')+'</p>'+(c.update&&!c.openedAt?'<button data-action="opened">Mark as read</button>':'')+(s==='approved'?'<button data-record-receipt>Record spoken acknowledgement</button><div data-preview></div>':''):''} ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
- ${liveMode&&edit&&c.mixed?'<label><input type="checkbox" data-one-incident> I checked that crop, symptoms, timing and location describe one incident. I removed unrelated details and will record other incidents separately.</label>':''}
+ ${consentMode&&edit&&c.mixed?'<label><input type="checkbox" data-one-incident> I checked that crop, symptoms, timing and location describe one incident. I removed unrelated details and will record other incidents separately.</label>':''}
  ${edit?'<small>Check against the original · '+Object.keys(c.refs||{}).length+' quoted fields · unknowns need review</small>':''}
+ ${edit&&consentMode?'<p role="status" data-gap class="warn" hidden></p>':''}
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
  ${active.length>5?`<details><summary>${terms[14]} · ${f.part?esc(f.part):terms[13]} · ${active.filter(k=>!f[k]).length} ${terms[13]}</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
  ${[...(c.flags||[]),...(c.reviewFlags||[])].map(x=>'<p class="warn">'+esc(x)+'</p>').join('')}
@@ -236,10 +238,10 @@ function render(){
  ${enhanced&&role==='worker'&&['received','clarify'].includes(s)?'<label>Suspected cause, if reported · exact quote<input data-cause></label>':''}
  ${enhanced&&role==='expert'&&s==='assigned'?'<label>Observation only<select data-sign><option value="record-reviewed">Record reviewed</option><option value="spots">Spots</option><option value="discoloration">Discoloration</option><option value="wilting">Wilting</option><option value="visible-damage">Visible damage</option></select></label>':''}
  ${c.localized?`<blockquote>Reviewed translation · ${esc(c.localized.target)} · ${esc(c.localized.text)}</blockquote>`:''}
- ${liveMode&&role==='farmer'&&c.localized?'<button data-action="voice" data-localized-audio>Listen to reviewed translation</button>':''}
+ ${consentMode&&role==='farmer'&&c.localized?'<button data-action="voice" data-localized-audio>Listen to reviewed translation</button>':''}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${role!=='farmer'&&s==='clarify'?esc(c.history.at(-1).note):''}
- ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice'+(liveMode?' · 120 characters max':''):'Review notes or clarification request'}"></textarea>`:''}
+ ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice'+(consentMode?' · 120 characters max':''):'Review notes or clarification request'}"></textarea>`:''}
  ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)}${c.review.probabilities?' · P(clarify) '+Math.round(100*c.review.probabilities.clarify)+'%':''} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
  ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small>${trans.id&&trans.purpose==='reference'&&role==='expert'&&s==='approved'&&c.localized?.id!==trans.id?'<label>Enter reviewed translation<textarea class="note" data-localized></textarea></label><button data-action="approveTranslation">Approve reviewed translation</button>':''}</details>`:''}
  <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:enhanced?'Assign selected worker':'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
@@ -248,8 +250,25 @@ function render(){
  ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'Choose a reference language. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p>${s==='approved'&&enhanced?'<label>Reference language<select data-reference>'+(liveMode?'':'<option value="en-IN">English</option>')+options+'</select></label>':''}<button class="secondary" data-action="translate">Mayura · translate</button>`:''}
  </details>`:''}</article>`
  }).join('')||'<article>No cases here yet.</article>'
+ for(const gap of $('cases').querySelectorAll('[data-gap]'))checkObservation(gap.closest('article'))
  filterCases()
 }
+function checkObservation(box){
+ const gap=box.querySelector('[data-gap]')
+ if(!gap)return
+ const inputs=['crop','symptoms'].map(k=>box.querySelector('[name="'+k+'"]'))
+ for(const field of inputs)field.required=true
+ const missing=inputs.find(field=>!field.value.trim())
+ const incident=box.querySelector('[data-one-incident]')
+ const pending=missing||incident&&!incident.checked&&incident
+ gap.hidden=!pending
+ gap.textContent=missing?.name==='crop'?'Which crop?':missing?'What visible change did you observe?':pending?'Confirm that these details describe one incident.':''
+ return pending
+}
+$('cases').addEventListener('input',event=>{
+ const box=event.target.closest('article')
+ if(box&&event.target.matches('[name="crop"],[name="symptoms"],[data-one-incident]'))checkObservation(box)
+})
 function filterCases(){
  const now=Date.now()/1000
  const q=$('find').value.trim().toLocaleLowerCase(),zone=$('zone').value,stage=$('stage').value
@@ -420,6 +439,8 @@ document.onclick=async e=>{
   if(consentMode&&!b.dataset.delete&&!['logout','reset','refresh','pauseQueue'].includes(b.id)&&rec?.state!=='recording')consent()
   if(b.id==='extract'&&consentMode){
    const text=$('observation').value.trim(),lang=chosen().id
+   if(text.length<3||text.length>600)throw Error('Enter 3–600 characters in live mode')
+   if(!navigator.onLine)throw Error('Reconnect before extraction. Keep this page open to retain your text.')
    if(!textDraft||textDraft.text!==text||textDraft.lang!==lang)textDraft={text,lang,action:'text',id:crypto.randomUUID()}
    const report=await api(textDraft)
    if(!report.evidence)throw Error('Review extraction before continuing')
@@ -479,6 +500,10 @@ document.onclick=async e=>{
   }
   if(action){
    const box=b.closest('article')
+   if(action==='confirm'&&consentMode){
+    const missing=checkObservation(box)
+    if(missing){missing.focus();say(box.querySelector('[data-gap]').textContent);return}
+   }
    const current=rows.find(c=>c.id===box.id)
    const extra=enhanced?{oneIncident:box.querySelector('[data-one-incident]')?.checked,localized:b.hasAttribute('data-localized-audio'),worker:box.querySelector('[data-owner]')?.value,cycle:current.cycle,version:role==='farmer'?current.version:(current.versions?.length??0),target:box.querySelector('[data-reference]')?.value,
     sign:box.querySelector('[data-sign]')?.value,cause:box.querySelector('[data-cause]')?.value,

@@ -1479,12 +1479,12 @@ export async function handle(req, env) {
         'Refresh translation',
         409,
       )
-      if (live)
+      if (live || staff)
         check(
           typeof text === 'string' && text.length <= 120,
           'Keep the reviewed translation within 120 characters for playback',
         )
-      if (live)
+      if (live || staff)
         check(!issues({}, text).some((x) => x.includes('instructions')), 'Review observation only')
       check(
         validText(text, 400) && !checkTranslation(v.text, text).length,
@@ -1528,7 +1528,7 @@ export async function handle(req, env) {
         'Choose another language and use up to 150 characters',
       )
       if (
-        live &&
+        (live || staff) &&
         approved &&
         c.translation?.purpose === 'reference' &&
         c.translation.version === c.versions.length &&
@@ -1569,7 +1569,7 @@ export async function handle(req, env) {
     if (a === 'voice') {
       const read = role === 'worker' && c.state === 'confirmed'
       check(read || (role === 'farmer' && approvedMessage(c)), 'Approval required', 403)
-      const localized = live && !read && b.localized === true
+      const localized = (live || staff) && !read && b.localized === true
       if (localized)
         check(
           c.localized &&
@@ -1589,7 +1589,7 @@ export async function handle(req, env) {
               .filter(Boolean)
               .join('। ')
           : c.update
-      const voiceKey = live
+      const voiceKey = live || staff
         ? JSON.stringify([
             language,
             c.versions?.length || 0,
@@ -1738,7 +1738,7 @@ export async function handle(req, env) {
       delete c.plan
     }
     if (a === 'approve') {
-      if (live) check(note.length <= 120, 'Keep the update within 120 characters for playback')
+      if (live || staff) check(note.length <= 120, 'Keep the update within 120 characters for playback')
       check(
         b.cycle === c.cycle && b.version === (c.versions?.length || 0),
         'Review changed. Refresh before approving.',

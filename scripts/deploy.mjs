@@ -77,7 +77,7 @@ for(const [key,value] of Object.entries({KV_WORKER_URL:url,KV_PROXY_SECRET:e.KV_
 vercel(['deploy','--prod','--yes'])
 const site='https://krishivoice-vercel.vercel.app'
 await health(site)
-for(const path of ['/','/desk.html','/lab.html','/workflow-runner','/api/workflow?op=config','/api/list']){
+for(const path of ['/','/desk.html','/lab.html','/workspace','/simulation','/workflow-runner','/api/workflow?op=config','/api/list']){
  let r
  for(let attempt=0;attempt<3;attempt++){
   r=await fetch(site+path,{headers:path==='/api/list'?{'x-kv-mode':'live'}:{},signal:AbortSignal.timeout(12000)})
@@ -88,6 +88,8 @@ for(const path of ['/','/desk.html','/lab.html','/workflow-runner','/api/workflo
  assert(r.ok,path+' HTTP '+r.status)
  if(path.includes('config'))assert.equal((await r.json()).native,true)
  else if(path.includes('list'))assert.equal((await r.json()).live,true)
+ else if(path==='/workspace')assert.match(await r.text(),/desk[.]html[?]staff=expert/)
+ else if(path==='/simulation')assert.match(await r.text(),/simulation[.]js/)
  else assert.match(await r.text(),/KrishiVoice/i)
 }
 console.log('Smoke passed',site,e.GITHUB_SHA)
