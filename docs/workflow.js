@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id)
 const names=[['Saaras v4',5,'Speech recognition'],['Sarvam 105B',7,'Quoted observation fields'],['Mayura v1',18,'English review translation'],['Bulbul v3',19,'Approved regional speech'],['Document AI',0,'Inspection page · manual desk'],['Prism',0,'Advisory review · manual desk'],['Dictate',0,'Inspection notes · manual desk'],['Token Factory',0,'Operator evaluation'],['Voice Agents',0,'External simulator'],['Content Studio',0,'External dubbing'],['Cowork',0,'Manual export and review']]
-let id,r,blob,recording,busy=false,stop=false,online=false,config,bufferURL
+let native=false,id,r,clipKind,blob,recording,busy=false,stop=false,online=false,config,bufferURL
 const message=t=>$('error').textContent=t
 const put=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 async function api(op,data){
@@ -16,10 +16,14 @@ function details(parent,title,status,body){
  put(el,'pre',body)
 }
 function products(){
- $('products').replaceChildren()
+ $('products').replaceChildren();$('optional').replaceChildren()
  for(const [name,n,why] of names){
   const e=r?.events[n-1],a=n===7?r?.events[4]:e
-  details($('products'),name,n?e?.status||'Pending':'Skipped',why+' · '+(n?'Core live path':'Outside this workflow')+(a?'\n'+JSON.stringify(a.calls||[])+'\n'+a.output:''))
+  const path={5:'speech-to-text',7:'v2/chat/completions',18:'translate',19:'text-to-speech'}[n]
+  const receipt=r?.providerReceipts?.find(item=>item.endpoint===path)
+  const state=!n||e?.status==='Skipped'||!r&&($('mode').value==='synthetic'||n===5&&$('kind').value==='text')?'Not required for this run':e?.status||'Pending'
+  const worker=(n===7&&r?.kind==='text'?e:a)?.calls?.filter(c=>['sync','text','translate','voice'].includes(c.action))||[]
+  details($(n?'products':'optional'),name,state,[why,...worker.map(c=>'Worker HTTP '+c.http+' · '+c.ms+' ms'),receipt?'Sarvam HTTP '+receipt.status+' · '+receipt.elapsedMs+' ms · ₹'+(receipt.reservedMilli/1000).toFixed(3)+' reserved'+(receipt.tokens?' · '+receipt.tokens.input+' input / '+receipt.tokens.output+' output tokens':''):worker.length?'Provider metadata unavailable':'',e?.output].filter(Boolean).join('\n'))
  }
 }
 function render(data){
@@ -27,30 +31,38 @@ function render(data){
  const done=r.state==='Completed',wait=r.state==='Awaiting human approval'
  $('config').disabled=true;$('run').hidden=true;$('reset').hidden=false
  $('cancel').hidden=done||r.state==='Cancelled'
- $('again').hidden=!done&&r.state!=='Cancelled'
+ $('again').hidden=(!done&&r.state!=='Cancelled')||r.kind!=='demo'
  $('retry').hidden=r.state!=='Failed'||r.attempt>=2
  $('clarify').hidden=r.state!=='Awaiting input'
  $('status').textContent=done?(r.mode==='live'?'Live API Demonstration Completed — Human Actions Simulated':'Synthetic demonstration completed'):wait?'Paused · verified staff access is unavailable':r.state
- $('id').textContent='Run '+r.id
+ $('id').textContent='Run '+r.id+' · '+(r.storage||'Session checkpoint')
+ $('quoteSource').textContent=r.source||''
  const count=s=>r.events.filter(e=>e.status===s).length
  if(done&&r.mode==='manual')$('status').textContent='Manual review'
  $('bar').value=count('Completed')+count('Skipped')+count('Simulated')
  $('stats').replaceChildren()
- for(const [k,v] of Object.entries({Stages:25,Completed:count('Completed'),'Live steps':r.events.filter(e=>e.type==='Live external API').length,Simulated:count('Simulated'),Failed:count('Failed'),Duration:(r.duration/1000).toFixed(1)+' s','Est. excl. 105B':'₹'+r.estimate.toFixed(3)})){
+ for(const [k,v] of Object.entries({Stages:25,Completed:count('Completed'),'Case':r.caseState||'pending',[r.providerReceipts?.length?'Sarvam receipts':'Live API steps']:r.providerReceipts?.length||r.events.filter(e=>e.type==='Live external API').length,Simulated:count('Simulated'),Failed:count('Failed'),Duration:(r.duration/1000).toFixed(1)+' s',[r.tokenEstimate!=null?'Estimated cost':'Est. excl. 105B']:'₹'+(r.estimate+(r.tokenEstimate||0)).toFixed(3)})){
   put(put($('stats'),'div',k),'b',v)
  }
  const open=Array.from($('timeline').children).map(x=>x.open)
  $('timeline').replaceChildren()
  for(const e of r.events){
-  details($('timeline'),String(e.number).padStart(2,'0')+'  '+e.name,e.status,[e.type,e.output,e.ms!=null?e.ms+' ms · '+new Date(e.start).toISOString()+' · retries '+e.retries:'',...(e.calls||[]).map(c=>c.action+' · Worker HTTP '+c.http+' · '+c.ms+' ms')].filter(Boolean).join('\n'))
+  details($('timeline'),String(e.number).padStart(2,'0')+'  '+e.name,e.status==='Skipped'?'Not required for this run':e.status,[e.type,e.output,e.ms!=null?e.ms+' ms · '+new Date(e.start).toISOString()+' · retries '+e.retries:'',...(e.calls||[]).map(c=>c.action+' · Worker HTTP '+c.http+' · '+c.ms+' ms')].filter(Boolean).join('\n'))
   $('timeline').lastChild.open=!!open[e.number-1]
  }
  if(r.source){
   $('report').hidden=false
-  $('evidence').textContent=JSON.stringify({case:r.caseId,state:r.caseState,source:r.source,extracted:r.evidence,warnings:r.flags,approved:r.update,englishReference:r.translation,events:r.history},null,2)
+  $('evidence').textContent=JSON.stringify({case:r.caseId,state:r.caseState,source:r.source,extracted:r.evidence,warnings:r.flags,approved:r.update,referenceLanguage:r.referenceLanguage,reference:r.translation,events:r.history},null,2)
  }
  if(r.audio){$('speech').src='data:audio/wav;base64,'+r.audio;$('speech').hidden=false;delete r.audio}
  $('downloads').hidden=!done
+ $('outcome').hidden=!done
+ if(done){
+  $('summary').textContent='Case '+r.caseState+' · '+(r.duration/1000).toFixed(1)+' seconds'
+  $('update').textContent=r.update||'Receipt unavailable'
+  $('update').lang=r.outputLanguage||r.lang
+  $('audioNote').textContent=r.audioHash?'Bulbul speech · approved original. Acknowledgement was simulated.':'Synthetic demo · no speech requested.'
+ }
  if(r.error)message(r.error+' · Retry after '+new Date(r.retryAt).toLocaleTimeString())
  products()
 }
@@ -69,6 +81,7 @@ async function loop(data){
  if(r.state==='Completed'){
   render(await api('report'))
   if(r.audioHash&&$('speech').hidden)render(await api('audio',{}))
+  $('outcome').scrollIntoView({block:'start'})
  }
 }
 async function execute(fn){
@@ -79,10 +92,21 @@ async function execute(fn){
 }
 function controls(){
  const kind=$('kind').value,custom=kind!=='demo',voice=custom&&kind!=='text'
+ const synthetic=$('mode').value==='synthetic'
+ $('en').disabled=$('en').hidden=!native||!custom||synthetic
+ if($('en').disabled&&$('lang').value==='en-IN')$('lang').value='hi-IN'
+ $('detectBox').hidden=!voice
+ $('prompt').textContent=synthetic?'Enter crop | symptoms':native?'Enter the full observation for 105B':'Live text requires the Worker upgrade. Choose Synthetic Demo to enter guided fields.'
+ $('text').disabled=!synthetic&&!native
+ $('selected').textContent=!custom?($('lang').value==='hi-IN'?'धान की पत्तियाँ पीली हैं।':'వరి ఆకులు పసుపుగా ఉన్నాయి.')+' · Rice leaves are yellow.':voice?'Preview your recording before sending. Maximum 30 seconds, 4 MB.':'Review the text before sending.'
+ $('expected').textContent=synthetic?'Previous no-credit example took 9 seconds.':'Previous live examples took 15–16 seconds. Timing varies.'
+ $('consent').checked=false
  $('record').hidden=kind!=='microphone';$('upload').hidden=kind!=='upload';$('typed').hidden=kind!=='text'
  $('terms').hidden=!custom;$('mixedBox').hidden=!voice;$('preview').hidden=custom||$('mode').value==='synthetic'
  if(!custom)$('preview').src='/proof/'+$('lang').value+'.wav'
- $('scope').textContent=($('mode').value==='synthetic'?'No provider calls. Synthetic data.':$('mode').value==='manual'?'Real processing stops before staff confirmation. No staff identities are provisioned.':'Real APIs · synthetic observations only · simulated human actions.')+' No real field intervention.'
+ else if(voice&&bufferURL&&clipKind===kind){$('preview').src=bufferURL;$('preview').hidden=false}
+ products()
+ $('scope').textContent=($('mode').value==='synthetic'?'No provider calls. Synthetic data.':$('mode').value==='manual'?'Real processing stops before staff confirmation. No staff identities are provisioned.':(custom?'Real APIs · your consented input · simulated human actions.':'Real APIs · authorized synthetic recording · simulated human actions.'))+' No real field intervention.'
 }
 async function wav(file){
  if(!file||file.size>4000000)throw Error('Choose audio up to 4 MB.')
@@ -101,7 +125,7 @@ async function wav(file){
 async function demo(lang){return (await fetch('/proof/'+lang+'.wav')).blob()}
 function show(file){
  if(bufferURL)URL.revokeObjectURL(bufferURL)
- blob=file;bufferURL=URL.createObjectURL(file);$('preview').src=bufferURL;$('preview').hidden=false
+ blob=file;clipKind=$('kind').value;bufferURL=URL.createObjectURL(file);$('preview').src=bufferURL;$('preview').hidden=false
 }
 $('upload').onchange=()=>{if($('upload').files[0])show($('upload').files[0])}
 $('record').onclick=async()=>{
@@ -109,10 +133,11 @@ $('record').onclick=async()=>{
  if(!$('consent').checked)return message('Confirm recording permission first.')
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(!window.MediaRecorder){stream.getTracks().forEach(t=>t.stop());throw Error('Unsupported recorder')}
   const rec=recording=new MediaRecorder(stream),chunks=[]
   rec.ondataavailable=e=>chunks.push(e.data)
-  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());show(new Blob(chunks,{type:rec.mimeType}));$('record').textContent='Record again';$('run').disabled=false}
-  rec.start();$('record').textContent='Stop recording';$('run').disabled=true
+  rec.onstop=()=>{$('kind').disabled=false;stream.getTracks().forEach(t=>t.stop());show(new Blob(chunks,{type:rec.mimeType}));$('record').textContent='Record again';$('run').disabled=false}
+  rec.start();$('kind').disabled=true;$('record').textContent='Stop recording';$('run').disabled=true
   setTimeout(()=>{if(rec.state==='recording')rec.stop()},29000)
  }catch{message('Microphone unavailable. Upload a clip instead.')}
 }
@@ -122,9 +147,9 @@ async function begin(){
  if(kind!=='demo'&&!$('consent').checked)throw Error('Confirm permission first.')
  if(mode==='synthetic'&&!['demo','text'].includes(kind))throw Error('Synthetic mode accepts the built-in case or typed fields. Select Live for audio.')
  if(!online&&mode!=='synthetic')throw Error('Shared live quota unavailable. Select Synthetic Demo explicitly.')
- if(mode!=='synthetic'&&kind==='text')throw Error('Typed input requires Synthetic Demo on this Worker.')
- const audio=mode==='synthetic'?undefined:await wav(kind==='demo'?await demo(lang):kind==='microphone'?blob:$('upload').files[0])
- config={mode,lang,kind,audio,text:kind==='text'?$('text').value:undefined,key:crypto.randomUUID(),mixed:!$('mixedBox').hidden&&$('mixed').checked,consent:true}
+ if(!native&&mode!=='synthetic'&&kind==='text')throw Error('Typed input requires Synthetic Demo on this Worker.')
+ const audio=mode==='synthetic'||kind==='text'?undefined:await wav(kind==='demo'?await demo(lang):kind==='microphone'?(clipKind===kind?blob:null):$('upload').files[0])
+ config={mode,lang,kind,audio,permission:kind==='demo'?undefined:'non-sensitive-v1',english:!$('detectBox').hidden&&$('detect').checked,text:kind==='text'?$('text').value:undefined,key:crypto.randomUUID(),mixed:!$('mixedBox').hidden&&$('mixed').checked,consent:true}
  await loop(await api('run',config))
 }
 $('run').onclick=()=>execute(begin)
@@ -142,14 +167,15 @@ $('json').onclick=()=>download('json');$('doc').onclick=()=>download('txt')
 $('copy').onclick=async()=>{await navigator.clipboard.writeText(location.origin+'/workflow-runner?run='+r.id);message('Copied · same private session only until '+new Date(r.expires).toLocaleString())}
 controls();products()
 execute(async()=>{
- const c=await api('config');online=c.online
+ const c=await api('config');online=c.online;native=!!c.native;controls()
  $('availability').textContent=online?'Worker connected · shared quota':'Live service unavailable. Select Synthetic Demo to continue.'
  const link=new URLSearchParams(location.search).get('run')
  if(link&&link!==c.active)throw Error('This report belongs to another session or has expired.')
  if(c.active){
   id=c.active
   const data=await api('status')
-  for(const k of ['lang','kind','mode'])$(k).value=data[k]
+  for(const k of ['kind','mode'])$(k).value=data[k]
+  controls();$('lang').value=data.lang;$('detect').checked=!!data.english;$('mixed').checked=!!data.mixed
   controls()
   await loop(data)
  }

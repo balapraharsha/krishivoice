@@ -1,28 +1,42 @@
 # KrishiVoice Workflow Lab
 
-[Open the deployed runner](https://krishivoice-vercel.vercel.app/workflow-runner) and click **Run Complete Workflow**. The default Hindi recording is project-authorized synthetic speech. Choose Telugu for a different source and response. No reviewer credentials are required. Use invented, non-sensitive inputs only. No messages leave this private desk.
+[Open the deployed runner](https://krishivoice-vercel.vercel.app/workflow-runner) and click **Run Complete Workflow**. The default Hindi recording is project-authorized synthetic speech. Choose Telugu for a different source and response. No reviewer credentials are required. Use invented, non-sensitive observations only. Audio is processed by Sarvam. The receipt stays in the private demonstration desk.
 
 The live demonstration uses real services and simulated human decisions. It demonstrates a receipt, never a diagnosis, pesticide recommendation, verified visit or real intervention. The no-credit option must be selected explicitly when the original Worker has no credits. The Worker exposes only a coarse online flag, so a run may still stop when the next reservation exceeds the remaining balance.
+
+## Release freeze
+
+Vercel deployment dpl_Arh88Hw5U5xaeefJzXAdeWNx7TJL runs the updated interface and server function. The original Sites project returned 404 for write credentials and the account listed no editable projects. Its deployed Worker and D1 schema remain unchanged. No substitute backend was created.
+
+- [Final public and local browser results](evaluation/workflow-freeze.json). Public Hindi 7d3e7bfb-3b5b-f032-3ea9-b4471fd5e9ae resolved in 16.10 seconds. The approved receipt played for 1.024 seconds. Both downloads, reload, cross-session denial and no horizontal overflow passed. A preliminary run was interrupted and excluded. Public Telugu upload 5c28dbf4-aa0e-4cec-78fb-57e35bb133a8 reached sync and failed with Worker HTTP 429. Whether this was a quota or a rate limit could not be established. The zero estimate on a failed or incomplete run is not evidence of zero charges. A no-credit run 3b5351ce-a2e4-d2a9-8f12-472b57543378 resolved in a separate mobile session. Earlier public results below are historical.
+- The same Edge UI against the edited original Worker using local SQLite completed a Telugu file upload and English virtual microphone run. All eight provider requests returned HTTP 200. The two completed cases used 390 px layouts, included audio playback and supported both downloads. Inputs were synthetic. No human recording or natural code-switching accuracy claim is made.
+- [Local native operations](evaluation/workflow-native-local.json). A separate English text report called 105B directly, skipped Saaras and completed with Mayura and Bulbul. A synthetic English upload also completed. A concatenated Hindi and English input correctly paused for quote review. The two finished runs persisted 12 checkpoint revisions each in the SQLite test adapter. The mixed run persisted two. The five local checks together reserved INR 1.130 against the separate INR 2 allowance.
+- Five new regression tests exercise native text, consent and sensitive data rejection, lost checkpoint response recovery, legacy compatibility and mixed-report field separation. 155 Node tests and 14 Python tests passed. Private Edge checks also verified cancellation, deletion and manual desk availability.
+- Worker HTTP timings remain separate from direct provider timings. The new Worker returns provider receipts and optional token counts. The public Worker does not. Costs are estimates only. Synthetic and unnecessary operations retain their technical statuses in JSON. No external farmer delivery or true staff approval occurs.
+
+### Activation boundary
+
+On the original Worker only, publish the matching source using the owner account. The runner requests its capability using X-KV-Runner 1. New sessions with runnerVersion 1 enable typed extraction, English output on custom inputs, provider receipts and revisioned checkpoints. Recheck fresh sessions and actual D1 deletion before declaring those capabilities public. The current Worker supports microphone and file sync, with language detection and mixed mode. Its public English and code-mixed results remain unverified.
 
 ## Reviewer guide
 
 - Keep the tab open during execution. Expand the timeline to inspect Worker HTTP requests. A single sync operation bundles transcription and extraction. Its elapsed time overlaps both rows.
 - In Live API Demonstration, listen to the original clip and generated regional-language receipt. Mayura produces an English review reference. The original Worker speaks the approved source text, so translated speech in a third language is unavailable.
-- Upload or record authorized synthetic examples only. Choose 0.1–30 seconds, at most 4 MB before conversion to 16 kHz mono PCM. A mixed or incomplete report pauses for exact crop and symptom quotes. Reset and correct the observation if either is missing from the source.
+- Record your own voice or upload authorized audio after reading the consent statement. Choose Mixed speech for code switching or language detection for English input. The deployed desk supports Hindi and Telugu responses. Verify the transcription before relying on it. Choose 0.1–30 seconds, at most 4 MB before conversion to 16 kHz mono PCM. A mixed or incomplete report pauses for exact crop and symptom quotes. Reset and correct the observation if either is missing from the source.
 - Synthetic Demo uses the original sample or typed guided intake in the format crop | symptoms. Database and state transitions still execute. Live typed 105B intake needs the unpublished Worker upgrade.
 - Manual live stops at the first human checkpoint. Staff identities are unavailable on the original public judge Worker. Use the [existing desk](https://krishivoice-vercel.vercel.app/desk.html) for manual role rehearsal. The runner never promotes a public visitor to an authenticated expert.
 - Download JSON or text after resolution. The private link requires the same browser cookie and expires within 23 hours. Each browser session owns one run. Reset and Run again delete the prior case. Download first.
 
 ## Architecture and API
 
-The [Vercel function](vercel/api/workflow.mjs) calls the original Worker only. No new Worker, D1 migration, separate case engine or provider key was added. Worker session, case, history, transcript staging, quota, lock and voice tables retain their original semantics. The existing case ID doubles as the run ID. The API verifies a resolved case by reading it back through the supervisor view and verifies audio through a cache hit and matching digest. There is no direct D1 administration access.
+The [Vercel function](vercel/api/workflow.mjs) calls the original Worker only. No new Worker, separate case engine or provider key was added. The proposed additive checkpoint table has not been deployed. Worker session, case, history, transcript staging, quota, lock and voice tables retain their original semantics. The existing case ID doubles as the run ID. The API verifies a resolved case by reading it back through the supervisor view and verifies audio through a cache hit and matching digest. There is no direct D1 administration access.
 
 The route is `/api/workflow?op=OP&id=UUID`. Omit id for config and run. Start with GET config to receive an HttpOnly, Secure, SameSite=Strict cookie. POST requests require same origin, application/json and X-Field 1.
 
 | Method | Operation | Contract |
 | --- | --- | --- |
 | GET | config | Workspace initialization, active run and coarse provider availability |
-| POST | run | UUID key, mode live/synthetic/manual, lang hi-IN/te-IN, kind demo/upload/microphone/text, consent true, optional mixed, base64 PCM WAV audio or synthetic text |
+| POST | run | UUID key, mode live/synthetic/manual, lang hi-IN/te-IN, kind demo/upload/microphone/text, consent true, permission non-sensitive-v1 for custom live inputs, optional mixed or english detection, base64 PCM WAV audio or text |
 | POST | step | Submit current step number. At step 5 repeat original input for digest verification. Advance one bounded group of operations |
 | GET | status, events | Private checkpoint and current Worker view |
 | POST | input | Exact crop and symptoms quotes at an input pause |

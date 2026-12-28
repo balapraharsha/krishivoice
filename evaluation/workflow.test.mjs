@@ -2,9 +2,10 @@ import test from 'node:test'
 import workflow from '../vercel/api/workflow.mjs'
 import {worker,env,assert,fixture,sql} from '../audit/helper.mjs'
 process.env.KV_RUNNER_SECRET=crypto.randomUUID()
-let fail='',calls=[],empty=false
+let fail='',calls=[],empty=false,legacy=false
 globalThis.fetch=async(url,init)=>{
  if(url.includes('chatgpt.site')){
+  if(legacy)delete init.headers['x-kv-runner']
   if(init.body)init.headers['content-length']=String(Buffer.byteLength(init.body))
   if(fail==='DB')throw Error('offline')
   const response=await worker.fetch(new Request(url,init),env)
@@ -25,6 +26,8 @@ globalThis.fetch=async(url,init)=>{
 function visitor(){
  let cookie='',id
  return async(op,body={},status=200,other=id)=>{
+  if(op==='snapshot')return cookie
+  if(op==='restore'){cookie=body;return}
   const headers={host:'test',origin:'https://test','x-field':'1','content-type':'application/json',cookie}
   const res={setHeader(k,v){if(k==='Set-Cookie')cookie=v.split(';')[0]},status(v){this.code=v;return this},json(v){return v}}
   const data=await workflow({method:['config','status','report','events'].includes(op)?'GET':'POST',headers,body,query:{op,id:other}},res)
@@ -121,4 +124,67 @@ test('bounded retry resumes from failed operation without new transcription',asy
   assert.equal(done.failures[0].number,18)
   assert.equal(calls.filter(x=>x==='speech-to-text').length,prior)
  }finally{Date.now=time}
+})
+
+const typed=()=>({...input(),audio:undefined,text:'Rice leaves turned yellow',lang:'en-IN',permission:'non-sensitive-v1',kind:'text'})
+test('typed 105B execution skips Saaras, stores receipts and deletes the checkpoint',async()=>{
+ const v=visitor(),b=typed(),n=calls.length
+ const before=sql.prepare('SELECT COUNT(*) AS n FROM kv_checkpoint').get().n
+ assert((await v('config')).native)
+ const d=await drive(v,b,await v('run',b))
+ assert.equal(d.state,'Completed')
+ assert.deepEqual(calls.slice(n),['completions','translate','text-to-speech'])
+ assert.equal(d.events[4].status,'Skipped')
+ assert.equal(d.outputLanguage,'en-IN')
+ assert.equal(d.referenceLanguage,'hi-IN')
+ assert.equal(d.providerReceipts.length,3)
+ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM kv_checkpoint').get().n,before+1)
+ await v('reset')
+ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM kv_checkpoint').get().n,before)
+})
+test('private typed report rejects missing permission, contacts and an oversized observation',async()=>{
+ const v=visitor(),b=typed(),n=calls.length
+ await v('config')
+ await v('run',{...b,permission:null},403)
+ await v('run',{...b,text:'Rice 9854321010'},422)
+ await v('run',{...b,text:'a'.repeat(601)},422)
+ assert.equal(calls.length,n)
+})
+test('D1 checkpoint restores a lost response and rejects stale advancement',async()=>{
+ const v=visitor(),b=typed()
+ await v('config')
+ const pre=await v('snapshot')
+ const r=await v('run',b)
+ const next=await v('step',{step:r.step,text:b.text})
+ await v('restore',pre)
+ assert.equal((await v('config')).active,r.id)
+ assert.equal((await v('status')).step,next.step)
+ await v('step',{step:5,text:b.text},409)
+ await v('reset')
+})
+test('legacy Worker refuses live typed reports, supports consented voice and isolates metadata',async()=>{
+ legacy=true
+ try{
+  const v=visitor()
+  assert.equal((await v('config')).native,false)
+  await v('run',{...typed(),lang:'hi-IN'},422)
+  const b={...input(),kind:'microphone'}
+  await v('run',b,403)
+  b.permission='non-sensitive-v1'
+  const r=await drive(v,b,await v('run',b))
+  assert.equal(r.state,'Completed')
+  assert.deepEqual(r.providerReceipts,[])
+  assert.equal(r.storage,'Encrypted browser checkpoint')
+ }finally{legacy=false}
+})
+test('code-mixed confirmation removes unrelated time and location details',async()=>{
+ const v=visitor(),b={...input(),mixed:true,kind:'upload',permission:'non-sensitive-v1'}
+ await v('config')
+ const pending=await drive(v,b,await v('run',b))
+ assert.equal(pending.state,'Awaiting input')
+ const d=await drive(v,b,await v('input',{crop:'Rice',symptoms:'yellow'}))
+ assert.equal(d.state,'Completed')
+ const row=JSON.parse(sql.prepare('SELECT body FROM kv_case WHERE id=?').get(d.id).body)
+ assert.equal(row.facts.part,'')
+ assert.equal(row.incidentReviews.length,1)
 })

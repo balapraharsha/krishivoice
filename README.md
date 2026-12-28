@@ -2,11 +2,11 @@
 
 **[Run Complete Workflow](https://krishivoice-vercel.vercel.app/workflow-runner)** · [Reviewer guide and API](WORKFLOW_RUNNER.md) · [Public run evidence](evaluation/workflow-public.json)
 
-The Workflow Lab executes the original Worker using synthetic demonstration recordings and real Sarvam calls. Worker, supervisor, expert and farmer actions are simulated. The separate consented-input sandbox below still needs its Worker release.
+The [Workflow Lab release audit](WORKFLOW_RUNNER.md#release-freeze) covers the original Worker, consented microphone and upload controls, and real Sarvam calls. No reviewer credentials are required. A live Hindi case resolved. The latest public Telugu upload returned HTTP 429. Select Synthetic Demo for the verified no-credit path when the shared quota is unavailable. Worker, supervisor, expert and farmer actions are simulated. The separate consented-input sandbox below still needs its Worker release.
 
 **[Live Sandbox status and testing](LIVE_SANDBOX.md)** · [Check availability](https://krishivoice-vercel.vercel.app/desk.html?live) · [No-credit Demo Mode](https://krishivoice-vercel.vercel.app/desk.html?rehearse)
 
-The Vercel client and proxy are deployed. Live capture stays disabled until the matching Worker is published. A private Edge session completed a synthetic microphone-to-resolution case with real Sarvam APIs against local SQLite. Public D1 and human speech remain unverified.
+The Vercel client and proxy are deployed. In the separate Live Sandbox desk, live capture stays disabled until the matching Worker is published. A private Edge session completed a synthetic microphone-to-resolution case with real Sarvam APIs against local SQLite. Public D1 and human speech remain unverified.
 
 KrishiVoice is an offline-first agricultural operations workspace. Extension workers can record an observation in their own language without a connection. Once online, they check the extracted evidence, supervisors coordinate inspections, and experts approve the update a farmer can hear and acknowledge.
 
@@ -20,9 +20,9 @@ The supervisor can choose an eligible owner, review straight-line visit order an
 
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 
-| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [164 passing tests](LIVE_SANDBOX.md) |
+| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [169 passing tests](LIVE_SANDBOX.md) |
 |---|---|---|
-| API, simulator and operator runs | 30 synthetic recordings | 150 JavaScript and 14 Python |
+| API, simulator and operator runs | 30 synthetic recordings | 155 JavaScript and 14 Python |
 
 [Day 4 release gates](DAY_4_VALIDATION_REPORT.md) · [Security checks](SECURITY_VALIDATION.md) · [Demo script](DEMO_SCRIPT.md)
 

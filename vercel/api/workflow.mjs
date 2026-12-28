@@ -43,18 +43,33 @@ export default async function workflow(req,res){
   let row,role,audio,operations=[]
   const request=async(path,body)=>{
    const start=now()
-   const response=await fetch(origin+'/api/'+path,{method:body?'POST':'GET',headers:{...(s?.sid?{cookie:'__Host-kv='+s.sid}:{}),...(body?{'x-field':'1',origin,'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(48000),redirect:'error'})
+   const response=await fetch(origin+'/api/'+path,{method:body?'POST':'GET',headers:{'x-kv-runner':'1',...(s?.sid?{cookie:'__Host-kv='+s.sid}:{}),...(body?{'x-field':'1',origin,'content-type':'application/json'}:{})},body:body?JSON.stringify({...body,liveConsent:'review-v1'}):undefined,signal:AbortSignal.timeout(48000),redirect:'error'})
    const result=await response.json()
-   operations.push({action:body?.action||path,http:response.status,ms:now()-start})
+   operations.push({action:body?.action||path,http:response.status,ms:now()-start,...(!response.ok&&result.receipts?{provider:result.receipts}:{})})
    if(!s){
     const sid=response.headers.get('set-cookie')?.match(/__Host-kv=([a-f0-9-]{36})/)?.[1]
     ensure(sid,'Workspace unavailable',503)
-    s={sid,expiry:now()+23*3600000}
+    s={sid,expiry:now()+23*3600000,native:result.runnerVersion===1}
    }else if(response.headers.get('set-cookie')?.includes('__Host-kv=')&&path==='list')ensure(false,'Workspace expired',410)
    ensure(response.ok,response.status===429?'Worker quota or rate limit reached':response.status>=500?'Worker or provider unavailable':'Worker rejected '+(body?.action||path),response.status)
    return result
   }
-  const reply=data=>{
+  const restore=info=>{
+   if(!s.native)return
+   ensure(info.runnerVersion===1,'Worker upgrade unavailable. Retry later.',503)
+   if(info.checkpoint){
+    const saved=open(info.checkpoint.sealed,key)
+    ensure(saved&&saved.sid===s.sid&&saved.expiry===s.expiry&&saved.rev===info.checkpoint.revision,'Invalid checkpoint',409)
+    if(!s.offlineFailure||s.rev!==saved.rev)s=saved
+   }else ensure(!s.id,'Case expired. Reset this workspace.',410)
+  }
+  const reply=async data=>{
+   if(s.native&&s.id&&!read&&op!=='audio'&&!s.offlineFailure){
+    const revision=s.rev||0
+    s.rev=revision+1
+    const result=await request('checkpoint',{revision,sealed:seal(s,key)})
+    ensure(result.revision===s.rev,'Checkpoint conflict',409)
+   }
    const token=seal(s,key)
    ensure(token.length<3970,'Checkpoint exceeds cookie capacity',507)
    res.setHeader('Set-Cookie','__Host-kvr='+token+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+Math.max(0,Math.floor((s.expiry-now())/1000)))
@@ -62,7 +77,8 @@ export default async function workflow(req,res){
   }
   if(op==='config'){
    const info=await request('list')
-   return reply({online:!!info.online,active:s.id,manual:false,reason:'The original Worker supports simulated roles only. Use synthetic observations only.'})
+   restore(info)
+   return await reply({online:!!info.online,native:!!s.native,active:s.id,manual:false,remainingMilli:info.remainingMilli})
   }
   ensure(s,'Open the lab first',401)
   if(!read){
@@ -78,29 +94,40 @@ export default async function workflow(req,res){
   const as=async who=>{
    if(role!==who){await request('switch',{role:who});role=who}
   }
-  const post=async(action,extra={})=>request(role,{action,id:s.id,...extra})
+  const post=async(action,extra={})=>request(role,{action,id:s.id||crypto.randomUUID(),...extra})
   if(op==='reset'){
    await list();await post('logout')
    res.setHeader('Set-Cookie','__Host-kvr=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
    return res.status(200).json({deleted:true})
   }
+  if(s.native){
+   try{restore(await request('list'))}
+   catch(e){
+    if(e.status||!s.id||s.id!==id||op!=='step'||s.state!=='Running')throw e
+    s.offlineFailure=true
+    s.state='Failed';s.error='Checkpoint unavailable. Retry after reconnecting.';s.retryAt=now()+2000*2**s.attempt
+    s.events[s.step-1]={number:s.step,status:'Failed',start:now(),end:now(),ms:0,output:s.error,retries:s.attempt,calls:[]}
+   }
+  }
   const start=op==='run'
   const received=now()
   if(start){
    ensure(typeof b.key==='string'&&/^[a-f0-9-]{36}$/.test(b.key),'Idempotency key required')
-   const digest=hash(s.sid+b.key+JSON.stringify([b.kind,b.lang,b.mode,b.consent,b.mixed,b.audio,b.text]))
+   const digest=hash(s.sid+b.key+JSON.stringify([b.kind,b.lang,b.mode,b.consent,b.mixed,b.english,b.audio,b.text]))
    if(s.id)ensure(digest===s.digest,'Reset the current execution first',409)
    else{
-    ensure(['live','synthetic','manual'].includes(b.mode)&&['te-IN','hi-IN'].includes(b.lang),'Select a supported mode and output language')
+    ensure(['live','synthetic','manual'].includes(b.mode)&&(['te-IN','hi-IN'].includes(b.lang)||s.native&&b.lang==='en-IN'&&b.kind!=='demo'),'Select a supported mode and output language')
     ensure(['demo','upload','microphone','text'].includes(b.kind)&&b.consent===true,'Authorized demonstration data only')
-    ensure(b.mode==='synthetic'?['demo','text'].includes(b.kind):b.kind!=='text','Live text requires the pending Worker upgrade')
-    const seconds=b.mode!=='synthetic'?validAudio(b.audio):0
-    if(b.kind==='text')ensure(typeof b.text==='string'&&b.text.length<=200&&b.text.split('|').length===2&&b.text.split('|').every(x=>x.trim()&&x.length<=95),'Enter crop | symptoms')
+    if(b.kind!=='demo'&&b.mode!=='synthetic')ensure(b.permission==='non-sensitive-v1','Explicit processing permission required',403)
+    ensure(b.mode==='synthetic'?['demo','text'].includes(b.kind):b.kind!=='text'||s.native,'Live text requires the pending Worker upgrade')
+    const seconds=b.mode!=='synthetic'&&b.kind!=='text'?validAudio(b.audio):0
+    if(b.kind==='text')ensure((b.mode==='synthetic'||!b.audio)&&typeof b.text==='string'&&b.text.trim().length>=3&&b.text.length<=600&&!/(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u.test(b.text),'Use 3–600 characters without contact information')
+    if(b.kind==='text'&&b.mode==='synthetic')ensure(typeof b.text==='string'&&b.text.length<=200&&b.text.split('|').length===2&&b.text.split('|').every(x=>x.trim()&&x.length<=95),'Enter crop | symptoms')
     const info=await list()
     ensure(!info.cases.length,'Workspace already used. Reset first.',409)
     ensure(b.mode==='synthetic'||info.online,'Live service unavailable. Choose Synthetic explicitly.',503)
     const id=[digest.slice(0,8),digest.slice(8,12),digest.slice(12,16),digest.slice(16,20),digest.slice(20,32)].join('-')
-    Object.assign(s,{id,digest,mode:b.mode,lang:b.lang,kind:b.kind,seconds,input:hash(b.audio||b.text||''),mixed:b.mixed===true,started:received,step:1,events:[],state:'Running',attempt:0})
+    Object.assign(s,{id,digest,mode:b.mode,lang:b.lang,kind:b.kind,seconds,input:hash(b.audio||b.text||''),mixed:b.mixed===true,english:b.english===true,started:received,step:1,events:[],state:'Running',attempt:0})
    }
   }else ensure(s.id&&id===s.id,'Unknown execution',404)
   const fixture=s.mode==='synthetic'
@@ -113,16 +140,16 @@ export default async function workflow(req,res){
    mark(1,s.mode+' · '+s.lang)
    mark(2,'Demo consent recorded · '+s.kind)
    mark(3,'Isolated Worker session','Completed',s.started,operations)
-   mark(4,s.seconds?s.seconds+' s WAV accepted':'Synthetic input','Completed')
+   mark(4,s.seconds?s.seconds+' s WAV accepted':fixture?'Synthetic input':'Typed observation accepted','Completed')
   }
   if(op==='cancel'){
    ensure(!['Completed','Cancelled'].includes(s.state),'Already terminal',409)
-   s.state='Cancelled';s.ended=now();delete s.error
+   delete s.offlineFailure;s.state='Cancelled';s.ended=now();delete s.error
   }
   if(op==='retry'){
    ensure(s.state==='Failed'&&s.attempt<2&&now()>=s.retryAt,'Retry unavailable or backing off',409)
    ;(s.failures??=[]).push(s.events[s.step-1])
-   s.events[s.step-1]=null;s.attempt++;s.state='Running';delete s.error
+   s.events[s.step-1]=null;delete s.offlineFailure;s.attempt++;s.state='Running';delete s.error
   }
   if(op==='input'){
    ensure(s.state==='Awaiting input','No clarification requested',409)
@@ -130,26 +157,30 @@ export default async function workflow(req,res){
    ensure([b.crop,b.symptoms].every(v=>typeof v==='string'&&v.trim()&&v.length<=80&&row.source.includes(v)),'Use exact source quotes')
    s.clarified={crop:b.crop,symptoms:b.symptoms};s.state=s.mode==='manual'?'Awaiting human approval':'Running'
   }
-  if(op==='step'){
+  if(op==='step'&&!s.offlineFailure){
    ensure(s.state==='Running'&&s.step===b.step,'Stale execution step',409)
    const n=s.step,t=now()
    try{
     const info=await list()
     if(n===5){
+     ensure(s.kind!=='text'||fixture||!b.audio,'Unexpected audio for text')
      ensure(hash(b.audio||b.text||'')===s.input,'Supply the original input again')
      await as('worker')
      if(!row?.evidence){
-      if(!fixture)row=await post('sync',{audio:b.audio,lang:s.lang,mixed:s.mixed,detect:false})
+      if(!fixture&&s.kind==='text')row=await post('text',{text:b.text,lang:s.lang})
+      else if(!fixture)row=await post('sync',{audio:b.audio,lang:s.lang,mixed:s.mixed,detect:s.english})
       else if(s.kind==='text'){
        const [crop,symptoms]=b.text.split('|').map(x=>x.trim())
        row=await post('guided',{lang:s.lang,consent:true,confirmed:true,report:{crop,symptoms,part:'',time:'',location:''}})
       }else row=await post('sample',{lang:s.lang})
      }
      ensure(row?.evidence&&row.source,'Extraction incomplete',502)
+     ensure(['hi-IN','te-IN','en-IN'].includes(row.lang),'Language mismatch. Select the spoken language or disable auto detection.',422)
      const status=fixture?'Simulated':'Completed'
-     mark(5,fixture?'No speech service':'Saaras v4 · bundled sync',fixture?'Skipped':status,t,operations)
+     const silent=fixture||s.kind==='text'
+     mark(5,silent?'No speech service':'Saaras v4 · bundled sync',silent?'Skipped':status,t,operations)
      mark(6,'Source received',status)
-     mark(7,fixture?'Fixture fields':'Sarvam 105B · same sync request',status,t)
+     mark(7,fixture?'Fixture fields':silent?'Sarvam 105B · text':'Sarvam 105B · same sync request',status,t,silent?operations:[])
      mark(8,Object.values(row.evidence).filter(Boolean).length+' populated fields',status)
      const grounded=Object.values(row.evidence).every(v=>!v||row.source.includes(v))
      ensure(grounded,'Unquoted evidence. Review the original.',422)
@@ -167,7 +198,7 @@ export default async function workflow(req,res){
      else if(s.mode==='manual'){s.state='Awaiting human approval'}
      else if(n===11){
       await as('worker')
-      if(row.state==='received')row=await post('confirm',{facts:{...Object.fromEntries(Object.entries(row.evidence).filter(([,v])=>v)),...s.clarified}})
+      if(row.state==='received')row=await post('confirm',{oneIncident:!!s.clarified,facts:{...Object.fromEntries(Object.entries(row.evidence).map(([k,v])=>[k,s.mixed?'':v||''])),...s.clarified}})
       ensure(row.state==='confirmed','Confirmation missing',409)
       mark(11,'Demonstration worker','Simulated',t,[...operations])
       await list();ensure(row?.state==='confirmed','Case readback failed',502)
@@ -189,17 +220,17 @@ export default async function workflow(req,res){
       mark(16,'Receipt only for confirmed report '+s.id.slice(0,8))
      }else if(n===17){
       await as('expert')
-      const receipt=s.lang==='te-IN'?'నివేదిక అందింది.':'रिपोर्ट मिली।'
+      const receipt=row.lang==='en-IN'?'Report received.':row.lang==='te-IN'?'నివేదిక అందింది.':'रिपोर्ट मिली।'
       if(row.state==='verified')row=await post('approve',{note:receipt,cycle:row.cycle,version:0})
       ensure(row.state==='approved'&&row.update===receipt,'Approval missing',409)
       mark(17,receipt,'Simulated',t,operations)
      }else if(n===18){
       if(!fixture){
        await as('expert')
-       if(!row.translation)row=await post('translate',{target:'en-IN'})
+       if(!row.translation)row=await post('translate',{target:row.lang==='en-IN'?'hi-IN':'en-IN'})
        ensure(row.translation?.original===row.update&&row.translation.text,'Translation unavailable',502)
       }
-      mark(18,fixture?'No translation requested':'Mayura v1 · English reference only',fixture?'Skipped':'Completed',t,operations)
+      mark(18,fixture?'No translation requested':'Mayura v1 · '+row.translation.target+' reference only',fixture?'Skipped':'Completed',t,operations)
      }else if(n===19){
       await as('farmer')
       if(!fixture){
@@ -259,12 +290,13 @@ export default async function workflow(req,res){
    const type=status==='Simulated'?(simulated.includes(number)?'Simulated human action':'Synthetic fixture'):status==='Completed'?([5,7,18,19].includes(number)&&!fixture?'Live external API':'Backend operation'):'Not completed'
    return {number,name,type,status,...event}
   })
-  const report={id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
-   limitations:'Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. English reference translation is not released as advice.',
+  const tokens=row?.receipts?.find(x=>x.endpoint==='v2/chat/completions')?.tokens
+  const report={tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
+   limitations:'Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. Reference translation is not released as advice.',
    audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,
    estimate:fixture?0:(s.step>7?s.seconds*.49/60:0)+(s.step>18?s.events[16].output.length*.002:0)+(s.step>19?s.events[16].output.length*.003:0)}
   if(read)return res.status(200).json(report)
-  return reply({...report,audio})
+  return await reply({...report,audio})
  }catch(e){return res.status(e.status||502).json({detail:e.status?e.message:'Worker unavailable. Refresh before retrying.'})}
  finally{if(locked)locks.delete(locked)}
 }

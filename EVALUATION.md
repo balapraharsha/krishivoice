@@ -150,3 +150,7 @@ The two old unseen scripts were not used as a new test of Day 4 generalization. 
 ## Workflow Lab execution
 
 [Public reports and method](WORKFLOW_RUNNER.md) cover three live API demonstrations with synthetic speech and an independent no-credit run. All four resolved. A direct private browser check also confirmed consent enforcement, typed demo cancellation, reload, reset and legacy desk access. The release passed 150 Node and 14 Python tests, including 14 new runner tests. Provider failures were injected locally. No human speech benchmark was added.
+
+## Workflow Lab release freeze
+
+[Release audit](WORKFLOW_RUNNER.md#release-freeze) and [browser records](evaluation/workflow-freeze.json) distinguish the public Hindi success, interrupted attempt, public Telugu HTTP 429, no-credit success and local browser results. [Local provider evidence](evaluation/workflow-native-local.json) includes real English text extraction and a mixed-language clarification pause. These synthetic probes do not expand the frozen benchmark. The final local regression suite passed 169 tests. The public Hindi partial estimate is approximately INR 0.0813 before 105B. Actual billing and failed-call charges are unknown.

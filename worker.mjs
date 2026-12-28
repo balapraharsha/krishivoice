@@ -16,6 +16,7 @@ function check(ok,detail,status=422){if(!ok)throw Response.json({detail},{status
 let initialized
 async function start(db){
  await db.batch([
+ 'CREATE TABLE IF NOT EXISTS kv_checkpoint (sid TEXT PRIMARY KEY, revision INTEGER NOT NULL, sealed TEXT NOT NULL, expiry INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS kv_identity (sid TEXT PRIMARY KEY,digest TEXT,expiry INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_grant (sid TEXT PRIMARY KEY,digest TEXT UNIQUE,id TEXT,expiry INTEGER,calls INTEGER)',
  'CREATE TABLE IF NOT EXISTS kv_transcript (sid TEXT,id TEXT,fingerprint TEXT,body TEXT,expiry INTEGER,PRIMARY KEY(sid,id))',
@@ -132,6 +133,7 @@ async function handle(req,env){
  }
  const live=req.headers.get('x-kv-mode')==='live'
  check(!live||!managed,'Use the organization workspace',403)
+ const runner=!managed&&!live&&req.headers.get('x-kv-runner')==='1'
  const cookieName=live?'__Host-kvl':'__Host-kv'
  let sid=(req.headers.get('cookie')||'').match(new RegExp('(?:^|; *)'+cookieName+'=([a-f0-9-]{36})(?:;|$)'))?.[1]
  if(live&&sid)sid='live:'+sid
@@ -173,9 +175,10 @@ async function handle(req,env){
  if(path==='/api/list'&&req.method==='GET'){
   let headers={}
   if(!session){
-   if(live||Math.random()<0.1){
+   if(live||runner||Math.random()<0.1){
     await db.batch([
      stmt('DELETE FROM kv_lock WHERE expiry<=?',now),
+     stmt('DELETE FROM kv_checkpoint WHERE expiry<=?',now),
     stmt('DELETE FROM kv_transcript WHERE expiry<=?',now),
      stmt('DELETE FROM kv_voice WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now),
      stmt('DELETE FROM kv_case WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now),
@@ -201,7 +204,8 @@ async function handle(req,env){
   }
   if(role==='admin')return send({role,managed,actor,cases:[],count:(await stmt('SELECT COUNT(*) AS n FROM kv_case WHERE sid=?',sid).first()).n},headers)
   const spent=(await stmt("SELECT n FROM kv_cost WHERE key='free-v1'").first())?.n||0
-  return send({role,managed,actor,...(live?{live:true,remainingMilli:Math.max(0,4600-spent),workspace:(await tokenHash(sid)).slice(0,24)}:{}),dispatch:true,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
+  const checkpoint=runner?await stmt('SELECT revision,sealed FROM kv_checkpoint WHERE sid=? AND expiry>?',sid,now).first():null
+  return send({role,managed,actor,...(runner?{runnerVersion:1,checkpoint,remainingMilli:Math.max(0,4600-spent)}:{}),...(live?{live:true,remainingMilli:Math.max(0,4600-spent),workspace:(await tokenHash(sid)).slice(0,24)}:{}),dispatch:true,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
  }
  check(req.method==='POST'&&session&&req.headers.get('x-field')==='1'&&req.headers.get('origin')===url.origin,'Reload this demo to start a session',403)
  check(Number(req.headers.get('content-length')||Infinity)<=1300000,'Too large',413)
@@ -213,6 +217,15 @@ async function handle(req,env){
  let b
  try{b=await req.json()}catch{check(false,'Invalid JSON')}
  check(b&&typeof b==='object'&&!Array.isArray(b),'Invalid request')
+ if(runner&&path==='/api/checkpoint'){
+  check(Number.isSafeInteger(b.revision)&&b.revision>=0&&b.revision<100&&typeof b.sealed==='string'&&/^[A-Za-z0-9_-]{48,12000}$/.test(b.sealed),'Invalid checkpoint')
+  const saved=await (b.revision===0
+   ?stmt('INSERT OR IGNORE INTO kv_checkpoint SELECT sid,1,?,expiry FROM kv_session WHERE sid=? AND expiry>?',b.sealed,sid,now)
+   :stmt('UPDATE kv_checkpoint SET revision=revision+1,sealed=? WHERE sid=? AND revision=? AND expiry>?',b.sealed,sid,b.revision,now)).run()
+  check(saved.meta.changes===1,'Checkpoint changed. Reload.',409)
+  return send({revision:b.revision+1})
+ }
+ if(runner&&['text','sync'].includes(b.action))check(b.liveConsent==='review-v1','Runner consent required',403)
  if(live)check(b.workspace===(await tokenHash(sid)).slice(0,24),'Workspace changed. Reload first.',409)
  if(live&&(path==='/api/switch'||!['logout','reset'].includes(b.action))){
   check(b.liveConsent==='review-v1','Consent to non-sensitive sandbox processing required',403)
@@ -231,7 +244,7 @@ async function handle(req,env){
  check(typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id),'Invalid report ID')
  if(a==='logout'){
   if(managed)await stmt('DELETE FROM kv_identity WHERE sid=?',authSid).run()
-  else await db.batch(['kv_session','kv_grant','kv_voice','kv_case','kv_transcript'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
+  else await db.batch(['kv_session','kv_grant','kv_voice','kv_case','kv_transcript','kv_checkpoint'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
   return send({signedOut:true},{'set-cookie':cookieName+'=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
  }
  check(role!=='admin'&&permitted(id),'Access denied',403)
@@ -244,7 +257,7 @@ async function handle(req,env){
   return send({token})
  }
  if(a==='reset'){
-  await db.batch(['kv_grant','kv_voice','kv_case','kv_transcript'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
+  await db.batch(['kv_grant','kv_voice','kv_case','kv_transcript','kv_checkpoint'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
   return send({})
  }
  const receipts=[]
@@ -258,14 +271,18 @@ async function handle(req,env){
   let res
   const started=Date.now()
   try{res=await fetch('https://api.sarvam.ai/'+endpoint,{method:'POST',headers,body:form?payload:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(30000)})}catch{}
-  if(live){
+  if(live||runner){
    const receipt={endpoint,status:res?.status||0,elapsedMs:Date.now()-started,reservedMilli:cost,at:now}
    receipts.push(receipt)
    if(!res?.ok)return Promise.reject(Response.json({detail:endpoint+' failed. Check the input or retry later.',receipts},{status:res?.status===429?429:502,headers:{'cache-control':'no-store'}}))
   }
   check(res?.status!==429,'Provider rate limited. Retry later.',429)
   check(res?.ok,endpoint+' unavailable. Draft retained or read the text.',502)
-  return res.json().catch(()=>check(false,'Provider response unreadable. Retry.',502))
+  const parsed=await res.json().catch(()=>check(false,'Provider response unreadable. Retry.',502))
+  if(runner&&Number.isSafeInteger(parsed?.usage?.prompt_tokens)&&Number.isSafeInteger(parsed.usage.completion_tokens)){
+   receipts.at(-1).tokens={input:parsed.usage.prompt_tokens,output:parsed.usage.completion_tokens}
+  }
+  return parsed
  }
  const exclusive=['text','dictate','inspection','parsePage','resumePage','sync','voice','translate','review','answer','brief'].includes(b.action)
  const owner=crypto.randomUUID()
@@ -287,7 +304,7 @@ async function handle(req,env){
  }
  const event=note=>c.history.push({at:now,action:a,role,actor,note})
  const guard=managed?'kv_identity WHERE sid=? AND digest=?':'kv_session WHERE sid=? AND role=?'
- const flush=()=>{if(live&&receipts.length)(c.receipts??=[]).push(...receipts.splice(0))}
+ const flush=()=>{if((live||runner)&&receipts.length)(c.receipts??=[]).push(...receipts.splice(0))}
  const save=async()=>{
   flush()
   const r=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',JSON.stringify(c),sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
@@ -311,7 +328,7 @@ async function handle(req,env){
  }
  if(a==='text'||a==='sample'||a==='sync'){
   const typed=a==='text'
-  if(typed)check(live&&typeof b.text==='string'&&b.text.trim().length>=3&&b.text.length<=600,'Enter 3–600 characters in live mode')
+  if(typed)check((live||runner)&&typeof b.text==='string'&&b.text.trim().length>=3&&b.text.length<=600,'Enter 3–600 characters in live mode')
   check(role==='worker'&&Object.hasOwn(KV,lang),'Worker and supported language required',403)
   if(!c){
    const staged=a==='sync'&&await stmt('SELECT fingerprint,body FROM kv_transcript WHERE sid=? AND id=?',sid,id).first()
@@ -352,7 +369,7 @@ async function handle(req,env){
       await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=? AND body IS NULL',sid,id).run()
       throw error
      }
-     if(live&&/(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u.test(result.transcript)){
+     if((live||runner)&&/(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u.test(result.transcript)){
       await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=?',sid,id).run()
       check(false,'Record again without personal information')
      }
@@ -369,7 +386,7 @@ async function handle(req,env){
      check(written.meta.changes===1,'Session changed. Keep the draft.',409)
     }
    }
-   if(live){
+   if(live||runner&&!sample){
     c.consent={policy:b.liveConsent,at:now}
     check(!/(?:\d[ -]?){10,}|\S+@\S+\.\S+/u.test(c.source),'Remove personal details before reporting')
     flush()
@@ -650,7 +667,7 @@ async function handle(req,env){
   const valid=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).first()
   check(valid,'Session or approved version changed. Refresh.',409)
   await stmt('INSERT OR IGNORE INTO kv_voice VALUES(?,?,?,?)',sid,id,voiceKey,sound).run()
-  if(live){event('Generated speech '+language);await save()}
+  if(live||runner){event('Generated speech '+language);await save()}
   return send({audio:sound,cached:false})
  }
  check(typeof a==='string'&&Object.hasOwn(flow,a)&&flow[a][0]===role,'Role cannot perform this action',403)
@@ -661,7 +678,7 @@ async function handle(req,env){
  check(!note||validText(note,400),'Shorten note')
  if(['approve','verify','uncertain','reject','clarify'].includes(a))check(note,'Enter review details')
  if(a==='confirm'){
-  if(live&&c.mixed){
+  if((live||runner)&&c.mixed){
    check(b.oneIncident===true,'Check that all fields refer to one incident. Remove unrelated details before confirming.')
    ;(c.incidentReviews??=[]).push({actor,at:now,cycle:(c.cycle||0)+1})
   }
