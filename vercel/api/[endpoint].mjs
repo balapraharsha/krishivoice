@@ -1,14 +1,15 @@
-const upstream = 'https://krishivoice-field.balapraharshabsamrsr.chatgpt.site'
-const allowed = new Set(['intake','admin','list', 'switch', 'worker', 'supervisor', 'expert', 'farmer'])
+const upstream=process.env.KV_WORKER_URL
+const allowed = new Set(['health','intake','admin','list', 'switch', 'worker', 'supervisor', 'expert', 'farmer'])
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store')
   const endpoint = req.query.endpoint
   const fail = (status, detail) => res.status(status).json({detail})
   if (!allowed.has(endpoint)) return fail(404, 'Unknown endpoint')
-  const write = endpoint !== 'list'
+  const write = !['list','health'].includes(endpoint)
   if (req.method !== (write ? 'POST' : 'GET')) return fail(405, 'Unsupported method')
-  const headers = {}
+  if(!upstream?.startsWith('https://')||!process.env.KV_PROXY_SECRET)return fail(503,'Worker connection unavailable')
+  const headers = {'x-kv-proxy':process.env.KV_PROXY_SECRET,'x-kv-ip':req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||''}
   const live=endpoint!=='intake'&&req.headers['x-kv-mode']==='live'
   const name=live?'__Host-kvl':'__Host-kv'
   if(live)headers['x-kv-mode']='live'
@@ -51,10 +52,11 @@ export default async function handler(req, res) {
     })
     if (!result.headers.get('content-type')?.includes('application/json'))
       return fail(502, 'Service unavailable. Keep the draft and retry.')
+    if(result.headers.has('retry-after'))res.setHeader('Retry-After',result.headers.get('retry-after'))
     const cookie = result.headers.getSetCookie().find(value=>value.startsWith(name+'='))
     if (cookie) res.setHeader('Set-Cookie', cookie)
     const data=await result.json()
-    if(live&&!write&&(!data.live||!data.workspace))return fail(503,'Live workspace unavailable')
+    if(result.ok&&live&&endpoint==='list'&&(!data.live||!data.workspace))return fail(503,'Live workspace unavailable')
     if(endpoint==='intake' && !result.ok){
       // Only categorical diagnostics. Never log grants, request bodies or identifiers.
       const reasons=['Unsupported tool','Explicit consent and readback confirmation required',

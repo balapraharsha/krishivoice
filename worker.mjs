@@ -71,11 +71,42 @@ async function handle(req,env){
   return asset?new Response(asset[2]?Uint8Array.from(atob(asset[1]),v=>v.charCodeAt(0)):asset[1],{headers:{'Content-Type':asset[0],'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache','Content-Security-Policy':"default-src 'self'; media-src 'self' https://krishivoice-vercel.vercel.app data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"}}):new Response('Missing',{status:404})
  }
  const db=env.DB
- await (initialized??=start(db).catch(e=>{initialized=null;throw e}))
+ const hosted=env.KV_DEPLOYED==="1"
+ if(!hosted)await (initialized??=start(db).catch(e=>{initialized=null;throw e}))
  const stmt=(sql,...v)=>v.length?db.prepare(sql).bind(...v):db.prepare(sql)
  const now=Math.floor(Date.now()/1000)
  const send=(x,h={})=>Response.json(x,{headers:{'cache-control':'private, no-store',...h}})
  const tokenHash=async token=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('')
+ const day=Math.floor(now/86400)
+ const limit=value=>/^[0-9]{1,9}$/.test(value)?Number(value):0
+ const daily=limit(env.KV_DAILY_MILLI),hard=limit(env.KV_HARD_MILLI)
+ function limited(reason,seconds){
+  throw Response.json({detail:reason,limit:reason},{status:429,headers:{
+   'cache-control':'no-store',...(seconds?{'retry-after':String(seconds)}:{})
+  }})
+ }
+ async function available(){
+  if(!hosted)return 4600-((await stmt("SELECT n FROM kv_cost WHERE key='free-v1'").first())?.n||0)
+  const row=await stmt('SELECT * FROM kv_spend WHERE id=1').first()
+  check(row,'Migration required',503)
+  return Math.max(0,Math.min(hard-row.total,daily-(row.day===day?row.today:0)))
+ }
+ if(path==='/api/health'&&req.method==='GET'){
+  try{
+   await stmt('SELECT revision FROM kv_checkpoint LIMIT 1').first()
+   return send({version:env.KV_VERSION||'local',database:'ok',providerConfigured:!!env.SARVAM_API_KEY,remainingMilli:await available()})
+  }catch{return Response.json({database:'unavailable'},{status:503})}
+ }
+ if(hosted){
+  check(env.KV_PROXY_SECRET&&req.headers.get('x-kv-proxy')===env.KV_PROXY_SECRET,'Proxy required',403)
+  const ip=req.headers.get('x-kv-ip')
+  check(ip,'Missing client address',403)
+  const minute=Math.floor(now/60)
+  const digest=await tokenHash(env.KV_PROXY_SECRET+':'+minute+':'+ip)
+  const hit=await stmt('INSERT INTO kv_ip VALUES(?,?,1) ON CONFLICT(digest) DO UPDATE SET n=n+1 WHERE n<180 RETURNING n',digest,minute).first()
+  if(!hit)limited('IP minute limit',60-now%60)
+  if(hit.n===1)await stmt('DELETE FROM kv_ip WHERE minute<?',minute-1).run()
+ }
  const managed=env.KV_MODE==='organization'
  check((!env.KV_ACCOUNTS||managed)&&(!env.KV_MODE||managed||env.KV_MODE==='judge'),'Invalid deployment mode',503)
  if(path==='/api/intake'){
@@ -203,17 +234,18 @@ async function handle(req,env){
    }
   }
   if(role==='admin')return send({role,managed,actor,cases:[],count:(await stmt('SELECT COUNT(*) AS n FROM kv_case WHERE sid=?',sid).first()).n},headers)
-  const spent=(await stmt("SELECT n FROM kv_cost WHERE key='free-v1'").first())?.n||0
+  const remainingMilli=await available()
   const checkpoint=runner?await stmt('SELECT revision,sealed FROM kv_checkpoint WHERE sid=? AND expiry>?',sid,now).first():null
-  return send({role,managed,actor,...(runner?{runnerVersion:1,checkpoint,remainingMilli:Math.max(0,4600-spent)}:{}),...(live?{live:true,remainingMilli:Math.max(0,4600-spent),workspace:(await tokenHash(sid)).slice(0,24)}:{}),dispatch:true,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
+  return send({role,managed,actor,...(runner?{runnerVersion:1,checkpoint}:{}),...(live?{live:true,workspace:(await tokenHash(sid)).slice(0,24)}:{}),dispatch:true,features:'agri-2',remainingMilli,online:!!env.SARVAM_API_KEY&&remainingMilli>0,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
  }
  check(req.method==='POST'&&session&&req.headers.get('x-field')==='1'&&req.headers.get('origin')===url.origin,'Reload this demo to start a session',403)
  check(Number(req.headers.get('content-length')||Infinity)<=1300000,'Too large',413)
  const budget=async(key,n,limit)=>{
   const r=await stmt('INSERT INTO kv_cost VALUES(?,?) ON CONFLICT(key) DO UPDATE SET n=n+excluded.n WHERE n+excluded.n<=? RETURNING n',key,n,limit).first()
+  if(!r&&hosted)limited(key.includes(':minute:')?'Session minute limit':'Session '+key.split(':').pop()+' limit',key.includes(':minute:')?60-now%60:null)
   check(r&&n<=limit,'Demo limit reached. Use the synthetic case or read the text.',429)
  }
- await budget(sid+':minute:'+Math.floor(now/60),1,35)
+ await budget(sid+(runner&&path==='/api/checkpoint'?':checkpoint':'')+':minute:'+Math.floor(now/60),1,35)
  let b
  try{b=await req.json()}catch{check(false,'Invalid JSON')}
  check(b&&typeof b==='object'&&!Array.isArray(b),'Invalid request')
@@ -264,7 +296,20 @@ async function handle(req,env){
  const call=async(endpoint,payload,cost)=>{
   check(env.SARVAM_API_KEY,'Speech service is not configured',503)
   await budget(sid+':calls',1,8)
-  await budget('free-v1',cost,4600)
+  if(hosted){
+   check(Number.isSafeInteger(cost)&&cost>0,'Invalid reservation',503)
+   // One conditional SQLite write across all sessions and isolates.
+   const reserved=await stmt(`UPDATE kv_spend SET day=?,
+    today=(CASE WHEN day=? THEN today ELSE 0 END)+?, total=total+?
+    WHERE id=1 AND day<=? AND total+?<=?
+    AND (CASE WHEN day=? THEN today ELSE 0 END)+?<=? RETURNING total`,
+    day,day,cost,cost,day,cost,hard,day,cost,daily).first()
+   if(!reserved){
+    const row=await stmt('SELECT total FROM kv_spend WHERE id=1').first()
+    if(row.total+cost>hard||cost>daily)limited('Shared reservation ceiling')
+    limited('Daily allowance exhausted',86400-now%86400)
+   }
+  }else await budget('free-v1',cost,4600)
   const headers={'api-subscription-key':env.SARVAM_API_KEY}
   const form=payload instanceof FormData
   if(!form)headers['content-type']='application/json'
@@ -274,9 +319,10 @@ async function handle(req,env){
   if(live||runner){
    const receipt={endpoint,status:res?.status||0,elapsedMs:Date.now()-started,reservedMilli:cost,at:now}
    receipts.push(receipt)
+   if(res?.status===429)throw Response.json({detail:'Provider rate limited',limit:'Sarvam',receipts},{status:429,headers:{'cache-control':'no-store',...(res.headers.get('retry-after')?{'retry-after':res.headers.get('retry-after')}:{})}})
    if(!res?.ok)return Promise.reject(Response.json({detail:endpoint+' failed. Check the input or retry later.',receipts},{status:res?.status===429?429:502,headers:{'cache-control':'no-store'}}))
   }
-  check(res?.status!==429,'Provider rate limited. Retry later.',429)
+  if(res?.status===429)limited('Sarvam',res.headers.get('retry-after'))
   check(res?.ok,endpoint+' unavailable. Draft retained or read the text.',502)
   const parsed=await res.json().catch(()=>check(false,'Provider response unreadable. Retry.',502))
   if(runner&&Number.isSafeInteger(parsed?.usage?.prompt_tokens)&&Number.isSafeInteger(parsed.usage.completion_tokens)){

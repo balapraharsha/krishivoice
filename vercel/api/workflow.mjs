@@ -1,7 +1,7 @@
 import {createHash,randomBytes,createCipheriv,createDecipheriv} from 'node:crypto'
 import {deflateRawSync,inflateRawSync} from 'node:zlib'
 // The Vercel project stages docs/ under public/. Worker tests load the same module.
-const origin='https://krishivoice-field.balapraharshabsamrsr.chatgpt.site'
+const origin=process.env.KV_WORKER_URL
 const stages=['Configuration','Consent and input','Private workspace','Observation intake','Saaras transcription','Transcript review','105B extraction','Structured observation','Source validation','Missing information','Worker confirmation','Case readback','Duplicates and priority','Assign inspection','Review record','Draft receipt','Approve source message','Translate receipt','Generate farmer speech','Verify audio storage','Farmer dashboard','Acknowledge','Resolve','Database readback','Execution report']
 const simulated=[11,14,15,17,22,23]
 const hash=s=>createHash('sha256').update(s).digest('hex')
@@ -42,10 +42,18 @@ export default async function workflow(req,res){
   ensure(read||Buffer.byteLength(JSON.stringify(b))<1300000,'Request too large',413)
   let row,role,audio,operations=[]
   const request=async(path,body)=>{
+   ensure(origin?.startsWith('https://')&&process.env.KV_PROXY_SECRET,'Worker connection unavailable',503)
    const start=now()
-   const response=await fetch(origin+'/api/'+path,{method:body?'POST':'GET',headers:{'x-kv-runner':'1',...(s?.sid?{cookie:'__Host-kv='+s.sid}:{}),...(body?{'x-field':'1',origin,'content-type':'application/json'}:{})},body:body?JSON.stringify({...body,liveConsent:'review-v1'}):undefined,signal:AbortSignal.timeout(48000),redirect:'error'})
+   const response=await fetch(origin+'/api/'+path,{method:body?'POST':'GET',headers:{'x-kv-proxy':process.env.KV_PROXY_SECRET,'x-kv-ip':req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'','x-kv-runner':'1',...(s?.sid?{cookie:'__Host-kv='+s.sid}:{}),...(body?{'x-field':'1',origin,'content-type':'application/json'}:{})},body:body?JSON.stringify({...body,liveConsent:'review-v1'}):undefined,signal:AbortSignal.timeout(48000),redirect:'error'})
    const result=await response.json()
    operations.push({action:body?.action||path,http:response.status,ms:now()-start,...(!response.ok&&result.receipts?{provider:result.receipts}:{})})
+   if(response.status===429){
+    const delay=response.headers.get('retry-after')
+    const until=delay&&(/^\d+$/.test(delay)?now()+Number(delay)*1000:Date.parse(delay))
+    const retryAt=Number.isFinite(until)&&until<8640000000000000?until:null
+    if(delay)res.setHeader('Retry-After',delay)
+    throw Object.assign(new Error(result.limit||'Worker quota or rate limit reached'),{status:429,retryAt})
+   }
    if(!s){
     const sid=response.headers.get('set-cookie')?.match(/__Host-kv=([a-f0-9-]{36})/)?.[1]
     ensure(sid,'Workspace unavailable',503)
@@ -104,7 +112,7 @@ export default async function workflow(req,res){
    try{restore(await request('list'))}
    catch(e){
     if(e.status||!s.id||s.id!==id||op!=='step'||s.state!=='Running')throw e
-    s.offlineFailure=true
+    s.offlineFailure=true;s.ended=now()
     s.state='Failed';s.error='Checkpoint unavailable. Retry after reconnecting.';s.retryAt=now()+2000*2**s.attempt
     s.events[s.step-1]={number:s.step,status:'Failed',start:now(),end:now(),ms:0,output:s.error,retries:s.attempt,calls:[]}
    }
@@ -143,13 +151,13 @@ export default async function workflow(req,res){
    mark(4,s.seconds?s.seconds+' s WAV accepted':fixture?'Synthetic input':'Typed observation accepted','Completed')
   }
   if(op==='cancel'){
-   ensure(!['Completed','Cancelled'].includes(s.state),'Already terminal',409)
+   ensure(!['Completed','Failed','Cancelled'].includes(s.state),'Already terminal',409)
    delete s.offlineFailure;s.state='Cancelled';s.ended=now();delete s.error
   }
   if(op==='retry'){
-   ensure(s.state==='Failed'&&s.attempt<2&&now()>=s.retryAt,'Retry unavailable or backing off',409)
+   ensure(s.state==='Failed'&&s.attempt<2&&Number.isFinite(s.retryAt)&&now()>=s.retryAt,'Retry unavailable or backing off',409)
    ;(s.failures??=[]).push(s.events[s.step-1])
-   s.events[s.step-1]=null;delete s.offlineFailure;s.attempt++;s.state='Running';delete s.error
+   s.events[s.step-1]=null;delete s.offlineFailure;delete s.ended;delete s.retryAt;s.attempt++;s.state='Running';delete s.error
   }
   if(op==='input'){
    ensure(s.state==='Awaiting input','No clarification requested',409)
@@ -268,8 +276,9 @@ export default async function workflow(req,res){
     }
    }catch(e){
     s.state='Failed';s.error=e.status?e.message:'Connection interrupted or timeout'
-    s.retryAt=now()+2000*2**s.attempt
-    s.events[s.step-1]={number:s.step,status:'Failed',start:t,end:now(),ms:now()-t,output:s.error,retries:s.attempt,calls:operations}
+    s.ended=now()
+    s.retryAt=e.status===429?e.retryAt:now()+2000*2**s.attempt
+    s.events[s.step-1]={number:s.step,status:e.status===429?'Rate limited':'Failed',start:t,end:now(),ms:now()-t,output:s.error,retries:s.attempt,calls:operations}
    }
   }
   if(read||op==='input'||op==='retry'||op==='cancel')await list()
@@ -286,7 +295,7 @@ export default async function workflow(req,res){
   ensure(['status','events','report','audio','step','run','retry','cancel','input'].includes(op),'Unknown operation',404)
   const events=stages.map((name,i)=>{
    const number=i+1,event=s.events[i]
-   const status=event?.status||(s.state==='Cancelled'?'Cancelled':s.step===number?s.state:'Pending')
+   const status=event?.status||(s.state==='Cancelled'?'Cancelled':s.step===number?s.state:s.state==='Failed'?'Blocked by upstream failure':'Awaiting execution')
    const type=status==='Simulated'?(simulated.includes(number)?'Simulated human action':'Synthetic fixture'):status==='Completed'?([5,7,18,19].includes(number)&&!fixture?'Live external API':'Backend operation'):'Not completed'
    return {number,name,type,status,...event}
   })

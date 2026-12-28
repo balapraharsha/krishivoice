@@ -1,0 +1,568 @@
+[
+  {
+    "width": 390,
+    "page": "",
+    "errors": [],
+    "http": [],
+    "actions": [],
+    "load": 442,
+    "overflow": 0,
+    "controls": 0
+  },
+  {
+    "width": 390,
+    "page": "desk.html?live",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "http": [
+      [
+        "/theme.css",
+        304
+      ],
+      [
+        "/latin.woff2",
+        304
+      ],
+      [
+        "/api/list",
+        503
+      ]
+    ],
+    "actions": [],
+    "load": 228,
+    "overflow": 0,
+    "controls": 0,
+    "live": "Live processing is unavailable. No input was sent. Use Demo Mode or try again later."
+  },
+  {
+    "width": 390,
+    "page": "desk.html?rehearse",
+    "errors": [],
+    "http": [],
+    "actions": [
+      "assign",
+      "uncertain",
+      "approve",
+      "acknowledge",
+      "resolve",
+      "resolved after reload"
+    ],
+    "load": 199,
+    "overflow": 0,
+    "controls": 11
+  },
+  {
+    "width": 390,
+    "page": "lab.html",
+    "errors": [],
+    "http": [],
+    "actions": [],
+    "load": 1277,
+    "overflow": 0,
+    "controls": 12,
+    "clips": 32
+  },
+  {
+    "width": 390,
+    "page": "workflow-runner",
+    "errors": [],
+    "http": [
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ]
+    ],
+    "actions": [
+      "synthetic resolved"
+    ],
+    "load": 230,
+    "overflow": 0,
+    "controls": 15
+  },
+  {
+    "width": 390,
+    "page": "desk.html",
+    "errors": [
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "Failed to load resource: the server responded with a status of 429 ()"
+    ],
+    "http": [
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/supervisor",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/expert",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/expert",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/farmer",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/supervisor",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        429
+      ],
+      [
+        "/api/list",
+        200
+      ]
+    ],
+    "actions": [
+      "assign",
+      "uncertain",
+      "approve",
+      "acknowledge",
+      "resolve",
+      "resolved after reload",
+      "offline restored"
+    ],
+    "load": 202,
+    "overflow": 0,
+    "controls": 14,
+    "sync": "మళ్లీ ప్రయత్నించండి · Demo limit reached. Use the synthetic case or read the text. · draft retained",
+    "retained": 1
+  },
+  {
+    "width": 1440,
+    "page": "",
+    "errors": [],
+    "http": [],
+    "actions": [],
+    "load": 436,
+    "overflow": 0,
+    "controls": 0
+  },
+  {
+    "width": 1440,
+    "page": "desk.html?live",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "http": [
+      [
+        "/theme.css",
+        304
+      ],
+      [
+        "/latin.woff2",
+        304
+      ],
+      [
+        "/api/list",
+        503
+      ]
+    ],
+    "actions": [],
+    "load": 210,
+    "overflow": 0,
+    "controls": 0,
+    "live": "Live processing is unavailable. No input was sent. Use Demo Mode or try again later."
+  },
+  {
+    "width": 1440,
+    "page": "desk.html?rehearse",
+    "errors": [],
+    "http": [],
+    "actions": [
+      "assign",
+      "uncertain",
+      "approve",
+      "acknowledge",
+      "resolve",
+      "resolved after reload"
+    ],
+    "load": 191,
+    "overflow": 0,
+    "controls": 11
+  },
+  {
+    "width": 1440,
+    "page": "lab.html",
+    "errors": [],
+    "http": [],
+    "actions": [],
+    "load": 366,
+    "overflow": 0,
+    "controls": 12,
+    "clips": 32
+  },
+  {
+    "width": 1440,
+    "page": "workflow-runner",
+    "errors": [],
+    "http": [
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ],
+      [
+        "/api/workflow",
+        200
+      ]
+    ],
+    "actions": [
+      "synthetic resolved"
+    ],
+    "load": 284,
+    "overflow": 0,
+    "controls": 15
+  },
+  {
+    "width": 1440,
+    "page": "desk.html",
+    "errors": [
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "Failed to load resource: the server responded with a status of 429 ()"
+    ],
+    "http": [
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/supervisor",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/expert",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/expert",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/farmer",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/supervisor",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        429
+      ],
+      [
+        "/api/list",
+        200
+      ]
+    ],
+    "actions": [
+      "assign",
+      "uncertain",
+      "approve",
+      "acknowledge",
+      "resolve",
+      "resolved after reload",
+      "offline restored"
+    ],
+    "load": 189,
+    "overflow": 0,
+    "controls": 14,
+    "sync": "మళ్లీ ప్రయత్నించండి · Demo limit reached. Use the synthetic case or read the text. · draft retained",
+    "retained": 1
+  }
+]

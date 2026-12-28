@@ -1,5 +1,7 @@
+process.env.KV_WORKER_URL='https://test.chatgpt.site'
+process.env.KV_PROXY_SECRET='test-only'
 import test from 'node:test'
-import workflow from '../vercel/api/workflow.mjs'
+const {default:workflow}=await import('../vercel/api/workflow.mjs')
 import {worker,env,assert,fixture,sql} from '../audit/helper.mjs'
 process.env.KV_RUNNER_SECRET=crypto.randomUUID()
 let fail='',calls=[],empty=false,legacy=false
@@ -15,6 +17,7 @@ globalThis.fetch=async(url,init)=>{
  const api=url.split('/').pop()
  calls.push(api)
  if(fail==='timeout')throw Error('timeout')
+ if(fail==='delay')return Response.json({},{status:429,headers:{'retry-after':'41'}})
  if(fail==='rate')return Response.json({},{status:429})
  if(fail===api)return Response.json({},{status:503})
  if(api==='speech-to-text')return Response.json({transcript:'Rice leaves turned yellow'})
@@ -187,4 +190,21 @@ test('code-mixed confirmation removes unrelated time and location details',async
  const row=JSON.parse(sql.prepare('SELECT body FROM kv_case WHERE id=?').get(d.id).body)
  assert.equal(row.facts.part,'')
  assert.equal(row.incidentReviews.length,1)
+})
+
+for(const reason of ['rate','delay'])test('429 reconciliation and retry fence '+reason,async()=>{
+ const v=visitor(),b=input()
+ await v('config')
+ const start=await v('run',b)
+ fail=reason
+ const before=Date.now()
+ try{await drive(v,b,start)}finally{fail=''}
+ const result=await v('status')
+ assert.equal(result.events[4].status,'Rate limited')
+ assert.ok(result.events.slice(5).every(e=>e.status==='Blocked by upstream failure'))
+ assert.ok(result.ended)
+ if(reason==='delay')assert.ok(result.retryAt>=before+41000)
+ else assert.equal(result.retryAt,null)
+ await v('retry',{},409)
+ await v('cancel',{},409)
 })

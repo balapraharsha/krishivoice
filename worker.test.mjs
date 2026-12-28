@@ -1,3 +1,5 @@
+process.env.KV_WORKER_URL='https://test.chatgpt.site'
+process.env.KV_PROXY_SECRET='test-only'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {DatabaseSync} from 'node:sqlite'

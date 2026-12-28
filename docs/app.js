@@ -121,7 +121,7 @@ async function refresh(){
   $('lang').onchange()
  }
  if(r.role){hosted=true;role=r.role;connectivity()}
- $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Sarvam enabled · shared quota':liveMode?'Provider unavailable or shared quota exhausted':'Voice unavailable · synthetic workflow available'
+ $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Sarvam enabled · '+(Number.isFinite(r.remainingMilli)?(r.remainingMilli/1000).toFixed(3)+' INR shared allowance remaining':'shared quota'):liveMode?'Provider unavailable or shared quota exhausted':'Voice unavailable · synthetic workflow available'
  render()
 }
 function render(){

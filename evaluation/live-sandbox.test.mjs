@@ -1,3 +1,5 @@
+process.env.KV_WORKER_URL='https://test.chatgpt.site'
+process.env.KV_PROXY_SECRET='test-only'
 import test from 'node:test'
 import {worker,env,origin,sql,fixture,assert} from '../audit/helper.mjs'
 import {readFileSync} from 'node:fs'

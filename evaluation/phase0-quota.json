@@ -1,0 +1,19 @@
+{
+  "id": "079b496e-afa2-466b-8d70-3adff9b5eadf",
+  "at": "2026-12-28T16:25:54.956Z",
+  "elapsed": 2974,
+  "priorWrites": 0,
+  "cases": 0,
+  "online": true,
+  "status": 429,
+  "detail": "Demo limit reached. Use the synthetic case or read the text.",
+  "headers": {
+    "cf-ray": "a711ec7859b617b3-MAA",
+    "date": "Mon, 28 Dec 2026 16:25:58 GMT",
+    "retry-after": null,
+    "x-request-id": null,
+    "ratelimit-remaining": null
+  },
+  "persisted": [],
+  "logout": 200
+}
