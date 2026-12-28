@@ -1,5 +1,5 @@
 import './docs/policy.js'
-import {decisionFor,approvedMessage,validText,parseObservation,normalizedReviewText,triage,keys,analyse,issues,prompt,checkTranslation} from './domain.mjs'
+import {decisionFor,approvedMessage,validText,parseObservation,normalizedReviewText,triage,keys,analyse,issues,observationRequest,checkTranslation} from './domain.mjs'
 // Build embeds the reviewed static shell. No production tenant exists here.
 const assets=/*STATIC*/{}
 const roles=['worker','supervisor','expert','farmer']
@@ -354,14 +354,7 @@ async function handle(req,env){
   }
   check(c.model!=='guided'&&(c.requestedLang||c.lang)===lang&&c.sample===(a==='sample'),'Conflicting report ID',409)
   if(!c.evidence){
-   const result=await call('v2/chat/completions',{model:'sarvam-105b',max_tokens:1000,response_format:{
-    type:'json_schema',json_schema:{name:'field_observation',strict:true,schema:{
-     type:'object',additionalProperties:false,required:keys,
-     properties:Object.fromEntries(keys.map(k=>[k,{type:['string','null']}]))
-    }}
-   },messages:[
-    {role:'system',content:prompt},
-    {role:'user',content:c.source}]},100)
+   const result=await call('v2/chat/completions',observationRequest(c.source),100)
    try{Object.assign(c,parseObservation(c.source,result.choices[0].message.content,c.lang))}
    catch{check(false,'Invalid extraction. Retry the saved report.',502)}
    await save()

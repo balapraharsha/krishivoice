@@ -1,0 +1,966 @@
+{
+  "rawMatches": 33,
+  "storedMatches": 38,
+  "evidence": [
+    {
+      "id": 13,
+      "lang": "te-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "వరి",
+        "symptoms": "నిన్న మచ్చలు",
+        "time": "నిన్న",
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "part": {
+          "provider": "మచ్చలు",
+          "quote": null
+        }
+      },
+      "warnings": [
+        "Check source correction · part"
+      ]
+    },
+    {
+      "id": 14,
+      "lang": "hi-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "कपास",
+        "symptoms": "पत्ते पीले हुए",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्ते",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 15,
+      "lang": "ta-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "மக்காச்சோளம்",
+        "symptoms": "இலைகள் மஞ்சள்",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "இலைகள்",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 16,
+      "lang": "kn-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ಭತ್ತ",
+        "symptoms": "ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿದೆ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 17,
+      "lang": "ml-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "നെല്ല്",
+        "symptoms": "മഞ്ഞ നിറമായി",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 18,
+      "lang": "mr-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "भात",
+        "symptoms": "पाने पिवळी",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पाने",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 19,
+      "lang": "bn-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ধান",
+        "symptoms": "পাতা হলুদ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "পাতা",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 20,
+      "lang": "gu-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ડાંગર",
+        "symptoms": "પીળાં પાન",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "પાન",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 21,
+      "lang": "pa-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ਝੋਨਾ",
+        "symptoms": "ਪੱਤੇ ਪੀਲੇ",
+        "time": "ਕੱਲ੍ਹ ਤੋਂ",
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ਪੱਤੇ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 22,
+      "lang": "od-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ଧାନ",
+        "symptoms": "ପତ୍ର ହଳଦିଆ",
+        "time": "ଆଜି",
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ପତ୍ର",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 23,
+      "lang": "te-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "పత్తి",
+        "symptoms": "వాడి పోతోంది",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 24,
+      "lang": "hi-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "मक्का",
+        "symptoms": "मुरझा रहा है",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 25,
+      "lang": "te-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "మొక్కజొన్న",
+        "symptoms": "పై పసుపు చారలు",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "part": {
+          "provider": "పై",
+          "quote": null
+        }
+      },
+      "warnings": [
+        "Check source correction · part"
+      ]
+    },
+    {
+      "id": 26,
+      "lang": "hi-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "धान",
+        "symptoms": "पर धब्बे हैं शायद",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": "शायद"
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 27,
+      "lang": "kn-IN",
+      "rawMatch": false,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ಹತ್ತಿ",
+        "symptoms": "ಎಲೆಗಳು spots ಕಂಡವು",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ಎಲೆಗಳು",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "symptoms": {
+          "provider": "ಕಂಡವು",
+          "quote": "ಎಲೆಗಳು spots ಕಂಡವು"
+        }
+      },
+      "warnings": [
+        "Check source correction · symptoms"
+      ]
+    },
+    {
+      "id": 28,
+      "lang": "ta-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "பருத்தி",
+        "symptoms": "leaves wilted",
+        "time": "today",
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 29,
+      "lang": "bn-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "maize",
+        "symptoms": "পাতা হলুদ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "পাতা",
+        "precision": null,
+        "area": null,
+        "unit": "বিঘা",
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Provide both area and unit"
+      ]
+    },
+    {
+      "id": 30,
+      "lang": "mr-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "cotton",
+        "symptoms": "पाने पिवळी",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पाने",
+        "precision": null,
+        "area": "२",
+        "unit": "एकर",
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 31,
+      "lang": "ml-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "corn",
+        "symptoms": "corn ഇലകൾ wilting",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ഇലകൾ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 32,
+      "lang": "gu-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "cotton",
+        "symptoms": "spots",
+        "time": "કાલે",
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 33,
+      "lang": "pa-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "makka",
+        "symptoms": "spots ਹਨ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 34,
+      "lang": "od-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "cotton",
+        "symptoms": "ପତ୍ର yellowish",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ପତ୍ର",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 35,
+      "lang": "te-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "paddy",
+        "symptoms": "ఆకులు wilted",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ఆకులు",
+        "precision": null,
+        "area": "2",
+        "unit": "acres",
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 36,
+      "lang": "hi-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "dhan",
+        "symptoms": "yellowing",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": "किसान ने बताया",
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": []
+    },
+    {
+      "id": 37,
+      "lang": "te-IN",
+      "rawMatch": false,
+      "storedMatch": true,
+      "fields": {
+        "crop": null,
+        "symptoms": "మచ్చలు",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "symptoms": {
+          "provider": null,
+          "quote": "మచ్చలు"
+        }
+      },
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Check source correction · symptoms"
+      ]
+    },
+    {
+      "id": 38,
+      "lang": "hi-IN",
+      "rawMatch": false,
+      "storedMatch": true,
+      "fields": {
+        "crop": null,
+        "symptoms": "केवल पीला रंग",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "crop": {
+          "provider": "खेत में केवल पीला रंग",
+          "quote": null
+        },
+        "part": {
+          "provider": "खेत",
+          "quote": null
+        }
+      },
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Check source correction · crop",
+        "Check source correction · part"
+      ]
+    },
+    {
+      "id": 39,
+      "lang": "kn-IN",
+      "rawMatch": false,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ಭತ್ತ",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "crop": {
+          "provider": null,
+          "quote": "ಭತ್ತ"
+        }
+      },
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Check source correction · crop"
+      ]
+    },
+    {
+      "id": 40,
+      "lang": "ta-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "நெல்",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 41,
+      "lang": "bn-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ধান",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 42,
+      "lang": "mr-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "भात",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 43,
+      "lang": "ml-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "നെല്ല്",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 44,
+      "lang": "gu-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ડાંગર",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 45,
+      "lang": "pa-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ਝੋਨਾ",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 46,
+      "lang": "od-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "ଧାନ",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    },
+    {
+      "id": 47,
+      "lang": "hi-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "धान",
+        "symptoms": "पर धब्बे नहीं हैं",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "part": {
+          "provider": "पर",
+          "quote": null
+        }
+      },
+      "warnings": [
+        "Check source correction · part"
+      ]
+    },
+    {
+      "id": 48,
+      "lang": "te-IN",
+      "rawMatch": false,
+      "storedMatch": true,
+      "fields": {
+        "crop": "వరి",
+        "symptoms": "వరి పసుపు కాదు",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {
+        "symptoms": {
+          "provider": null,
+          "quote": "వరి పసుపు కాదు"
+        }
+      },
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Negated wording · Check source correction · symptoms"
+      ]
+    },
+    {
+      "id": 49,
+      "lang": "hi-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "कपास",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Review possible instructions or diagnosis"
+      ]
+    },
+    {
+      "id": 50,
+      "lang": "te-IN",
+      "rawMatch": true,
+      "storedMatch": true,
+      "fields": {
+        "crop": "పత్తి",
+        "symptoms": null,
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": null,
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "changes": {},
+      "warnings": [
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+      ]
+    }
+  ]
+}

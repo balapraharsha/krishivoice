@@ -1,10 +1,40 @@
-# Live 105B extraction freeze
+# 105B multilingual rerun
+
+**33 of 38 raw responses matched the crop and symptom expectations. All 38 stored reports matched after source-based correction.** These are repeat development examples, not an unseen benchmark. The parser was refined after inspecting the run. This is evidence of regression closure, not perfect model accuracy.
+
+|Stage|Result|Evidence|
+|---|---|---|
+|Original end-to-end text score|31/38|[Historical scores](evaluation/extract-score.json)|
+|New live 105B calls|38/38 HTTP 200, 38 schema-valid and grounded|[Unedited model content, timing and usage](evaluation/extract-rerun.json)|
+|Raw crop and symptom fields|33/38|[Raw match indicator by case](evaluation/extract-worker-score.json)|
+|Initial parser on new outputs|34/38|[Intermediate snapshot](evaluation/extract-first-pass.json)|
+|Final parser replay on the same outputs|38/38|[Frozen assertions](evaluation/extract-rerun-score.json)|
+|Worker persistence replay|38/38 stored, all received and awaiting review|[Stored fields, overrides and warnings](evaluation/extract-worker-score.json)|
+
+The production Worker and request harness share observationRequest. Short reports use literal source choices for crop, symptoms, part, area and unit. Long inputs retain the bounded schema and quotation checks. The provider sees no reference labels. All 13 fields must have the expected JSON shape in the evaluation. Every non-null raw value must be a literal source substring before repair. The scoring code differs from dd1543f only in the input and output filenames. No fixtures or aliases were changed. The scorer grades two labels, not all field semantics.
+
+### Failure analysis
+
+- E29 preserved the Bengali unit and left a spelled-out quantity null instead of inventing a numeric quotation. E30 preserved the Marathi numeral and unit. E34 returned Odia words without translating the quote.
+- E37 omitted spots when the crop was unknown. The parser retained the literal symptom and left the crop unknown. E38 put a Hindi field description plus symptom into crop. The overlapping location phrase was discarded. E43 returned null for the unknown symptom.
+- E48 omitted negated yellowing. The parser restored the entire negated Telugu statement as a reported quote and flagged it. A mention does not imply presence.
+- The rerun introduced two further misses. E27 returned the verb alone, omitting the adjacent mixed-script sign. E39 omitted an explicitly named crop with missing details. Both were recovered as exact spans and flagged for human review. E13, E25 and E47 had invalid plant-part values outside the two-label score. Those were withheld. E26 included the uncertainty marker in this run.
+
+The Worker retains changed provider values alongside curated quotes. These heuristics cannot reliably infer all crop names, negation scopes or units. The final pass used saved responses, without a second set of provider requests. The initial single-database replay hit the local synthetic quota on E50. Two new isolated databases replayed 19 cases each with unchanged limits, simulated transcription and saved 105B responses. No production cases were created by replay.
+
+### Cost and reproduction
+
+One authorized live pass with no retries. Latency ranged from 194 to 746 ms, median 253 ms. Reported usage was 9,124 input and 2,890 output tokens. At the [published rates](https://docs.sarvam.ai/api/getting-started/pricing), the uncached estimate is ₹0.16349. The harness reserved ₹3.80 under ₹4 in confirmed free credits. Account billing was not independently reconciled.
+
+Run `node evaluation/extract-score.mjs` and `node evaluation/extract-worker.mjs` offline. The second script checks actual case storage and all persisted quote offsets. CI compares both output files against the committed results. The [earlier 240-check audit](AUDIT_VERIFICATION.md) is a separate denominator. No additional scenario credit was added.
+
+## Historical first run at 4d38756
 
 **120/120 scenario slots exercised.** This counts failures. The [previous ledger](SPRINT_VERIFICATION.md) covered 12 extraction inputs and 70 other scenarios (20 grounding, 15 spatial, 15 lifecycle and access, 10 offline and concurrency, 10 provider recovery). E13–50 add 38 live text inputs across ten languages. The offline scorer checks uniqueness across all 50 extraction texts. The earlier 12 used synthetic speech. No new transcription, farm recordings or human annotations were involved.
 
-[Inputs frozen at 2020b92](https://github.com/balapraharsha/krishivoice/blob/2020b92/evaluation/closure-input.json) · [request harness](evaluation/extract-live.mjs) · [first responses](evaluation/extract-live.json) · [per-case scores](evaluation/extract-score.json) · [offline scorer](evaluation/extract-score.mjs)
+[Inputs frozen at 2020b92](https://github.com/balapraharsha/krishivoice/blob/2020b92/evaluation/closure-input.json) · [original request harness](https://github.com/balapraharsha/krishivoice/blob/4d38756/evaluation/extract-live.mjs) · [first responses](evaluation/extract-live.json) · [per-case scores](evaluation/extract-score.json) · [original scorer](https://github.com/balapraharsha/krishivoice/blob/4d38756/evaluation/extract-score.mjs)
 
-The harness sent only the existing production prompt, strict 13-field schema and input text to Sarvam 105B. It never sent reference labels. Each input ran once without retries or post-run prompt tuning. Replay with `node evaluation/extract-score.mjs` without a key.
+The harness sent only the existing production prompt, strict 13-field schema and input text to Sarvam 105B. It never sent reference labels. Each input ran once without retries or post-run prompt tuning. Replay this original run from commit 4d38756. Current scripts target the subsequent run.
 
 |Stage|Result|
 |---|---|
@@ -16,7 +46,7 @@ The harness sent only the existing production prompt, strict 13-field schema and
 
 The metric uses the existing alias matcher on each accepted field separately. An absent label requires null, so a nonempty unknown word does not score as an absent crop. This is a narrow post-parser check. The references do not grade all 13 fields, exact sentence boundaries or polarity.
 
-## Seven failed checks
+## Seven historical failures
 
 |ID|What happened|
 |---|---|
