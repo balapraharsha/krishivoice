@@ -2,7 +2,7 @@ import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {assert,worker,env,origin,sql,fixture} from '../audit/helper.mjs'
 
-for(const migration of ['0001_initial','0002_limits'])
+for(const migration of ['0001_initial','0002_limits','0003_audio'])
  sql.exec(readFileSync('migrations/'+migration+'.sql','utf8'))
 
 const config={...env,KV_DEPLOYED:'1',KV_DAILY_MILLI:'22',KV_HARD_MILLI:'44',KV_PROXY_SECRET:crypto.randomUUID()}
@@ -50,4 +50,39 @@ test('Worker compatibility date supports manual redirect refusal without forward
  })
  assert.equal((await sync()).status,502)
  assert.deepEqual(attempts,[['https://api.sarvam.ai/speech-to-text','manual']])
+})
+
+test('pilot access bound to a separate cookie, assigned role and workspace',async()=>{
+ const credential=crypto.randomUUID().replaceAll('-','').repeat(2)
+ const digest=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(credential))).toString('hex')
+ const pilot={...config,KV_STAFF:JSON.stringify([{actor:'alex',role:'expert',org:'pilot',digest}])}
+ let cookie=''
+ async function api(path,data,mode='staff'){
+  const body=JSON.stringify(data)
+  return worker.fetch(new Request(origin+'/api/'+path,{method:body?'POST':'GET',body,headers:{...headers,origin,cookie,'x-kv-mode':mode,'x-field':'1','content-length':String(body?.length||0)}}),pilot)
+ }
+ assert.equal((await api('list')).status,401)
+ const login=await api('switch',{credential})
+ cookie=login.headers.get('set-cookie').split(';')[0]
+ assert.match(cookie,/^__Host-kvs=/)
+ const {workspace,role}=await (await api('list')).json()
+ assert.equal(role,'expert')
+ assert.equal((await api('switch',{role:'worker'})).status,403)
+ assert.equal((await api('worker',{workspace,liveConsent:'review-v1'})).status,403)
+ assert.equal((await api('expert',{workspace:'other'})).status,409)
+ assert.equal((await (await api('list',undefined,'live')).json()).role,'worker')
+ assert.equal((await api('expert',{id:crypto.randomUUID(),action:'logout'})).status,200)
+ assert.equal((await api('list')).status,401)
+})
+test('scheduled expiry drops only due audio and retains evidence',async()=>{
+ const {expireAudio}=await import('../backend/database.mjs')
+ sql.exec("INSERT INTO kv_case VALUES('pilot','one',1,'{}','clip'); INSERT INTO kv_voice VALUES('pilot','one','msg','wav')")
+ const due=sql.prepare("SELECT expires FROM kv_audio_expiry WHERE sid='pilot'").get().expires
+ const get=()=>sql.prepare("SELECT audio,body FROM kv_case WHERE sid='pilot'").get()
+ await expireAudio(env.DB,due-1)
+ assert.equal(get().audio,'clip')
+ await expireAudio(env.DB,due)
+ assert.equal(get().audio,null)
+ assert.equal(get().body,'{}')
+ assert.equal(sql.prepare("SELECT count(*) n FROM kv_voice WHERE sid='pilot'").get().n,0)
 })

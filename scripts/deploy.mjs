@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 
 const e=process.env
 assert(e.GITHUB_ACTIONS==='true'&&e.GITHUB_REF==='refs/heads/main'&&['push','workflow_dispatch'].includes(e.GITHUB_EVENT_NAME))
-const required=['CLOUDFLARE_ACCOUNT_ID','CLOUDFLARE_API_TOKEN','VERCEL_TOKEN','VERCEL_ORG_ID','VERCEL_PROJECT_ID','KV_PROXY_SECRET','KV_RUNNER_SECRET','SARVAM_API_KEY']
+const required=['CLOUDFLARE_ACCOUNT_ID','CLOUDFLARE_API_TOKEN','VERCEL_TOKEN','VERCEL_ORG_ID','VERCEL_PROJECT_ID','KV_PROXY_SECRET','KV_RUNNER_SECRET','SARVAM_API_KEY','KV_STAFF']
 const missing=required.filter(k=>!e[k])
 if(missing.length)throw Error('Deployment blocked. Missing '+missing.join(', '))
 for(const k of ['KV_DAILY_MILLI','KV_HARD_MILLI'])assert(/^[0-9]{1,9}$/.test(e[k]))
@@ -53,7 +53,7 @@ function run(tool,args,options={}){
 const wrangler='wrangler@4.177.0'
 run(wrangler,['d1','migrations','apply','DB','--remote','--config',config])
 const file=e.RUNNER_TEMP+'/kv-secrets.json'
-writeFileSync(file,JSON.stringify({SARVAM_API_KEY:e.SARVAM_API_KEY,KV_PROXY_SECRET:e.KV_PROXY_SECRET}),{mode:0o600})
+writeFileSync(file,JSON.stringify({KV_STAFF:e.KV_STAFF,SARVAM_API_KEY:e.SARVAM_API_KEY,KV_PROXY_SECRET:e.KV_PROXY_SECRET}),{mode:0o600})
 try{
  const output=run(wrangler,['deploy','--config',config,'--secrets-file',file,'--var','KV_DEPLOYED:1','--var','KV_VERSION:'+e.GITHUB_SHA,'--var','KV_DAILY_MILLI:'+e.KV_DAILY_MILLI,'--var','KV_HARD_MILLI:'+e.KV_HARD_MILLI],{encoding:'utf8',stdio:['pipe','pipe','inherit']})
  url=output.match(/https:\/\/krishivoice-api\.[a-z0-9-]+\.workers\.dev/)?.[0]

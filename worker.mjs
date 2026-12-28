@@ -1,7 +1,13 @@
 // @ts-check
 import { handle } from './backend/routes.mjs'
 
+import { expireAudio } from './backend/database.mjs'
+
 export default {
+  /** @param {unknown} event @param {import('./backend/contracts').WorkerEnv} env */
+  async scheduled(event, env) {
+    await expireAudio(env.DB, Math.floor(Date.now() / 1000))
+  },
   /** @param {Request} req @param {import('./backend/contracts').WorkerEnv} env */
   async fetch(req, env) {
     if (!new URL(req.url).pathname.startsWith('/api/'))

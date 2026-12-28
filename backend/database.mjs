@@ -25,3 +25,15 @@ async function start(db) {
     ].map((sql) => db.prepare(sql)),
   )
 }
+
+export async function expireAudio(db, now) {
+  const due = 'SELECT sid,id FROM kv_audio_expiry WHERE expires<=? ORDER BY expires LIMIT 100'
+  await db.batch([
+    db.prepare('UPDATE kv_case SET audio=NULL WHERE (sid,id) IN (' + due + ')').bind(now),
+    db.prepare('DELETE FROM kv_voice WHERE (sid,id) IN (' + due + ')').bind(now),
+    db.prepare('DELETE FROM kv_audio_expiry WHERE (sid,id) IN (' + due + ')').bind(now),
+    db.prepare('DELETE FROM kv_transcript WHERE expiry<=?').bind(now),
+    db.prepare('DELETE FROM kv_checkpoint WHERE expiry<=?').bind(now),
+    db.prepare('DELETE FROM kv_identity WHERE expiry<=?').bind(now),
+  ])
+}

@@ -185,7 +185,9 @@ export async function handle(req, env) {
     if (!hit) limited('IP minute limit', 60 - (now % 60))
     if (hit.n === 1) await stmt('DELETE FROM kv_ip WHERE minute<?', minute - 1).run()
   }
-  const managed = env.KV_MODE === 'organization'
+  const staff = req.headers.get('x-kv-mode') === 'staff'
+  const managed = staff || env.KV_MODE === 'organization'
+  if (staff) check(env.KV_STAFF, 'Organization access is not provisioned', 503)
   check(
     (!env.KV_ACCOUNTS || managed) && (!env.KV_MODE || managed || env.KV_MODE === 'judge'),
     'Invalid deployment mode',
@@ -195,7 +197,7 @@ export async function handle(req, env) {
   const live = req.headers.get('x-kv-mode') === 'live'
   check(!live || !managed, 'Use the organization workspace', 403)
   const runner = !managed && !live && req.headers.get('x-kv-runner') === '1'
-  const cookieName = live ? '__Host-kvl' : '__Host-kv'
+  const cookieName = staff ? '__Host-kvs' : live ? '__Host-kvl' : '__Host-kv'
   let sid = (req.headers.get('cookie') || '').match(
     new RegExp('(?:^|; *)' + cookieName + '=([a-f0-9-]{36})(?:;|$)'),
   )?.[1]
@@ -204,7 +206,7 @@ export async function handle(req, env) {
     principal,
     accounts = []
   if (managed) {
-    accounts = JSON.parse(env.KV_ACCOUNTS || '[]')
+    accounts = JSON.parse((staff ? env.KV_STAFF : env.KV_ACCOUNTS) || '[]')
     const find = (digest) =>
       accounts.find(
         (x) =>
@@ -231,7 +233,11 @@ export async function handle(req, env) {
       const bucket =
         'auth:' +
         (await tokenHash(
-          (req.headers.get('cf-connecting-ip') || 'shared') + ':' + Math.floor(now / 60),
+          ((hosted && req.headers.get('x-kv-ip')) ||
+            req.headers.get('cf-connecting-ip') ||
+            'shared') +
+            ':' +
+            Math.floor(now / 60),
         ))
       const tries = await stmt(
         'INSERT INTO kv_cost VALUES(?,1) ON CONFLICT(key) DO UPDATE SET n=n+1 RETURNING n',
@@ -250,7 +256,7 @@ export async function handle(req, env) {
         { role: account.role },
         {
           'set-cookie':
-            '__Host-kv=' + fresh + '; Secure; SameSite=Strict; HttpOnly; Path=/; Max-Age=3600',
+            cookieName + '=' + fresh + '; Secure; SameSite=Strict; HttpOnly; Path=/; Max-Age=3600',
         },
       )
     }
@@ -403,6 +409,7 @@ export async function handle(req, env) {
         role,
         managed,
         actor,
+        ...(staff ? { workspace: (await tokenHash(sid + ':' + actor)).slice(0, 24) } : {}),
         ...(runner ? { runnerVersion: 1, checkpoint } : {}),
         ...(live ? { live: true, workspace: (await tokenHash(sid)).slice(0, 24) } : {}),
         dispatch: true,
@@ -442,8 +449,9 @@ export async function handle(req, env) {
       )
     check(r && n <= limit, 'Demo limit reached. Use the synthetic case or read the text.', 429)
   }
+  const quotaSession = staff ? authSid : sid
   await budget(
-    sid +
+    quotaSession +
       (runner && path === '/api/checkpoint' ? ':checkpoint' : '') +
       ':minute:' +
       Math.floor(now / 60),
@@ -485,6 +493,13 @@ export async function handle(req, env) {
     check(saved.meta.changes === 1, 'Checkpoint changed. Reload.', 409)
     return send({ revision: b.revision + 1 })
   }
+  if (staff && b.action !== 'logout') {
+    check(
+      b.workspace === (await tokenHash(sid + ':' + actor)).slice(0, 24),
+      'Account changed. Sign in again.',
+      409,
+    )
+  }
   if (runner && ['text', 'sync'].includes(b.action))
     check(b.liveConsent === 'review-v1', 'Runner consent required', 403)
   if (live)
@@ -493,7 +508,7 @@ export async function handle(req, env) {
       'Workspace changed. Reload first.',
       409,
     )
-  if (live && (path === '/api/switch' || !['logout', 'reset'].includes(b.action))) {
+  if ((live || staff) && (path === '/api/switch' || !['logout', 'reset'].includes(b.action))) {
     check(
       b.liveConsent === 'review-v1',
       'Consent to non-sensitive sandbox processing required',
@@ -558,7 +573,7 @@ export async function handle(req, env) {
   )
   if (a === 'grant') {
     check(role === 'worker', 'Worker required', 403)
-    await budget(sid + ':cases', 1, 10)
+    await budget(quotaSession + ':cases', 1, 10)
     const token = crypto.randomUUID()
     await db.batch([
       stmt('DELETE FROM kv_grant WHERE expiry<=?', now),
@@ -584,14 +599,14 @@ export async function handle(req, env) {
   const call = providerClient({
     env,
     budget,
-    sid,
+    sid: quotaSession,
     hosted,
     stmt,
     day,
     hard,
     daily,
     limited,
-    live,
+    live: live || staff,
     runner,
     now,
     receipts,
@@ -643,7 +658,8 @@ export async function handle(req, env) {
       ? 'kv_identity WHERE sid=? AND digest=?'
       : 'kv_session WHERE sid=? AND role=?'
     const flush = () => {
-      if ((live || runner) && receipts.length) (c.receipts ??= []).push(...receipts.splice(0))
+      if ((live || runner || staff) && receipts.length)
+        (c.receipts ??= []).push(...receipts.splice(0))
     }
     const save = async () => {
       flush()
@@ -693,7 +709,7 @@ export async function handle(req, env) {
       )
       const source = Object.values(raw).filter(Boolean).join(' · ')
       check(!issues({}, source).some((v) => v.includes('instructions')), 'Use observations only')
-      await budget(sid + ':cases', 1, 10)
+      await budget(quotaSession + ':cases', 1, 10)
       c = {
         id,
         lang,
@@ -720,7 +736,7 @@ export async function handle(req, env) {
       const typed = a === 'text'
       if (typed)
         check(
-          (live || runner) &&
+          (live || runner || staff) &&
             typeof b.text === 'string' &&
             b.text.trim().length >= 3 &&
             b.text.length <= 600,
@@ -739,7 +755,7 @@ export async function handle(req, env) {
             sid,
             id,
           ).first())
-        if (!staged) await budget(sid + ':cases', 1, 10)
+        if (!staged) await budget(quotaSession + ':cases', 1, 10)
         const sample = a === 'sample'
         c = {
           id,
@@ -831,7 +847,10 @@ export async function handle(req, env) {
               ).run()
               throw error
             }
-            if ((live || runner) && /(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u.test(result.transcript)) {
+            if (
+              (live || runner || staff) &&
+              /(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u.test(result.transcript)
+            ) {
               await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=?', sid, id).run()
               check(false, 'Record again without personal information')
             }
@@ -1612,7 +1631,7 @@ export async function handle(req, env) {
     if (['approve', 'verify', 'uncertain', 'reject', 'clarify'].includes(a))
       check(note, 'Enter review details')
     if (a === 'confirm') {
-      if ((live || runner) && c.mixed) {
+      if ((live || runner || staff) && c.mixed) {
         check(
           b.oneIncident === true,
           'Check that all fields refer to one incident. Remove unrelated details before confirming.',

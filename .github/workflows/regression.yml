@@ -53,6 +53,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          KV_STAFF: ${{ secrets.KV_STAFF }}
           KV_PROXY_SECRET: ${{ secrets.KV_PROXY_SECRET }}
           KV_RUNNER_SECRET: ${{ secrets.KV_RUNNER_SECRET }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}

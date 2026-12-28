@@ -8,6 +8,7 @@ export interface WorkerEnv {
   DB: { prepare(sql: string): Statement; batch(statements: Statement[]): Promise<unknown[]> }
   KV_DEPLOYED?: '1'
   KV_VERSION?: string
+  KV_STAFF?: string
   KV_MODE?: 'judge' | 'organization'
   KV_ACCOUNTS?: string
   KV_SLA_HOURS?: string

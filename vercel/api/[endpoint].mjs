@@ -11,7 +11,9 @@ export default async function handler(req, res) {
   if(!upstream?.startsWith('https://')||!process.env.KV_PROXY_SECRET)return fail(503,'Worker connection unavailable')
   const headers = {'x-kv-proxy':process.env.KV_PROXY_SECRET,'x-kv-ip':req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||''}
   const live=endpoint!=='intake'&&req.headers['x-kv-mode']==='live'
-  const name=live?'__Host-kvl':'__Host-kv'
+  const staff=endpoint!=='intake'&&req.headers['x-kv-mode']==='staff'
+  if(staff)headers['x-kv-mode']='staff'
+  const name=staff?'__Host-kvs':live?'__Host-kvl':'__Host-kv'
   if(live)headers['x-kv-mode']='live'
   const session = req.headers.cookie?.match(new RegExp('(?:^|; *)'+name+'=[a-f0-9-]{36}(?=;|$)'))?.[0].trim().replace(/^; */, '')
   if(live&&write&&!session)return fail(403,'Open a live workspace first')
