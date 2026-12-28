@@ -40,3 +40,14 @@ test('IP throttle survives session change, other addresses isolated',async()=>{
  assert.equal((await get('list')).status,429)
  assert.equal((await get('list',{...headers,'x-kv-ip':'192.0.2.2'})).status,200)
 })
+
+test('Worker compatibility date supports manual redirect refusal without forwarding credentials',async t=>{
+ sql.exec('DELETE FROM kv_ip; UPDATE kv_spend SET today=0,total=0')
+ const attempts=[]
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  attempts.push([url,options.redirect])
+  return Response.redirect('https://example.invalid',302)
+ })
+ assert.equal((await sync()).status,502)
+ assert.deepEqual(attempts,[['https://api.sarvam.ai/speech-to-text','manual']])
+})

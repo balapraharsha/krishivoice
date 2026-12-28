@@ -23,7 +23,7 @@ function products(){
   const receipt=r?.events.flatMap(event=>event.calls||[]).flatMap(call=>call.provider||[]).findLast(item=>item.endpoint===path)||r?.providerReceipts?.find(item=>item.endpoint===path)
   const state=!n||e?.status==='Skipped'||!r&&($('mode').value==='synthetic'||n===5&&$('kind').value==='text')?'Not required for this run':e?.status||'Awaiting execution'
   const worker=(n===7&&r?.kind==='text'?e:a)?.calls?.filter(c=>['sync','text','translate','voice'].includes(c.action))||[]
-  details($(n?'products':'optional'),name,state,[why,...worker.map(c=>'Worker HTTP '+c.http+' · '+c.ms+' ms'),receipt?'Sarvam HTTP '+receipt.status+' · '+receipt.elapsedMs+' ms · ₹'+(receipt.reservedMilli/1000).toFixed(3)+' reserved'+(receipt.tokens?' · '+receipt.tokens.input+' input / '+receipt.tokens.output+' output tokens':''):worker.length?'Provider metadata unavailable':'',e?.output].filter(Boolean).join('\n'))
+  details($(n?'products':'optional'),name,state,[why,...worker.map(c=>'Worker HTTP '+c.http+' · '+c.ms+' ms'),receipt?(receipt.status?'Sarvam HTTP '+receipt.status:'No provider response · '+(receipt.transport||'transport failure'))+' · '+receipt.elapsedMs+' ms · ₹'+(receipt.reservedMilli/1000).toFixed(3)+' reserved'+(receipt.tokens?' · '+receipt.tokens.input+' input / '+receipt.tokens.output+' output tokens':''):worker.length?'Provider metadata unavailable':'',e?.output].filter(Boolean).join('\n'))
  }
 }
 let timer

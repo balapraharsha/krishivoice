@@ -313,11 +313,11 @@ async function handle(req,env){
   const headers={'api-subscription-key':env.SARVAM_API_KEY}
   const form=payload instanceof FormData
   if(!form)headers['content-type']='application/json'
-  let res
+  let res,transport
   const started=Date.now()
-  try{res=await fetch('https://api.sarvam.ai/'+endpoint,{method:'POST',headers,body:form?payload:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(30000)})}catch{}
+  try{res=await fetch('https://api.sarvam.ai/'+endpoint,{method:'POST',headers,body:form?payload:JSON.stringify(payload),redirect:'manual',signal:AbortSignal.timeout(30000)})}catch(error){transport=['TimeoutError','TypeError','AbortError'].includes(error.name)?error.name:'Network failure'}
   if(live||runner){
-   const receipt={endpoint,status:res?.status||0,elapsedMs:Date.now()-started,reservedMilli:cost,at:now}
+   const receipt={endpoint,...(transport?{transport}:{}),status:res?.status||0,elapsedMs:Date.now()-started,reservedMilli:cost,at:now}
    receipts.push(receipt)
    if(res?.status===429)throw Response.json({detail:'Provider rate limited',limit:'Sarvam',receipts},{status:429,headers:{'cache-control':'no-store',...(res.headers.get('retry-after')?{'retry-after':res.headers.get('retry-after')}:{})}})
    if(!res?.ok)return Promise.reject(Response.json({detail:endpoint+' failed. Check the input or retry later.',receipts},{status:res?.status===429?429:502,headers:{'cache-control':'no-store'}}))
@@ -580,7 +580,7 @@ async function handle(req,env){
   check(c.pageJob,'Upload the page first')
   if(c.pageText)return send({text:c.pageText,sha256:digest,page:1})
   const readJob=async path=>{
-   const r=await fetch('https://api.sarvam.ai/doc-ai/v1/job/'+c.pageJob+'/'+path,{headers:{'api-subscription-key':env.SARVAM_API_KEY},signal:AbortSignal.timeout(12000),redirect:'error'})
+   const r=await fetch('https://api.sarvam.ai/doc-ai/v1/job/'+c.pageJob+'/'+path,{headers:{'api-subscription-key':env.SARVAM_API_KEY},signal:AbortSignal.timeout(12000),redirect:'manual'})
    check(r.ok,'Document read failed. Resume to check again.',502)
    return r.json()
   }

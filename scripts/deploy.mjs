@@ -78,7 +78,13 @@ vercel(['deploy','--prod','--yes'])
 const site='https://krishivoice-vercel.vercel.app'
 await health(site)
 for(const path of ['/','/desk.html','/lab.html','/workflow-runner','/api/workflow?op=config','/api/list']){
- const r=await fetch(site+path,{headers:path==='/api/list'?{'x-kv-mode':'live'}:{}})
+ let r
+ for(let attempt=0;attempt<3;attempt++){
+  r=await fetch(site+path,{headers:path==='/api/list'?{'x-kv-mode':'live'}:{},signal:AbortSignal.timeout(12000)})
+  console.log('Smoke GET',path,r.status)
+  if(![502,503,504].includes(r.status))break
+  await wait(2000)
+ }
  assert(r.ok,path+' HTTP '+r.status)
  if(path.includes('config'))assert.equal((await r.json()).native,true)
  else if(path.includes('list'))assert.equal((await r.json()).live,true)
