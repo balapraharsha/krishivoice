@@ -25,6 +25,6 @@ The offline desk keeps recordings in IndexedDB. Vercel serves static files and f
 
 ## Limitations
 
-The public workspace is a demonstration. Role changes simulate people. No agricultural expert, diagnosis, pesticide advice, real notification or field visit is provided. The [public tests](evaluation/OWNED_WORKER.md) used synthetic speech and typed text. Shared limits can stop a run. Reservations are estimates. The original Sites database was not imported.
+The role links open a [private access-key pilot](DEPLOYMENT.md#role-pilot). The public Workflow Lab and Live Sandbox are demonstrations. Role changes simulate people. No agricultural expert, diagnosis, pesticide advice, real notification or field visit is provided. The [public tests](evaluation/OWNED_WORKER.md) used synthetic speech and typed text. Shared limits can stop a run. Reservations are estimates. The original Sites database was not imported.
 
 [Reviewer guide](WORKFLOW_RUNNER.md) · [Security](SECURITY.md) · [Evaluation](EVALUATION.md) · [Historical release notes](docs-archive/README.md)

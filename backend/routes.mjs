@@ -879,7 +879,7 @@ export async function handle(req, env) {
             check(written.meta.changes === 1, 'Session changed. Keep the draft.', 409)
           }
         }
-        if (live || (runner && !sample)) {
+        if (staff || live || (runner && !sample)) {
           c.consent = { policy: b.liveConsent, at: now }
           check(
             !/(?:\d[ -]?){10,}|\S+@\S+\.\S+/u.test(c.source),
@@ -891,7 +891,7 @@ export async function handle(req, env) {
         const r = await stmt(
           'INSERT OR IGNORE INTO kv_case SELECT ?,?,0,?,? WHERE EXISTS(SELECT 1 FROM ' +
             guard +
-            ' AND expiry>?)',
+            ' AND expiry>?) RETURNING id',
           sid,
           id,
           JSON.stringify(c),
@@ -899,8 +899,9 @@ export async function handle(req, env) {
           authSid,
           managed ? principal.digest : role,
           Math.floor(Date.now() / 1000),
-        ).run()
-        check(r.meta.changes === 1, 'Report received concurrently. Retry.', 409)
+        ).first()
+        // D1 change counts can include the audio-expiry trigger. Check the inserted row itself.
+        check(r?.id === id, 'Report received concurrently. Retry.', 409)
         if (!sample) await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=?', sid, id).run()
         row = { rev: 0 }
       }

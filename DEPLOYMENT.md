@@ -1,10 +1,10 @@
 # Worker cutover and verification
 
-The release workflow in .github/workflows/regression.yml checks Python, Node, saved evaluation scores, the legacy bundle, the tracked frontend assets and a Wrangler dry run. A successful regression job alone says nothing about the public release. Check the separate release job and the application version at https://krishivoice-vercel.vercel.app/api/health.
+The release workflow in .github/workflows/regression.yml checks Python, Node, saved evaluation scores, the Worker bundle, the tracked frontend assets and a Wrangler dry run. A successful regression job alone says nothing about the public release. Check the separate release job and the application version at https://krishivoice-vercel.vercel.app/api/health.
 
 ## Configuration
 
-Use repository secrets CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (account Workers Scripts Edit and D1 Edit), VERCEL_ORG_ID, VERCEL_PROJECT_ID, VERCEL_TOKEN, SARVAM_API_KEY and separate random KV_PROXY_SECRET and KV_RUNNER_SECRET values. Enable workers.dev on the target account. Use repository variables KV_DAILY_MILLI and KV_HARD_MILLI in thousandths of a rupee. Omitted values disable new reservations. Keep paid billing disabled upstream. Reservations include failed calls and are estimates, not invoice data.
+Use repository secrets CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (account Workers Scripts Edit and D1 Edit), VERCEL_ORG_ID, VERCEL_PROJECT_ID, VERCEL_TOKEN, SARVAM_API_KEY KV_STAFF (a JSON array of private pilot account digests) and separate random KV_PROXY_SECRET and KV_RUNNER_SECRET values. Enable workers.dev on the target account. Use repository variables KV_DAILY_MILLI and KV_HARD_MILLI in thousandths of a rupee. Omitted values disable new reservations. Keep paid billing disabled upstream. Reservations include failed calls and are estimates, not invoice data.
 
 Run **Actions → Regression → Run workflow → main** or use `gh workflow run regression.yml --ref main`. The workflow uses the existing Vercel project, stages only tracked docs and vercel files, deploys the krishivoice-api Worker, applies numbered migrations to krishivoice-field and verifies both origins against the exact Git SHA. D1 migrations precede the Worker upload. A fresh D1 does not import old Sites data, session cookies or spending records. Keep the old deployment intact. Finish any active private cases before cutover. An old runner cookie may require starting a fresh session. Do not retry an unconfirmed upload automatically.
 
@@ -25,3 +25,13 @@ See [browser timings](evaluation/phase0.json) and [isolated quota probe](evaluat
 - [Chat](https://docs.sarvam.ai/api-reference/chat/chat-completions-v2) uses sarvam-105b with quoted fields. [Prism](https://docs.sarvam.ai/api-reference/decisions/systemone) uses state, questions and choice criteria for an advisory review only.
 - [Translate](https://docs.sarvam.ai/api-reference/text/translate-text) uses mayura:v1 and formal mode. [Bulbul](https://docs.sarvam.ai/api-reference/text-to-speech/convert) uses bulbul:v3 with shubh and the approved message.
 - [Document AI](https://docs.sarvam.ai/doc-ai/getting-started/quickstart-api) uses a single PNG, md output and status/results reads. Contract review does not establish a fresh live pass. External simulator, dubbing, Cowork and operator evaluation remain separate workflows.
+
+## Role pilot
+
+Use a separate random 32-byte hex login code per actor. Store only the SHA-256 digest of the lowercase hex string, as lowercase hex, in the KV_STAFF JSON array. Each entry needs org, actor, role and digest. Workers also have available and zones. Farmers have records, an explicit allowlist of assigned case IDs. A new farmer has no access until the operator assigns specific cases. Change or revoke digests through Actions. Never include credentials or account exports in Git.
+
+The role links open staff sign-in. A role selection does not grant authorization. Each sign-in lasts an hour. Sign-out revokes the session and leaves shared records. This pilot does not verify professional qualifications. The public Workflow Lab and live sandbox retain simulated role switching. Do not use personal data.
+
+Audio expires after 24 hours with hourly cleanup in batches of 100 due cases. The case record and original transcript are separate. The scheduler is tested against local SQLite. Confirm a scheduled execution before promising a deletion deadline. In the live desk, reset deletes that session's cases and drafts. In the pilot, shared records are retained. Local drafts stay until sync or explicit removal. Opt-in reconnect sync requires an open desk and consent after reload. It backs off during workspace checks and pauses on uncertain submission outcomes.
+
+For future delivery, collect separate opt-in, register a WhatsApp Business sender and approve a utility template. Bind the recipient to a signed approved version and track acknowledgements separately from delivery. [Twilio pricing](https://www.twilio.com/en-us/whatsapp/pricing) lists USD 0.005 per message plus applicable Meta fees. One thousand outbound notifications therefore start at USD 5 before template fees, replies and taxes. No messaging provider is connected.

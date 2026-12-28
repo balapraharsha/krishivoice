@@ -86,3 +86,24 @@ test('scheduled expiry drops only due audio and retains evidence',async()=>{
  assert.equal(get().body,'{}')
  assert.equal(sql.prepare("SELECT count(*) n FROM kv_voice WHERE sid='pilot'").get().n,0)
 })
+
+test('case receipt matches the returned row even with trigger writes counted by D1',async t=>{
+ const real=env.DB.prepare.bind(env.DB)
+ t.mock.method(env.DB,'prepare',query=>{
+  const stmt=real(query)
+  if(query.startsWith('INSERT OR IGNORE INTO kv_case SELECT')){
+   const run=stmt.run.bind(stmt)
+   stmt.run=async()=>{const result=await run();result.meta.changes++;return result}
+  }
+  return stmt
+ })
+ t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('speech-to-text')?
+  {transcript:'rice spots'}:{choices:[{message:{content:JSON.stringify({crop:'rice',symptoms:'spots',time:null,location:null,severity:null})}}]}))
+ sql.exec('UPDATE kv_spend SET today=0,total=0')
+ config.KV_DAILY_MILLI='500';config.KV_HARD_MILLI='500'
+ const response=await sync()
+ assert.equal(response.status,200)
+ const saved=await response.json()
+ assert.equal(saved.evidence.crop,'rice')
+ assert.ok(sql.prepare('SELECT expires FROM kv_audio_expiry WHERE id=?').get(saved.id))
+})

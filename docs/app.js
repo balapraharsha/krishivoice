@@ -177,7 +177,7 @@ async function refresh(){
  render()
 }
 function render(){
- $('roles').innerHTML=roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
+ $('roles').innerHTML=managed?'':roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
  $('toolKey').type='password';$('toolKey').value=''
  $('guided').hidden=liveMode||managed||!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
