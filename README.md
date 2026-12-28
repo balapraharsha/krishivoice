@@ -31,9 +31,13 @@ It is not a chatbot and does not diagnose disease. Every extracted value must be
 
 **Works offline:** recording, saving and replaying drafts, and the synthetic rehearsal. **Needs a connection:** all Sarvam processing and the Workflow Lab.
 
+## Workspace access
+
+The [workspace candidate](docs/workspace.html) routes staff through `/workspace` to their assigned sign-in. A role selection grants no permissions. A provisioned pilot key is required. Reviewers can use Guided Journey, Live Sandbox or the offline rehearsal without staff credentials. Supervisor attention filters combine with search, territory and case stage. A missing deadline does not count as overdue.
+
 ## Quick demonstration
 
-The home action opens the [no-credit workflow](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). It needs a connection. This is the engineering timeline, with simulated decisions. The candidate [Guided Journey](docs/simulation.html) uses the same coordinator at /simulation. See the [reviewer guide](WORKFLOW_RUNNER.md#guided-journey) and [Phase 3 public receipts](evaluation/phase3-public.json). The replacement video has not been published.
+The home action opens the [no-credit workflow](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). It needs a connection. This is the engineering timeline, with simulated decisions. The [Guided Journey](https://krishivoice-vercel.vercel.app/simulation) lets you pause at a handoff, inspect evidence and repeat saved steps. [Public verification](evaluation/phase4-public.json) includes a live Telugu run with synthetic speech. See the [reviewer guide](WORKFLOW_RUNNER.md#guided-journey) and [Phase 3 public receipts](evaluation/phase3-public.json). The replacement video has not been published.
 
 
 1. Open the [Workflow Lab](https://krishivoice-vercel.vercel.app/workflow-runner).
@@ -273,7 +277,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 236 Node and 14 Python | Guided Journey candidate |
+| Automated tests | 237 Node and 14 Python | Workspace candidate |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |

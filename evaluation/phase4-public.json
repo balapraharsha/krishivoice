@@ -1,0 +1,77 @@
+{
+  "url": "https://krishivoice-vercel.vercel.app/simulation",
+  "input": "te-IN synthetic speech, simulated stakeholder decisions. Edge. pre/post/afterReplay in milli-rupees, played in seconds (muted).",
+  "limitations": "Earlier launch timed out before Play, another browser process stalled before any run. Fresh contexts succeeded. Audio semantics not verified. Initial quota remained visible until reload.",
+  "runs": [
+    {
+      "width": 390,
+      "mode": "synthetic",
+      "at": "2026-12-28T21:57:05.543Z",
+      "version": "470515f92fce6af7b45a7637fb3ba3c9be18358a",
+      "pre": 8746,
+      "errors": [],
+      "state": "Completed",
+      "id": "36f8a44b-a52d-ac4b-df71-7005ac216a37",
+      "count": 25,
+      "receipts": [],
+      "summary": "Case resolved Â· 14.2 s Â· 0 provider receipts",
+      "error": "",
+      "overflow": 0,
+      "post": 8746,
+      "reload": true,
+      "afterReplay": 8746
+    },
+    {
+      "width": 1440,
+      "mode": "live",
+      "at": "2026-12-28T21:57:25.812Z",
+      "version": "470515f92fce6af7b45a7637fb3ba3c9be18358a",
+      "pre": 8746,
+      "errors": [],
+      "state": "Completed",
+      "id": "8dd218b6-a40a-c21c-fe49-eb175e78f616",
+      "count": 25,
+      "receipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1381,
+          "reservedMilli": 32,
+          "at": 1798495050
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1057,
+          "reservedMilli": 100,
+          "at": 1798495050,
+          "tokens": {
+            "input": 242,
+            "output": 75
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1411,
+          "reservedMilli": 40,
+          "at": 1798495060
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 571,
+          "reservedMilli": 58,
+          "at": 1798495063
+        }
+      ],
+      "summary": "Case resolved Â· 22.9 s Â· 4 provider receipts",
+      "error": "",
+      "overflow": 0,
+      "post": 8516,
+      "played": 1.365351,
+      "reload": true,
+      "afterReplay": 8516
+    }
+  ]
+}

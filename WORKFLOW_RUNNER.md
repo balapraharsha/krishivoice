@@ -90,7 +90,7 @@ Stage docs/ as public/, vercel/api/ as api/ and vercel/vercel.json at the root o
 
 ## Guided Journey
 
-Open **Try Guided Journey** from the candidate home page or use `/simulation` on a staged deployment. The public Phase 3 release uses `/workflow-runner`. A browser session holds one runner workspace. Finish or explicitly reset an existing run before changing modes.
+Open **Try Guided Journey** from the home page or visit [the simulator](https://krishivoice-vercel.vercel.app/simulation). Workflow Lab remains at `/workflow-runner`. A browser session holds one runner workspace. Finish or explicitly reset an existing run before changing modes.
 
 1. Start with **No-credit demo**. Play the rice journey, pause at the evidence, then step through assignment, simulated approval, acknowledgement and resolution. A checkpoint may contain several atomic events. Pace changes the wait between requests. Pause allows an in-flight request to finish.
 2. Try the seven additional English text scenarios. The missing crop, nearby observations and fictional soil sheet require a supported choice. The soil sheet is an authored example without laboratory results or OCR. Offline capture stores the fictional draft locally and simulates interruption. Actual recording and offline sync use the desk.
@@ -102,4 +102,6 @@ Open **Try Guided Journey** from the candidate home page or use `/simulation` on
 
 [Phase 3 public Edge evidence](evaluation/phase3-public.json) covers four no-credit runs and a live Hindi synthetic recording with a resolved case, report and matching audio after reload. The translation triggered identifier and uncertainty warnings. The allowance decreased by ₹0.730, a reservation rather than a billing statement.
 
-The guided candidate is tested by `evaluation/guided-browser.mjs` against the local coordinator, Worker and SQLite with mocked Sarvam endpoints. This covers desktop and mobile viewports, gates, pause, cancel, offline draft reload, archived playback and repeat without extra provider calls. Public guided verification requires a separate approved release.
+The guided candidate is tested by `evaluation/guided-browser.mjs` against the local coordinator, Worker and SQLite with mocked Sarvam endpoints. This covers desktop and mobile viewports, gates, pause, cancel, offline draft reload, archived playback and repeat without extra provider calls. [Phase 4 public Edge results](evaluation/phase4-public.json) at 470515f include a 390 px no-credit run and a 1440 px live Telugu run. Both reached resolution, replayed without further reservations and reloaded the same run ID. The live case used synthetic speech, four successful provider operations and ₹0.230 in reservations. Muted playback ended after 1.365 seconds. This check does not establish pronunciation or case-specific content. One earlier startup timed out before Play and another test process stalled. Neither started a live case.
+
+The workspace candidate refreshes the allowance from the coordinator, distinguishes generic acknowledgements from observation readbacks and provides a slow-connection message. These changes still need a public check. The staff entry screen does not provision keys. Authenticated field validation, real farmer delivery and human language review remain separate from this simulation.

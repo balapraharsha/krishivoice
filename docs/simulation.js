@@ -75,6 +75,8 @@ function controls(){
  el('stop').disabled=(!active&&!playing)||terminal()&&atEnd||stopping
  el('reset').disabled=busy||stopping
  el('consent').disabled=active||busy
+ show('play',!(terminal()&&atEnd))
+ show('stop',!!active&&!(terminal()&&atEnd))
  text('play',active?'Resume':'Play full journey')
  show('repeat',complete()&&!playing&&atEnd)
  show('retry',run?.state==='Failed'&&Number.isFinite(run.retryAt)&&run.attempt<2)
@@ -130,7 +132,7 @@ function render(){
  text('warnings',(d?.translationWarnings||[]).join(' · '))
  show('speech',!!d?.audioHash&&!!el('speech').getAttribute('src')&&!archived)
  if(el('speech').hidden)el('speech').pause()
- text('audioNote',archived?'Archived text only.':d?.mode==='synthetic'?'No audio generated in this mode.':'Approved original · reference translation is for review only.')
+ text('audioNote',archived?'Archived text only.':d?.mode==='synthetic'?'No audio generated in this mode.':d?.messageKind==='receipt'?'Receipt only · no crop or symptom readback.':'Approved original · reference translation is for review only.')
  text('summary',state==='Completed'?'Case '+d.caseState+' · '+(d.duration/1000).toFixed(1)+' s · '+d.providerReceipts.length+' provider receipts':'')
  const total=archived?4:25
  text('count',events.length+' / '+total)
@@ -148,6 +150,7 @@ function render(){
  controls()
 }
 function save(data){
+ if(Number.isFinite(data.remainingMilli))text('quota','Shared allowance · ₹'+(data.remainingMilli/1000).toFixed(3))
  const prior=run
  run=data
  if(data.audio){
@@ -155,7 +158,7 @@ function save(data){
   delete data.audio
  }
  const merged={...data}
- for(const k of ['source','evidence','review','flags','owner','due','translation','translationWarnings','history','update']){
+ for(const k of ['source','evidence','review','flags','owner','due','translation','translationWarnings','history','update','messageKind']){
   if(merged[k]==null)merged[k]=frames.at(-1)?.data[k]
  }
  if(!data.providerReceipts?.length)merged.providerReceipts=frames.at(-1)?.data.providerReceipts||[]
@@ -252,7 +255,7 @@ async function next(){
   if(!pending&&!await prepare())return
   if(stopping)return
   save(await api('run',pending))
-  if(value('scenario')==='offline')localStorage.removeItem('kv-guide-draft')
+  if(value('scenario')==='offline')clearDraft()
  }else if(run.state==='Running'){
   const body={step:run.step}
   if([5,7,8].includes(run.step)){
@@ -279,7 +282,7 @@ async function stopJourney(){
  if(busy){stopping=true;return}
  if(terminal()){cursor=frames.length-1;render();return}
  if(run&&!historyMode()&&!terminal())await perform(async()=>save(await api('cancel',{})))
- else if(!run||historyMode()){localStorage.removeItem('kv-guide-draft');gate=false;pending=null;show('decision',false);text('state','Cancelled');controls()}
+ else if(!run||historyMode()){clearDraft();gate=false;pending=null;show('decision',false);text('state','Cancelled');controls()}
 }
 el('play').onclick=()=>{playing=true;perform(next)}
 el('pause').onclick=pause
@@ -309,23 +312,31 @@ el('reset').onclick=()=>perform(async()=>{
   if(!confirm('Delete this demonstration workspace and reset?'))return
   await api('reset',{})
  }
- localStorage.removeItem('kv-guide-draft')
+ clearDraft()
  location.replace('./simulation')
 })
 for(const name of ['lang','scenario','mode'])el(name).onchange=setup
 setInterval(()=>{if(!el('retry').hidden)controls()},1000)
+function clearDraft(){
+ if(savedDraft())localStorage.removeItem('kv-guide-draft')
+}
+function savedDraft(){
+ try{return localStorage.getItem('kv-guide-draft')}catch{return null}
+}
 setup()
 perform(async()=>{
- config=await api('config')
+ const hint=setTimeout(()=>text('error','Still connecting. Reload to check the saved journey. No run starts automatically.'),8000)
+ try{config=await api('config')}finally{clearTimeout(hint)}
+ text('error','')
  setup()
- if(!config.active&&localStorage.getItem('kv-guide-draft')===JSON.stringify({scenario:'offline',text:samples.offline.join(' | ')})){
+ if(!config.active&&savedDraft()===JSON.stringify({scenario:'offline',text:samples.offline.join(' | ')})){
   el('scenario').value='offline'
   setup()
   await prepare()
   return
  }
  if(config.active){
-  localStorage.removeItem('kv-guide-draft')
+  clearDraft()
   const data=await workflowRequest('status',undefined,config.active)
   if(!data.guided){
    existing=true

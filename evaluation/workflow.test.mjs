@@ -60,6 +60,8 @@ test('complete isolated run, duplicate start, report reload, same audio and dele
  const report=await v('report')
  assert.equal(report.events.length,25)
  assert.equal(report.caseState,'resolved')
+ assert.equal(report.messageKind,'receipt')
+ assert.ok(Number.isFinite(report.remainingMilli))
  assert.equal((await v('audio')).audio,b.audio)
  assert.equal(calls.filter(a=>a==='text-to-speech').length,1)
  const stranger=visitor();await stranger('config');await stranger('status',{},404,report.id)

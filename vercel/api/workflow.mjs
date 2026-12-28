@@ -110,9 +110,11 @@ export default async function workflow(req,res){
    locked=s.sid;locks.add(locked)
   }
   let snapshot
+  let remainingMilli
   const list=async()=>{
    const info=snapshot||await request('list')
    snapshot=null
+   remainingMilli=info.remainingMilli
    role=info.role
    row=info.cases.find(c=>c.id===s.id)
    return info
@@ -360,7 +362,7 @@ export default async function workflow(req,res){
    return {number,name:s.offlineFailure&&number===s.step?'Workspace checkpoint':name,type,status,...event}
   })
   const tokens=row?.receipts?.find(x=>x.endpoint==='v2/chat/completions')?.tokens
-  const report={scenario:s.scenario,guided:!!s.guided,owner:row?.owner,due:row?.due,review:row?.finding,tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,benchmark:!!s.benchmark,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
+  const report={remainingMilli,messageKind:row?.update?(row.update===receiptFor(row.lang)?'receipt':'observation'):undefined,scenario:s.scenario,guided:!!s.guided,owner:row?.owner,due:row?.due,review:row?.finding,tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,benchmark:!!s.benchmark,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
    limitations:'Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. Reference translation is not released as advice.',
    audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,translationWarnings:row?.translation?.warnings,
    estimate:fixture?0:(s.step>7?s.seconds*.49/60:0)+(s.step>18?s.events[16].output.length*.002:0)+(s.step>19?s.events[16].output.length*.003:0)}
