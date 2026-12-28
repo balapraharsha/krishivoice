@@ -21,6 +21,11 @@ async function cf(path,body){
  return json.result
 }
 assert(/^[a-f0-9]{32}$/.test(e.CLOUDFLARE_ACCOUNT_ID),'Expected a 32 character Cloudflare account ID')
+const project=await fetch('https://api.vercel.com/v9/projects/'+e.VERCEL_PROJECT_ID+'?teamId='+e.VERCEL_ORG_ID,{
+ headers:{authorization:'Bearer '+e.VERCEL_TOKEN},redirect:'error'})
+assert(project.ok,'Vercel project access HTTP '+project.status)
+assert((await project.json()).id===e.VERCEL_PROJECT_ID,'Vercel project mismatch')
+console.log('Vercel project access confirmed')
 let url
 const name='krishivoice-field'
 const db=(await cf('/d1/database?name='+name)).find(d=>d.name===name)||await cf('/d1/database',{name})
@@ -28,7 +33,13 @@ assert(/^[0-9a-f-]{36}$/.test(db.uuid))
 const config='wrangler.release.toml'
 writeFileSync(config,readFileSync('wrangler.toml','utf8').replace(/0{8}-(0000-){3}0{12}/,db.uuid))
 function run(tool,args,options={}){
- return execFileSync('npx',['--yes',tool,...args],{stdio:['pipe','inherit','inherit'],...options})
+ const env={...e}
+ for(const k of required)delete env[k]
+ const keys=tool.startsWith('wrangler')?['CLOUDFLARE_API_TOKEN','CLOUDFLARE_ACCOUNT_ID']:['VERCEL_ORG_ID','VERCEL_PROJECT_ID']
+ for(const k of keys)env[k]=e[k]
+ try{
+  return execFileSync('npx',['--yes',tool,...args],{env,stdio:['pipe','inherit','inherit'],...options})
+ }catch{throw Error(tool+' '+args[0]+' failed')}
 }
 const wrangler='wrangler@4.177.0'
 run(wrangler,['d1','migrations','apply','DB','--remote','--config',config])
