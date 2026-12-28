@@ -1,0 +1,233 @@
+[
+  {
+    "area": "A",
+    "name": "Lost success response and old capture replay",
+    "expected": 200,
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "area": "E",
+    "name": "Original timestamp retained",
+    "expected": 1797687119006,
+    "actual": 1797687119006,
+    "status": "PASS"
+  },
+  {
+    "area": "E",
+    "name": "No inferred observation time",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "E",
+    "name": "No provider replay after lost receipt",
+    "expected": 2,
+    "actual": 2,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Exactly one stored ID",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Every populated extracted quote equals reference slice",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Cannot assign during clarification",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Original value preserved on correction",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Clarification preserved",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Assignment persists reasoned owner",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "No update before review",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Expert sign remains typed",
+    "expected": "discoloration",
+    "actual": "discoloration",
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Availability separate from playback",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Exact approved TTS payload",
+    "expected": "फिर मिलेंगे",
+    "actual": "फिर मिलेंगे",
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Synthesis alone is not playback",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Playback is not acknowledgment",
+    "expected": "approved",
+    "actual": "approved",
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Read resolved state from storage",
+    "expected": "resolved",
+    "actual": "resolved",
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Withdrawn audio inaccessible",
+    "expected": 403,
+    "actual": 403,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Full history JSON round trip",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "Approval history survives reopen",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Unavailable worker omitted",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "South-only worker omitted",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "No silent latitude fallback",
+    "expected": "Unknown",
+    "actual": "Unknown",
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Boundary ownership",
+    "expected": "North",
+    "actual": "North",
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "No candidate from empty roster",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Unbalanced workload",
+    "expected": "Z",
+    "actual": "Z",
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Inactive workload excluded",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Missing location excluded from route",
+    "expected": "1",
+    "actual": "1",
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Low quality omitted from route",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Expired deadline outranks urgent",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Unacknowledged update deadline",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Already escalated cycle",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "New cycle can escalate",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  }
+]

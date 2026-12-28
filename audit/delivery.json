@@ -1,0 +1,86 @@
+[
+  {
+    "area": "J",
+    "name": "Stale open",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Unversioned playback receipt",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Missing recording consent",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Unconfirmed recording",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Too short and silent recording",
+    "expected": 422,
+    "actual": 422,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Invalid receipts preserve approval",
+    "expected": "approved",
+    "actual": "approved",
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Unavailable synthesis",
+    "expected": 502,
+    "actual": 502,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Approved text survives failed synthesis",
+    "expected": "Please call",
+    "actual": "Please call",
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Empty audio response",
+    "expected": 502,
+    "actual": 502,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Undecodable audio refused",
+    "expected": 502,
+    "actual": 502,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Fresh synthesis after corrupt provider audio",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "No automatic confirmation after corrupt audio",
+    "expected": "available-in-desk",
+    "actual": "available-in-desk",
+    "status": "PASS"
+  }
+]

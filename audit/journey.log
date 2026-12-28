@@ -1,0 +1,3 @@
+dropping committed receipt
+restored recording and retried once, one persisted case [ 'speech-to-text', 'completions' ]
+export after reopen sync,confirm,clarify,confirm,assign,verify,approve,opened,played,acknowledge,resolve,reopen [ 'speech-to-text', 'completions', 'text-to-speech' ]

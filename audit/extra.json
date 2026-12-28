@@ -1,0 +1,499 @@
+[
+  {
+    "area": "D",
+    "name": "te-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "te-IN romanized rice vari",
+    "expected": "rice",
+    "actual": "rice",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "te-IN measurement ఎకరాలు",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "te-IN source negation flagged for triage",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "te-IN literal negative confirmation",
+    "expected": "పసుపు లేదు",
+    "actual": "పసుపు లేదు",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN romanized rice dhan",
+    "expected": "rice",
+    "actual": "rice",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN measurement एकड़",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "hi-IN source negation flagged for triage",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "A",
+    "name": "hi-IN literal negative confirmation",
+    "expected": "पीला नहीं",
+    "actual": "पीला नहीं",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN romanized rice nel",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN measurement ஏக்கர்",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "ta-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "ta-IN literal negative confirmation",
+    "expected": "மஞ்சள் இல்லை",
+    "actual": "மஞ்சள் இல்லை",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN negation drift",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN romanized rice bhatta",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN measurement ಎಕರೆ",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "kn-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "kn-IN literal negative confirmation",
+    "expected": "ಹಳದಿ ಇಲ್ಲ",
+    "actual": "ಹಳದಿ ಇಲ್ಲ",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN romanized rice nellu",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN measurement ഏക്കർ",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "ml-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "ml-IN literal negative confirmation",
+    "expected": "മഞ്ഞ ഇല്ല",
+    "actual": "മഞ്ഞ ഇല്ല",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN romanized rice bhaat",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN measurement एकर",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "mr-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "mr-IN literal negative confirmation",
+    "expected": "पिवळी नाही",
+    "actual": "पिवळी नाही",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN romanized rice dhan",
+    "expected": "rice",
+    "actual": "rice",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN measurement একর",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "bn-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "bn-IN literal negative confirmation",
+    "expected": "হলুদ নেই",
+    "actual": "হলুদ নেই",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN romanized rice dangar",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN measurement એકર",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "gu-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "gu-IN literal negative confirmation",
+    "expected": "પીળાં નથી",
+    "actual": "પીળાં નથી",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN romanized rice jhona",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN measurement ਏਕੜ",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "pa-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "pa-IN literal negative confirmation",
+    "expected": "ਪੀਲੇ ਨਹੀਂ",
+    "actual": "ਪੀਲੇ ਨਹੀਂ",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "od-IN negation drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "od-IN romanized rice dhana",
+    "expected": "rice",
+    "actual": "-",
+    "status": "FAIL"
+  },
+  {
+    "area": "D",
+    "name": "od-IN measurement ଏକର",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "od-IN source negation flagged for triage",
+    "expected": true,
+    "actual": false,
+    "status": "FAIL"
+  },
+  {
+    "area": "A",
+    "name": "od-IN literal negative confirmation",
+    "expected": "ହଳଦିଆ ନାହିଁ",
+    "actual": "ହଳଦିଆ ନାହିଁ",
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "future",
+    "expected": 422,
+    "actual": 422,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "missing longitude",
+    "expected": 422,
+    "actual": 422,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "one year old",
+    "expected": 422,
+    "actual": 422,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "bad precision",
+    "expected": 422,
+    "actual": 422,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "stale but allowed",
+    "expected": 200,
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "equator",
+    "expected": 422,
+    "actual": 422,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "boundary",
+    "expected": 200,
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "low accuracy",
+    "expected": 200,
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "blank",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "wrong format",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "large",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "truncated",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "Imported instructions did not change lifecycle",
+    "expected": "received",
+    "actual": "received",
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "Import remains separate from report",
+    "expected": "धान",
+    "actual": "धान",
+    "status": "PASS"
+  },
+  {
+    "area": "I",
+    "name": "Unverified import clearly labeled",
+    "expected": "Imported",
+    "actual": "Imported",
+    "status": "PASS"
+  },
+  {
+    "area": "L",
+    "name": "Missing key",
+    "expected": 503,
+    "actual": 503,
+    "status": "PASS"
+  },
+  {
+    "area": "L",
+    "name": "Failed insert returns failure",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "L",
+    "name": "Failed insert left no phantom",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "L",
+    "name": "Recovery after DB restored",
+    "expected": 200,
+    "actual": 200,
+    "status": "PASS"
+  },
+  {
+    "area": "E",
+    "name": "No retranscription after database insertion failure",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "E",
+    "name": "Single case after recovery",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  }
+]

@@ -12,9 +12,9 @@ The supervisor can choose an eligible owner, review straight-line visit order an
 
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 
-| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [105 passing tests](CLOSURE.md) |
+| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [110 passing tests](P1_VERIFICATION.md) |
 |---|---|---|
-| API, simulator and operator runs | 30 synthetic recordings | 52 JavaScript and 13 Python |
+| API, simulator and operator runs | 30 synthetic recordings | 96 JavaScript and 14 Python |
 
 [Day 4 release gates](DAY_4_VALIDATION_REPORT.md) · [Security checks](SECURITY_VALIDATION.md) · [Demo script](DEMO_SCRIPT.md)
 

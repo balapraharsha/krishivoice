@@ -1,0 +1,419 @@
+ID,Description,Original204,Mandatory58,Baseline claim,Audit disposition,Evidence or recorded gap
+02-01,105B · facts and focus,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+02-02,Token Factory · two field comparisons,yes,False,COMPLETE,UNVERIFIED,Trace only. no dedicated provider test
+02-03,Prism · review route,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs / evaluation/domain.test.mjs
+02-04,Saaras · source and audio,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+02-05,Bulbul · kv_voice,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+02-06,Dictate · inspection notes,yes,False,COMPLETE,UNVERIFIED,Trace only. Dictate degraded
+02-07,Mayura · translations,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs / evaluation/domain.test.mjs
+02-08,Document AI · page job and extracted text,yes,False,COMPLETE,UNVERIFIED,Trace only. Document job
+02-09,Voice Agents · received + draft and confirm events,yes,False,COMPLETE,UNVERIFIED,Trace only. Samvaad readback
+02-10,Content Studio · approved WAV pair,no,False,COMPLETE,UNVERIFIED,Trace only. no automated job retry test
+02-11,Cowork · four references and report,no,False,COMPLETE,UNVERIFIED,Trace only. Manual recommendations
+03-01,Language selection,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+03-02,Interface localization,yes,False,PARTIAL,UNVERIFIED,"English role, field labels and review controls remain"
+03-03,Automatic language detection where supported,yes,False,PARTIAL,UNVERIFIED,"Saaras unknown mode now opt-in, response and fallback implemented. Live detection not verified."
+03-04,Audio recording,no,False,UNVERIFIED,UNVERIFIED,"Mic recovery tested once, not ten spoken inputs"
+03-05,Audio upload,no,False,UNVERIFIED,UNVERIFIED,No per-language upload/restart checks
+03-06,Speech transcription,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+03-07,Code-mixed speech handling,yes,False,PARTIAL,UNVERIFIED,Optional codemix request tested locally. No human mixed speech test.
+03-08,Agricultural terminology normalization,yes,False,PARTIAL,UNVERIFIED,Small hand-coded alias set without expert assessment
+03-09,Structured extraction,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+03-10,Evidence preservation,no,True,COMPLETE,BOUNDED,probes.json and lifecycle.json. Literal grounding only
+03-11,Clarification questions,no,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+03-12,Native-language report confirmation,yes,True,COMPLETE,MOCK,"localedge.log, browser.mjs, no linguistic or semantic validation"
+03-13,Translation,yes,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Farmer, Translation"
+03-14,Spoken report readback,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+03-15,Expert-approved spoken update,yes,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+03-16,Complete case workflow,no,True,COMPLETE,PARTIAL,"flow4.log + journey.log, no continuous live provider speech journey"
+03-17,Correct script rendering,no,False,PARTIAL,UNVERIFIED,"Ten labels fit 360 px, conjuncts and reader comprehension not reviewed"
+03-18,Language-specific evaluation evidence,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+04-01,Crop names,yes,True,COMPLETE,BOUNDED,probes.json and lifecycle.json. Literal grounding only
+04-02,Regional crop aliases,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+04-03,Crop growth stages,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+04-04,Reported symptoms,yes,True,COMPLETE,BOUNDED,probes.json and lifecycle.json. Literal grounding only
+04-05,Affected plant parts,no,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+04-06,Observation dates,yes,False,PARTIAL,UNVERIFIED,Free time string and optional observed map date only
+04-07,Observation duration,no,False,PARTIAL,UNVERIFIED,Duration shares untyped time
+04-08,Affected area,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+04-09,Quantities and units,yes,False,PARTIAL,UNVERIFIED,"Area and unit fields only, no general quantities"
+04-10,Farmer-reported severity,yes,False,UNVERIFIED,UNVERIFIED,"Severity scoring tested, no per-language severity extraction benchmark"
+04-11,Farmer-reported suspected cause,no,False,NOT IMPLEMENTED,UNVERIFIED,No suspected-cause key
+04-12,First-hand versus forwarded observations,yes,False,PARTIAL,UNVERIFIED,"Origin string and forwarded text probe, no independent first-hand classification test"
+04-13,Missing information,yes,True,COMPLETE,BOUNDED,probes.json and lifecycle.json. Literal grounding only
+04-14,Uncertain information,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+04-15,Location precision,no,False,PARTIAL,UNVERIFIED,"Text precision and separate GPS radius, no reconciliation"
+05-01,Application shell caching,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-02,Offline voice recording,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-03,Persistent local audio storage,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-04,Local case drafts,no,False,PARTIAL,UNVERIFIED,"Audio envelope only, no offline editable structured report"
+05-05,Offline outbox,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-06,Synchronization status,no,False,PARTIAL,UNVERIFIED,"Outbox, receipt and error shown. No per-item durable attempt state"
+05-07,Network restoration,no,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / evaluation/offline.cjs reconnect to list after offline launch and manually sync
+05-08,Manual synchronization,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-09,Background synchronization where supported,no,False,NOT IMPLEMENTED,UNVERIFIED,Manual foreground sync only
+05-10,Browser restart recovery,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-11,Retry behavior,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-12,Original observation timestamps,no,False,NOT IMPLEMENTED,UNVERIFIED,Recording start and file import survive retries. User-observed date remains separate.
+05-13,Server acknowledgement,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-14,Client-generated unique identifiers,yes,True,COMPLETE,BOUNDED,"offline4.log, recovery.log. Stopped recordings only, mock sync"
+05-15,Idempotent submission,yes,True,COMPLETE,BOUNDED,"node.txt + lifecycle.json + extra.json. Single case, one STT on insert retry"
+05-16,Concurrent retry protection,yes,True,COMPLETE,BOUNDED,"node.txt + lifecycle.json + extra.json. Single case, one STT on insert retry"
+05-17,Duplicate prevention,yes,True,COMPLETE,BOUNDED,"node.txt + lifecycle.json + extra.json. Single case, one STT on insert retry"
+05-18,Upload interruption recovery,no,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / evaluation/offline.cjs dropped connection, ID retained through two malformed acknowledgements, final receipt"
+05-19,Storage failure handling,no,False,PARTIAL,UNVERIFIED,Abort and open errors surfaced. No quota exhaustion or recovery evidence
+05-20,Service-worker update behavior,no,False,UNVERIFIED,UNVERIFIED,Install and skipWaiting exist. No upgrade with pending draft tested
+06-01,Local draft,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs concurrent submissions
+06-02,Received,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+06-03,Needs clarification,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+06-04,Report confirmed,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+06-05,Candidate review,no,False,PARTIAL,UNVERIFIED,Candidate is a client-side label. No review state or event
+06-06,Assigned,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+06-07,Field inspection,no,False,PARTIAL,UNVERIFIED,Inspection is an attachment rather than a tracked state
+06-08,Expert verified,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+06-09,Expert rejected,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+06-10,Inconclusive,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+06-11,Approved update,yes,True,COMPLETE,LOCAL,probes.json + worker.test.mjs KV01 and KV02
+06-12,Delivery pending,no,False,NOT IMPLEMENTED,UNVERIFIED,No delivery queue
+06-13,Delivered,no,False,PARTIAL,UNVERIFIED,"Available in desk only, no delivery proof"
+06-14,Delivery failed,no,False,NOT IMPLEMENTED,UNVERIFIED,No failed delivery event
+06-15,Acknowledged,yes,True,COMPLETE,LOCAL,probes.json + worker.test.mjs KV01 and KV02
+06-16,Follow-up due,no,False,PARTIAL,UNVERIFIED,Due time scored but no follow-up state
+06-17,Resolved,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+06-18,Reopened,no,False,PARTIAL,UNVERIFIED,"Reopen returns to confirmed with history, no distinct reopened state"
+07-01,Interactive geographic map,yes,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-02,Individual observation markers,yes,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-03,Crop filters,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-04,Symptom filters,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-05,Observation date filters,yes,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-06,Verification-state filters,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-07,Crop-specific candidate clusters,yes,True,COMPLETE,BOUNDED,probes.json + d4-live-geography.png. Candidate only
+07-08,Spatial proximity calculations,yes,True,COMPLETE,BOUNDED,probes.json + d4-live-geography.png. Candidate only
+07-09,Temporal clustering,yes,True,COMPLETE,BOUNDED,probes.json + d4-live-geography.png. Candidate only
+07-10,Configurable time and distance thresholds,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-11,Distinct affected farm counting,yes,True,COMPLETE,PARTIAL,probes.json. Unique labels do not prove independent farms
+07-12,Duplicate farm exclusion,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-13,Field worker territories,yes,False,PARTIAL,UNVERIFIED,Server roster uses configurable zone memberships. North and South are synthetic latitude zones.
+07-14,Pending inspection visualization,yes,False,NOT IMPLEMENTED,UNVERIFIED,Session markers now label assigned inspections. No dedicated pending-only filter or independent field test.
+07-15,Expert-verified findings,yes,False,PARTIAL,UNVERIFIED,"Scenario and status logic only, no verified field evidence"
+07-16,Observation age,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Elapsed observed hours on each grid report, checked on synthetic deployed grid"
+07-17,Urgency indicators,yes,False,NOT IMPLEMENTED,UNVERIFIED,Priority reason rendered on session markers. No independent high-severity browser fixture.
+07-18,Location uncertainty,yes,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+07-19,Missing coordinate handling,yes,False,PARTIAL,UNVERIFIED,"Missing coordinates excluded, no dedicated missing-location map layer"
+07-20,Cluster explanation,yes,True,COMPLETE,BOUNDED,probes.json + d4-live-geography.png. Candidate only
+07-21,Underlying case drill-down,no,False,UNVERIFIED,UNVERIFIED,Case anchors exist but filter-hidden target not verified
+07-22,Human cluster review,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / worker.test.mjs three farms, role and membership checks, inspection, reject and inconclusive review"
+07-23,Operational inspection recommendations,yes,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+08-01,Daily prioritized briefing,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+08-02,Urgent case identification,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+08-03,Overdue case identification,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+08-04,Missing evidence detection,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+08-05,Field-worker recommendations,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Eligible least-loaded person first, no automatic dispatch. Organization dispatch and Travel ordering tests"
+08-06,Territory awareness,no,False,PARTIAL,UNVERIFIED,Zone labels not assignment constraints
+08-07,Worker workload awareness,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Assignments by identity, load and exclusions verified in Travel ordering"
+08-08,Efficient visit sequencing,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Travel ordering test and Edge order approval. Straight lines, no road estimates"
+08-09,Follow-up task recommendations,yes,False,PARTIAL,UNVERIFIED,Focus and manually imported tasks only
+08-10,Clarification question generation,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+08-11,Expert review queue,no,False,PARTIAL,UNVERIFIED,Assigned list without expert-specific ownership
+08-12,Approved farmer update preparation,yes,False,PARTIAL,UNVERIFIED,"Human-authored response, no grounded draft generator"
+08-13,Unresolved case escalation,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / One escalation per deadline cycle, on supervisor refresh only. Controlled clock and repeated requests"
+08-14,SLA and deadline tracking,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Controlled two-hour policy, one hour session expiry, 24-hour judge default"
+08-15,Recommendation approval,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+08-16,Recommendation rejection,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+08-17,Authorized action execution,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+09-01,PDF upload,no,False,NOT IMPLEMENTED,UNVERIFIED,"Only sample PNG, no PDF intake"
+09-02,Image upload,no,False,PARTIAL,UNVERIFIED,One digest-allowlisted PNG
+09-03,Secure file validation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-04,Actual Document AI processing,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-05,OCR output,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-06,Original document preview,no,False,PARTIAL,UNVERIFIED,"Known sample only, imported JSON has no original preview"
+09-07,Structured agricultural extraction,no,False,PARTIAL,UNVERIFIED,"Template fields, no general multilingual extraction"
+09-08,Page-level evidence references,no,False,PARTIAL,UNVERIFIED,"Page fixed at 1, no multipage citations"
+09-09,Missing-field detection,no,False,UNVERIFIED,UNVERIFIED,"Unknown labels, no missing-field fixture run"
+09-10,Manual correction,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-11,Human confirmation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-12,Duplicate document detection,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-13,Persistent document storage,no,False,PARTIAL,UNVERIFIED,Extracted text and hash only. Original bytes not archived
+09-14,Attachment to existing cases,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-15,New case draft creation,no,False,NOT IMPLEMENTED,UNVERIFIED,Requires existing case
+09-16,Processing status,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-17,Error recovery,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+09-18,Deletion and retention behavior,no,False,PARTIAL,UNVERIFIED,"Session cleanup, no per-document deletion or retention controls"
+09-19,Authorized document access,no,False,PARTIAL,UNVERIFIED,Session-scoped text but imported document provenance is caller-supplied
+10-01,Conversational intake,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-02,Consent,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-03,Crop identification,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-04,Symptom collection,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-05,Clarification,no,False,UNVERIFIED,UNVERIFIED,No saved incomplete-answer dialogue followed by recovery
+10-06,Readback confirmation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-07,Actual tool invocation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-08,Atomic persistent case creation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-09,Duplicate prevention,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-10,Authorization,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-11,Human escalation,no,False,PARTIAL,UNVERIFIED,"Grant sets helpRequested, dispatch not established"
+10-12,Simulator verification,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Samvaad, External intake"
+10-13,Production telephone deployment status,no,False,DEFERRED,UNVERIFIED,Simulator only. No provisioned telephone service
+10-14,Inspection narration,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+10-15,Actual Dictate integration,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+10-16,Editable draft,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+10-17,Persistent attachment,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+10-18,Inspection history,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+10-19,Reviewer access,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+10-20,Failure handling,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Dictate
+11-01,Original-language transcripts,no,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+11-02,Supervisor translations,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Farmer, Translation"
+11-03,Expert-approved updates,yes,True,COMPLETE,LOCAL,probes.json + worker.test.mjs KV01 and KV02
+11-04,Bulbul audio generation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Farmer, Translation"
+11-05,Audio caching,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Farmer, Translation"
+11-06,Farmer playback,no,True,COMPLETE,HISTORICAL / MOCK,day3.json + lifecycle.json + localedge.log. No fresh API call
+11-07,Acknowledgement,yes,True,COMPLETE,LOCAL,probes.json + worker.test.mjs KV01 and KV02
+11-08,Delivery status,no,False,PARTIAL,UNVERIFIED,Available and acknowledged only
+11-09,Failure visibility,no,False,PARTIAL,UNVERIFIED,Sync and speech errors surfaced. No delivery failure state
+11-10,Follow-up reminders,no,False,PARTIAL,UNVERIFIED,"Overdue list only, no scheduled reminders"
+11-11,CSV export,no,False,COMPLETE,UNVERIFIED,Trace only. E2 downloads / print probe
+11-12,JSON export,no,False,COMPLETE,UNVERIFIED,Trace only. E2 downloads / print probe
+11-13,Printable case report,no,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Selected report 1039 px, other report 0 in print emulation"
+11-14,Content Studio dubbing,no,False,COMPLETE,UNVERIFIED,Trace only. no automated job retry test
+11-15,Content review and approval,no,False,PARTIAL,UNVERIFIED,"Source review and owner approval, no per-export approval binding"
+11-16,Cowork operational artifacts,no,False,COMPLETE,UNVERIFIED,Trace only. Manual recommendations
+11-17,Cowork case references,no,False,COMPLETE,UNVERIFIED,Trace only. Manual recommendations
+11-18,Actual WhatsApp integration,no,False,DEFERRED,UNVERIFIED,No approved WhatsApp adapter or test number
+11-19,Official webhook verification,no,False,DEFERRED,UNVERIFIED,No callback route
+11-20,WhatsApp delivery receipts,no,False,DEFERRED,UNVERIFIED,No delivery events
+11-21,SMS integration or export if originally planned,no,False,NOT IMPLEMENTED,UNVERIFIED,"CSV and JSON only, no SMS handoff"
+12-01,Field representative,yes,False,PARTIAL,UNVERIFIED,"Worker can record and inspect, no worker assignment inbox"
+12-02,Supervisor,yes,False,PARTIAL,UNVERIFIED,Agenda and assignment but no workload or escalation engine
+12-03,Agronomist,yes,False,PARTIAL,UNVERIFIED,"Expert decisions use shared judge roles, no verified agronomist identity"
+12-04,Farmer,yes,False,PARTIAL,UNVERIFIED,"Farmer gets approved text and status, intake needs worker or simulator"
+12-05,Judge sandbox,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+13-01,Authentication,yes,False,PARTIAL,UNVERIFIED,"Optional pre-provisioned keys tested locally, public desk is a judge session"
+13-02,Secure sessions,no,False,UNVERIFIED,UNVERIFIED,"Cookie handling present, no full production session audit"
+13-03,Session expiration,no,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Provisioned session refused after simulated expiry in Organization dispatch
+13-04,Session revocation,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-05,Role-based access control,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+13-06,Organization-level isolation,yes,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-07,Record-level isolation,no,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+13-08,Verified actor identity,no,False,PARTIAL,UNVERIFIED,"Configured actor labels, no independent identity proof"
+13-09,Server-side mutation authorization,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+13-10,Secure media access,no,False,PARTIAL,UNVERIFIED,"Scoped audio access, local drafts share device origin"
+13-11,Secure document access,no,False,PARTIAL,UNVERIFIED,"Scoped text, no private original file store"
+13-12,Rate limiting,yes,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-13,Demo quotas,yes,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-14,API usage safeguards,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+13-15,Concurrent request locks,yes,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-16,Provider failure handling,yes,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-17,Background retries,yes,False,NOT IMPLEMENTED,UNVERIFIED,No durable retry worker
+13-18,Input validation,no,False,PARTIAL,UNVERIFIED,"Per-action checks, no complete malformed input suite"
+13-19,Upload limits,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-20,Credential hygiene,yes,False,PARTIAL,UNVERIFIED,Sample and tracked scan only. No rotation validation
+13-21,Audit events,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Provisioned identities, Judge logout, Budget"
+13-22,Sensitive-data minimization,yes,False,PARTIAL,UNVERIFIED,"Audio, location and transcript retained, no verified minimization policy"
+13-23,Consent management,no,False,PARTIAL,UNVERIFIED,"Consent dialogs and guided confirmations, no separate retained consent ledger for recordings"
+13-24,Data deletion,no,False,PARTIAL,UNVERIFIED,"Judge reset and expiry, no granular erasure log"
+13-25,Persistence after redeployment,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Same synthetic case ID retrieved in same cookie session across deployment 88d5bb4
+13-26,Rollback capability,yes,False,PARTIAL,UNVERIFIED,"Release tags, no restore drill"
+13-27,Separation of judge data and real records,yes,False,PARTIAL,UNVERIFIED,"Synthetic instructions and mode switch, no real tenant trial"
+14-01,50 multilingual extraction scenarios,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/extract-score.mjs
+14-02,20 evidence-grounding and hallucination scenarios,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / 17 baseline probes plus distinct retained source, diagnostic claim and uncertain correction challenges. See sprint scenario ledger"
+14-03,15 spatial clustering scenarios,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / 15 separate named membership inputs
+14-04,15 case lifecycle and authorization scenarios,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / 14 baseline paths plus expert rejection, independent owner workflow, scoped voice and version tests"
+14-05,10 offline synchronization and concurrency scenarios,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Ten failure and recovery paths in ledger
+14-06,10 provider failure and recovery scenarios,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Six baseline paths plus four malformed or rejected provider-response recoveries
+14-07,WER,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-08,CER,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-09,Exact extraction match,no,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-10,Normalized extraction match,no,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-11,Precision,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-12,Recall,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-13,F1,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-14,Evidence grounding accuracy,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-15,Unsupported field generation rate,yes,False,PARTIAL,UNVERIFIED,0 ungrounded retained spans. Discarded raw model proposals are not counted
+14-16,Missing-field detection,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-17,Language-wise performance,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+14-18,Latency distribution,yes,False,PARTIAL,UNVERIFIED,"Medians and raw samples, no tail report"
+14-19,Duplicate creation rate,yes,False,UNVERIFIED,UNVERIFIED,"One concurrent pair, no aggregate duplicate metric"
+14-20,Offline recovery rate,yes,False,UNVERIFIED,UNVERIFIED,"One restart, no multi-run rate"
+14-21,Authorization violations,yes,False,UNVERIFIED,UNVERIFIED,Negative tests without a violation-rate denominator
+14-22,Cost per completed case,yes,False,PARTIAL,UNVERIFIED,"Reservations only, no billing reconciliation"
+14-23,Human approval enforcement,yes,False,PARTIAL,UNVERIFIED,Guards tested but no aggregate enforcement metric
+15-01,Original brand identity,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-02,Responsive homepage,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-03,Professional navigation,no,False,PARTIAL,UNVERIFIED,Main destinations work. No full navigation or assistive UX review
+15-04,Product storytelling,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-05,Working calls to action,no,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Keyboard activation at 390 px reached platform, walkthrough, desk, rehearsal, Lab and Hindi and Telugu targets"
+15-06,Workspace dashboards,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-07,Mobile reporting,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-08,Recording waveform,no,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / evaluation/offline.cjs asserts nonempty canvas during fixture recording and hidden canvas on stop
+15-09,Submission receipts,no,False,PARTIAL,UNVERIFIED,"ID and evidence checked, no standalone receipt export"
+15-10,Case search,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs clarification, long history"
+15-11,Territory filtering,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+15-12,Geographic visualization,no,False,COMPLETE,UNVERIFIED,"Trace only. evaluation/ops.test.mjs coordinate, distance and status"
+15-13,Document review,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+15-14,Action assistant,no,False,PARTIAL,UNVERIFIED,Focus recommendation only
+15-15,Expert review,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs clarification, long history"
+15-16,Intelligence Lab,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-17,Integration evidence,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-18,Audio playback,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-19,Accessible forms,no,False,PARTIAL,UNVERIFIED,Axe initial states only. Dynamic forms not certified
+15-20,Keyboard navigation,no,False,PARTIAL,UNVERIFIED,"Tab and Enter checked, no complete keyboard workflow"
+15-21,Reduced-motion support,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-22,Loading states,no,False,PARTIAL,UNVERIFIED,"Working text, no full loading-state inventory"
+15-23,Empty states,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs clarification, long history"
+15-24,Error states,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs concurrent submissions
+15-25,Proper Indian-script rendering,no,False,PARTIAL,UNVERIFIED,"Localized labels fit, no native-reader review"
+15-26,Responsive viewport checks,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+15-27,Performance measurements,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+16-01,Interviews with field representatives,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-02,Farmer interviews,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-03,Agricultural expert consultation,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-04,Consented native-speaker recordings,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-05,Observation of an existing agricultural workflow,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-06,Matched manual versus KrishiVoice reporting test,yes,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-07,Actual reporting duration measurements,yes,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-08,Correction and rework measurements,yes,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-09,Farmer comprehension testing,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-10,Agricultural organization pilot,yes,False,DEFERRED,UNVERIFIED,Outside the judge release. No implementation evidence
+16-11,Expert verification of geographic cluster relevance,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+16-12,Actual operational cost measurements,no,False,NOT IMPLEMENTED,UNVERIFIED,No matching behaviour found in the audited tree
+17-01,Functional deliverables,no,False,PARTIAL,UNVERIFIED,See day-specific gaps
+17-02,Tests,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-03,Integration milestones,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-04,Deployment milestones,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-05,Genuine commits,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-06,README updates,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-07,Social media materials,no,False,PARTIAL,UNVERIFIED,Drafts only. No publication receipts
+17-08,Demo videos,no,False,PARTIAL,UNVERIFIED,"Script, no final recording"
+17-09,Presentation preparation,no,False,PARTIAL,UNVERIFIED,Outline only
+17-10,Evaluation reports,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-11,Security findings,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+17-12,Remaining Day 5 requirements,no,False,PARTIAL,UNVERIFIED,Final checklist remains open
+18-01,README matches implemented functionality,no,False,UNVERIFIED,UNVERIFIED,"Print defect repaired, checklist claims reviewed. External correspondence not independently certified."
+18-02,Architecture diagrams match the actual system,no,False,UNVERIFIED,UNVERIFIED,"Diagrams reviewed as documentation, no automated topology comparison"
+18-03,Feature lists distinguish completed and planned items,no,False,PARTIAL,UNVERIFIED,Print defect repaired. Historical guide remains scoped to older screenshots.
+18-04,Setup instructions reproduce the application,no,False,PARTIAL,UNVERIFIED,"Fresh clone build and tests using provisioned Python environment, no pristine dependency install"
+18-05,Environment examples contain no secrets,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+18-06,All documentation links work,no,False,PARTIAL,UNVERIFIED,Internal path checks only. External URLs and fragments not exhaustively verified
+18-07,Screenshots reflect genuine current functionality,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+18-08,Test results are reproducible,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+18-09,Git history reflects actual development,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+18-10,Existing and new hackathon contributions are disclosed,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+18-11,Deployment matches the documented commit,no,False,PARTIAL,UNVERIFIED,12 selected files match. Full backend revision not attested
+18-12,Known limitations are visible,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+18-13,License and contributor information are accurate,no,False,PARTIAL,UNVERIFIED,"MIT text present, no independent rights or contributor verification"
+19-01,Original transcript spans,yes,True,COMPLETE,BOUNDED,probes.json and lifecycle.json. Literal grounding only
+19-02,Extracted field values,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+19-03,Per-field confirmation status,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Per-key confirmation status, actor and time, checked in organization and revision tests"
+19-04,Per-field correction history,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Append-only corrections, previous value, source and status verified by Clarification keeps original transcript test"
+19-05,Per-field extraction model version,yes,False,PARTIAL,UNVERIFIED,Each confirmed revision includes the model alias and parser identifier. Provider snapshot revision unavailable.
+19-06,Per-field human verification,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Per-field checked flag recorded separately from the case decision. Versioned farmer events probe
+19-07,Authorized expert-reviewed vocabulary,yes,False,PARTIAL,UNVERIFIED,Hand-coded terms only. No expert sign-off
+19-08,Block unverified symptom-to-diagnosis promotion,yes,True,COMPLETE,BOUNDED,"node.txt, lifecycle.json. No model-created diagnosis observed"
+19-09,Normalize crop before grouping,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Known aliases normalized in cohort and grid. Hindi paddy fixture and conflicting crop exclusions
+19-10,Normalize symptom before grouping,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Curated normalized symptom equivalence and negation exclusion in Fixed lead tests
+19-11,Deduplicate repeat reports,yes,False,PARTIAL,UNVERIFIED,Repeated reports still visible. Distinct-farm counts exclude repeat farm IDs
+19-12,List all members per candidate,yes,False,COMPLETE,UNVERIFIED,Trace only. SPRINT_VERIFICATION.md / Membership shown for the anchor and review snapshot. See cluster decision and grid checks
+19-13,Identify remaining unverified cluster evidence,yes,False,PARTIAL,UNVERIFIED,"Verified count only, no outstanding evidence list"
+19-14,Deterministic worker assignment constraints,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Supervisor, availability, territory and ownership checks with independent provisioned accounts"
+19-15,LLM cannot execute operational decisions,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+19-16,Dashboard bound to actual outputs,yes,False,PARTIAL,UNVERIFIED,"Day 2 results snapshot, hardcoded Lab bars. No dynamic scorecard"
+19-17,Median full processing latency,yes,False,PARTIAL,UNVERIFIED,Endpoint medians only
+19-18,"Separate synthetic, live and human provenance",yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+19-19,Keep Day 1 recoverable,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+19-20,Verify free allowance before new live tests,yes,False,UNVERIFIED,UNVERIFIED,No current account balance check. No new spend
+19-21,Physical Android recovery,no,False,UNVERIFIED,UNVERIFIED,Only desktop Edge emulation
+19-22,Offline AI inference,no,False,NOT IMPLEMENTED,UNVERIFIED,Capture only. Not a roadmap commitment
+19-23,Farmer submission,no,False,PARTIAL,UNVERIFIED,Worker-assisted or simulator only
+19-24,Farmer receipt,no,False,PARTIAL,UNVERIFIED,"Case ID and status, no separate farmer receipt"
+19-25,Farmer status,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / Redacted farmer case is visible after reopening, before a new update. Edge case test"
+19-26,Verified intervention,yes,False,PARTIAL,UNVERIFIED,"Expert decision and optional note, no proof of real inspection"
+19-27,Silence transcription challenge,yes,False,UNVERIFIED,UNVERIFIED,No silence-scored result
+19-28,Noise transcription challenge,yes,False,UNVERIFIED,UNVERIFIED,No noise-scored result
+19-29,100 or more meaningful scenarios,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/extract-score.mjs
+19-30,Variety extraction,no,False,UNVERIFIED,UNVERIFIED,"Variety string key, no positive variety extraction trial"
+19-31,Location text extraction,no,False,PARTIAL,UNVERIFIED,"Location is exercised in the supplied-span and clarification tests, no multi-site benchmark"
+19-32,Encrypt device drafts,no,False,DEFERRED,UNVERIFIED,Origin IndexedDB only
+19-33,Per-organization budget,no,False,DEFERRED,UNVERIFIED,No separate tenant billing policy
+19-34,Preserve Vercel access,yes,True,COMPLETE,LIVE SAMPLE,keyboard.log + flow4.log
+19-35,Stress-test duplicate bursts,yes,False,COMPLETE,UNVERIFIED,"Trace only. SPRINT_VERIFICATION.md / 12 same-ID writes and one independent ID, 11 conflicts, two cases, replay without extra provider calls"
+19-36,Generate case summaries,no,False,PARTIAL,UNVERIFIED,Templated report and controlled Cowork digest only
+19-37,Delivery comprehension,no,False,PARTIAL,UNVERIFIED,Acknowledgement does not establish understanding
+19-38,Inspection scheduling,no,False,PARTIAL,UNVERIFIED,Due timestamp only
+19-39,Independent rollback exercise,no,False,UNVERIFIED,UNVERIFIED,"Tags present, no restore performed"
+19-40,Secure authorized judge access to live calls,no,False,PARTIAL,UNVERIFIED,"Server budget gates, no fresh credit-consuming probe"
+19-41,generic chatbot,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-42,unvalidated diagnosis,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-43,autonomous pesticide advice,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-44,fake national dashboard,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-45,blockchain,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-46,unnecessary IoT,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-47,unconnected AI demos,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-48,marketplace,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-49,product sales,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-50,national weather,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-51,large CRM,no,False,DEFERRED,UNVERIFIED,Explicit scope exclusion. Keep excluded
+19-52,Telugu · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-53,Hindi · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-54,Tamil · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-55,Kannada · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-56,Malayalam · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-57,Marathi · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-58,Bengali · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-59,Gujarati · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-60,Punjabi · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-61,Odia · synthetic recorded extraction through approved response,yes,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs literal spans
+19-62,Validate aliases deterministically,no,False,COMPLETE,UNVERIFIED,Trace only. evaluation/domain.test.mjs span checks
+19-63,Background retry of provider jobs,no,False,NOT IMPLEMENTED,UNVERIFIED,Manual continuation only
+19-64,Test code-mixed speech,no,False,UNVERIFIED,UNVERIFIED,Text replay only
+19-65,Publication of measured results,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
+19-66,Policy-based triage separates suspicion from verification,no,True,COMPLETE,PARTIAL,extra.json. Negation triage gaps
+19-67,Daily supervisor queue calculated from real records,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
+19-68,Worker assignment ownership,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+19-69,Check document upload file size,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
+19-70,Farmer voice acknowledgement,no,True,COMPLETE,MOCK,"localedge.log, browser.mjs, no linguistic or semantic validation"
+19-71,Document source authorization,no,False,PARTIAL,UNVERIFIED,"Allowlisted sample, no per-import license proof"
+19-72,Supervisor briefing refresh on case changes,no,False,UNVERIFIED,UNVERIFIED,No stale-briefing challenge
+19-73,Role permission enforcement on assignment,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
+19-74,Registered intake eligibility,no,False,BLOCKED,UNVERIFIED,No registration record available to auditor. This does not mean ineligible
+19-75,Present competitor and partner comparison,no,False,PARTIAL,UNVERIFIED,"Blueprint market research, no comparative pilot"
+19-76,Active messaging consent and opt-out,no,False,DEFERRED,UNVERIFIED,No production channel
+19-77,Retain SMS-compatible text export,no,False,PARTIAL,UNVERIFIED,Structured files only
+19-78,Field reporting time and rework comparison,no,False,NOT IMPLEMENTED,UNVERIFIED,No paired baseline
+19-79,Document evidence by source page,no,False,PARTIAL,UNVERIFIED,Single hardcoded page
+19-80,Approve localized update translation,yes,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs / evaluation/domain.test.mjs
+19-81,Demo click-through without provider key,no,False,COMPLETE,UNVERIFIED,Trace only. Edge audit E3
+20-01,Freeze final scope,yes,False,UNVERIFIED,UNVERIFIED,No final signed scope freeze
+20-02,Close high-impact defects,yes,False,PARTIAL,UNVERIFIED,Printing and dispatch addressed. Safety and participant evidence remain open.
+20-03,Clean public installation,yes,False,PARTIAL,UNVERIFIED,"Build on clone, dependencies reused"
+20-04,Fresh deployed browser,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-05,Verify all product and language claims,yes,False,PARTIAL,UNVERIFIED,"Evidence replay only, no fresh external calls"
+20-06,Finalize documentation,yes,False,PARTIAL,UNVERIFIED,Print boundary outstanding
+20-07,Record final end-to-end demo,yes,False,NOT IMPLEMENTED,UNVERIFIED,Script only
+20-08,Complete presentation,yes,False,PARTIAL,UNVERIFIED,Outline only
+20-09,Audit history for unauthorized data,yes,False,PARTIAL,UNVERIFIED,Secret scan and sample inspection do not establish all rights
+20-10,Confirm official track,yes,False,BLOCKED,UNVERIFIED,Organizer ruling not supplied
+20-11,Confirm prior-work eligibility,yes,False,BLOCKED,UNVERIFIED,No organizer receipt
+20-12,Five-day genuine commit streak,yes,False,PARTIAL,UNVERIFIED,Four author dates in baseline
+20-13,Publish Day 5 posts,yes,False,UNVERIFIED,UNVERIFIED,No publication receipts
+20-14,Submit before deadline,yes,False,UNVERIFIED,UNVERIFIED,No final receipt
+20-15,Organizer Shipped status,no,False,UNVERIFIED,UNVERIFIED,No ruling
+20-16,Product feedback submission,no,False,UNVERIFIED,UNVERIFIED,Drafts do not prove sending
+20-17,Project review points,no,False,UNVERIFIED,UNVERIFIED,No score receipt
+20-18,25 qualifying posts,yes,False,UNVERIFIED,UNVERIFIED,No 25 receipts
+20-19,Final captions,no,False,NOT IMPLEMENTED,UNVERIFIED,No caption file located
+20-20,Document prior work,no,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-21,Day 1 · Genuine code history,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-22,Day 1 · Five milestone posts published,yes,False,UNVERIFIED,UNVERIFIED,Draft ≠ public receipt
+20-23,Day 1 · Deployment evidence,yes,False,PARTIAL,UNVERIFIED,Historic reports only. Current alias independently tested
+20-24,Day 1 · Release notes and evidence,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-25,Day 2 · Genuine code history,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-26,Day 2 · Five milestone posts published,yes,False,UNVERIFIED,UNVERIFIED,Draft ≠ public receipt
+20-27,Day 2 · Deployment evidence,yes,False,PARTIAL,UNVERIFIED,Historic reports only. Current alias independently tested
+20-28,Day 2 · Release notes and evidence,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-29,Day 3 · Genuine code history,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-30,Day 3 · Five milestone posts published,yes,False,UNVERIFIED,UNVERIFIED,Draft ≠ public receipt
+20-31,Day 3 · Deployment evidence,yes,False,PARTIAL,UNVERIFIED,Historic reports only. Current alias independently tested
+20-32,Day 3 · Release notes and evidence,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-33,Day 4 · Genuine code history,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1
+20-34,Day 4 · Five milestone posts published,yes,False,UNVERIFIED,UNVERIFIED,Draft ≠ public receipt
+20-35,Day 4 · Deployment evidence,yes,False,PARTIAL,UNVERIFIED,Historic reports only. Current alias independently tested
+20-36,Day 4 · Release notes and evidence,yes,False,COMPLETE,UNVERIFIED,Trace only. clone and grep E1

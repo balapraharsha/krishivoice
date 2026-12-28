@@ -1,0 +1,617 @@
+[
+  {
+    "area": "L",
+    "name": "Extraction 429",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 28.196200000000005,
+    "http": 429
+  },
+  {
+    "area": "L",
+    "name": "Extraction 500",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 2.1526000000000067,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction 502",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 1.5374000000000194,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction 503",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 1.2981000000000051,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction 504",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 1.1636000000000024,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction timeout",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 1.3212000000000046,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction broken",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 0.9248000000000047,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction empty",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 1.0875000000000057,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction wrong schema",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 0.7273000000000138,
+    "http": 502
+  },
+  {
+    "area": "L",
+    "name": "Extraction billing",
+    "expected": true,
+    "actual": true,
+    "status": "PASS",
+    "ms": 1.4248000000000047,
+    "http": 502
+  },
+  {
+    "area": "C",
+    "name": "Invalid location",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid date",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid severity",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid crop",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid diagnosis",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid authority",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid control",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid nonScalar",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid empty",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid number",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid treatment",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "C",
+    "name": "Invalid missing",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "te-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "te-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "te-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "te-IN part restoration",
+    "expected": "ఆకులు",
+    "actual": "ఆకులు",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "hi-IN part restoration",
+    "expected": "पत्तियाँ",
+    "actual": "पत्तियाँ",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ta-IN part restoration",
+    "expected": "இலைகள்",
+    "actual": "இலைகள்",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "kn-IN part restoration",
+    "expected": "ಎಲೆಗಳು",
+    "actual": "ಎಲೆಗಳು",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "ml-IN part restoration",
+    "expected": "ഇലകൾ",
+    "actual": "ഇലകൾ",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "mr-IN part restoration",
+    "expected": "पाने",
+    "actual": "पाने",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "bn-IN part restoration",
+    "expected": "পাতা",
+    "actual": "পাতা",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "gu-IN part restoration",
+    "expected": "પાન",
+    "actual": "પાન",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "pa-IN part restoration",
+    "expected": "ਪੱਤੇ",
+    "actual": "ਪੱਤੇ",
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "od-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "od-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "od-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "od-IN part restoration",
+    "expected": "ପତ୍ର",
+    "actual": "ପତ୍ର",
+    "status": "PASS"
+  },
+  {
+    "area": "F",
+    "name": "Inactive supervisor role",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  },
+  {
+    "area": "H",
+    "name": "Concurrent assignment",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Concurrent approvals",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Previous expert form after reopen should conflict",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Explicit old acknowledgement",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "J",
+    "name": "Missing acknowledgement version should conflict",
+    "expected": 409,
+    "actual": 409,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "same farm repeat",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "different crop",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "late observation",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "missing GPS",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "uncertain GPS",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "exact window",
+    "expected": 2,
+    "actual": 2,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "outside window",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "rejected",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "verified",
+    "expected": 2,
+    "actual": 2,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "negation",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "forwarded only",
+    "expected": 1,
+    "actual": 2,
+    "status": "FAIL"
+  },
+  {
+    "area": "G",
+    "name": "pending clarification",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "high isolated",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "same farm case variant",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "Hindi rice",
+    "expected": 2,
+    "actual": 2,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "far outside",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  },
+  {
+    "area": "G",
+    "name": "conflicting spots",
+    "expected": 1,
+    "actual": 1,
+    "status": "PASS"
+  }
+]
