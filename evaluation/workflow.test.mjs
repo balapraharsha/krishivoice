@@ -373,3 +373,25 @@ test('KV-18 a third retry is refused even after the backoff',async()=>{
   }
  }finally{fail='';Date.now=time}
 })
+
+test('guided scenario survives early reload and advances one checkpoint per request',async()=>{
+ const v=visitor(),n=calls.length
+ const b={guided:true,scenario:'cotton',mode:'synthetic',kind:'text',lang:'en-IN',text:'Cotton | Small insects on leaves',key:crypto.randomUUID(),consent:true}
+ await v('config')
+ await v('run',{...b,scenario:'other'},422)
+ await v('run',b)
+ const first=await v('status')
+ assert.equal(first.scenario,'cotton')
+ assert.equal(first.guided,true)
+ await v('run',{...b,scenario:'water'},409)
+ let d=first
+ for(const step of [5,11,14,15,17,18,19,20,22,23,24]){
+  assert.equal(d.step,step,d.error)
+  d=await v('step',{step,text:b.text})
+ }
+ assert.equal(d.step,26)
+ assert.deepEqual(d.events.filter(e=>e.end!=null).map(e=>e.number),Array.from({length:25},(_,i)=>i+1))
+ assert.equal(d.caseState,'resolved')
+ assert.equal(d.state,'Completed')
+ assert.equal(calls.length,n)
+})

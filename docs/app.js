@@ -212,7 +212,7 @@ function render(){
  const active=advanced||localDemo?fields:fields.slice(0,5)
  const terms=l.labels||names,language=c.lang==='od-IN'?'or-IN':c.lang
  const input=(k,i)=>`<label lang="${language}">${terms[i]}${!f[k]?' · '+terms[13]:''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`
- const detail=(k,i)=>`<p><small lang="${language}">${terms[i]}</small><br>${f[k]?'<span data-original>'+esc(f[k])+'</span>':'<span data-label>Unknown</span>'}</p>`
+ const detail=(k,i)=>caseField(language,terms[i],f[k])
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence

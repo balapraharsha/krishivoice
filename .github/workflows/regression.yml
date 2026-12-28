@@ -24,6 +24,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/kv-browser" --no-save playwright-core@1.55.0
           "$RUNNER_TEMP/kv-browser/node_modules/.bin/playwright-core" install chromium
           KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/stack-browser.mjs
+          KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/guided-browser.mjs
       - run: node build.mjs
       - run: |
           node evaluation/score.mjs

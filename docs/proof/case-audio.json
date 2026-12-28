@@ -1,0 +1,867 @@
+{
+  "method": "Public Edge sessions with synthetic speech, simulated roles and real Sarvam calls. Muted playback to ended, nonzero decoded PCM RMS, SHA-256 of base64 WAV checked against persisted audio hash after reload. Report download checked by execution ID. Duration in ms, audio duration in seconds, cost in milli-INR. No human pronunciation assessment.",
+  "runs": [
+    {
+      "lang": "bn-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:12:16.258Z",
+      "pre": 12004,
+      "errors": [],
+      "id": "5f844400-64af-2496-f24a-d5dd39b5a3c0",
+      "state": "Completed",
+      "step": 26,
+      "duration": 20055,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1398,
+          "reservedMilli": 32,
+          "at": 1798492340
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1086,
+          "reservedMilli": 100,
+          "at": 1798492340,
+          "tokens": {
+            "input": 238,
+            "output": 72
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 855,
+          "reservedMilli": 145,
+          "at": 1798492349
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1091,
+          "reservedMilli": 209,
+          "at": 1798492352
+        }
+      ],
+      "source": "ধানের পাতা হলুদ।",
+      "evidence": {
+        "crop": "ধানের",
+        "symptoms": "পাতা হলুদ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "পাতা",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ধানের পাতা হলুদ. রিপোর্ট নথিভুক্ত হয়েছে। পর্যালোচনা বাকি।",
+      "translation": "Rice leaves are yellow. The report has been documented. Reviews Coming Up.",
+      "translationWarnings": [],
+      "audioHash": "aea0bb208b3fd7cbfee9a3b7e9ddaef87b79fc936a5f9edb471119652ae81980",
+      "outputLanguage": "bn-IN",
+      "specific": true,
+      "audio": {
+        "duration": 4.181315,
+        "ended": true,
+        "digest": "aea0bb208b3fd7cbfee9a3b7e9ddaef87b79fc936a5f9edb471119652ae81980",
+        "rms": 0.1715238834697203
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 11518
+    },
+    {
+      "lang": "en-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:14:40.140Z",
+      "pre": 10121,
+      "errors": [],
+      "id": "e27d072e-c4bb-e4b7-5c50-7e8dbbb0051e",
+      "state": "Completed",
+      "step": 26,
+      "duration": 19316,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1273,
+          "reservedMilli": 62,
+          "at": 1798492484
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1020,
+          "reservedMilli": 100,
+          "at": 1798492484,
+          "tokens": {
+            "input": 245,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1395,
+          "reservedMilli": 198,
+          "at": 1798492493
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1372,
+          "reservedMilli": 285,
+          "at": 1798492495
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "the northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "Crop: millet. Sign: curled leaves. Report logged for review. Cause unconfirmed.",
+      "translation": "फसल: बाजरा। चिन्ह: घुंघराले पत्ते। समीक्षा के लिए लॉग किया गया विवरण। कारण अज्ञात है।",
+      "translationWarnings": [],
+      "audioHash": "3b2a52217784deefa8f1325784f286dde7c10d171f678cec232b0e7cf062b04f",
+      "outputLanguage": "en-IN",
+      "specific": true,
+      "audio": {
+        "duration": 5.632018,
+        "ended": true,
+        "digest": "3b2a52217784deefa8f1325784f286dde7c10d171f678cec232b0e7cf062b04f",
+        "rms": 0.17832278923782358
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 9476
+    },
+    {
+      "lang": "gu-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:12:52.088Z",
+      "pre": 11518,
+      "errors": [],
+      "id": "039614f6-632e-8ea0-a7ee-8f1ebad373a9",
+      "state": "Completed",
+      "step": 26,
+      "duration": 22836,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1581,
+          "reservedMilli": 32,
+          "at": 1798492376
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 449,
+          "reservedMilli": 100,
+          "at": 1798492376,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1505,
+          "reservedMilli": 140,
+          "at": 1798492386
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1494,
+          "reservedMilli": 202,
+          "at": 1798492390
+        }
+      ],
+      "source": "ડાંગરના પાન પીળા છે.",
+      "evidence": {
+        "crop": "ડાંગરના",
+        "symptoms": "પાન પીળા છે",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "પાન",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ડાંગરના પાન પીળા છે. અહેવાલ નોંધાયો છે. સમીક્ષા બાકી છે.",
+      "translation": "The rice leaves are yellow. The report has been noted. Reviews Coming Up.",
+      "translationWarnings": [],
+      "audioHash": "0648183cafadba302313f8e156c6dc8b14491a4107f424ade9fea9b31349a2ee",
+      "outputLanguage": "gu-IN",
+      "specific": true,
+      "audio": {
+        "duration": 5.034649,
+        "ended": true,
+        "digest": "0648183cafadba302313f8e156c6dc8b14491a4107f424ade9fea9b31349a2ee",
+        "rms": 0.2099181153502423
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 11044
+    },
+    {
+      "lang": "hi-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:08:32.406Z",
+      "pre": 15562,
+      "errors": [],
+      "id": "c87b8cd0-7dd5-f300-fe56-16961f44eb71",
+      "state": "Completed",
+      "step": 26,
+      "duration": 22288,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1258,
+          "reservedMilli": 32,
+          "at": 1798492117
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1108,
+          "reservedMilli": 100,
+          "at": 1798492117,
+          "tokens": {
+            "input": 241,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1563,
+          "reservedMilli": 245,
+          "at": 1798492126
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1933,
+          "reservedMilli": 353,
+          "at": 1798492129
+        }
+      ],
+      "source": "धान की पत्तियाँ पीली हैं।",
+      "evidence": {
+        "crop": "धान",
+        "symptoms": "पत्तियाँ पीली हैं",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्तियाँ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "फसल: धान. लक्षण: पत्तियाँ पीली हैं. रिपोर्ट दर्ज है। अगला कदम समीक्षा है। कारण की पुष्टि नहीं हुई।",
+      "translation": "Crop: Paddy. Symptoms: Yellowing of the leaves. Report No. The next step is a review. The cause was not determined.",
+      "translationWarnings": [
+        "Uncertainty changed"
+      ],
+      "audioHash": "7e9984a784780e05fe62a235fbcc6f6ae1de7a5af3f46528eef165121e8ba5c7",
+      "outputLanguage": "hi-IN",
+      "specific": true,
+      "audio": {
+        "duration": 7.423991,
+        "ended": true,
+        "digest": "7e9984a784780e05fe62a235fbcc6f6ae1de7a5af3f46528eef165121e8ba5c7",
+        "rms": 0.1885692410225825
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 14832
+    },
+    {
+      "lang": "kn-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:10:26.414Z",
+      "pre": 13482,
+      "errors": [],
+      "id": "5275ef6a-6fbe-6ddc-ddef-ea083c4ce6e0",
+      "state": "Completed",
+      "step": 26,
+      "duration": 21743,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1433,
+          "reservedMilli": 32,
+          "at": 1798492231
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1126,
+          "reservedMilli": 100,
+          "at": 1798492231,
+          "tokens": {
+            "input": 243,
+            "output": 107
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 857,
+          "reservedMilli": 133,
+          "at": 1798492240
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1261,
+          "reservedMilli": 191,
+          "at": 1798492243
+        }
+      ],
+      "source": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ.",
+      "evidence": {
+        "crop": "ಭತ್ತದ",
+        "symptoms": "ಎಲೆಗಳು ಹಳದಿ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ಎಲೆಗಳು",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ. ವರದಿ ದಾಖಲಾಗಿದೆ. ಪರಿಶೀಲನೆ ಬಾಕಿ ಇದೆ.",
+      "translation": "The rice leaves are yellow. The report has been filed. Review is pending.",
+      "translationWarnings": [],
+      "audioHash": "6771b6dd0c5d7fe1cc6d3ed467a5334e9ebde5e2104613559933c50de47383d7",
+      "outputLanguage": "kn-IN",
+      "specific": true,
+      "audio": {
+        "duration": 3.754649,
+        "ended": true,
+        "digest": "6771b6dd0c5d7fe1cc6d3ed467a5334e9ebde5e2104613559933c50de47383d7",
+        "rms": 0.2025748022326806
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 13026
+    },
+    {
+      "lang": "ml-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:11:03.697Z",
+      "pre": 13026,
+      "errors": [],
+      "id": "cd7c83ee-fedb-56aa-7e52-f8c9843c0660",
+      "state": "Completed",
+      "step": 26,
+      "duration": 18013,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 394,
+          "reservedMilli": 32,
+          "at": 1798492268
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 408,
+          "reservedMilli": 100,
+          "at": 1798492268,
+          "tokens": {
+            "input": 243,
+            "output": 80
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 866,
+          "reservedMilli": 163,
+          "at": 1798492275
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1062,
+          "reservedMilli": 234,
+          "at": 1798492278
+        }
+      ],
+      "source": "നെല്ലിലെ ഇലകൾ മഞ്ഞ നിറം.",
+      "evidence": {
+        "crop": "നെല്ലിലെ",
+        "symptoms": "ഇലകൾ മഞ്ഞ നിറം",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ഇലകൾ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "നെല്ലിലെ ഇലകൾ മഞ്ഞ നിറം. റിപ്പോർട്ട് ലഭിച്ചു. പരിശോധന ബാക്കിയാണ്.",
+      "translation": "The leaves of the paddy are yellow in color. The report has been received. The inspection is remaining.",
+      "translationWarnings": [],
+      "audioHash": "43189e127ec1ac07343fa9f30a49b800001eb308eff8a5d14464aba07d45578e",
+      "outputLanguage": "ml-IN",
+      "specific": true,
+      "audio": {
+        "duration": 4.010658,
+        "ended": true,
+        "digest": "43189e127ec1ac07343fa9f30a49b800001eb308eff8a5d14464aba07d45578e",
+        "rms": 0.20560668859331327
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 12497
+    },
+    {
+      "lang": "mr-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:11:37.064Z",
+      "pre": 12497,
+      "errors": [],
+      "id": "b500dbeb-46ed-995b-5512-3ce5645f9445",
+      "state": "Completed",
+      "step": 26,
+      "duration": 21577,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1265,
+          "reservedMilli": 32,
+          "at": 1798492301
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1157,
+          "reservedMilli": 100,
+          "at": 1798492301,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1459,
+          "reservedMilli": 148,
+          "at": 1798492310
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1514,
+          "reservedMilli": 213,
+          "at": 1798492313
+        }
+      ],
+      "source": "भाताची पाने पिवळी आहेत।",
+      "evidence": {
+        "crop": "भाताची",
+        "symptoms": "पाने पिवळी आहेत",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पाने",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "भाताची पाने पिवळी आहेत. अहवाल नोंदवला आहे. तपासणी बाकी आहे.",
+      "translation": "The rice leaves are yellow. The report has been recorded. The inspection is pending.",
+      "translationWarnings": [],
+      "audioHash": "9ff53482e57fe208d50fed3a205362cbb7b52d470c740c6aa3dac30186faf504",
+      "outputLanguage": "mr-IN",
+      "specific": true,
+      "audio": {
+        "duration": 5.205351,
+        "ended": true,
+        "digest": "9ff53482e57fe208d50fed3a205362cbb7b52d470c740c6aa3dac30186faf504",
+        "rms": 0.19862616989299398
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 12004
+    },
+    {
+      "lang": "od-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:14:02.375Z",
+      "pre": 10546,
+      "errors": [],
+      "id": "04104b8f-d7c7-fa0f-c373-8a86dd73cb1c",
+      "state": "Completed",
+      "step": 26,
+      "duration": 22034,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1353,
+          "reservedMilli": 32,
+          "at": 1798492447
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1114,
+          "reservedMilli": 100,
+          "at": 1798492447,
+          "tokens": {
+            "input": 239,
+            "output": 72
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1519,
+          "reservedMilli": 120,
+          "at": 1798492456
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1349,
+          "reservedMilli": 173,
+          "at": 1798492459
+        }
+      ],
+      "source": "ଧାନପତ୍ର ହଳଦିଆ।",
+      "evidence": {
+        "crop": "ଧାନ",
+        "symptoms": "ପତ୍ର ହଳଦିଆ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ପତ୍ର",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ଧାନପତ୍ର ହଳଦିଆ. ରିପୋର୍ଟ ମିଳିଲା। ସମୀକ୍ଷା ବାକି ଅଛି।",
+      "translation": "The rice paddy is yellow. The report has been received. Reviews Coming Up.",
+      "translationWarnings": [],
+      "audioHash": "c66fd4415163eda6643612ea6ca06ce94ae1e48a65052bd224754468d5adaeaa",
+      "outputLanguage": "od-IN",
+      "specific": true,
+      "audio": {
+        "duration": 4.181315,
+        "ended": true,
+        "digest": "c66fd4415163eda6643612ea6ca06ce94ae1e48a65052bd224754468d5adaeaa",
+        "rms": 0.18225912294226954
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 10121
+    },
+    {
+      "lang": "pa-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:13:31.410Z",
+      "pre": 11044,
+      "errors": [],
+      "id": "02015703-049e-e2b8-fbc4-ae4e4914be47",
+      "state": "Completed",
+      "step": 26,
+      "duration": 15108,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1437,
+          "reservedMilli": 32,
+          "at": 1798492415
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 460,
+          "reservedMilli": 100,
+          "at": 1798492415,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1698,
+          "reservedMilli": 150,
+          "at": 1798492420
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1433,
+          "reservedMilli": 216,
+          "at": 1798492423
+        }
+      ],
+      "source": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ।",
+      "evidence": {
+        "crop": "ਝੋਨੇ",
+        "symptoms": "ਪੱਤੇ ਪੀਲੇ ਹਨ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ਪੱਤੇ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ. ਰਿਪੋਰਟ ਦਰਜ ਕੀਤੀ ਗਈ ਹੈ। ਸਮੀਖਿਆ ਬਾਕੀ ਹੈ।",
+      "translation": "The paddy leaves are yellow. A report has been filed. Reviews Coming Up.",
+      "translationWarnings": [],
+      "audioHash": "edb0820bcc195cb5b6bd42a8a4f19682e7e050ed4ebcbf435947d26381aff0ad",
+      "outputLanguage": "pa-IN",
+      "specific": true,
+      "audio": {
+        "duration": 4.352018,
+        "ended": true,
+        "digest": "edb0820bcc195cb5b6bd42a8a4f19682e7e050ed4ebcbf435947d26381aff0ad",
+        "rms": 0.19081155453567758
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 10546
+    },
+    {
+      "lang": "ta-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:09:55.078Z",
+      "pre": 14095,
+      "errors": [],
+      "id": "3dca14f4-4c7a-5a1e-3064-03654d94218b",
+      "state": "Completed",
+      "step": 26,
+      "duration": 15072,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1539,
+          "reservedMilli": 42,
+          "at": 1798492198
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1244,
+          "reservedMilli": 100,
+          "at": 1798492198,
+          "tokens": {
+            "input": 242,
+            "output": 78
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 883,
+          "reservedMilli": 193,
+          "at": 1798492204
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 2329,
+          "reservedMilli": 278,
+          "at": 1798492206
+        }
+      ],
+      "source": "நெல் இலைகள் மஞ்சள் நிறம்.",
+      "evidence": {
+        "crop": "நெல்",
+        "symptoms": "இலைகள் மஞ்சள் நிறம்",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "இலைகள்",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "நெல் இலைகள் மஞ்சள் நிறம். பதிவு செய்யப்பட்டது. மதிப்பாய்வு நிலுவையில் உள்ளது.",
+      "translation": "The paddy leaves are yellow. It was recorded. Review is pending.",
+      "translationWarnings": [],
+      "audioHash": "145672865c318084abca26a238d8f0c5ecc1414bd9a0127e94ab69f72370e384",
+      "outputLanguage": "ta-IN",
+      "specific": true,
+      "audio": {
+        "duration": 4.863991,
+        "ended": true,
+        "digest": "145672865c318084abca26a238d8f0c5ecc1414bd9a0127e94ab69f72370e384",
+        "rms": 0.21991188506761708
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 13482
+    },
+    {
+      "lang": "te-IN",
+      "version": "3c8d96b7cf1ade273c64df350af77a9786333253",
+      "at": "2026-12-28T21:09:15.649Z",
+      "pre": 14832,
+      "errors": [],
+      "id": "d1dd25fe-5b68-67d0-4df0-7bb2c70d254c",
+      "state": "Completed",
+      "step": 26,
+      "duration": 20567,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 575,
+          "reservedMilli": 32,
+          "at": 1798492160
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 405,
+          "reservedMilli": 100,
+          "at": 1798492160,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 895,
+          "reservedMilli": 248,
+          "at": 1798492168
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 2092,
+          "reservedMilli": 357,
+          "at": 1798492170
+        }
+      ],
+      "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+      "evidence": {
+        "crop": "వరి",
+        "symptoms": "ఆకులు పసుపుగా ఉన్నాయి",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ఆకులు",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "పంట: వరి. లక్షణం: ఆకులు పసుపుగా ఉన్నాయి. నివేదిక నమోదైంది. తదుపరి దశ సమీక్ష. కారణం నిర్ధారణ కాలేదు.",
+      "translation": "Crop: Paddy. Symptoms: Leaves are yellow. The report is registered. Next Step - Review. The cause was not determined.",
+      "translationWarnings": [
+        "Uncertainty changed"
+      ],
+      "audioHash": "5c2f0f4fd7c8d88af459e10b375d04fcebbd6fc99116337f7cd10ddd67d26f7d",
+      "outputLanguage": "te-IN",
+      "specific": true,
+      "audio": {
+        "duration": 8.192018,
+        "ended": true,
+        "digest": "5c2f0f4fd7c8d88af459e10b375d04fcebbd6fc99116337f7cd10ddd67d26f7d",
+        "rms": 0.19323154548037427
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 14095
+    }
+  ]
+}

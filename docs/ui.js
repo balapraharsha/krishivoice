@@ -1,6 +1,27 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Operator-run|संचालक द्वारा चलाया गया|నిర్వాహకుడు నిర్వహించారు
+const catalog=`Guided Journey|निर्देशित यात्रा|మార్గదర్శక ప్రయాణం
+Try Guided Journey|निर्देशित यात्रा आज़माएँ|మార్గదర్శక ప్రయాణాన్ని ప్రయత్నించండి
+One report, four roles.|एक रिपोर्ट, चार भूमिकाएँ।|ఒక నివేదిక, నాలుగు పాత్రలు.
+Play full journey|पूरी यात्रा चलाएँ|పూర్తి ప్రయాణాన్ని ప్రారంభించండి
+Step forward|अगला चरण|తదుపరి దశ
+Replay saved steps|सहेजे गए चरण दोहराएँ|భద్రపరిచిన దశలను మళ్లీ చూడండి
+Pause|रोकें|విరామం
+Resume|जारी रखें|కొనసాగించండి
+Evidence trail|साक्ष्य क्रम|ఆధారాల క్రమం
+Execution details|निष्पादन विवरण|అమలు వివరాలు
+Scenario|परिदृश्य|సందర్భం
+Report language|रिपोर्ट की भाषा|నివేదిక భాష
+Pace|गति|వేగం
+Slow|धीमी|నెమ్మదిగా
+Normal|सामान्य|సాధారణం
+Fast|तेज़|వేగంగా
+No delay|बिना देरी|ఆలస్యం లేకుండా
+Historical evidence|पुराने साक्ष्य|గత ఆధారాలు
+No-credit demo|बिना क्रेडिट का डेमो|క్రెడిట్ లేని డెమో
+Live API demo|लाइव API डेमो|ప్రత్యక్ష API డెమో
+Farmer update · simulated delivery|किसान का संदेश · भेजने का अनुकरण|రైతు సందేశం · పంపినట్లు ప్రదర్శన
+Operator-run|संचालक द्वारा चलाया गया|నిర్వాహకుడు నిర్వహించారు
 Include sample vocabulary hints (rice, leaves, yellow). This is a prompted benchmark.|उदाहरण के शब्द जोड़ें (धान, पत्तियाँ, पीली)। यह संकेतों के साथ परीक्षण है।|నమూనా పదాలను సూచించండి (వరి, ఆకులు, పసుపు). ఇది సూచనలతో చేసే పరీక్ష.
 Technical JSON|तकनीकी JSON|సాంకేతిక JSON
 Transcript received|लिखित विवरण मिला|లిప్యంతరణ అందింది

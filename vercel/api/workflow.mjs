@@ -139,7 +139,8 @@ export default async function workflow(req,res){
   const received=now()
   if(start){
    ensure(typeof b.key==='string'&&/^[a-f0-9-]{36}$/.test(b.key),'Idempotency key required')
-   const digest=hash(s.sid+b.key+JSON.stringify([b.kind,b.lang,b.mode,b.consent,b.mixed,b.english,b.audio,b.text,...(b.benchmark===true?[true]:[])]))
+   if(b.guided===true)ensure(b.scenario==='rice'?b.kind==='demo':b.kind==='text'&&b.mode==='synthetic'&&['cotton','tomato','water','missing','nearby','soil','offline'].includes(b.scenario),'Invalid guided scenario')
+   const digest=hash(s.sid+b.key+JSON.stringify([b.kind,b.lang,b.mode,b.consent,b.mixed,b.english,b.audio,b.text,...(b.benchmark===true?[true]:[]),...(b.guided===true?["guided",b.scenario]:[])]))
    if(s.id)ensure(digest===s.digest,'Reset the current execution first',409)
    else{
     ensure(['live','synthetic','manual'].includes(b.mode)&&(['te-IN','hi-IN'].includes(b.lang)||s.native&&(Object.hasOwn(acknowledgements,b.lang)||(b.lang==='en-IN'&&(b.mode==='synthetic'||b.kind!=='demo')))),'Select a supported mode and output language')
@@ -158,7 +159,7 @@ export default async function workflow(req,res){
       'A full run needs ₹'+(need/1000).toFixed(3)+'. Insufficient shared allowance. Run the no-credit demo.',429)
     }
     const id=[digest.slice(0,8),digest.slice(8,12),digest.slice(12,16),digest.slice(16,20),digest.slice(20,32)].join('-')
-    Object.assign(s,{id,digest,mode:b.mode,lang:b.lang,kind:b.kind,seconds,input:hash(b.audio||b.text||''),benchmark:b.kind==='demo'&&b.benchmark===true,mixed:b.mixed===true,english:b.english===true,started:received,step:1,events:[],state:'Running',attempt:0})
+    Object.assign(s,{id,digest,scenario:b.guided===true?b.scenario:undefined,guided:b.guided===true,mode:b.mode,lang:b.lang,kind:b.kind,seconds,input:hash(b.audio||b.text||''),benchmark:b.kind==='demo'&&b.benchmark===true,mixed:b.mixed===true,english:b.english===true,started:received,step:1,events:[],state:'Running',attempt:0})
    }
   }else ensure(s.id&&id===s.id,'Unknown execution',404)
   const fixture=s.mode==='synthetic'
@@ -333,7 +334,7 @@ export default async function workflow(req,res){
     s.retryAt=e.status===429?e.retryAt:recoverable?now()+2000*2**s.attempt:null
     s.events[s.step-1]={number:s.step,status:e.status===429?'Rate limited':'Failed',start:t,end:now(),ms:now()-t,output:s.error,retries:s.attempt,calls:operations}
    }
-   if(s.state!=='Running'||s.step<=n)break
+   if(s.guided||s.state!=='Running'||s.step<=n)break
    // Reuse the mutation response only within this request. The farmer
    // projection and final persistence check always require a fresh read.
    if(row&&[15,17,18,19,23].includes(s.step))snapshot={role,cases:[row]}
@@ -359,7 +360,7 @@ export default async function workflow(req,res){
    return {number,name:s.offlineFailure&&number===s.step?'Workspace checkpoint':name,type,status,...event}
   })
   const tokens=row?.receipts?.find(x=>x.endpoint==='v2/chat/completions')?.tokens
-  const report={tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,benchmark:!!s.benchmark,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
+  const report={scenario:s.scenario,guided:!!s.guided,owner:row?.owner,due:row?.due,review:row?.finding,tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,benchmark:!!s.benchmark,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
    limitations:'Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. Reference translation is not released as advice.',
    audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,translationWarnings:row?.translation?.warnings,
    estimate:fixture?0:(s.step>7?s.seconds*.49/60:0)+(s.step>18?s.events[16].output.length*.002:0)+(s.step>19?s.events[16].output.length*.003:0)}

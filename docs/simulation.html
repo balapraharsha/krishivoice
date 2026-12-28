@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guided Journey · KrishiVoice</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="simulation.css">
+<script defer src="ui.js"></script></head>
+<body>
+<header><a href="./"><img width="166" height="36" src="wordmark-light.svg" alt="KrishiVoice"></a><a href="./desk.html">Workspace</a><a href="./workflow-runner">Workflow Lab</a></header>
+<main>
+<div class="title"><div><small>Guided Journey</small><h1>One report, four roles.</h1></div><p id="quota"></p></div>
+<section class="settings">
+<label>Mode<select id="mode"><option value="synthetic">No-credit demo</option><option value="live">Live API demo</option><option value="history">Historical evidence</option><option value="manual">Manual live</option></select></label>
+<label>Scenario<select id="scenario"><option value="rice">Rice leaf yellowing</option><option value="cotton">Cotton · insects on leaves</option><option value="tomato">Tomato leaf damage</option><option value="water">Standing water</option><option value="missing">Missing crop</option><option value="nearby">Nearby reports</option><option value="soil">Soil report review</option><option value="offline">Offline capture</option></select></label>
+<label>Report language<select id="lang"></select></label>
+<label>Pace<select id="pace"><option value="2400">Slow</option><option selected value="1200">Normal</option><option value="500">Fast</option><option value="0">No delay</option></select></label>
+</section>
+<div id="notice"></div>
+<label hidden id="terms"><input type="checkbox" id="consent" autocomplete="off"> I agree to process this fictional example with Sarvam using shared credits. All decisions are simulated.</label>
+<div id="manual" hidden><h2>Manual live</h2><p>Record or upload an observation in the private live sandbox. You confirm the evidence and switch roles yourself. The staff workspace requires separate assigned credentials.</p><a href="./desk.html?live">Live Sandbox</a> · <a href="./desk.html?staff=worker">Staff sign-in</a></div>
+<div id="journey">
+<div class="controls">
+<button id="play" disabled>Play full journey</button><button id="pause" disabled>Pause</button>
+<button id="previous" disabled>Previous</button><button id="step" disabled>Step forward</button>
+<button id="stop" disabled>Stop</button><button id="reset">Reset</button>
+<button id="retry" hidden>Retry stage</button><button id="repeat" hidden>Replay saved steps</button>
+</div>
+<p role="alert" id="error"></p>
+<div class="work">
+<section class="panel">
+<div id="roles" aria-label="Stakeholder"></div>
+<div class="sheet">
+<div class="line"><small id="role">Field worker</small><strong id="state" role="status">Ready</strong></div>
+<h2 id="title">Record a field report</h2>
+<p id="note"></p>
+<blockquote data-original id="source"></blockquote>
+<audio id="preview" controls preload="none" aria-label="Synthetic sample recording"></audio>
+<div id="fields"></div><div id="roleView"></div>
+<div id="decision" hidden><p id="question"></p><button id="continue">Continue</button></div>
+<section id="farmer" hidden><small>Farmer update · simulated delivery</small>
+<p id="update" data-original></p>
+<audio id="speech" hidden controls aria-label="Generated farmer message"></audio><p id="audioNote"></p>
+<details id="reference"><summary>Reference translation</summary><p id="translation" data-original></p><p id="warnings"></p></details></section>
+<div id="summary"></div>
+</div>
+</section>
+<aside><div class="line"><h3>Evidence trail</h3><b id="count">0 / 25</b></div>
+<progress id="progress" max="25" value="0" aria-label="Journey progress"></progress>
+<p id="runId"></p><ol id="feed"></ol>
+<details><summary>Execution details</summary><pre id="receipts"></pre></details>
+</aside></div>
+</div>
+<footer>Fictional scenarios · No medical or agricultural advice · No external delivery</footer></main>
+<script src="locales.js"></script><script src="policy.js"></script><script src="ops.js"></script><script src="runner-client.js"></script><script src="case-view.js"></script><script src="simulation.js"></script>
+</body></html>
