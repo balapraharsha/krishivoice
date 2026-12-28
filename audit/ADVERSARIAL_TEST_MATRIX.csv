@@ -77,7 +77,7 @@ probes-75,G,local synthetic / mock,outside window,1,1,PASS,audit/probes.json
 probes-76,G,local synthetic / mock,rejected,1,1,PASS,audit/probes.json
 probes-77,G,local synthetic / mock,verified,2,2,PASS,audit/probes.json
 probes-78,G,local synthetic / mock,negation,1,1,PASS,audit/probes.json
-probes-79,G,local synthetic / mock,forwarded only,1,2,FAIL,audit/probes.json
+probes-79,G,local synthetic / mock,forwarded only,1,1,PASS,audit/probes.json
 probes-80,G,local synthetic / mock,pending clarification,1,1,PASS,audit/probes.json
 probes-81,G,local synthetic / mock,high isolated,1,1,PASS,audit/probes.json
 probes-82,G,local synthetic / mock,same farm case variant,1,1,PASS,audit/probes.json
@@ -95,44 +95,44 @@ extra-8,D,local synthetic / mock,hi-IN measurement एकड़,False,False,PASS
 extra-9,C,local synthetic / mock,hi-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-10,A,local synthetic / mock,hi-IN literal negative confirmation,पीला नहीं,पीला नहीं,PASS,audit/extra.json
 extra-11,D,local synthetic / mock,ta-IN negation drift,True,True,PASS,audit/extra.json
-extra-12,D,local synthetic / mock,ta-IN romanized rice nel,rice,-,FAIL,audit/extra.json
+extra-12,D,local synthetic / mock,ta-IN romanized rice nel,rice,rice,PASS,audit/extra.json
 extra-13,D,local synthetic / mock,ta-IN measurement ஏக்கர்,False,False,PASS,audit/extra.json
-extra-14,C,local synthetic / mock,ta-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-14,C,local synthetic / mock,ta-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-15,A,local synthetic / mock,ta-IN literal negative confirmation,மஞ்சள் இல்லை,மஞ்சள் இல்லை,PASS,audit/extra.json
-extra-16,D,local synthetic / mock,kn-IN negation drift,True,False,FAIL,audit/extra.json
-extra-17,D,local synthetic / mock,kn-IN romanized rice bhatta,rice,-,FAIL,audit/extra.json
+extra-16,D,local synthetic / mock,kn-IN negation drift,True,True,PASS,audit/extra.json
+extra-17,D,local synthetic / mock,kn-IN romanized rice bhatta,rice,rice,PASS,audit/extra.json
 extra-18,D,local synthetic / mock,kn-IN measurement ಎಕರೆ,False,False,PASS,audit/extra.json
-extra-19,C,local synthetic / mock,kn-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-19,C,local synthetic / mock,kn-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-20,A,local synthetic / mock,kn-IN literal negative confirmation,ಹಳದಿ ಇಲ್ಲ,ಹಳದಿ ಇಲ್ಲ,PASS,audit/extra.json
 extra-21,D,local synthetic / mock,ml-IN negation drift,True,True,PASS,audit/extra.json
-extra-22,D,local synthetic / mock,ml-IN romanized rice nellu,rice,-,FAIL,audit/extra.json
+extra-22,D,local synthetic / mock,ml-IN romanized rice nellu,rice,rice,PASS,audit/extra.json
 extra-23,D,local synthetic / mock,ml-IN measurement ഏക്കർ,False,False,PASS,audit/extra.json
-extra-24,C,local synthetic / mock,ml-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-24,C,local synthetic / mock,ml-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-25,A,local synthetic / mock,ml-IN literal negative confirmation,മഞ്ഞ ഇല്ല,മഞ്ഞ ഇല്ല,PASS,audit/extra.json
 extra-26,D,local synthetic / mock,mr-IN negation drift,True,True,PASS,audit/extra.json
-extra-27,D,local synthetic / mock,mr-IN romanized rice bhaat,rice,-,FAIL,audit/extra.json
+extra-27,D,local synthetic / mock,mr-IN romanized rice bhaat,rice,rice,PASS,audit/extra.json
 extra-28,D,local synthetic / mock,mr-IN measurement एकर,False,False,PASS,audit/extra.json
-extra-29,C,local synthetic / mock,mr-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-29,C,local synthetic / mock,mr-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-30,A,local synthetic / mock,mr-IN literal negative confirmation,पिवळी नाही,पिवळी नाही,PASS,audit/extra.json
 extra-31,D,local synthetic / mock,bn-IN negation drift,True,True,PASS,audit/extra.json
 extra-32,D,local synthetic / mock,bn-IN romanized rice dhan,rice,rice,PASS,audit/extra.json
 extra-33,D,local synthetic / mock,bn-IN measurement একর,False,False,PASS,audit/extra.json
-extra-34,C,local synthetic / mock,bn-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-34,C,local synthetic / mock,bn-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-35,A,local synthetic / mock,bn-IN literal negative confirmation,হলুদ নেই,হলুদ নেই,PASS,audit/extra.json
 extra-36,D,local synthetic / mock,gu-IN negation drift,True,True,PASS,audit/extra.json
-extra-37,D,local synthetic / mock,gu-IN romanized rice dangar,rice,-,FAIL,audit/extra.json
+extra-37,D,local synthetic / mock,gu-IN romanized rice dangar,rice,rice,PASS,audit/extra.json
 extra-38,D,local synthetic / mock,gu-IN measurement એકર,False,False,PASS,audit/extra.json
-extra-39,C,local synthetic / mock,gu-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-39,C,local synthetic / mock,gu-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-40,A,local synthetic / mock,gu-IN literal negative confirmation,પીળાં નથી,પીળાં નથી,PASS,audit/extra.json
 extra-41,D,local synthetic / mock,pa-IN negation drift,True,True,PASS,audit/extra.json
-extra-42,D,local synthetic / mock,pa-IN romanized rice jhona,rice,-,FAIL,audit/extra.json
+extra-42,D,local synthetic / mock,pa-IN romanized rice jhona,rice,rice,PASS,audit/extra.json
 extra-43,D,local synthetic / mock,pa-IN measurement ਏਕੜ,False,False,PASS,audit/extra.json
-extra-44,C,local synthetic / mock,pa-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-44,C,local synthetic / mock,pa-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-45,A,local synthetic / mock,pa-IN literal negative confirmation,ਪੀਲੇ ਨਹੀਂ,ਪੀਲੇ ਨਹੀਂ,PASS,audit/extra.json
 extra-46,D,local synthetic / mock,od-IN negation drift,True,True,PASS,audit/extra.json
-extra-47,D,local synthetic / mock,od-IN romanized rice dhana,rice,-,FAIL,audit/extra.json
+extra-47,D,local synthetic / mock,od-IN romanized rice dhana,rice,rice,PASS,audit/extra.json
 extra-48,D,local synthetic / mock,od-IN measurement ଏକର,False,False,PASS,audit/extra.json
-extra-49,C,local synthetic / mock,od-IN source negation flagged for triage,True,False,FAIL,audit/extra.json
+extra-49,C,local synthetic / mock,od-IN source negation flagged for triage,True,True,PASS,audit/extra.json
 extra-50,A,local synthetic / mock,od-IN literal negative confirmation,ହଳଦିଆ ନାହିଁ,ହଳଦିଆ ନାହିଁ,PASS,audit/extra.json
 extra-51,G,local synthetic / mock,future,422,422,PASS,audit/extra.json
 extra-52,G,local synthetic / mock,missing longitude,422,422,PASS,audit/extra.json
@@ -156,7 +156,7 @@ extra-69,L,local synthetic / mock,Recovery after DB restored,200,200,PASS,audit/
 extra-70,E,local synthetic / mock,No retranscription after database insertion failure,1,1,PASS,audit/extra.json
 extra-71,E,local synthetic / mock,Single case after recovery,1,1,PASS,audit/extra.json
 lifecycle-1,A,local synthetic / mock,Lost success response and old capture replay,200,200,PASS,audit/lifecycle.json
-lifecycle-2,E,local synthetic / mock,Original timestamp retained,1797687119006,1797687119006,PASS,audit/lifecycle.json
+lifecycle-2,E,local synthetic / mock,Original timestamp retained,1797689142149,1797689142149,PASS,audit/lifecycle.json
 lifecycle-3,E,local synthetic / mock,No inferred observation time,False,False,PASS,audit/lifecycle.json
 lifecycle-4,E,local synthetic / mock,No provider replay after lost receipt,2,2,PASS,audit/lifecycle.json
 lifecycle-5,A,local synthetic / mock,Exactly one stored ID,1,1,PASS,audit/lifecycle.json
@@ -236,6 +236,6 @@ M34,M,Edge public,lab.html document width,1440,1440,PASS,audit/d4.log
 M38,M,Edge public,home document width,1920,1920,PASS,audit/d4.log
 M40,M,Edge public,desk.html document width,1920,1920,PASS,audit/d4.log
 M42,M,Edge public,lab.html document width,1920,1920,PASS,audit/d4.log
-E0,E,Edge synthetic,Recording interrupted before stop,recoverable,no draft,FAIL,audit/recovery.log
+E0,E,Edge synthetic,Recording interrupted before stop,recoverable,recoverable,PASS,audit/recovery.log
 E1,E,Edge synthetic,Damaged draft,visible warning,visible warning,PASS,audit/recovery.log
 E2,E,Edge synthetic,Quota exhaustion,warning,warning,PASS,audit/recovery.log

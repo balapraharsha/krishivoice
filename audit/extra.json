@@ -80,8 +80,8 @@
     "area": "D",
     "name": "ta-IN romanized rice nel",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -94,8 +94,8 @@
     "area": "C",
     "name": "ta-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -108,15 +108,15 @@
     "area": "D",
     "name": "kn-IN negation drift",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "D",
     "name": "kn-IN romanized rice bhatta",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -129,8 +129,8 @@
     "area": "C",
     "name": "kn-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -150,8 +150,8 @@
     "area": "D",
     "name": "ml-IN romanized rice nellu",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -164,8 +164,8 @@
     "area": "C",
     "name": "ml-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -185,8 +185,8 @@
     "area": "D",
     "name": "mr-IN romanized rice bhaat",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -199,8 +199,8 @@
     "area": "C",
     "name": "mr-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -234,8 +234,8 @@
     "area": "C",
     "name": "bn-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -255,8 +255,8 @@
     "area": "D",
     "name": "gu-IN romanized rice dangar",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -269,8 +269,8 @@
     "area": "C",
     "name": "gu-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -290,8 +290,8 @@
     "area": "D",
     "name": "pa-IN romanized rice jhona",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -304,8 +304,8 @@
     "area": "C",
     "name": "pa-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",
@@ -325,8 +325,8 @@
     "area": "D",
     "name": "od-IN romanized rice dhana",
     "expected": "rice",
-    "actual": "-",
-    "status": "FAIL"
+    "actual": "rice",
+    "status": "PASS"
   },
   {
     "area": "D",
@@ -339,8 +339,8 @@
     "area": "C",
     "name": "od-IN source negation flagged for triage",
     "expected": true,
-    "actual": false,
-    "status": "FAIL"
+    "actual": true,
+    "status": "PASS"
   },
   {
     "area": "A",

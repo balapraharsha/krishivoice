@@ -365,7 +365,7 @@ ID,Description,Original204,Mandatory58,Baseline claim,Audit disposition,Evidence
 19-63,Background retry of provider jobs,no,False,NOT IMPLEMENTED,UNVERIFIED,Manual continuation only
 19-64,Test code-mixed speech,no,False,UNVERIFIED,UNVERIFIED,Text replay only
 19-65,Publication of measured results,yes,False,COMPLETE,UNVERIFIED,Trace only. node evaluation/grade.mjs
-19-66,Policy-based triage separates suspicion from verification,no,True,COMPLETE,PARTIAL,extra.json. Negation triage gaps
+19-66,Policy-based triage separates suspicion from verification,no,True,COMPLETE,BOUNDED,"extra.json. Ten sampled negative phrases tested, not universal"
 19-67,Daily supervisor queue calculated from real records,no,False,COMPLETE,UNVERIFIED,Trace only. worker.test.mjs Recommendations / evaluation/ops.test.mjs severity
 19-68,Worker assignment ownership,yes,True,COMPLETE,LOCAL,node.txt + lifecycle.json. Permission tests use fixtures
 19-69,Check document upload file size,no,False,COMPLETE,UNVERIFIED,"Trace only. worker.test.mjs Document job, Attaching"
