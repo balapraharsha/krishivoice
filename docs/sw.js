@@ -1,5 +1,5 @@
 importScripts('./locales.js','./policy.js','./delivery.js')
-const shell='krishivoice-v33'
+const shell='krishivoice-v34'
 const files=['./delivery.js','./icon-192.png','./icon-512.png','./ui.js','./latin.woff2', './devanagari.woff2', './bengali.woff2', './gurmukhi.woff2', './gujarati.woff2', './oriya.woff2', './tamil.woff2', './telugu.woff2', './kannada.woff2', './malayalam.woff2', './theme.css','./brand.css','./wordmark-light.svg','./field.webp', './','./workspace.css','./capture.js','./policy.js','./ops.js','./desk.html','./locales.js','./results.js','./app.js','./sandbox.js','./icon.svg','./manifest.webmanifest']
 self.oninstall=e=>e.waitUntil(caches.open(shell).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
@@ -32,7 +32,7 @@ async function drain({mode,workspace}){
   tx.onabort=()=>reject(tx.error)
  })
  try{
-  const pending=await KVDelivery.process(mode,workspace,store,KVPolicy.validDraft)
+  const pending=await KVDelivery.process(mode,workspace,store,KVPolicy.validDraft,db)
   for(const client of await self.clients.matchAll({type:'window'}))client.postMessage({type:'kv-delivery',workspace})
   if(pending)throw Error('Waiting for reconnect')
  }finally{db.close()}

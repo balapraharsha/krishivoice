@@ -550,10 +550,10 @@ async function setQueue(enabled){
  clearTimeout(syncTimer)
  for(const draft of await store('getAll')){
   if(!validDraft(draft)||draft.partial)continue
-  if(enabled&&!draft.delivery)draft.delivery=KVDelivery.grant(Date.now())
-  else if(!enabled&&draft.delivery)delete draft.delivery
-  else continue
-  await store('put',draft)
+  await KVDelivery.change(db,draft,row=>{
+   if(enabled&&!row.delivery&&automatic.checked&&$('allowLive').checked)return {...row,delivery:KVDelivery.grant(Date.now())}
+   if(!enabled&&row.delivery){delete row.delivery;return row}
+  })
  }
  $('syncStatus').textContent=enabled?'Automatic sync enabled':'Manual sync'
  await outbox()
@@ -572,12 +572,11 @@ async function drainDrafts(){
  if(busy||rec?.state==='recording'){syncTimer=setTimeout(drainDrafts,2000);return}
  busy=true
  try{
-  const pending=await KVDelivery.process(queueMode,activeSpace,store,validDraft)
+  const pending=await KVDelivery.process(queueMode,activeSpace,store,validDraft,db)
   $('syncStatus').textContent=pending?'Waiting to retry':'Sync check complete'
   await refresh()
-  await outbox()
  }catch{ $('syncStatus').textContent='Check connection and outbox' }
- finally{busy=false}
+ finally{busy=false;if(db)await outbox().catch(()=>{})}
 }
 automatic.onchange=()=>{
  if(automatic.checked&&!$('allowLive').checked){automatic.checked=false;return say('Confirm processing consent first.')}
@@ -590,8 +589,8 @@ navigator.serviceWorker?.addEventListener('message',async event=>{
  clearTimeout(syncTimer)
  try{
   if(!busy&&rec?.state!=='recording'){await refresh();$('syncStatus').textContent='Sync check complete'}
-  await outbox()
  }catch{say('Check connection and outbox')}
+ finally{if(db)await outbox().catch(()=>{})}
 })
 let activeSpace,restoredOffline=false
 async function boot(){

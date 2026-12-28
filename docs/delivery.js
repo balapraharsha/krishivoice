@@ -6,16 +6,41 @@ globalThis.KVDelivery = (() => {
     return match && {mode:match[1], workspace:match[2]}
   }
   const grant = now => ({until:now+3600000, attempts:0, next:now, state:'queued'})
-  async function deliver({mode, workspace, draft, get, put, remove, valid, request, now=Date.now()}) {
-    const job=draft.delivery
+  // Recheck consent and recording identity inside the write transaction.
+  // A concurrent cancellation or replacement must win over a stale network callback.
+  function change(db,draft,update){
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('drafts','readwrite')
+      const store=tx.objectStore('drafts')
+      const read=store.get(draft.id)
+      let applied=false
+      read.onsuccess=()=>{
+        const row=read.result
+        if(!row||row.audio!==draft.audio||row.delivery?.until!==draft.delivery?.until)return
+        const next=update(row)
+        if(next===undefined)return
+        if(next===null)store.delete(draft.id)
+        else store.put(next)
+        applied=true
+      }
+      tx.oncomplete=()=>resolve(applied)
+      tx.onabort=()=>reject(tx.error)
+    })
+  }
+  async function deliver({mode, workspace, draft, get, put, remove, valid, request, atomic, now=Date.now()}) {
+    const job=draft.delivery&&{...draft.delivery}
     if(!job || job.state==='paused' || !valid(draft) || draft.partial) return 'skip'
     async function save(state, next=0) {
+      if(atomic){
+        const ok=await atomic(draft,row=>({...row,delivery:{...job,state,next}}))
+        return ok?state:'cancelled'
+      }
       const latest=await get(draft.id)
       if(!latest || latest.delivery?.until!==job.until || latest.audio!==draft.audio)return 'cancelled'
       await put({...latest,delivery:{...job,state,next}})
       return state
     }
-    if(!Number.isSafeInteger(job.until)||job.until<=now||job.until>now+3600000)return save('paused')
+    if(!['queued','sending'].includes(job.state)||!Number.isInteger(job.attempts)||job.attempts<0||job.attempts>4||!Number.isFinite(job.next)||!Number.isSafeInteger(job.until)||job.until<=now||job.until>now+3600000)return save('paused')
     if(job.next>now)return 'queued'
     function retry(response){
       const seconds=response?.headers.get('retry-after')
@@ -28,11 +53,12 @@ globalThis.KVDelivery = (() => {
     let info
     try {
       const r=await request('/api/list',{headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)})
+      if(job.state==='sending'&&!r.ok)return save('paused')
       if(r.status===429)return retry(r)
       if(r.status>=500)return retry()
       if(!r.ok)return save('paused')
       info=await r.json()
-    } catch {return retry()}
+    } catch {return job.state==='sending'?save('paused'):retry()}
     if(info.workspace!==workspace||info.role!=='worker'||!(mode==='live'?info.live:info.managed)||!Array.isArray(info.cases))return save('paused')
     const existing=info.cases.find(c=>c.id===draft.id)
     const complete=c=>c?.id===draft.id&&c.audioRef===draft.id&&c.source&&c.evidence&&typeof c.evidence==='object'
@@ -48,19 +74,20 @@ globalThis.KVDelivery = (() => {
         if(!r.ok||!complete(await r.json()))return save('paused')
       }catch{return save('paused')}
     }
+    if(atomic)return await atomic(draft,()=>null)?'delivered':'cancelled'
     const latest=await get(draft.id)
     if(latest?.audio!==draft.audio||latest.delivery?.until!==job.until)return 'cancelled'
     await remove(draft.id)
     return 'delivered'
   }
-  async function process(mode,workspace,store,valid){
+  async function process(mode,workspace,store,valid,db){
     const run=async()=>{
       let pending=false
       for(const d of await store('getAll')){
         if(!d.delivery||d.delivery.state==='paused')continue
         const draft=await store('get',d.id)
         if(!draft?.delivery)continue
-        const state=await deliver({mode,workspace,draft,valid,
+        const state=await deliver({mode,workspace,draft,valid,atomic:(d,fn)=>change(db,d,fn),
           request:(...args)=>fetch(...args),get:id=>store('get',id),
           put:d=>store('put',d),remove:id=>store('delete',id)})
         if(state==='queued')pending=true
@@ -69,5 +96,5 @@ globalThis.KVDelivery = (() => {
     }
     return navigator.locks?navigator.locks.request(tag(mode,workspace),run):run()
   }
-  return {tag,parse,grant,deliver,process}
+  return {tag,parse,grant,deliver,process,change}
 })()

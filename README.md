@@ -6,6 +6,14 @@ From Field Voice to Field Action.
 
 Choose **Run no-credit demo** for an invented case. For real processing, select Live API demonstration and use the supplied Hindi or Telugu example, or choose Typed observation and enter an invented report. Reviewers need no keys. Exclude personal details and precise locations. Use Reset to remove the private case.
 
+## Field use on Android
+
+Open the field desk in Chrome while connected. Choose తెలుగు, हिन्दी or English for the interface. Set the recording language separately. The original evidence stays in its source language. Use Chrome’s Install app or Add to Home screen option when available. Open the desk once online before going offline.
+
+Save a recording as a local draft. Enable automatic delivery only on a trusted device. Consent lasts one hour per selected recording. If Android defers background work, reopen the same desk and check the draft status. After an uncertain upload, check the case list before manually retrying.
+
+[Public background delivery receipts](evaluation/background-public.json) came from one synthetic Hindi recording sent through the live desk with the tab closed. The two successful calls reserved ₹0.132 combined. These amounts are estimates. [Android 14 emulator test](https://github.com/balapraharsha/krishivoice/actions/runs/52374907626) covered three interface languages and offline rehearsal.
+
 ## Setup
 
 Use Node 24 and Python 3.11. Install requirements.txt in a virtual environment. From a clean checkout run the following checks.

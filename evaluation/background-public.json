@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0253e222-dbca-4adb-9643-81911883f73a",
+    "evidence": true,
+    "receipts": [
+      {
+        "endpoint": "speech-to-text",
+        "status": 200,
+        "elapsedMs": 1302,
+        "reservedMilli": 32,
+        "at": 1798486086
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1272,
+        "reservedMilli": 100,
+        "at": 1798486086
+      }
+    ]
+  }
+]
