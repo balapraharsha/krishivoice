@@ -13,7 +13,6 @@ const data={
 'pa-IN':'ਪੰਜਾਬੀ|ਝੋਨਾ|ਪੱਤੇ|ਪੀਲੇ|ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ|ਕੱਲ੍ਹ ਵੇਖਾਂਗੇ|ਰਿਕਾਰਡ ਕਰੋ|ਰੋਕੋ ਤੇ ਸੰਭਾਲੋ|ਆਫਲਾਈਨ|ਭੇਜੋ|ਪੁਸ਼ਟੀ ਕਰੋ|ਕਿਹੜਾ ਹਿੱਸਾ ਪ੍ਰਭਾਵਿਤ ਹੈ?|ਮਿਲਿਆ|ਪੁਸ਼ਟੀ|ਸੌਂਪਿਆ|ਮਨਜ਼ੂਰ|ਮਿਲਿਆ|ਹੱਲ ਹੋਇਆ|ਸੁਣੋ|ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ|ਕਿੱਥੇ?|ਕਦੋਂ?|ਸੰਭਾਲਿਆ|Gurmukhi only',
 'od-IN':'ଓଡ଼ିଆ|ଧାନ|ପତ୍ର|ହଳଦିଆ|ଧାନ ପତ୍ର ହଳଦିଆ|କାଲି ଦେଖିବା|ରେକର୍ଡ କରନ୍ତୁ|ବନ୍ଦ କରି ରଖନ୍ତୁ|ଅଫଲାଇନ୍|ପଠାନ୍ତୁ|ନିଶ୍ଚିତ କରନ୍ତୁ|କେଉଁ ଅଂଶ ପ୍ରଭାବିତ?|ପ୍ରାପ୍ତ|ନିଶ୍ଚିତ|ଦାୟିତ୍ୱ ଦିଆଗଲା|ଅନୁମୋଦିତ|ପାଇଲି|ସମାଧାନ|ଶୁଣନ୍ତୁ|ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ|କେଉଁଠି?|କେବେ?|ସଞ୍ଚିତ|Sarvam uses od-IN rather than or-IN'
 }
-if(typeof location==='undefined'||new URLSearchParams(location.search).has('live'))
  data['en-IN']='English|Rice|leaves|yellow|Rice leaves turned yellow yesterday|We will check the field tomorrow|Record|Stop|Offline|Send|Confirm|Which plant part is affected?|Received|Confirmed|Assigned|Approved|Acknowledged|Resolved|Listen|Try again|Which broad area?|When?|Saved|Review observations'
 globalThis.KV=Object.fromEntries(Object.entries(data).map(([id,line])=>{
  const values=line.split('|')

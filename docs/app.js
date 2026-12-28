@@ -1,9 +1,19 @@
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const liveMode=!localDemo&&new URLSearchParams(location.search).has('live')
-const modeHeaders=liveMode?{'X-KV-Mode':'live'}:{}
+const staffRole=!localDemo&&new URLSearchParams(location.search).get('staff')
+const staffMode=['worker','supervisor','expert','farmer'].includes(staffRole)
+const liveMode=!staffMode&&!localDemo&&new URLSearchParams(location.search).has('live')
+const consentMode=liveMode||staffMode
+if(staffMode){
+ for(const id of ['roles','capture','reset','refresh','evaluation','cases','outbox','regional','casebar','heading'])$(id).hidden=true
+ $('mode').textContent='Private pilot · server-assigned roles · no verified field advice'
+ $('signin').querySelector('h1').textContent=staffRole[0].toUpperCase()+staffRole.slice(1)+' sign in'
+ $('staffStatus').hidden=false
+ $('notice').textContent='Use non-sensitive pilot data only.'
+}
+const modeHeaders=staffMode?{'X-KV-Mode':'staff'}:liveMode?{'X-KV-Mode':'live'}:{}
 let textDraft
 function consent(){
- if(!liveMode)return {}
+ if(!consentMode)return {}
  if(!$('allowLive').checked){$('allowLive').focus();throw Error('Read and accept the live sandbox terms first.')}
  return {liveConsent:'review-v1',workspace:activeSpace}
 }
@@ -40,13 +50,39 @@ ononline=()=>{
  if(db&&!localDemo&&!serverReady&&!busy)refresh().catch(()=>say('Reconnected. Refresh before syncing. Your draft remains on this device.'))
 }
 connectivity()
+function localizeCapture(){
+ const lang=$('lang').value
+ const prompts={
+  'te-IN':['పంట వివరాలు నమోదు చేయండి','వినండి','పంట పేరు, కనిపించిన లక్షణాలు, అవి ఎప్పుడు మొదలయ్యాయో చెప్పండి. వ్యక్తిగత వివరాలు చెప్పకండి.','నమోదు చేసిన వివరాలు'],
+  'hi-IN':['फसल की जानकारी दर्ज करें','सुनें','फसल का नाम, दिख रहे लक्षण और वे कब शुरू हुए बताएं। निजी जानकारी न दें।','खेत की रिपोर्ट'],
+  'en-IN':['Record a field report','Listen','Name the crop, what you see and when it began. Leave out personal details.','Field cases']
+ }
+ const strings=prompts[lang]||prompts['en-IN']
+ $('capture').querySelector('h1').textContent=strings[0]
+ $('promptAudio').textContent=strings[1]
+ $('promptAudio').dataset.instruction=strings[2]
+ $('promptAudio').lang=prompts[lang]?lang:'en-IN'
+ $('tip').textContent=strings[2]
+ if(role==='worker')$('heading').textContent=strings[3]
+}
+function playPrompt(){
+ const button=$('promptAudio')
+ if(!window.speechSynthesis)return say(button.dataset.instruction)
+ const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.split('-')[0]===button.lang.split('-')[0])
+ if(!voice)return say(button.dataset.instruction+' · No matching device voice installed.')
+ const utterance=new SpeechSynthesisUtterance(button.dataset.instruction)
+ utterance.lang=button.lang;utterance.voice=voice
+ speechSynthesis.cancel();speechSynthesis.speak(utterance)
+}
 $('lang').onchange=()=>{
  const l=chosen()
  $('tip').textContent='Example · '+l.source
  $('record').textContent=l.record+' · Record observation'
  connectivity()
 }
+$('lang').addEventListener('change',localizeCapture)
 $('lang').onchange()
+localizeCapture()
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')
 function store(method,item){
  return new Promise((resolve,reject)=>{
@@ -66,6 +102,7 @@ async function outbox(){
  const active=await activeRecordings()
  const saved=(await store('getAll')).filter(d=>!active.has(d.id))
  const items=saved.filter(validDraft)
+ if(items.length&&$('automatic').checked)scheduleSync()
  $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>${d.partial?'<strong>Recovered partial recording · listen before syncing</strong><br>':''}Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
  for(const d of saved.filter(d=>!items.includes(d))){
   const panel=document.createElement('article')
@@ -87,14 +124,25 @@ async function outbox(){
 }
 async function api(body){
  if(localDemo)return sandbox(body,role)
- const r=await fetch(body?'/api/'+role:'/api/list',body?{method:'POST',headers:{...modeHeaders,'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({...body,...(liveMode?{workspace:activeSpace}:{}),...(['logout','reset'].includes(body.action)?{}:consent())})}:{headers:modeHeaders})
+ const r=await fetch(body?'/api/'+role:'/api/list',body?{method:'POST',headers:{...modeHeaders,'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({...body,...(consentMode?{workspace:activeSpace}:{}),...(['logout','reset'].includes(body.action)?{}:consent())})}:{headers:modeHeaders})
  const data=await r.json()
  if(r.status===401){
+  if(staffMode){
+   sessionStorage.removeItem('kv-signed')
+   $('privacy').hidden=$('logout').hidden=$('heading').hidden=true
+   $('staffStatus').textContent='Sign in with a provisioned pilot key.'
+   db?.close();db=null;activeSpace=null;$('automatic').checked=false;$('allowLive').checked=false;$('outbox').replaceChildren()
+  }
   $('signin').hidden=false
   rows=[];serverReady=false;$('cases').replaceChildren();$('daily').replaceChildren();$('map').replaceChildren();$('casebar').hidden=true
   for(const id of ['capture','outbox','cases','roles','regional','guided','logout','reset'])$(id).hidden=true
  }
  if(liveMode&&!body&&(!r.ok||!data.live))throw Error('Live processing is unavailable. No input was sent. Use Demo Mode or try again later.')
+ if(r.status===429){
+  const header=r.headers.get('retry-after')
+  const delay=header&&/^\d+$/.test(header)?Number(header)*1000:null
+  throw Object.assign(Error((data.detail||'Rate limited')+(delay?' · retry in '+delay/1000+' s':' · use no-credit demo')),{delay})
+ }
  if(!r.ok&&data.receipts?.length)throw Error(data.detail+' '+data.receipts.map(x=>x.endpoint+' HTTP '+(x.status||'unreachable')+' · '+x.elapsedMs+' ms').join(', '))
  if(!r.ok) throw Error(typeof data.detail==='string'?data.detail:'Check the report fields')
  return data
@@ -104,6 +152,10 @@ async function refresh(){
  if(liveMode&&(!r.live||!r.workspace))throw Error('Live backend unavailable')
  if(liveMode)$('availability').textContent=r.online?'Live workspace connected · shared credits apply.':'Provider unavailable or credits exhausted. You can still review saved cases.'
  if(liveMode&&activeSpace!==r.workspace){serverReady=false;throw Error('Workspace changed. Reload before continuing.')}
+ if(staffMode&&(!r.managed||r.workspace!==activeSpace||r.role!==staffRole)){
+  location.reload()
+  throw Error('Staff session changed')
+ }
  serverReady=true;managed=!!r.managed
  $('signin').hidden=true
  $('cases').hidden=false
@@ -129,7 +181,10 @@ function render(){
  $('toolKey').type='password';$('toolKey').value=''
  $('guided').hidden=liveMode||managed||!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
+ $('autoPanel').hidden=!consentMode||role!=='worker'
+ if(role!=='worker')$('automatic').checked=false
  $('heading').textContent={admin:'Organization summary',worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
+ if(role==='worker')localizeCapture()
  $('regional').hidden=role!=='supervisor'
  if(role!=='supervisor'){$('daily').replaceChildren();$('map').replaceChildren()}
  if(role==='supervisor'){
@@ -346,13 +401,14 @@ const intake=async submit=>{
 document.onclick=async e=>{
  const b=e.target.closest('button')
  if(!b||b.closest('#signin'))return
+ if(b.id==='promptAudio'){playPrompt();return}
  if(busy){say('Please wait for the current action to finish.');return}
  if(rec?.state==='recording'&&b.id!=='record')return say('Stop recording first')
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
-  if(liveMode&&!b.dataset.delete&&!['logout','reset','refresh'].includes(b.id)&&rec?.state!=='recording')consent()
-  if(b.id==='extract'&&liveMode){
+  if(consentMode&&!b.dataset.delete&&!['logout','reset','refresh'].includes(b.id)&&rec?.state!=='recording')consent()
+  if(b.id==='extract'&&consentMode){
    const text=$('observation').value.trim(),lang=chosen().id
    if(!textDraft||textDraft.text!==text||textDraft.lang!==lang)textDraft={text,lang,action:'text',id:crypto.randomUUID()}
    const report=await api(textDraft)
@@ -367,11 +423,12 @@ document.onclick=async e=>{
    await refresh();say('Visit order approved');return
   }
   if(b.id==='logout'){
-   if(!confirm('End this session and erase its cases?'))return
+   if(!confirm(staffMode?'Sign out of your pilot workspace? Shared records remain.':'End this session and erase its cases?'))return
    if((await store('getAll')).length)throw Error('Sync or delete local drafts before ending this session.')
    await api({action:'logout',id:crypto.randomUUID()})
    if(liveMode){db.close();indexedDB.deleteDatabase('kv-live-'+activeSpace);localStorage.removeItem('kv-last-live')}
-   location.replace('./desk.html');return
+   if(staffMode)sessionStorage.removeItem('kv-signed')
+   location.replace(staffMode?'./':'./desk.html');return
   }
   if(b.id==='copyKey'){if(!$('toolKey').value)throw Error('Create a temporary key first');await navigator.clipboard.writeText($('toolKey').value);say('Copied. Clear clipboard after configuring the private secret.');return}
   if(b.id==='grant'){
@@ -396,7 +453,7 @@ document.onclick=async e=>{
    if(!navigator.onLine)throw Error('Offline. Connect before sending.')
    if(!serverReady)await refresh()
    if(role!=='worker')throw Error('Select Worker before sync.')
-   if(!confirm(liveMode?'Send this consented, non-sensitive recording for transcription and extraction?':'Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
+   if(!confirm(consentMode?'Send this consented, non-sensitive recording for transcription and extraction?':'Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
    say('Uploading…')
    try{const body=await store('get',sync)
    if(!validDraft(body)){await outbox();throw Error('Missing or damaged draft. Refresh the outbox.')}
@@ -466,13 +523,81 @@ $('signin').onsubmit=async e=>{
  const credential=$('access').value
  $('access').value=''
  try{
-  const r=await fetch('/api/switch',{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({credential})})
+  const r=await fetch('/api/switch',{method:'POST',headers:{...modeHeaders,'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({credential})})
   if(!r.ok)throw Error('Sign in failed. Check access or try later.')
+  if(staffMode){sessionStorage.setItem('kv-signed','1');location.reload();return}
   await refresh();say('Signed in')
- }catch(error){say(error.message)}
+ }catch(error){if(staffMode)$('staffStatus').textContent=error.message;else say(error.message)}
 }
+let syncTimer,syncAttempt=0
+const automatic=$('automatic')
+function scheduleSync(delay=1200){
+ clearTimeout(syncTimer)
+ if(!consentMode||!automatic.checked||!$('allowLive').checked||!db||role!=='worker')return
+ if(!navigator.onLine){$('syncStatus').textContent='Offline · waiting for connection';return}
+ syncTimer=setTimeout(drainDrafts,delay)
+}
+async function drainDrafts(){
+ if(!automatic.checked||!$('allowLive').checked||!db||role!=='worker'||!navigator.onLine)return
+ if(busy||rec?.state==='recording')return scheduleSync(2000)
+ busy=true
+ let sent=false
+ try{
+  const active=await activeRecordings()
+  const draft=(await store('getAll')).find(d=>validDraft(d)&&!d.partial&&!active.has(d.id))
+  if(!draft){$('syncStatus').textContent='No complete drafts waiting';return}
+  $('syncStatus').textContent='Checking workspace…'
+  await refresh()
+  if(!automatic.checked||!$('allowLive').checked||role!=='worker')return
+  $('syncStatus').textContent='Sending '+draft.id.slice(0,8)
+  sent=true
+  const result=await api(draft)
+  if(result.id!==draft.id||!result.evidence)throw Error('No matching receipt')
+  await store('delete',draft.id)
+  syncAttempt=0
+  await outbox()
+  $('syncStatus').textContent='Synced · '+draft.id.slice(0,8)
+  await refresh()
+ }catch(error){
+  if(!sent&&syncAttempt<3&&error.delay!==null){
+   const wait=Math.max(error.delay||0,2000*2**syncAttempt++)
+   $('syncStatus').textContent='Workspace unavailable · retry in '+Math.ceil(wait/1000)+' s'
+   scheduleSync(wait)
+  }else{
+   automatic.checked=false
+   $('syncStatus').textContent='Sync paused · check cases and outbox before retrying. '+error.message
+  }
+ }finally{busy=false}
+}
+automatic.onchange=()=>{
+ if(automatic.checked&&!$('allowLive').checked){automatic.checked=false;return say('Confirm processing consent first.')}
+ syncAttempt=0
+ $('syncStatus').textContent=automatic.checked?'Automatic sync enabled':'Manual sync'
+ scheduleSync()
+}
+$('allowLive').onchange=()=>{if(!$('allowLive').checked){automatic.checked=false;automatic.onchange()}}
+addEventListener('online',()=>scheduleSync())
 let activeSpace
 async function boot(){
+ if(staffMode){
+  $('signin').hidden=false
+  if(!sessionStorage.getItem('kv-signed'))return
+  const info=await api()
+  $('signin').hidden=true
+  if(!info.managed||!info.workspace)throw Error('Staff access unavailable')
+  if(info.role!==staffRole){
+   if(!roles.includes(info.role))throw Error('Check your assigned role')
+   location.replace('./desk.html?staff='+info.role);return
+  }
+  managed=true;role=info.role;activeSpace=info.workspace
+  $('privacy').hidden=$('liveTerms').hidden=$('refresh').hidden=$('heading').hidden=false
+  $('privacy').querySelector('h2').textContent='Private pilot'
+  $('availability').textContent='Signed in · '+role
+  $('liveTerms').querySelector('p').textContent='Non-sensitive observations only. Pilot accounts have assigned permissions.'
+  $('liveTerms').querySelectorAll('p')[1].textContent='Audio cleanup starts after 24 hours. Sign-in lasts one hour. Sign-out leaves shared pilot records in place. Do not submit personal information.'
+  $('typed').hidden=role!=='worker'
+  $('staffStatus').textContent=''
+ }
  if(liveMode){
   if(navigator.onLine){
    const r=await api()
@@ -491,13 +616,14 @@ if(liveMode){
  $('availability').textContent=navigator.onLine?'Workspace connected. Review the terms before recording.':'Offline · drafts stay on this device.'
  $('liveTerms').hidden=$('refresh').hidden=false
 }
-const openDB=indexedDB.open(liveMode?'kv-live-'+activeSpace:localDemo?'kv-rehearsal':'field',1)
+const openDB=indexedDB.open(staffMode?'kv-staff-'+activeSpace:liveMode?'kv-live-'+activeSpace:localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})
 openDB.onsuccess=async()=>{db=openDB.result;db.onversionchange=()=>db.close();await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}
 openDB.onerror=()=>say('Storage unavailable. Enable IndexedDB.')
 }
 boot().catch(e=>{
- if(liveMode)$('availability').textContent=e.message
+ if(staffMode)$('staffStatus').textContent=e.message
+ else if(liveMode)$('availability').textContent=e.message
  else say(e.message)
 })
 

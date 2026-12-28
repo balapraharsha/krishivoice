@@ -62,7 +62,7 @@ try{
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),360)
   await p.close()
  }
- console.log('10 corrected synthetic confirmation paths')
+ console.log(Object.keys(KV).length,'corrected synthetic confirmation paths')
  const drafts=await page(390)
  await drafts.evaluate(async audio=>{
   const r=indexedDB.open('field',1)
