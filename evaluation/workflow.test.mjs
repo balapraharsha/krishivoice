@@ -23,6 +23,7 @@ globalThis.fetch=async(url,init)=>{
  if(fail==='timeout')throw Error('timeout')
  if(fail==='delay')return Response.json({},{status:429,headers:{'retry-after':'41'}})
  if(fail==='rate')return Response.json({},{status:429})
+ if(fail?.api===api)return Response.json(fail.body||{},{status:fail.status})
  if(fail===api)return Response.json({},{status:503})
  if(api==='speech-to-text')return Response.json({transcript:'Rice leaves turned yellow'})
  if(api==='completions')return Response.json({choices:[{message:{content:JSON.stringify({crop:empty?null:'Rice',part:'leaves',symptoms:'yellow',time:null,location:null,severity:null})}}]})
@@ -277,5 +278,31 @@ test('KV-05 never echo a raw treatment or a negated sign',async()=>{
   const d=await drive(v,b,await v('run',b))
   assert.equal(d.state,'Completed',d.error)
   assert.doesNotMatch(d.update,/yellow|chemical|XYZ/i)
+ }
+})
+
+for(const status of [400,401,402,403,404,500,200])test('KV-06/07/08 extraction attribution and retry '+status,async()=>{
+ const v=visitor(),b=input()
+ await v('config')
+ const start=await v('run',b)
+ const before=calls.filter(x=>x==='speech-to-text').length
+ fail={api:'completions',status}
+ let d
+ try{d=await drive(v,b,start)}finally{fail=''}
+ assert.equal(d.step,7)
+ assert.match(d.error,/105B/)
+ assert.equal(d.events[4].status,'Completed')
+ assert.equal(d.events[5].status,'Completed')
+ assert.ok(d.events.slice(7).every(e=>e.status==='Blocked by upstream failure'))
+ assert.equal(Number.isFinite(d.retryAt),status===500||status===200)
+ if(!d.retryAt)await v('retry',{},409)
+ else{
+  const real=Date.now
+  try{
+   Date.now=()=>real()+4000
+   const end=await drive(v,b,await v('retry'))
+   assert.equal(end.state,'Completed',end.error)
+   assert.equal(calls.filter(x=>x==='speech-to-text').length,before+1)
+  }finally{Date.now=real}
  }
 })

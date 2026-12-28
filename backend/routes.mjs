@@ -936,7 +936,15 @@ export async function handle(req, env) {
         } catch {
           check(false, 'Invalid extraction. Retry the saved report.', 502)
         }
-        await save()
+        try {
+          await save()
+        } catch (error) {
+          if (!runner || error instanceof Response) throw error
+          throw Response.json(
+            { detail: 'Case storage unavailable', storageFailure: true, receipts: c.receipts },
+            { status: 503 },
+          )
+        }
       }
       return send(c)
     }
@@ -1831,6 +1839,14 @@ export async function handle(req, env) {
     c.state = next
     await save()
     return send(project(c))
+  } catch (error) {
+    // Include the latest provider receipt even when validation rejects an HTTP 200.
+    if (runner && error instanceof Response && receipts.length) {
+      const body = await error.clone().json().catch(() => null)
+      if (body && !body.receipts)
+        throw Response.json({ ...body, receipts }, { status: error.status, headers: error.headers })
+    }
+    throw error
   } finally {
     if (exclusive)
       await stmt('DELETE FROM kv_lock WHERE sid=? AND id=? AND owner=?', sid, b.id, owner).run()

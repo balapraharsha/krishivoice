@@ -93,14 +93,14 @@ function render(data){
   $('update').lang=r.outputLanguage||r.lang
   $('audioNote').textContent=r.audioHash?'Bulbul speech · approved original. Acknowledgement was simulated.':'Synthetic demo · no speech requested.'
  }
- if(r.error)message(r.error+(Number.isFinite(r.retryAt)?' · Retry after '+new Date(r.retryAt).toLocaleString():' · No retry time supplied. Use the no-credit demo.'))
+ if(r.error)message(r.error+(Number.isFinite(r.retryAt)?' · Retry after '+new Date(r.retryAt).toLocaleString():' · Reset or run the no-credit demo.'))
  products()
 }
 async function loop(data){
  render(data)
  while(r.state==='Running'&&!stop){
   const body={step:r.step}
-  if(r.step===5){
+  if([5,7,8].includes(r.step)){
    if(!config&&r.kind==='demo')config=r.mode==='synthetic'?{}:{audio:await wav(await demo(r.lang))}
    if(!config)throw Error('Original private input unavailable. Reset and submit again.')
    Object.assign(body,{audio:config.audio,text:config.text})

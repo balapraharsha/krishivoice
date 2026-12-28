@@ -62,6 +62,7 @@ export default async function workflow(req,res){
    const response=await fetch(origin+'/api/'+path,{method:body?'POST':'GET',headers:{'x-kv-proxy':process.env.KV_PROXY_SECRET,'x-kv-ip':req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'','x-kv-runner':'1',...(s?.sid?{cookie:'__Host-kv='+s.sid}:{}),...(body?{'x-field':'1',origin,'content-type':'application/json'}:{})},body:body?JSON.stringify({...body,liveConsent:'review-v1'}):undefined,signal:AbortSignal.timeout(48000),redirect:'error'})
    const result=await response.json()
    operations.push({action:body?.action||path,http:response.status,ms:now()-start,...(!response.ok&&result.receipts?{provider:result.receipts}:{})})
+   if(!response.ok&&result.storageFailure)throw Object.assign(new Error('D1 case write failed. Retry to reconcile the saved transcript. Extraction may be billed again.'),{status:503,storage:true})
    if(response.status===429){
     const delay=response.headers.get('retry-after')
     const until=delay&&(/^\d+$/.test(delay)?now()+Number(delay)*1000:Date.parse(delay))
@@ -128,9 +129,9 @@ export default async function workflow(req,res){
   if(s.native){
    try{snapshot=await request('list');restore(snapshot)}
    catch(e){
-    if(e.status||!s.id||s.id!==id||op!=='step'||s.state!=='Running')throw e
+    if((e.status&&e.status!==503)||!s.id||s.id!==id||op!=='step'||s.state!=='Running')throw e
     s.offlineFailure=true;s.ended=now()
-    s.state='Failed';s.error='Checkpoint unavailable. Retry after reconnecting.';s.retryAt=now()+2000*2**s.attempt
+    s.state='Failed';s.error=e.status===503?'Worker checkpoint storage unavailable. Retry after recovery.':'Checkpoint unavailable. Retry after reconnecting.';s.retryAt=now()+2000*2**s.attempt
     s.events[s.step-1]={number:s.step,status:'Failed',start:now(),end:now(),ms:0,output:s.error,retries:s.attempt,calls:[]}
    }
   }
@@ -195,7 +196,7 @@ export default async function workflow(req,res){
    const n=s.step,t=now()
    try{
     const info=await list()
-    if(n===5){
+    if(n===5||n===7||n===8){
      ensure(s.kind!=='text'||fixture||!b.audio,'Unexpected audio for text')
      ensure(hash(b.audio||b.text||'')===s.input,'Supply the original input again')
      await as('worker')
@@ -211,9 +212,11 @@ export default async function workflow(req,res){
      ensure(['hi-IN','te-IN','en-IN',...Object.keys(acknowledgements)].includes(row.lang),'Language mismatch. Select the spoken language or disable auto detection.',422)
      const status=fixture?'Simulated':'Completed'
      const silent=fixture||s.kind==='text'
+     if(n===5){
      mark(5,silent?'No speech service':'Saaras v4 · bundled sync',silent?'Skipped':status,t,operations)
      mark(6,'Source received',status)
-     mark(7,fixture?'Fixture fields':silent?'Sarvam 105B · text':'Sarvam 105B · same sync request',status,t,silent?operations:[])
+     }
+     if(n!==8)mark(7,fixture?'Fixture fields':silent?'Sarvam 105B · text':'Sarvam 105B · same sync request',status,t,silent?operations:[])
      mark(8,Object.values(row.evidence).filter(Boolean).length+' populated fields',status)
      const grounded=Object.values(row.evidence).every(v=>!v||row.source.includes(v))
      ensure(grounded,'Unquoted evidence. Review the original.',422)
@@ -300,9 +303,34 @@ export default async function workflow(req,res){
      }else ensure(false,'Invalid stage',409)
     }
    }catch(e){
-    s.state='Failed';s.error=e.status?e.message:'Connection interrupted or timeout'
+    const call=operations.at(-1)
+    const receipt=call?.provider?.at(-1)
+    const service={'speech-to-text':'Saaras','v2/chat/completions':'105B',translate:'Mayura','text-to-speech':'Bulbul'}[receipt?.endpoint]
+    if(service==='105B'&&n===5){
+     const typed=s.kind==='text'
+     mark(5,typed?'Typed input':'Transcript saved',typed?'Skipped':'Completed',t)
+     mark(6,'Source received')
+    }
+    if(e.storage&&s.step===7)mark(7,'Extraction returned before case write failed')
+    const code=receipt?.status??e.status
+    const guidance={
+     400:'Check the input and language before starting again.',
+     401:'The operator must check the service credentials.',
+     402:'The operator must check the credit balance.',
+     403:'Ask the operator to check account access.',
+     404:'Ask the operator to check the configured endpoint.',
+     408:'The request timed out. Retry after the delay.',
+     429:'Rate limit reached. Wait or run the no-credit demo.'
+    }
+    const reason=guidance[code]||(code===200?'Unusable response. Retry the saved stage.':'Service unavailable. Retry after the delay.')
+    s.state='Failed'
+    s.error=e.storage?e.message:service?service+' · '+(code?'HTTP '+code:'network failure')+' · '+reason:
+      e.status===429?e.message+' · Wait or run the no-credit demo.':
+      e.status===503?'Worker storage or service unavailable. Refresh to reconcile the saved case.':
+      e.status?e.message:'Connection interrupted. Check the workspace before retrying.'
     s.ended=now()
-    s.retryAt=e.status===429?e.retryAt:now()+2000*2**s.attempt
+    const recoverable=!code||code===200||code===408||code>=500
+    s.retryAt=e.status===429?e.retryAt:recoverable?now()+2000*2**s.attempt:null
     s.events[s.step-1]={number:s.step,status:e.status===429?'Rate limited':'Failed',start:t,end:now(),ms:now()-t,output:s.error,retries:s.attempt,calls:operations}
    }
    if(s.state!=='Running'||s.step<=n)break
