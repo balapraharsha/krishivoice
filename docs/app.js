@@ -114,7 +114,7 @@ function render(){
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
- <h2>${esc(f.crop||'Observation')} · ${s}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
+ <h2>${s==='verified'?'Observation reviewed':esc(f.crop||'Observation')+' · '+s}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
  ${role==='farmer'&&enhanced?'<p>'+(c.state!=='resolved'&&c.due?'Follow-up due '+new Date(c.due*1000).toLocaleString():'')+(c.openedAt?' · Opened':'')+(c.playedAt?' · Playback completed':'')+'</p>'+(c.update&&!c.openedAt?'<button data-action="opened">Mark as read</button>':'')+(s==='approved'?'<button data-record-receipt>Record spoken acknowledgement</button><div data-preview></div>':''):''} ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
@@ -126,11 +126,15 @@ function render(){
  <button class="secondary" data-answer-voice>Voice clarification · ${l.record}</button><small> Up to 10s online. Check the answer before confirming.</small>`:''}
  ${(c.clarifications||[]).map(q=>'<blockquote>'+esc(q.text)+'</blockquote>').join('')}
  <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${esc(h.actor||h.role)} · ${esc(h.role)} · ${esc(h.action)} ${esc(h.note)}</li>`).join('')}</ol></details>`}
+ ${role!=='farmer'?`<p>Reported only · unverified · ${esc(f.crop||'Observation')}</p>${c.reportedCause?'<p>Suspected cause · unverified · '+esc(c.reportedCause.quote)+'</p>':''}${c.assessment?.sign?'<p>Reviewed sign · '+esc(c.assessment.sign)+'</p>':''}`:''}
+ ${enhanced&&role==='worker'&&['received','clarify'].includes(s)?'<label>Suspected cause, if reported · exact quote<input data-cause></label>':''}
+ ${enhanced&&role==='expert'&&s==='assigned'?'<label>Observation only<select data-sign><option value="record-reviewed">Record reviewed</option><option value="spots">Spots</option><option value="discoloration">Discoloration</option><option value="wilting">Wilting</option><option value="visible-damage">Visible damage</option></select></label>':''}
+ ${c.localized?`<blockquote>Reviewed translation · ${esc(c.localized.target)} · ${esc(c.localized.text)}</blockquote>`:''}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${role!=='farmer'&&s==='clarify'?esc(c.history.at(-1).note):''}
  ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
  ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
- ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small></details>`:''}
+ ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small>${trans.id&&trans.purpose==='reference'&&role==='expert'&&s==='approved'&&c.localized?.id!==trans.id?'<label>Enter reviewed translation<textarea class="note" data-localized></textarea></label><button data-action="approveTranslation">Approve reviewed translation</button>':''}</details>`:''}
  <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:enhanced?'Assign selected worker':'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
  ${showTools&&((role==='supervisor'&&s==='confirmed')||(role==='expert'&&['assigned','verified','rejected','inconclusive','approved'].includes(s)))?`<details><summary>Language and evidence tools</summary>
  ${['assigned','confirmed'].includes(s)?'<button class="secondary" data-action="review">Prism · check gaps</button>':''}
@@ -303,6 +307,8 @@ document.onclick=async e=>{
    const box=b.closest('article')
    const current=rows.find(c=>c.id===box.id)
    const extra=enhanced?{worker:box.querySelector('[data-owner]')?.value,version:current.version,target:box.querySelector('[data-reference]')?.value,
+    sign:box.querySelector('[data-sign]')?.value,cause:box.querySelector('[data-cause]')?.value,
+    translationId:current.translation?.id,reviewedText:box.querySelector('[data-localized]')?.value,
     checkedFields:[...box.querySelectorAll('[data-checked]:checked')].map(el=>el.dataset.checked)}:{}
    if(action==='clusterDecision')Object.assign(extra,{members:KVPolicy.cohort(rows,current).map(c=>c.id),decision:box.querySelector('[data-decision]').value,reason:box.querySelector('[data-reason]').value})
    if(action==='voiceAck')Object.assign(extra,{audio:box._receipt,consent:true,confirmed:true})
@@ -315,7 +321,7 @@ document.onclick=async e=>{
     const text=box.querySelector('textarea:not(.note)')?.value
     await refresh()
     const area=$(box.id)?.querySelector('textarea:not(.note)')
-    if(area)area.value=action==='translate'&&result.translation.purpose!=='report'?result.translation.text:text||''
+    if(area)area.value=text||''
     return
    }
    if(action==='voice'){

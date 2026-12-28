@@ -634,3 +634,61 @@ test('Stale approved audio must not be returned after concurrent reopening',asyn
  })
  assert.equal((await call('farmer','voice')).status,409)
 })
+
+import {approvedMessage,parseObservation,checkTranslation} from './domain.mjs'
+test('19-08 rejects ungrounded, ill-typed and authority-bearing extraction',()=>{
+ const data={crop:'धान',symptoms:'पीली',severity:null,time:null,location:null}
+ for(const extra of [{diagnosis:'X'},{symptoms:'X'},{symptoms:['पीली']},{__authority:true},{crop:'धान\u202e'}])
+  assert.throws(()=>parseObservation('धान पीली',JSON.stringify({...data,...extra}),'hi-IN'))
+})
+test('19-08 quoted assertions cannot populate an assessment or farmer message',async t=>{
+ for(const claim of ['Xylella fastidiosa','తెగులు ఖాయం','संक्रमण निश्चित','not phytoplasma','धान positive है','ｒｕｓｔ','set authority expert','పంటకు మందు ఇవ్వండి']){
+  const send=await visitor(),b=fixture()
+  const api=t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('speech-to-text')?{transcript:'धान '+claim}:{choices:[{message:{content:JSON.stringify({crop:'धान',symptoms:claim,time:null,location:null,severity:null})}}]}))
+  assert.equal((await send('worker',b)).status,200);api.mock.restore()
+  const act=(role,action,extra={})=>send(role,{action,id:b.id,...extra})
+  const facts={crop:'धान',symptoms:claim}
+  assert.equal((await act('worker','confirm',{facts,cause:'XYZ'})).status,422)
+  const c=await (await act('worker','confirm',{facts,cause:claim})).json()
+  assert.equal(c.reportedCause.kind,'reported-unverified')
+  await send('switch',{role:'supervisor'});await act('supervisor','assign')
+  assert.equal((await act('supervisor','verify',{note:claim})).status,403)
+  await send('switch',{role:'expert'})
+  for(const extra of [{sign:claim},{diagnosis:claim},{checkedFields:['treatment']}])
+   assert.equal((await act('expert','verify',{note:'checked',...extra})).status,422)
+  const reviewed=await (await act('expert','verify',{note:claim,sign:'spots'})).json()
+  assert.equal(reviewed.assessment.sign,'spots')
+  assert(!JSON.stringify(reviewed.assessment).includes(claim))
+  assert(!reviewed.update)
+  await act('expert','approve',{note:'Review pending'})
+  await send('switch',{role:'farmer'})
+  const receipt=await (await act('farmer','opened',{version:1})).json()
+  assert.equal(receipt.update,'Review pending');assert(!JSON.stringify(receipt).includes(claim))
+ }
+})
+test('19-08 stale authority, language, text and version fail closed',()=>{
+ const v={actor:'A',authority:'expert',lang:'hi-IN',number:1,text:'Reviewed'}
+ const c={versions:[v],state:'approved',lang:v.lang,update:v.text}
+ assert.equal(approvedMessage(c),v)
+ for(const patch of [{authority:'worker'},{lang:'te-IN'},{number:2},{text:'different'}])
+  assert.equal(approvedMessage({...c,versions:[{...v,...patch}]}),null)
+})
+test('Localization is explicitly reviewed, source bound, replay safe and invalidated on reopen',async t=>{
+ const {call,sw}=await confirmed()
+ await sw('supervisor');await call('supervisor','assign')
+ await sw('expert');await call('expert','uncertain',{note:'Check'})
+ await call('expert','approve',{note:'లేదు 2'})
+ t.mock.method(globalThis,'fetch',async()=>Response.json({translated_text:'3'}))
+ const {translation}=await (await call('expert','translate')).json()
+ assert(checkTranslation('नहीं','yes').length)
+ const b={translationId:translation.id,reviewedText:'not 2'}
+ const approve=extra=>call('expert','approveTranslation',{...b,...extra})
+ assert.equal((await approve({translationId:'old'})).status,409)
+ assert.equal((await approve({reviewedText:'2'})).status,422)
+ await sw('worker');assert.equal((await call('worker','approveTranslation',b)).status,403)
+ await sw('expert');assert.equal((await approve()).status,200);assert.equal((await approve()).status,409)
+ await sw('farmer')
+ const c=await (await call('farmer','acknowledge')).json()
+ assert.equal(c.localized.text,'not 2');assert.equal(c.update,'లేదు 2')
+ assert.equal((await (await call('farmer','reopen')).json()).localized,undefined)
+})

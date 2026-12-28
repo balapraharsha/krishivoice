@@ -12,3 +12,5 @@ dist/
 .venv/
 .env.*
 !.env.example
+
+.closure-reserve*

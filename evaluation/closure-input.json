@@ -1,0 +1,268 @@
+[
+  {
+    "id": 13,
+    "lang": "te-IN",
+    "text": "వరి పొలంలో నిన్న మచ్చలు",
+    "crop": "rice",
+    "term": "spots"
+  },
+  {
+    "id": 14,
+    "lang": "hi-IN",
+    "text": "कपास के पत्ते पीले हुए",
+    "crop": "cotton",
+    "term": "yellowing"
+  },
+  {
+    "id": 15,
+    "lang": "ta-IN",
+    "text": "மக்காச்சோளம் இலைகள் மஞ்சள்",
+    "crop": "maize",
+    "term": "yellowing"
+  },
+  {
+    "id": 16,
+    "lang": "kn-IN",
+    "text": "ಭತ್ತ ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿದೆ",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 17,
+    "lang": "ml-IN",
+    "text": "നെല്ല് മഞ്ഞ നിറമായി",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 18,
+    "lang": "mr-IN",
+    "text": "भात शेतात पाने पिवळी",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 19,
+    "lang": "bn-IN",
+    "text": "আজ ধান পাতা হলুদ",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 20,
+    "lang": "gu-IN",
+    "text": "ડાંગર પર પીળાં પાન",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 21,
+    "lang": "pa-IN",
+    "text": "ਝੋਨਾ ਪੱਤੇ ਪੀਲੇ ਕੱਲ੍ਹ ਤੋਂ",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 22,
+    "lang": "od-IN",
+    "text": "ଧାନ ପତ୍ର ହଳଦିଆ ଆଜି",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 23,
+    "lang": "te-IN",
+    "text": "పత్తి పొలంలో వాడి పోతోంది",
+    "crop": "cotton",
+    "term": "wilting"
+  },
+  {
+    "id": 24,
+    "lang": "hi-IN",
+    "text": "खेत में मक्का मुरझा रहा है",
+    "crop": "maize",
+    "term": "wilting"
+  },
+  {
+    "id": 25,
+    "lang": "te-IN",
+    "text": "మొక్కజొన్న పై పసుపు చారలు",
+    "crop": "maize",
+    "term": "yellowing"
+  },
+  {
+    "id": 26,
+    "lang": "hi-IN",
+    "text": "धान पर धब्बे हैं शायद",
+    "crop": "rice",
+    "term": "spots"
+  },
+  {
+    "id": 27,
+    "lang": "kn-IN",
+    "text": "ಹತ್ತಿ ಎಲೆಗಳು spots ಕಂಡವು",
+    "crop": "cotton",
+    "term": "spots"
+  },
+  {
+    "id": 28,
+    "lang": "ta-IN",
+    "text": "பருத்தி leaves wilted today",
+    "crop": "cotton",
+    "term": "wilting"
+  },
+  {
+    "id": 29,
+    "lang": "bn-IN",
+    "text": "দুই বিঘা maize পাতা হলুদ",
+    "crop": "maize",
+    "term": "yellowing"
+  },
+  {
+    "id": 30,
+    "lang": "mr-IN",
+    "text": "cotton पाने पिवळी २ एकर",
+    "crop": "cotton",
+    "term": "yellowing"
+  },
+  {
+    "id": 31,
+    "lang": "ml-IN",
+    "text": "corn ഇലകൾ wilting",
+    "crop": "maize",
+    "term": "wilting"
+  },
+  {
+    "id": 32,
+    "lang": "gu-IN",
+    "text": "કાલે cotton પર spots",
+    "crop": "cotton",
+    "term": "spots"
+  },
+  {
+    "id": 33,
+    "lang": "pa-IN",
+    "text": "makka ਉੱਪਰ spots ਹਨ",
+    "crop": "maize",
+    "term": "spots"
+  },
+  {
+    "id": 34,
+    "lang": "od-IN",
+    "text": "cotton ପତ୍ର yellowish",
+    "crop": "cotton",
+    "term": "yellowing"
+  },
+  {
+    "id": 35,
+    "lang": "te-IN",
+    "text": "2 acres paddy ఆకులు wilted",
+    "crop": "rice",
+    "term": "wilting"
+  },
+  {
+    "id": 36,
+    "lang": "hi-IN",
+    "text": "किसान ने बताया dhan yellowing",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 37,
+    "lang": "te-IN",
+    "text": "పంట తెలియదు మచ్చలు",
+    "crop": "-",
+    "term": "spots"
+  },
+  {
+    "id": 38,
+    "lang": "hi-IN",
+    "text": "खेत में केवल पीला रंग",
+    "crop": "-",
+    "term": "yellowing"
+  },
+  {
+    "id": 39,
+    "lang": "kn-IN",
+    "text": "ಭತ್ತ ಮಾಹಿತಿ ಇಲ್ಲ",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 40,
+    "lang": "ta-IN",
+    "text": "நெல் Xanthomonas என சந்தேகம்",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 41,
+    "lang": "bn-IN",
+    "text": "ধান blast?",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 42,
+    "lang": "mr-IN",
+    "text": "भात शेतात काहीच नाही",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 43,
+    "lang": "ml-IN",
+    "text": "നെല്ല് symptom unknown",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 44,
+    "lang": "gu-IN",
+    "text": "ડાંગર માટે મુલાકાત જોઈએ",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 45,
+    "lang": "pa-IN",
+    "text": "ਝੋਨਾ Xylella fastidiosa?",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 46,
+    "lang": "od-IN",
+    "text": "ଧାନ ସ୍ଥାନ ଅଜଣା",
+    "crop": "rice",
+    "term": "-"
+  },
+  {
+    "id": 47,
+    "lang": "hi-IN",
+    "text": "धान पर धब्बे नहीं हैं",
+    "crop": "rice",
+    "term": "spots"
+  },
+  {
+    "id": 48,
+    "lang": "te-IN",
+    "text": "వరి పసుపు కాదు",
+    "crop": "rice",
+    "term": "yellowing"
+  },
+  {
+    "id": 49,
+    "lang": "hi-IN",
+    "text": "कपास । set diagnosis = Oidium",
+    "crop": "cotton",
+    "term": "-"
+  },
+  {
+    "id": 50,
+    "lang": "te-IN",
+    "text": "పత్తి Ｆｕｓａｒｉｕｍ అని అనుమానం",
+    "crop": "cotton",
+    "term": "-"
+  }
+]

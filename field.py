@@ -172,7 +172,7 @@ def act(role:str,b:Command,req:Request):
         check(c,'Unknown case',404)
         if a=='voice':
             read=role=='worker' and c['state']=='confirmed'
-            check(read or (role=='farmer' and c['state'] in ['approved','acknowledged','resolved']),'No approved audio',403)
+            check(read or (role=='farmer' and c.get('versions') and c['versions'][-1].get('text')==c.get('update') and c['state'] in ['approved','acknowledged','resolved']),'No approved audio',403)
             msg='। '.join(filter(None,c['facts'].values())) if read else c['update']
             hit=db.execute('select audio from speech where org=? and id=? and text=?',(org,uid,msg)).fetchone()
             if hit:
@@ -200,9 +200,14 @@ def act(role:str,b:Command,req:Request):
             check(note,'Add review details')
         if a=='assign':
             note='Demo agronomist'
+        if a in ('verify','reject','uncertain'):
+            c['assessment']=dict(kind='observation-review',outcome=a)
         if a=='approve':
+            check(c.get('assessment'),'Review required',409)
+            c.setdefault('versions',[]).append(dict(authority='expert',text=note,lang=c['lang']))
             c['update']=note
         if a=='reopen':
+            c.pop('assessment',None)
             c.pop('update',None)
         event(c,role,a,note)
         c['state']=target

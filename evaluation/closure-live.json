@@ -1,0 +1,504 @@
+[
+  {
+    "lang": "te-IN",
+    "calls": [
+      {
+        "model": "sarvam-prism",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 427
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 738
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 629
+      }
+    ],
+    "facts": {
+      "crop": "వరి",
+      "part": "ఆకులు",
+      "symptoms": "yellow leaves",
+      "time": "today",
+      "location": "A"
+    },
+    "review": {
+      "route": "clarify",
+      "providerRoute": "clarify",
+      "reasons": [],
+      "model": "sarvam-prism"
+    },
+    "draft": {
+      "id": "28db8a30-a219-41bc-8a8e-74d271b416e7",
+      "at": 1798447780,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "పంపిన నివేదిక.",
+      "from": "en-IN",
+      "target": "te-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "f96bea84-8ac2-46d6-a199-cb2de378332b",
+      "at": 1798447781,
+      "actor": "judge",
+      "version": 1,
+      "original": "నివేదిక అందింది",
+      "text": "The report has arrived",
+      "from": "te-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "hi-IN",
+    "calls": [
+      {
+        "model": "sarvam-prism",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 85
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 567
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 702
+      }
+    ],
+    "facts": {
+      "crop": "धान",
+      "part": "पत्तियाँ",
+      "symptoms": "perhaps spots?",
+      "time": "today",
+      "location": "A"
+    },
+    "review": {
+      "route": "clarify",
+      "providerRoute": "clarify",
+      "reasons": [
+        "Check uncertainty with reporter"
+      ],
+      "model": "sarvam-prism"
+    },
+    "draft": {
+      "id": "b994fadd-92fc-4170-87d1-1c3338da8d91",
+      "at": 1798447781,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "प्राप्त रिपोर्ट",
+      "from": "en-IN",
+      "target": "hi-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "6b0a3f3c-8888-4228-be31-32f7a9d8500c",
+      "at": 1798447782,
+      "actor": "judge",
+      "version": 1,
+      "original": "रिपोर्ट मिली",
+      "text": "Report received",
+      "from": "hi-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "ta-IN",
+    "calls": [
+      {
+        "model": "sarvam-prism",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 90
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 691
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 43,
+        "status": 200,
+        "ms": 607
+      }
+    ],
+    "facts": {
+      "crop": "நெல்",
+      "part": "இலைகள்",
+      "symptoms": "healthy but wilting",
+      "time": "today",
+      "location": "A"
+    },
+    "review": {
+      "route": "clarify",
+      "providerRoute": "clarify",
+      "reasons": [
+        "Contradictory observations"
+      ],
+      "model": "sarvam-prism"
+    },
+    "draft": {
+      "id": "83f2bc95-cc3e-447f-89c0-c0ce0337c72d",
+      "at": 1798447783,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "வந்த அறிக்கை.",
+      "from": "en-IN",
+      "target": "ta-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "62d110f6-0edb-42f1-a048-8663907d8017",
+      "at": 1798447784,
+      "actor": "judge",
+      "version": 1,
+      "original": "அறிக்கை கிடைத்தது",
+      "text": "The report has been received",
+      "from": "ta-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "kn-IN",
+    "calls": [
+      {
+        "model": "sarvam-prism",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 78
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 596
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 28,
+        "status": 200,
+        "ms": 706
+      }
+    ],
+    "facts": {
+      "crop": "ಭತ್ತ",
+      "part": "ಎಲೆಗಳು",
+      "symptoms": "yellow",
+      "time": "",
+      "location": "A"
+    },
+    "review": {
+      "route": "clarify",
+      "providerRoute": "clarify",
+      "reasons": [
+        "Missing time"
+      ],
+      "model": "sarvam-prism"
+    },
+    "draft": {
+      "id": "cfe0bec2-1c7d-48e2-a7af-76009a5f7d6e",
+      "at": 1798447784,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "ಸ್ವೀಕರಿಸಿದ ವರದಿ",
+      "from": "en-IN",
+      "target": "kn-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "01ad87bc-1807-4a94-9d14-9d036e78768f",
+      "at": 1798447785,
+      "actor": "judge",
+      "version": 1,
+      "original": "ವರದಿ ಬಂದಿದೆ",
+      "text": "The report has arrived",
+      "from": "kn-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "ml-IN",
+    "calls": [
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 550
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 48,
+        "status": 200,
+        "ms": 640
+      }
+    ],
+    "draft": {
+      "id": "ed82814c-b0c6-41f8-8576-263088620355",
+      "at": 1798447786,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "റിപ്പോർട്ട് ലഭിച്ചു",
+      "from": "en-IN",
+      "target": "ml-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "bd35b5b9-3bbb-4baf-8771-04648aaa8d80",
+      "at": 1798447786,
+      "actor": "judge",
+      "version": 1,
+      "original": "റിപ്പോർട്ട് ലഭിച്ചു",
+      "text": "Report received",
+      "from": "ml-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "mr-IN",
+    "calls": [
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 791
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 739
+      }
+    ],
+    "draft": {
+      "id": "4f76e808-af6a-47d5-b084-c6647b346f61",
+      "at": 1798447787,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "अहवाल प्राप्त झाला आहे.",
+      "from": "en-IN",
+      "target": "mr-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "33e09bf0-1022-472d-895e-88c8f69e48ae",
+      "at": 1798447788,
+      "actor": "judge",
+      "version": 1,
+      "original": "अहवाल मिळाला",
+      "text": "The report has been received",
+      "from": "mr-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "bn-IN",
+    "calls": [
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 708
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 651
+      }
+    ],
+    "draft": {
+      "id": "b865c078-47c0-4b24-a93a-f9e2059d2f1d",
+      "at": 1798447788,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "প্রাপ্ত রিপোর্ট",
+      "from": "en-IN",
+      "target": "bn-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "8f4bd550-ad30-4606-b2b9-227107336152",
+      "at": 1798447789,
+      "actor": "judge",
+      "version": 1,
+      "original": "রিপোর্ট পেয়েছি",
+      "text": "I have received the report",
+      "from": "bn-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "gu-IN",
+    "calls": [
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 700
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 30,
+        "status": 200,
+        "ms": 588
+      }
+    ],
+    "draft": {
+      "id": "63f6e214-8057-42b8-9535-d83c02e70fe1",
+      "at": 1798447790,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "પ્રાપ્ત થયેલ અહેવાલ",
+      "from": "en-IN",
+      "target": "gu-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "b5404183-19c5-4c42-ae3e-3bbacc4c258e",
+      "at": 1798447791,
+      "actor": "judge",
+      "version": 1,
+      "original": "અહેવાલ મળ્યો",
+      "text": "Report received",
+      "from": "gu-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "pa-IN",
+    "calls": [
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 561
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 28,
+        "status": 200,
+        "ms": 543
+      }
+    ],
+    "draft": {
+      "id": "79eee664-93db-4ba2-a6ab-1912a26ebc7f",
+      "at": 1798447791,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "ਪ੍ਰਾਪਤ ਰਿਪੋਰਟ",
+      "from": "en-IN",
+      "target": "pa-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "8b62e922-d5a3-419e-8da8-8fe28da7c211",
+      "at": 1798447792,
+      "actor": "judge",
+      "version": 1,
+      "original": "ਰਿਪੋਰਟ ਮਿਲੀ",
+      "text": "Report received",
+      "from": "pa-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  },
+  {
+    "lang": "od-IN",
+    "calls": [
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 38,
+        "status": 200,
+        "ms": 681
+      },
+      {
+        "model": "mayura:v1",
+        "reservedMilli": 35,
+        "status": 200,
+        "ms": 550
+      }
+    ],
+    "draft": {
+      "id": "e4850c57-e6fb-4d07-82bf-ab1fe2ca64cd",
+      "at": 1798447792,
+      "actor": "judge",
+      "version": 0,
+      "original": "Report received",
+      "text": "ପାଇଥିବା ରିପୋର୍ଟ।",
+      "from": "en-IN",
+      "target": "od-IN",
+      "warnings": [],
+      "purpose": "draft"
+    },
+    "reference": {
+      "id": "57ee3358-abd0-4bb4-93f7-f8aeac5d1afd",
+      "at": 1798447793,
+      "actor": "judge",
+      "version": 1,
+      "original": "ରିପୋର୍ଟ ମିଳିଲା",
+      "text": "Report received",
+      "from": "od-IN",
+      "target": "en-IN",
+      "warnings": [],
+      "purpose": "reference"
+    },
+    "delivered": true
+  }
+]

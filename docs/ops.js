@@ -36,8 +36,8 @@ function territory(){
  list.map((p,i)=>{
  const group=neighborhood(list.filter(t=>t.status!=='rejected'),p,km,hours)
  const count=new Set(group.map(t=>t.farm.toUpperCase())).size
- return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc(p.crop+' · '+p.symptoms+' · '+p.status)+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · '+esc(p.priority||'Scenario')+(p.pending?' · Inspection pending':'')+' · '+Math.max(0,Math.floor((now-p.observed)/3600))+' h old · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
- (p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' verified) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports')+' · Members '+group.map(t=>esc(t.id.slice(0,10))).join(', '))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
+ return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc('Reported · '+p.crop+' · '+p.symptoms+' · '+(p.status==='verified'?'observation reviewed':p.status))+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · '+esc(p.priority||'Scenario')+(p.pending?' · Inspection pending':'')+' · '+Math.max(0,Math.floor((now-p.observed)/3600))+' h old · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
+ (p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' observation reviews) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports')+' · Members '+group.map(t=>esc(t.id.slice(0,10))).join(', '))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
  }).join('')
 }
 function download(data,name){
@@ -142,7 +142,7 @@ async function operate(b){
  }
  if(tool==='json')return download(JSON.stringify(c,null,2),id+'.json')
  if(tool==='csv'){
-  const data={id,state:c.state,...(c.facts||c.evidence)}
+  const data={id,state:c.state==='verified'?'observation-reviewed':c.state,...Object.fromEntries(Object.entries(c.facts||c.evidence).map(([k,v])=>['reported_'+k,v]))}
   const quote=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
   return download('\uFEFF'+Object.keys(data).join(',')+'\r\n'+Object.values(data).map(quote).join(','),id+'.csv')
  }

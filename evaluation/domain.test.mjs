@@ -71,3 +71,11 @@ test('Indic inflections retain original spans and raise a boundary warning',()=>
  assert.equal(r.refs.crop.quote,'ধান')
  assert.ok(r.flags.some(f=>f.includes('inflection')))
 })
+
+import {mentions} from '../domain.mjs'
+import {readFileSync} from 'node:fs'
+const rows=JSON.parse(readFileSync(new URL('closure-input.json',import.meta.url)))
+test('Frozen independent mention extraction from raw text, E13–E50',()=>{
+ assert.equal(new Set(rows.map(r=>r.text)).size,38)
+ for(const {id,text,crop,term} of rows)assert.deepEqual(mentions(text),{crop,term},String(id))
+})
