@@ -1,5 +1,13 @@
 # Sarvam functional verification
 
+## Sprint outcome
+
+Eleven recorded product workflows remain available for review. Nine meet the stricter criteria. Prism now retains the model route, original source and local reasons for contradiction, unsupported correction, missing or uncertain evidence. Mayura now retains actor, target, version, drafts and approval linkage. A translated reference never replaces the approved message. [Worker tests](worker.test.mjs) used controlled responses. Both requirements remain partial pending live evidence. No new provider charge was authorized or consumed.
+
+Saaras v4 [transcription options](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) support unknown language and codemix. The Workspace exposes both as optional choices, keeping the chosen language as fallback for unrecognized codes. Contract tests exercise a mixed Odia response and retry. This does not measure detection accuracy.
+
+## Baseline evidence
+
 E1 ran local contracts. E4 checked saved artifacts. No live inference was purchased or repeated. Historical provider evidence supports bounded exercises only. The Lab publishes saved results.
 
 |Product / type|Implementation and access|Provider / persistence|Failure handling / test name|Evidence and boundary|

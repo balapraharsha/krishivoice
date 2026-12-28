@@ -1,4 +1,10 @@
-# Submission readiness · baseline 84ea531
+# Remediation decision
+
+Ready for a supervised synthetic demonstration. Retain Building status. The [release evidence](SPRINT_VERIFICATION.md) records deployment and the new tests. The earlier local-only statement below describes the original audit.
+
+57 of 58 engineering MVP checks pass within the documented limits. 19-08 remains partial because the free-text guard cannot guarantee that every phrasing of a diagnosis will be detected. Show staff review and uncertainty. Do not present the product as diagnostic or independently certified. Collect native-speaker and domain review, test approved translations and Prism against authorized live fixtures, verify organizer terms and prepare the final video before claiming submission. No participant or organizer outcomes are inferred.
+
+# Historical submission readiness · baseline 84ea531
 
 **No.** A working judge sandbox exists. Its approval, release eligibility and field readiness are separate decisions.
 

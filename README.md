@@ -6,9 +6,13 @@ KrishiVoice is an offline-first agricultural operations workspace. Extension wor
 
 [![The deployed worker desk with Hindi selected, microphone, upload and synthetic case controls](evidence/showcase/capture.png)](https://krishivoice-vercel.vercel.app/desk.html)
 
+[Remediation evidence](SPRINT_VERIFICATION.md) · [Requirements and scores](FEATURE_COMPLETION_REPORT.md) · [Open work](REMAINING_WORK.md)
+
+The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Use synthetic examples throughout. The eleven historical Sarvam paths include simulator and operator workflows. Nine of eleven meet the stricter extended criteria.
+
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 
-| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [65 passing tests](DAY_4_VALIDATION_REPORT.md) |
+| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [100 passing tests](SPRINT_VERIFICATION.md) |
 |---|---|---|
 | API, simulator and operator runs | 30 synthetic recordings | 52 JavaScript and 13 Python |
 
@@ -132,7 +136,7 @@ Stop the server with Ctrl+C. These checks use saved fixtures or stubbed provider
 
 ```sh
 python -B -m unittest -q
-node --test worker.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs
+node --test worker.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs evaluation/field-policy.test.mjs
 node build.mjs
 ```
 

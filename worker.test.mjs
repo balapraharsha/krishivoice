@@ -68,6 +68,14 @@ test('Clarification keeps original transcript and prior correction',async()=>{
  assert.equal(c.source,'వరి ఆకులు పసుపుగా ఉన్నాయి')
  assert.equal(c.clarifications.length,2)
  assert.equal(c.corrections.location,'Farm A')
+ const versions=c.lineage.location
+ assert.equal(versions.length,2)
+ assert.equal(versions[1].previous,versions[0].value)
+ assert.equal(versions[1].value,'Farm A')
+ assert.equal(versions[0].original,null)
+ assert.equal(versions[1].status,'confirmed')
+ assert.equal(versions[1].actor,'judge')
+ assert.equal(c.lineage.crop[0].original,c.lineage.crop[1].original)
 })
 test('Prism outage and malformed choices leave assignment possible',async t=>{
  const {call,sw}=await confirmed()
@@ -599,4 +607,30 @@ test('Quoted suspicion never promotes a case to a diagnosis decision',async()=>{
  assert.equal(decision.findingScope,'reported-observation-only')
  assert.equal(decision.diagnosis,undefined)
  assert.equal((await call('expert','approve',{note:'spray pesticide'})).status,422)
+})
+
+
+test('A twelve-request burst, lost client response and a parallel distinct recording preserve exactly two IDs',async t=>{
+ const send=await visitor(),x=fixture(),y=fixture()
+ const calls=t.mock.method(globalThis,'fetch',async url=>{
+  await new Promise(ok=>setTimeout(ok,15))
+  return Response.json(url.endsWith('speech-to-text')?{transcript:'rice spots'}:{choices:[{message:{content:JSON.stringify({crop:'rice',symptoms:'spots',time:null,location:null,severity:null})}}]})
+ })
+ const res=await Promise.all([...Array.from({length:12},()=>send('worker',x)),send('worker',y)])
+ assert.equal(res.filter(r=>r.ok).length,2)
+ assert.equal(res.filter(r=>r.status===409).length,11)
+ assert.equal((await send('worker',x)).status,200)
+ assert.equal(calls.mock.callCount(),4)
+ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM kv_case WHERE id IN (?,?)').get(x.id,y.id).n,2)
+})
+test('Stale approved audio must not be returned after concurrent reopening',async t=>{
+ const {call,sw}=await confirmed()
+ await sw('supervisor');await call('supervisor','assign')
+ await sw('expert');await call('expert','verify',{note:'Checked'});await call('expert','approve',{note:'Update'})
+ await sw('farmer');await call('farmer','acknowledge')
+ t.mock.method(globalThis,'fetch',async()=>{
+  assert.equal((await call('farmer','reopen')).status,200)
+  return Response.json({audios:['synthetic']})
+ })
+ assert.equal((await call('farmer','voice')).status,409)
 })

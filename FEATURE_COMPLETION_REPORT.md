@@ -1,3 +1,55 @@
+# Remediation sprint
+
+|Scope|Frozen N|Before|After|After %|
+|---|---|---|---|---|
+|Original roadmap|204|106|130|63.7|
+|Blueprint §4 unconditional MVP|58|52|57|98.3|
+|Extended Day 3 product paths|11|9|9|81.8|
+|Frontend|27|18|20|74.1|
+|Security and reliability|27|12|14|51.9|
+|Field research|12|0|0|0.0|
+|Production prerequisites|37|12|15|40.5|
+
+[Verification](SPRINT_VERIFICATION.md) · [Remaining](REMAINING_WORK.md). Each denominator uses the ID sets below without substitutions. Local fixtures qualify only for the explicitly bounded engineering criteria.
+
+|ID|Implementation|Retest|
+|---|---|---|
+|03-12|docs/locales.js labels + docs/app.js render|evaluation/browser.mjs confirmed corrected reports with 13 localized labels across ten scripts at 360 px. No language-expert certification.|
+|05-07|docs/app.js ononline|evaluation/offline.cjs reconnect to list after offline launch and manually sync|
+|05-18|docs/app.js sync|evaluation/offline.cjs dropped connection, ID retained through two malformed acknowledgements, final receipt|
+|07-16|docs/ops.js territory|Elapsed observed hours on each grid report, checked on synthetic deployed grid|
+|07-22|docs/policy.js cohort + worker.mjs clusterDecision|worker.test.mjs three farms, role and membership checks, inspection, reject and inconclusive review|
+|08-05|docs/policy.js choices + worker.mjs assignWorker|Eligible least-loaded person first, no automatic dispatch. Organization dispatch and Travel ordering tests|
+|08-07|docs/policy.js choices and itinerary|Assignments by identity, load and exclusions verified in Travel ordering|
+|08-08|docs/policy.js itinerary + docs/ops.js dispatchPanel|Travel ordering test and Edge order approval. Straight lines, no road estimates|
+|08-13|worker.mjs supervisor list + KVPolicy.deadline|One escalation per deadline cycle, on supervisor refresh only. Controlled clock and repeated requests|
+|08-14|worker.mjs KV_SLA_HOURS|Controlled two-hour policy, one hour session expiry, 24-hour judge default|
+|11-06|docs/app.js voice and worker.mjs voice|Edge isolated Worker played saved audio, retried using cache, recorded ended, rejected stale playback|
+|11-13|docs/desk.html print media + docs/ops.js operate|Selected report 1039 px, other report 0 in print emulation|
+|13-03|worker.mjs identity lookup|Provisioned session refused after simulated expiry in Organization dispatch|
+|13-25|worker.mjs D1 kv_case|Same synthetic case ID retrieved in same cookie session across deployment 88d5bb4|
+|14-02|evaluation/domain.test.mjs and evaluation/field-policy.test.mjs|17 baseline probes plus distinct retained source, diagnostic claim and uncertain correction challenges. See sprint scenario ledger|
+|14-03|evaluation/field-policy.test.mjs|15 separate named membership inputs|
+|14-04|worker.test.mjs|14 baseline paths plus expert rejection, independent owner workflow, scoped voice and version tests|
+|14-05|evaluation/offline.cjs and worker.test.mjs|Ten failure and recovery paths in ledger|
+|14-06|worker.test.mjs|Six baseline paths plus four malformed or rejected provider-response recoveries|
+|15-05|docs/index.html and lab.html|Keyboard activation at 390 px reached platform, walkthrough, desk, rehearsal, Lab and Hindi and Telugu targets|
+|15-08|docs/app.js microphonePlot|evaluation/offline.cjs asserts nonempty canvas during fixture recording and hidden canvas on stop|
+|19-03|worker.mjs confirm lineage|Per-key confirmation status, actor and time, checked in organization and revision tests|
+|19-04|worker.mjs confirm lineage|Append-only corrections, previous value, source and status verified by Clarification keeps original transcript test|
+|19-06|worker.mjs caseReview + docs/ops.js workflowTools|Per-field checked flag recorded separately from the case decision. Versioned farmer events probe|
+|19-09|docs/policy.js canonical|Known aliases normalized in cohort and grid. Hindi paddy fixture and conflicting crop exclusions|
+|19-10|docs/policy.js canonical|Curated normalized symptom equivalence and negation exclusion in Fixed lead tests|
+|19-12|docs/ops.js territory and workflowTools|Membership shown for the anchor and review snapshot. See cluster decision and grid checks|
+|19-14|worker.mjs assignWorker|Supervisor, availability, territory and ownership checks with independent provisioned accounts|
+|19-25|worker.mjs project + docs/app.js render|Redacted farmer case is visible after reopening, before a new update. Edge case test|
+|19-35|worker.test.mjs twelve-request burst|12 same-ID writes and one independent ID, 11 conflicts, two cases, replay without extra provider calls|
+|19-66|domain.mjs triage and worker.mjs findingScope|Advisory routine cannot suppress missing context. Expert finding scoped to observation. No diagnosis state in API|
+|19-68|worker.mjs assignWorker and visible|Authoritative assignment, worker-specific list and mutation isolation, reassignment and history. Organization dispatch probe|
+|19-70|docs/ops.js recordReceipt + worker.mjs voiceAck|Edge synthetic mic, preview, explicit consent, fingerprint receipt, wrong version and silence refused. Not biometric or semantic verification|
+
+---
+
 # Audit baseline · 84ea531
 
 Scope was selected by requirement ID before scoring. Complete only counts as 1. All other statuses remain in the denominator. IDs repeat across views, never within one. [Matrix](FEATURE_TRACEABILITY_MATRIX.md).

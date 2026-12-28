@@ -32,3 +32,11 @@ The [v4 tool](evaluation/samvaad-v4.md) accepts a single post-readback submissio
 ## Day 4 boundary
 
 See [validation](SECURITY_VALIDATION.md) and [provisioning](ARCHITECTURE.md#day-4-access-modes). Judge logout removes cases, scoped access and session credentials. Local storage is browser-profile scoped. Use a dedicated profile and clear local data before handing a device to another operator. Never mix named staff and public judge data on one origin. The demo role selector is unavailable in provisioned mode.
+
+## Remediation boundaries
+
+The public deployment remains a synthetic judge sandbox. Production identities have not been provisioned. For isolated organization tests set KV_MODE to organization. KV_ACCOUNTS is a private JSON array of credential digests, actor, org and role. Use independent high-entropy credentials, unique actor IDs per organization, and provision recipient record IDs in records. Workers must also have available set to true and zones containing North, South or * to receive work. Only * covers unknown coordinates. The demo latitude split at 20° requires replacement for a real deployment. KV_SLA_HOURS is a private JSON object mapping organization IDs to integer hours from 1 through 720, default 24.
+
+Assignment and review check the server-side principal. The organization-mode fixture covers expiry, cross-organization separation, recipient restrictions, availability and ownership loss after reassignment. Role switching remains judge-only. Do not reuse accounts across people. No SSO, independent identity proof, staff onboarding, automatic coverage handoff, granular deletion request workflow or compliance certification is implied.
+
+Device timestamps are untrusted and never supply observation dates, routing or deadlines. IndexedDB is scoped to browser origin. Use a dedicated profile and clear drafts before sharing any device. Recording fingerprints are still sensitive metadata. Browser playback events and voice acknowledgement are recipient assertions, not delivery through a messaging provider. Local clinical and treatment vocabulary guards are incomplete. Keep all usage synthetic.
