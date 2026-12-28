@@ -261,3 +261,21 @@ for(const lang of Object.keys(KV))test('Embedded synthetic lifecycle '+lang,asyn
  assert.ok(result.update)
  assert.equal(calls.length,count)
 })
+
+for(const lang of ['hi-IN','te-IN'])test('KV-05 include only confirmed sample details '+lang,async()=>{
+ const v=visitor(),b={...input(),lang,mode:'synthetic'}
+ await v('config')
+ const result=await drive(v,b,await v('run',b))
+ assert.equal(result.caseState,'resolved')
+ for(const term of [KV[lang].crop,KV[lang].color])assert.ok(result.update.includes(term))
+ assert.ok(result.update.length<=120)
+})
+test('KV-05 never echo a raw treatment or a negated sign',async()=>{
+ for(const symptoms of ['not yellow','yellow use chemical XYZ','yellow?']){
+  const v=visitor(),b={...input(),kind:'text',mode:'synthetic',text:'Rice | '+symptoms}
+  await v('config')
+  const d=await drive(v,b,await v('run',b))
+  assert.equal(d.state,'Completed',d.error)
+  assert.doesNotMatch(d.update,/yellow|chemical|XYZ/i)
+ }
+})

@@ -106,7 +106,12 @@ export function checkTranslation(source,text){
  const warnings=[]
  if(negative(source)!==negative(text))warnings.push('Negation changed')
  if(numbers(source)!==numbers(text))warnings.push('Numbers changed')
- const crop=s=>findTerm(s,['rice','maize','cotton'])?.id
+ const crop=s=>['rice','maize','cotton'].filter(k=>findTerm(s,[k])).join(',')+
+   [/\btomato(?:es)?\b|टमाटर|టమాటా/iu,/eggplant|brinjal|बैंगन|వంకాయ/iu,/wheat|गेहूँ|गेहूं|గోధుమ/iu].map(re=>re.test(s)).join()
+ const days=[/monday|सोमवार|సోమవారం/iu,/tuesday|मंगलवार|మంగళవారం/iu,/wednesday|बुधवार|బుధవారం/iu,/thursday|गुरुवार|గురువారం/iu,/friday|शुक्रवार|శుక్రవారం/iu,/saturday|शनिवार|శనివారం/iu,/sunday|रविवार|ఆదివారం/iu]
+ if(days.some(re=>re.test(source)!==re.test(text)))warnings.push('Weekday changed')
+ const uncertain=/uncertain|unconfirmed|not confirmed|unknown|अनिश्चित|पुष्टि नहीं|अज्ञात|నిర్ధారణ కాలేదు|తెలియదు/iu
+ if(uncertain.test(source)!==uncertain.test(text))warnings.push('Uncertainty changed')
  if(crop(source)!==crop(text))warnings.push('Crop mismatch')
  const symptom=s=>findTerm(s,['yellowing','wilting','spots'])?.id
  if(symptom(source)!==symptom(text))warnings.push('Symptom meaning may have changed')

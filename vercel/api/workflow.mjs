@@ -1,3 +1,4 @@
+import {observationReceipt} from '../receipts.mjs'
 import {createHash,randomBytes,createCipheriv,createDecipheriv} from 'node:crypto'
 import {deflateRawSync,inflateRawSync} from 'node:zlib'
 // The Vercel project stages docs/ under public/. Worker tests load the same module.
@@ -33,8 +34,8 @@ function receiptFor(language){
  if(Object.hasOwn(acknowledgements,language))return acknowledgements[language]
  return language==='en-IN'?'Report received.':language==='te-IN'?'నివేదిక అందింది.':'रिपोर्ट मिली।'
 }
-function requiredMilli(seconds,lang,detect){
- const length=detect?Math.max(...['en-IN','te-IN','hi-IN',...Object.keys(acknowledgements)].map(l=>receiptFor(l).length)):receiptFor(lang).length
+function requiredMilli(seconds){
+ const length=120 // maximum approved update before extraction
  return (seconds?seconds*10+12:0)+100+Math.ceil(length*2.5)+Math.ceil(length*3.6)
 }
 const now=()=>Date.now()
@@ -151,7 +152,7 @@ export default async function workflow(req,res){
     ensure(!info.cases.length,'Workspace already used. Reset first.',409)
     ensure(b.mode==='synthetic'||info.online,'Live service unavailable. Choose Synthetic explicitly.',503)
     if(b.mode!=='synthetic'){
-     const need=requiredMilli(seconds,b.lang,b.english)
+     const need=requiredMilli(seconds)
      ensure(Number.isFinite(info.remainingMilli)&&info.remainingMilli>=need,
       'A full run needs ₹'+(need/1000).toFixed(3)+'. Insufficient shared allowance. Run the no-credit demo.',429)
     }
@@ -252,7 +253,7 @@ export default async function workflow(req,res){
       mark(16,'Receipt only for confirmed report '+s.id.slice(0,8))
      }else if(n===17){
       await as('expert')
-      const receipt=receiptFor(row.lang)
+      const receipt=observationReceipt(row,receiptFor(row.lang))
       if(row.state==='verified')row=await post('approve',{note:receipt,cycle:row.cycle,version:0})
       ensure(row.state==='approved'&&row.update===receipt,'Approval missing',409)
       mark(17,receipt,'Simulated',t,operations)
@@ -332,7 +333,7 @@ export default async function workflow(req,res){
   const tokens=row?.receipts?.find(x=>x.endpoint==='v2/chat/completions')?.tokens
   const report={tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
    limitations:'Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. Reference translation is not released as advice.',
-   audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,
+   audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,translationWarnings:row?.translation?.warnings,
    estimate:fixture?0:(s.step>7?s.seconds*.49/60:0)+(s.step>18?s.events[16].output.length*.002:0)+(s.step>19?s.events[16].output.length*.003:0)}
   if(read)return res.status(200).json(report)
   return await reply({...report,audio})

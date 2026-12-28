@@ -16,3 +16,9 @@ test('KV-02 reject historical hazardous approval and reference translation',()=>
  assert.equal(approvedMessage({state:'approved',lang:'hi-IN',update:text,versions:[{actor:'a',authority:'expert',number:1,text,lang:'hi-IN'}]}),null)
 })
 
+
+test('KV-05 flag changed weekday, crop and uncertainty in reviewed messages',()=>{
+ for(const [from,to] of [['Visit Tuesday','बुधवार को आएंगे'],['tomato spots','बैंगन पर धब्बे'],['cause uncertain','కారణం ఖచ్చితం'],['tomato and rice','rice']])
+  assert.ok(checkTranslation(from,to).length,from)
+ assert.deepEqual(checkTranslation('Tuesday','मंगलवार'),[])
+})
