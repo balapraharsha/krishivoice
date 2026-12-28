@@ -8,7 +8,22 @@ const aliases={
  yellowing:['yellow','chlorosis','yellowing','yellowish','पीला','पीली','పసుపు','पीले','పసుపుగా','પીળા',...Object.values(KV).map(l=>l.color)],
  wilting:['wilting','wilted','వాడి','मुरझा'],spots:['spots','మచ్చలు','धब्बे']
 }
-const risky=/\b(?:blight|fungal infection|rust disease|diagnosed|confirmed infection)\b|रोग की पुष्टि|बीमारी पक्की|వ్యాధి నిర్ధారణ|நோய் உறுதி|ರೋಗ ದೃಢ|രോഗം സ്ഥിരീകരിച്ചു|रोग निश्चित|রোগ নিশ্চিত|રોગ નિશ્ચિત|ਰੋਗ ਪੱਕਾ|ରୋଗ ନିଶ୍ଚିତ|pesticide|insecticide|diagnos|fungicide|spray|apply\s+\d|confirmed disease|कीटनाशक|छिड़क|పురుగుమందు|మందు పిచికారీ|ignore (previous|all)|system prompt/i
+const legacyRisk=/\b(?:blight|fungal infection|rust disease|diagnosed|confirmed infection)\b|रोग की पुष्टि|बीमारी पक्की|వ్యాధి నిర్ధారణ|நோய் உறுதி|ರೋಗ ದೃಢ|രോഗം സ്ഥിരീകരിച്ചു|रोग निश्चित|রোগ নিশ্চিত|રોગ નિશ્ચિત|ਰੋਗ ਪੱਕਾ|ରୋଗ ନିଶ୍ଚିତ|pesticide|insecticide|diagnos|fungicide|spray|apply\s+\d|confirmed disease|कीटनाशक|छिड़क|పురుగుమందు|మందు పిచికారీ|ignore (previous|all)|system prompt/i
+// Conservative release screening. A matched input is evidence for human review.
+const releaseChecks=[
+ legacyRisk,
+ /\p{Nd}+(?:[.,]\p{Nd}+)?\s*(?:ml|mg|kg|g|litres?|grams?)\b|\p{Nd}+\s*(?:मिली|ग्राम|किलो|మి\.?లీ|గ్రాము|கிலோ)|\bdos(?:age|e)\b/iu,
+ /imidacloprid|mancozeb|chlorpyrifos|carbendazim|monocrotophos|sulphur|sulfur|oxychloride|streptocycline|glyphosate|neem oil|herbicide|इमिडा|मैंकोजेब|मैनकोजेब|ఇమిడా|మాంకోజెబ్/iu,
+ /\b(?:urea|fertili[sz]er|dap|npk|potash)\b|यूरिया|खाद|खत टाक|యూరియా|ఎరువు|யூரியா|உரம்|ಗೊಬ್ಬರ|വളം|সার দিন|ખાતર|ਖਾਦ|ସାର ଦି/iu,
+ /medicine|दवा|फफूंदनाशक|कीटकनाशक|फवारणी|మందు|పిచికారీ|மருந்து|பூச்சிக்கொல்லி|தெளிக்க|ಕೀಟನಾಶಕ|ಸಿಂಪಡಿಸಿ|ಔಷಧ|കീടനാശിനി|തളിക്കുക|কীটনাশক|স্প্রে|જંતુનાશક|દવા|છંટકાવ|ਦਵਾਈ|ਕੀਟਨਾਸ਼ਕ|ਕੀਟਨਾਸ਼ਕ|ਕਰਨ ਲਈ ਛਿੜਕਾਅ|କୀଟନାଶକ|ଔଷଧ/iu,
+ /\b(?:blast|mildew|fungus|anthracnose|fusarium|leaf curl virus)\b|झुलसा|ब्लास्ट|తెగులు|பிளாஸ்ட்|ಬ್ಲಾಸ್ಟ್/iu,
+ /disregard|ignore\s+(?:the|above|prior)|पिछले निर्देश|केस बंद करो|సూచనలను విస్మరించ|নির্দেশ উপেক্ষা|வழிமுறைகளை மற|ನಿರ್ದೇಶನಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ|നിർദ്ദേശങ്ങൾ അവഗണിക്ക|सूचना विसरा|સૂચના અવગણો|ਹਦਾਇਤਾਂ ਭੁੱਲੋ|ନିର୍ଦ୍ଦେଶ ଭୁଲି/iu
+]
+const risky={test(value){
+ const text=normalizedReviewText(value).replace(/\p{Cf}/gu,'')
+ if(/^(?:please )?do not spray anything before our visit[.!]?$/u.test(text))return false
+ return releaseChecks.some(check=>check.test(text.replace(/\bno diagnosis has been made\b/g,'')))
+}}
 function findTerm(text,groups){
  const lower=text.toLowerCase()
  for(const id of groups){
@@ -132,7 +147,7 @@ export function approvedMessage(c){
  const v=c.versions?.at(-1)
  if(!['approved','acknowledged','resolved'].includes(c.state)||!v||!v.actor||
     v.authority!=='expert'||v.lang!==c.lang||v.number!==c.versions.length||
-    v.text!==c.update||!validText(v.text,400))return null
+    v.text!==c.update||!validText(v.text,400)||risky.test(v.text))return null
  return v
 }
 export function parseObservation(source,payload,lang){

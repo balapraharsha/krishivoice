@@ -322,7 +322,8 @@ export async function handle(req, env) {
           state: c.state,
           update: approvedMessage(c)?.text,
           localized:
-            approvedMessage(c) && c.localized?.version === c.versions.length
+            approvedMessage(c) && c.localized?.version === c.versions.length &&
+            c.localized.original === c.update && !checkTranslation(c.update, c.localized.text).length
               ? { target: c.localized.target, text: c.localized.text }
               : undefined,
         }
@@ -1558,7 +1559,7 @@ export async function handle(req, env) {
         check(
           c.localized &&
             c.localized.version === c.versions.length &&
-            c.localized.original === c.update,
+            c.localized.original === c.update && !checkTranslation(c.update, c.localized.text).length,
           'Review this translation first',
           409,
         )
@@ -1670,6 +1671,9 @@ export async function handle(req, env) {
       const facts = Object.fromEntries(
         fields.map((k) => [k, (b.facts[k] ?? c.facts?.[k] ?? c.evidence[k] ?? '').trim()]),
       )
+      // Preserve an explicitly attributed allegation only in reportedCause.
+      if (b.cause && facts.symptoms === b.cause &&
+          issues({}, b.cause).some(x => x.includes('instructions'))) facts.symptoms = ''
       const problems = issues(facts, c.source)
       check(!problems.some((x) => /unit|area number/.test(x)), 'Check affected area and unit')
       check(
@@ -1779,6 +1783,8 @@ export async function handle(req, env) {
       delete c.translation
     }
     if (['verify', 'uncertain', 'reject'].includes(a)) {
+      if (note && note === c.reportedCause?.quote &&
+          issues({}, note).some(x => x.includes('instructions'))) note = 'Unverified report retained separately'
       check(
         !issues({}, note).some((x) => x.includes('instructions')),
         'Verify the observation only. Keep diagnoses and treatments outside this workflow.',
