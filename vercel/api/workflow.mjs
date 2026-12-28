@@ -23,6 +23,13 @@ function validAudio(s){
  ensure(b.length>=3244&&b.length<=960044&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,16)==='WAVEfmt '&&b.readUInt32LE(24)===16000&&b.readUInt16LE(22)===1&&b.readUInt16LE(34)===16&&b.readUInt32LE(40)===b.length-44,'Expected mono 16 kHz PCM, 0.1–30 seconds')
  return Math.ceil((b.length-44)/32000)
 }
+function receiptFor(language){
+ return language==='en-IN'?'Report received.':language==='te-IN'?'నివేదిక అందింది.':'रिपोर्ट मिली।'
+}
+function requiredMilli(seconds,lang,detect){
+ const length=detect?Math.max(...['en-IN','te-IN','hi-IN'].map(l=>receiptFor(l).length)):receiptFor(lang).length
+ return (seconds?seconds*10+12:0)+100+Math.ceil(length*2.5)+Math.ceil(length*3.6)
+}
 const now=()=>Date.now()
 const locks=new Set()
 export default async function workflow(req,res){
@@ -134,6 +141,11 @@ export default async function workflow(req,res){
     const info=await list()
     ensure(!info.cases.length,'Workspace already used. Reset first.',409)
     ensure(b.mode==='synthetic'||info.online,'Live service unavailable. Choose Synthetic explicitly.',503)
+    if(b.mode!=='synthetic'){
+     const need=requiredMilli(seconds,b.lang,b.english)
+     ensure(Number.isFinite(info.remainingMilli)&&info.remainingMilli>=need,
+      'A full run needs ₹'+(need/1000).toFixed(3)+'. Insufficient shared allowance. Run the no-credit demo.',429)
+    }
     const id=[digest.slice(0,8),digest.slice(8,12),digest.slice(12,16),digest.slice(16,20),digest.slice(20,32)].join('-')
     Object.assign(s,{id,digest,mode:b.mode,lang:b.lang,kind:b.kind,seconds,input:hash(b.audio||b.text||''),mixed:b.mixed===true,english:b.english===true,started:received,step:1,events:[],state:'Running',attempt:0})
    }
@@ -228,7 +240,7 @@ export default async function workflow(req,res){
       mark(16,'Receipt only for confirmed report '+s.id.slice(0,8))
      }else if(n===17){
       await as('expert')
-      const receipt=row.lang==='en-IN'?'Report received.':row.lang==='te-IN'?'నివేదిక అందింది.':'रिपोर्ट मिली।'
+      const receipt=receiptFor(row.lang)
       if(row.state==='verified')row=await post('approve',{note:receipt,cycle:row.cycle,version:0})
       ensure(row.state==='approved'&&row.update===receipt,'Approval missing',409)
       mark(17,receipt,'Simulated',t,operations)

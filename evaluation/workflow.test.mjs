@@ -4,14 +4,17 @@ import test from 'node:test'
 const {default:workflow}=await import('../vercel/api/workflow.mjs')
 import {worker,env,assert,fixture,sql} from '../audit/helper.mjs'
 process.env.KV_RUNNER_SECRET=crypto.randomUUID()
+let cap,workerRequests=0
 let fail='',calls=[],empty=false,legacy=false
 globalThis.fetch=async(url,init)=>{
  if(url.includes('chatgpt.site')){
+  workerRequests++
   if(legacy)delete init.headers['x-kv-runner']
   if(init.body)init.headers['content-length']=String(Buffer.byteLength(init.body))
   if(fail==='DB')throw Error('offline')
   const response=await worker.fetch(new Request(url,init),env)
   response.headers.append('set-cookie','__cf_bm=mock; Secure')
+  if(cap!==undefined&&url.endsWith('/list'))return Response.json({...await response.json(),remainingMilli:cap},{headers:response.headers})
   return response
  }
  const api=url.split('/').pop()
@@ -207,4 +210,17 @@ for(const reason of ['rate','delay'])test('429 reconciliation and retry fence '+
  else assert.equal(result.retryAt,null)
  await v('retry',{},409)
  await v('cancel',{},409)
+})
+
+test('KV-01 insufficient whole-run funds refuse before any AI spend and leave demo usable',async()=>{
+ const v=visitor(),b=input()
+ cap=144
+ try{
+  await v('config')
+  const before=calls.length
+  await v('run',b,429)
+  const demo={...b,mode:'synthetic'}
+  assert.equal((await drive(v,demo,await v('run',demo))).state,'Completed')
+  assert.equal(calls.length,before)
+ }finally{cap=undefined}
 })
