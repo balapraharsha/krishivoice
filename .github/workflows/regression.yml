@@ -24,4 +24,5 @@ jobs:
           node evaluation/score.mjs
           node evaluation/grade.mjs
           node evaluation/grade.mjs --held
-          git diff --exit-code -- evaluation/metrics.json evaluation/day3-score.json evaluation/unseen-score.json
+          node evaluation/extract-score.mjs
+          git diff --exit-code -- evaluation/extract-score.json evaluation/metrics.json evaluation/day3-score.json evaluation/unseen-score.json

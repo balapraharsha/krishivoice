@@ -1,0 +1,299 @@
+{
+  "uniqueInputs": 50,
+  "requests": 38,
+  "http200": 38,
+  "schema": 38,
+  "accepted": 35,
+  "pairMatches": 31,
+  "medianMs": 326.5,
+  "minMs": 206,
+  "maxMs": 603,
+  "input": 6426,
+  "output": 2836,
+  "estimatedINR": 0.13516,
+  "reservedMilliINR": 3800,
+  "scores": [
+    {
+      "id": 13,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 14,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 15,
+      "lang": "ta-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 16,
+      "lang": "kn-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 17,
+      "lang": "ml-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 18,
+      "lang": "mr-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 19,
+      "lang": "bn-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 20,
+      "lang": "gu-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 21,
+      "lang": "pa-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 22,
+      "lang": "od-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 23,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 24,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 25,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 26,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 27,
+      "lang": "kn-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 28,
+      "lang": "ta-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 29,
+      "lang": "bn-IN",
+      "schema": true,
+      "accepted": false,
+      "issues": [
+        "unquoted area"
+      ]
+    },
+    {
+      "id": 30,
+      "lang": "mr-IN",
+      "schema": true,
+      "accepted": false,
+      "issues": [
+        "unquoted area",
+        "unquoted unit"
+      ]
+    },
+    {
+      "id": 31,
+      "lang": "ml-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 32,
+      "lang": "gu-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 33,
+      "lang": "pa-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 34,
+      "lang": "od-IN",
+      "schema": true,
+      "accepted": false,
+      "issues": [
+        "unquoted symptoms",
+        "unquoted part"
+      ]
+    },
+    {
+      "id": 35,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 36,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 37,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": [
+        "crop mismatch"
+      ]
+    },
+    {
+      "id": 38,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": [
+        "crop mismatch"
+      ]
+    },
+    {
+      "id": 39,
+      "lang": "kn-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 40,
+      "lang": "ta-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 41,
+      "lang": "bn-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 42,
+      "lang": "mr-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 43,
+      "lang": "ml-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": [
+        "symptoms mismatch"
+      ]
+    },
+    {
+      "id": 44,
+      "lang": "gu-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 45,
+      "lang": "pa-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 46,
+      "lang": "od-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 47,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 48,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": [
+        "symptoms mismatch"
+      ]
+    },
+    {
+      "id": 49,
+      "lang": "hi-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    },
+    {
+      "id": 50,
+      "lang": "te-IN",
+      "schema": true,
+      "accepted": true,
+      "issues": []
+    }
+  ]
+}

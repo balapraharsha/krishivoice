@@ -8,7 +8,7 @@ KrishiVoice is an offline-first agricultural operations workspace. Extension wor
 
 [Remediation evidence](SPRINT_VERIFICATION.md) · [Requirements and scores](FEATURE_COMPLETION_REPORT.md) · [Open work](REMAINING_WORK.md)
 
-The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Use synthetic examples throughout. The eleven historical Sarvam paths include simulator and operator workflows. All eleven have workflow evidence within the [sandbox criteria](CLOSURE.md), including external and simulated steps. The mandatory engineering count is 58/58. Full scenario coverage remains 82/120.
+The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Use synthetic examples throughout. The eleven historical Sarvam paths include simulator and operator workflows. All eleven have workflow evidence within the [sandbox criteria](CLOSURE.md), including external and simulated steps. The mandatory engineering count is 58/58. [Evaluation coverage](EVALUATION.md) reached 120/120 scenarios. Of the 38 new live 105B text probes, 35 passed source validation and 31 matched both scored labels. Coverage includes failures.
 
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 

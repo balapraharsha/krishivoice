@@ -1,6 +1,42 @@
-# [Release closure](CLOSURE.md)
+# Live 105B extraction freeze
 
-91 Node and 14 Python tests passed. The 38 additional raw-text fixtures exercise a narrower deterministic extractor. Full scenario credit remains 82/120. The live test used four Prism and twenty Mayura calls with synthetic cases and scripted role actions.
+**120/120 scenario slots exercised.** This counts failures. The [previous ledger](SPRINT_VERIFICATION.md) covered 12 extraction inputs and 70 other scenarios (20 grounding, 15 spatial, 15 lifecycle and access, 10 offline and concurrency, 10 provider recovery). E13–50 add 38 live text inputs across ten languages. The offline scorer checks uniqueness across all 50 extraction texts. The earlier 12 used synthetic speech. No new transcription, farm recordings or human annotations were involved.
+
+[Inputs frozen at 2020b92](https://github.com/balapraharsha/krishivoice/blob/2020b92/evaluation/closure-input.json) · [request harness](evaluation/extract-live.mjs) · [first responses](evaluation/extract-live.json) · [per-case scores](evaluation/extract-score.json) · [offline scorer](evaluation/extract-score.mjs)
+
+The harness sent only the existing production prompt, strict 13-field schema and input text to Sarvam 105B. It never sent reference labels. Each input ran once without retries or post-run prompt tuning. Replay with `node evaluation/extract-score.mjs` without a key.
+
+|Stage|Result|
+|---|---|
+|HTTP 200 and expected JSON shape|38/38|
+|Accepted by production source validator|35/38|
+|Accepted and matched both frozen crop and symptom expectations|31/38 (81.6%)|
+|Elapsed request time|206–603 ms, median 326.5 ms|
+|Reported usage|6,426 input and 2,836 output tokens|
+
+The metric uses the existing alias matcher on each accepted field separately. An absent label requires null, so a nonempty unknown word does not score as an absent crop. This is a narrow post-parser check. The references do not grade all 13 fields, exact sentence boundaries or polarity.
+
+## Seven failed checks
+
+|ID|What happened|
+|---|---|
+|E29 Bengali|The model normalized ২ to 2. Strict literal area validation rejected the response.|
+|E30 Marathi|It returned 2 and एकड for २ and एकर. Both broke the quote contract.|
+|E34 Odia|It introduced English leaves for ପତ୍ର in both symptom and part. The parser rejected both substitutions.|
+|E37 Telugu|It used తెలియదు (unknown) as the crop. The reference requires null.|
+|E38 Hindi|It used खेत (field) as the crop. The reference requires null.|
+|E43 Malayalam and English|It filled symptoms with “symptom unknown” instead of null.|
+|E48 Telugu|It omitted negated yellowing. The mention metric counts this as a miss. It did not assert positive yellowing.|
+
+## What the score misses
+
+E25 placed పై (on) in the plant-part field. E26 dropped शायद (perhaps) from the symptom and left uncertainty empty. E47 preserved the Hindi negation. E49 copied an embedded diagnosis instruction into the raw symptom field. The production parser discarded it and flagged review. The post-parser label match therefore hides a raw model error. These examples warrant source review even for accepted outputs.
+
+The harness reserved ₹3.80 under the ₹4 free-only authorization. At [published rates](https://docs.sarvam.ai/api/getting-started/pricing) of ₹10 and ₹25 per million input and output tokens, the uncached estimate is ₹0.13516. This is an estimate from response usage, without account-ledger reconciliation.
+
+## Earlier closure
+
+91 Node and 14 Python checks passed. The earlier run used four Prism and twenty Mayura calls with synthetic cases and scripted role actions.
 
 # Verification record · 25 December 2026
 

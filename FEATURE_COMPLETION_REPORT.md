@@ -1,10 +1,10 @@
 # Closure from c56efda
 
-[Final evidence](CLOSURE.md). Sprint retests below are historical.
+[Extraction freeze](EVALUATION.md) closes 14-01 and 19-29 on coverage. [Final evidence](CLOSURE.md). Sprint retests below are historical.
 
 |Scope|Frozen N|Before|After|After %|
 |---|---|---|---|---|
-|Original roadmap|204|130|134|65.7|
+|Original roadmap|204|130|136|66.7|
 |Blueprint §4 unconditional MVP|58|57|58|100.0|
 |Extended Day 3 product paths|11|9|11|100.0|
 |Frontend|27|20|20|74.1|
@@ -58,7 +58,7 @@ Scope was selected by requirement ID before scoring. Complete only counts as 1. 
 
 |Scope|N|COMPLETE|PARTIAL|NOT IMPLEMENTED|UNVERIFIED|BLOCKED|DEFERRED|REGRESSION|Verified|
 |---|---|---|---|---|---|---|---|---|---|
-|Original roadmap|204|130|134|65.7|
+|Original roadmap|204|130|136|66.7|
 |Blueprint §4 unconditional MVP|58|57|58|100.0|
 |Extended Day 3 product paths|11|9|11|100.0|
 |Frontend|27|20|20|74.1|

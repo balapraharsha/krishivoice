@@ -1,6 +1,6 @@
 # Open requirements after [closure](CLOSURE.md)
 
-## Original roadmap · 70
+## Original roadmap · 68
 
 |ID|Priority|Requirement|Status|Remaining boundary|
 |---|---|---|---|---|
@@ -29,7 +29,6 @@
 |13-22|P1|Sensitive-data minimization|PARTIAL|Audio, location and transcript retained, no verified minimization policy|
 |13-26|P2|Rollback capability|PARTIAL|Release tags, no restore drill|
 |13-27|P2|Separation of judge data and real records|PARTIAL|Synthetic instructions and mode switch, no real tenant trial|
-|14-01|P2|50 multilingual extraction scenarios|PARTIAL|12/50 full extraction inputs. E13–50 test raw mention extraction only.|
 |14-15|P2|Unsupported field generation rate|PARTIAL|0 ungrounded retained spans. Discarded raw model proposals are not counted|
 |14-18|P2|Latency distribution|PARTIAL|Medians and raw samples, no tail report|
 |14-19|P2|Duplicate creation rate|UNVERIFIED|One concurrent pair, no aggregate duplicate metric|
@@ -51,7 +50,6 @@
 |19-26|P2|Verified intervention|PARTIAL|Expert decision and optional note, no proof of real inspection|
 |19-27|P2|Silence transcription challenge|UNVERIFIED|No silence-scored result|
 |19-28|P2|Noise transcription challenge|UNVERIFIED|No noise-scored result|
-|19-29|P2|100 or more meaningful scenarios|PARTIAL|No deduplicated 100-scenario result|
 |20-01|P2|Freeze final scope|UNVERIFIED|No final signed scope freeze|
 |20-02|P2|Close high-impact defects|PARTIAL|Printing and dispatch addressed. Safety and participant evidence remain open.|
 |20-03|P2|Clean public installation|PARTIAL|Build on clone, dependencies reused|
