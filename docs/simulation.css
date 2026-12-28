@@ -54,3 +54,8 @@ pre{white-space:pre-wrap;font-size:13px;max-height:330px;overflow:auto}
 footer{padding-top:24px}
 @media(max-width:820px){.work{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}main{margin-top:20px}header{gap:10px}header a:first-child{width:100%}.title{gap:6px;margin-bottom:15px}#roles{grid-template-columns:1fr 1fr}.controls button{flex:1 1 auto;font-size:14px;padding:8px}#roles span{padding:6px 0}select{padding-inline:6px}.settings{gap:8px}.sheet{gap:12px}.line{gap:6px}}
 @media(prefers-reduced-motion:no-preference){.active{transition:background-color .25s ease}}
+
+#intro{border-radius:12px;background:linear-gradient(0deg,#082e22f5,#06271a44),url('./field.webp') center/cover;color:white;padding:74px 18px 18px}
+#intro p{margin-top:10px;font-size:15px}
+#soilCard{padding:15px;margin:12px 0;background:white;border-left:4px solid #866328}
+#answerBox{display:grid;margin:12px 0;gap:6px}

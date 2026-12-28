@@ -33,7 +33,7 @@ It is not a chatbot and does not diagnose disease. Every extracted value must be
 
 ## Quick demonstration
 
-The home action opens the [no-credit workflow](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). It needs a connection. This is the engineering timeline, with simulated decisions. A separate controls-based simulator is pending. The replacement video has not been published.
+The home action opens the [no-credit workflow](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). It needs a connection. This is the engineering timeline, with simulated decisions. The candidate [Guided Journey](docs/simulation.html) uses the same coordinator at /simulation. See the [reviewer guide](WORKFLOW_RUNNER.md#guided-journey) and [Phase 3 public receipts](evaluation/phase3-public.json). The replacement video has not been published.
 
 
 1. Open the [Workflow Lab](https://krishivoice-vercel.vercel.app/workflow-runner).
@@ -273,7 +273,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 235 Node and 14 Python | Phase 3 branch |
+| Automated tests | 236 Node and 14 Python | Guided Journey candidate |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |

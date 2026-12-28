@@ -1,0 +1,107 @@
+{
+  "origin": "https://krishivoice-vercel.vercel.app/workflow-runner",
+  "inputs": "Synthetic recordings, simulated decisions. Live Hindi provider receipts. pre/post in milli-rupees reserved allowance.",
+  "live": {
+    "lang": "hi-IN",
+    "version": "8633dcc03097e720da26142a8edbff0eb54b179c",
+    "at": "2026-12-28T21:42:01.197Z",
+    "pre": 9476,
+    "errors": [],
+    "id": "5045f76b-6b83-7c98-e469-9cf25b306336",
+    "state": "Completed",
+    "step": 26,
+    "duration": 18838,
+    "caseState": "resolved",
+    "providerReceipts": [
+      {
+        "endpoint": "speech-to-text",
+        "status": 200,
+        "elapsedMs": 1182,
+        "reservedMilli": 32,
+        "at": 1798494125
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 396,
+        "reservedMilli": 100,
+        "at": 1798494125,
+        "tokens": {
+          "input": 241,
+          "output": 77
+        }
+      },
+      {
+        "endpoint": "translate",
+        "status": 200,
+        "elapsedMs": 920,
+        "reservedMilli": 245,
+        "at": 1798494132
+      },
+      {
+        "endpoint": "text-to-speech",
+        "status": 200,
+        "elapsedMs": 2537,
+        "reservedMilli": 353,
+        "at": 1798494134
+      }
+    ],
+    "source": "धान की पत्तियाँ पीली हैं।",
+    "evidence": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली हैं",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तियाँ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "update": "फसल: धान. लक्षण: पत्तियाँ पीली हैं. रिपोर्ट दर्ज है। अगला कदम समीक्षा है। कारण की पुष्टि नहीं हुई।",
+    "translation": "Crop: Paddy. Symptoms: Yellowing of the leaves. Report No. The next step is a review. The cause was not determined.",
+    "translationWarnings": [
+      "Check report identifier",
+      "Uncertainty changed"
+    ],
+    "audioHash": "1e293cfc1979053b2ab58cc160522a145bc6f4497a24eb199697222b374b8b4b",
+    "outputLanguage": "hi-IN",
+    "specific": true,
+    "audio": {
+      "duration": 7.765351,
+      "ended": true,
+      "digest": "1e293cfc1979053b2ab58cc160522a145bc6f4497a24eb199697222b374b8b4b",
+      "rms": 0.17410743380870733
+    },
+    "report": true,
+    "persisted": true,
+    "sameAudio": true,
+    "post": 8746
+  },
+  "completedSynthetic": [
+    {
+      "id": "96c12b4d-242f-a19e-0682-b0596ef05650",
+      "durationMs": 8453,
+      "width": 390
+    },
+    {
+      "id": "432e139a-0df0-510f-dae5-8b8a8e2ee265",
+      "durationMs": 8272,
+      "width": 1440
+    },
+    {
+      "id": "58767e3a-45e8-f995-8760-4a7afe245e53",
+      "durationMs": 8564,
+      "width": 320
+    },
+    {
+      "id": "4eaedf2d-22c0-94f9-9fe6-4e1500755de2",
+      "durationMs": 10051,
+      "width": 768
+    }
+  ]
+}

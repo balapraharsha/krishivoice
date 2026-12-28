@@ -69,6 +69,13 @@ for(const key of ['cotton','tomato','water','missing','nearby','soil','offline']
   assert.equal(await p.inputValue('#scenario'),key)
   await p.selectOption('#pace','0')
  }
+ const answers={missing:'Maize',nearby:'Keep separate for review',soil:'Sampling date unknown'}
+ if(answers[key]){
+  await p.click('#continue')
+  await p.waitForSelector('#error:not(:empty)')
+  assert.equal(await p.locator('#feed li').count(),0)
+  await p.selectOption('#answer',answers[key])
+ }
  if(['missing','nearby','soil','offline'].includes(key))await p.click('#continue')
  await p.waitForFunction(()=>document.querySelector('#state').dataset.state==='Completed',null,{timeout:8000}).catch(async e=>{console.log(await p.innerText('#error'),await p.innerText('#state'),errors);throw e})
  await Promise.all([p.waitForEvent('domcontentloaded'),p.click('#reset')])
@@ -87,6 +94,10 @@ await p.click('#repeat')
 await p.waitForSelector('#repeat:visible')
 assert.equal(await p.getAttribute('#speech','src'),audio)
 await p.click('#previous')
+await p.click('#previous')
+assert.equal(await p.isVisible('#source'),false)
+assert.equal(await p.isVisible('#reference'),false)
+await p.click('#step')
 await p.click('#step')
 assert.equal(server.ctl.calls.length,4)
 await Promise.all([p.waitForEvent('domcontentloaded'),p.click('#reset')])

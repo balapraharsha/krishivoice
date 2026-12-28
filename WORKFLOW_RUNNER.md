@@ -87,3 +87,19 @@ The last two runs used deployment dpl_HBftAwmc3sPpmk8f4rvnS8qpaUrM, including pr
 Use Node 24. Run `node --test worker.test.mjs evaluation/*.test.mjs`, `python -B -m unittest test_field -q`, `node build.mjs` and `node --check dist/server/index.js`. The new suite uses the local Worker, SQLite and mocked provider responses. The two audit/journey.mjs runs with and without --live-mode cover manual desk behavior. For public verification install playwright-core in the sibling kv-browser-test directory and use installed Edge. Run `node audit/runner.mjs syn` without provider credits. Live checks require a separate confirmed budget and KV_AUTHORIZED_RUN=yes before hi or te.
 
 Stage docs/ as public/, vercel/api/ as api/ and vercel/vercel.json at the root of the existing Vercel project. Keep public/policy.js available for the runner's shared priority function. Set KV_RUNNER_SECRET through the production secret manager with at least 32 random bytes. Rotating it invalidates checkpoints. The original Worker retains SARVAM_API_KEY and its quota controls. No Sites deployment was performed. The original project's management API still returned 404.
+
+## Guided Journey
+
+Open **Try Guided Journey** from the candidate home page or use `/simulation` on a staged deployment. The public Phase 3 release uses `/workflow-runner`. A browser session holds one runner workspace. Finish or explicitly reset an existing run before changing modes.
+
+1. Start with **No-credit demo**. Play the rice journey, pause at the evidence, then step through assignment, simulated approval, acknowledgement and resolution. A checkpoint may contain several atomic events. Pace changes the wait between requests. Pause allows an in-flight request to finish.
+2. Try the seven additional English text scenarios. The missing crop, nearby observations and fictional soil sheet require a supported choice. The soil sheet is an authored example without laboratory results or OCR. Offline capture stores the fictional draft locally and simulates interruption. Actual recording and offline sync use the desk.
+3. Choose **Historical evidence** to inspect four archived operations for each of eleven report languages. No fresh audio is generated. **Replay saved steps** reuses frames from the current page. Reload retrieves the latest checkpoint and does not recreate previous screen snapshots.
+4. **Live API demo** requires consent, a connection and shared allowance. It uses synthetic regional speech with simulated decisions. Use the player for the approved original in the report language. Reference translations may change meaning and are withheld from the farmer view. English audio uploads use Workflow Lab.
+5. **Manual live** links to the separate sandbox and staff sign-in. Demonstration roles are simulated. The evidence panel is for reviewers and is not a farmer access boundary.
+
+### Verification scope
+
+[Phase 3 public Edge evidence](evaluation/phase3-public.json) covers four no-credit runs and a live Hindi synthetic recording with a resolved case, report and matching audio after reload. The translation triggered identifier and uncertainty warnings. The allowance decreased by ₹0.730, a reservation rather than a billing statement.
+
+The guided candidate is tested by `evaluation/guided-browser.mjs` against the local coordinator, Worker and SQLite with mocked Sarvam endpoints. This covers desktop and mobile viewports, gates, pause, cancel, offline draft reload, archived playback and repeat without extra provider calls. Public guided verification requires a separate approved release.

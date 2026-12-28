@@ -13,6 +13,11 @@ const samples={
  soil:['Wheat','Uneven growth'],
  offline:['Rice','Leaves turned yellow']
 }
+const decisions={
+ missing:['Maize','Rice'],
+ soil:['Sampling date unknown','Sample collected today'],
+ nearby:['Keep separate for review','Automatically merge'],
+}
 const prompts={
  missing:'The worker reported dry lower leaves. Ask which crop. The fictional worker confirms maize. Include that reply?',
  nearby:'Nearby observations can be separate incidents. Keep the reports separate for supervisor review?',
@@ -50,6 +55,7 @@ function setup(){
  const l=KV[value('lang')]
  text('source',historyMode()?'Select a saved recording to inspect its results.':sample?value('scenario')==='missing'?sample[1]:sample.join(' · '):l.source)
  show('preview',!sample&&!historyMode()&&l.id!=='en-IN')
+ show('source',true)
  if(!el('preview').hidden)el('preview').src='./proof/'+l.id+'.wav'
  else el('preview').removeAttribute('src')
  text('quota',Number.isFinite(config.remainingMilli)?'Shared allowance · ₹'+(config.remainingMilli/1000).toFixed(3):'')
@@ -79,6 +85,7 @@ function render(){
  const frame=frames[cursor],d=frame?.data
  const archived=historyMode()
  const role=frame?.role??0
+ show('intro',!frame)
  const current=cursor===frames.length-1
  const events=d?.events?.filter(e=>e.end!=null)||[]
  const state=!current?'Reviewing':d?.state||'Ready'
@@ -89,7 +96,7 @@ function render(){
  Array.from(el('roles').children).forEach((n,i)=>n.classList.toggle('active',i===role))
  text('title',frame?.label||last?.name||'Record a field report')
  text('note',archived?'Historical evidence':last?[last.type,last.output].join(' · '):'')
- text('source',d?.source||pending?.text||KV[value('lang')].source)
+ text('source',d?.source||pending?.text||samples[value('scenario')]?.join(' · ')||KV[value('lang')].source)
  show('source',role!==3)
  const fields=el('fields')
  fields.replaceChildren()
@@ -98,6 +105,10 @@ function render(){
  const view=el('roleView')
  view.replaceChildren()
  if(d){
+  if(role!==3&&d.history?.length){
+   const line=append(view,'p',d.history.map(h=>h.action).join(' → '))
+   line.dataset.original=''
+  }
   if(role===1){
    append(view,'strong',d.caseState==='resolved'?'Resolution recorded':'Supervisor queue')
    append(view,'p',[d.id.slice(0,8),d.caseState,d.owner,d.due&&new Date(d.due*1000).toLocaleString()].filter(Boolean).join(' · '))
@@ -193,6 +204,12 @@ async function prepare(){
  if(mode==='live')body.audio=await wav(await demo(lang))
  pending=body
  if(prompts[key]){
+  const choices=decisions[key]
+  show('soilCard',key==='soil')
+  show('answerBox',!!choices)
+  const answer=el('answer')
+  answer.replaceChildren(new Option('Choose…',''))
+  if(choices)for(const item of [...choices].sort())answer.add(new Option(item,item))
   gate=true
   text('question',prompts[key])
   show('decision',true)
@@ -215,7 +232,7 @@ function replay(){
  const record=archive.find(x=>x.lang===value('lang'))
  if(!record)throw Error('Archived report unavailable')
  frames=record.providerReceipts.map((receipt,i)=>{
-  const data={...record,providerReceipts:record.providerReceipts.slice(0,i+1),events:[],state:i===3?'Completed':'Archived',caseState:i===3?'resolved':'Archived'}
+  const data={...record,providerReceipts:record.providerReceipts.slice(0,i+1),events:[],state:i===3?record.state:'Archived',caseState:i===3?record.caseState:'Archived'}
   data.events=data.providerReceipts.map(r=>({name:r.endpoint,end:r.at*1000,status:'HTTP '+r.status,type:'Archived',output:r.elapsedMs+' ms'}))
   if(i<3)delete data.update
   if(i<2)delete data.translation
@@ -227,6 +244,7 @@ function replay(){
 async function next(){
  if(!run&&historyMode()){
   if(!archive.length)archive=(await (await fetch('./proof/case-audio.json')).json()).runs
+  if(stopping)return
   replay()
  }
  if(cursor<frames.length-1){cursor++;render();schedule();return}
@@ -270,6 +288,11 @@ el('step').onclick=()=>perform(next)
 el('stop').onclick=stopJourney
 el('repeat').onclick=()=>{cursor=-1;playing=true;perform(next)}
 el('continue').onclick=()=>{
+ const choices=decisions[value('scenario')]
+ if(choices&&value('answer')!==choices[0]){
+  text('error','Check the source again. Only confirmed details can continue.')
+  return
+ }
  gate=false
  show('decision',false)
  playing=true
