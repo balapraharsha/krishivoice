@@ -1,0 +1,153 @@
+[
+  {
+    "width": 390,
+    "page": "desk.html",
+    "errors": [
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    "http": [
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/supervisor",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/expert",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/expert",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/farmer",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/supervisor",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/switch",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ],
+      [
+        "/api/worker",
+        200
+      ],
+      [
+        "/api/list",
+        200
+      ]
+    ],
+    "actions": [
+      "assign",
+      "uncertain",
+      "approve",
+      "acknowledge",
+      "resolve",
+      "resolved after reload",
+      "offline restored"
+    ],
+    "load": 414,
+    "overflow": 0,
+    "controls": 14,
+    "sync": "Received · 3984ae43 · verify the evidence",
+    "retained": 0
+  }
+]

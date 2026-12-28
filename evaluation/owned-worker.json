@@ -1,0 +1,401 @@
+[
+  {
+    "lang": "hi-IN",
+    "pre": {
+      "version": "0c012c2cfde01caa22399b29b7ebb065b567451b",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 2000
+    },
+    "post": {
+      "version": "0c012c2cfde01caa22399b29b7ebb065b567451b",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1968
+    },
+    "data": {
+      "id": "30d39626-5c15-2c78-2d46-89ce7e0a740d",
+      "state": "Failed",
+      "step": 5,
+      "storage": "D1 checkpoint",
+      "mode": "live",
+      "providerReceipts": [],
+      "duration": 2560,
+      "error": "Worker or provider unavailable",
+      "events": [
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Failed",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "te-IN",
+    "pre": {
+      "version": "0c012c2cfde01caa22399b29b7ebb065b567451b",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1968
+    },
+    "post": {
+      "version": "0c012c2cfde01caa22399b29b7ebb065b567451b",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1936
+    },
+    "data": {
+      "id": "5bfb42f6-c757-c35b-eec9-97bc3dd35be8",
+      "state": "Failed",
+      "step": 5,
+      "storage": "D1 checkpoint",
+      "mode": "live",
+      "providerReceipts": [],
+      "duration": 2243,
+      "error": "Worker or provider unavailable",
+      "failedCalls": [
+        [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 262
+          },
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 265
+          },
+          {
+            "action": "sync",
+            "http": 502,
+            "ms": 709,
+            "provider": [
+              {
+                "endpoint": "speech-to-text",
+                "status": 0,
+                "elapsedMs": 0,
+                "reservedMilli": 32,
+                "at": 1798477045
+              }
+            ]
+          },
+          {
+            "action": "checkpoint",
+            "http": 200,
+            "ms": 246
+          }
+        ]
+      ],
+      "events": [
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Failed",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure",
+        "Blocked by upstream failure"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "hi-IN",
+    "pre": {
+      "version": "bdd8c4d50e9f170596c99e0f458a3308e7926c9e",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1936
+    },
+    "post": {
+      "version": "bdd8c4d50e9f170596c99e0f458a3308e7926c9e",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1724
+    },
+    "data": {
+      "id": "d8d6a383-84ba-8653-8c52-8f91a7f0c00e",
+      "state": "Completed",
+      "step": 26,
+      "storage": "D1 checkpoint",
+      "mode": "live",
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1241,
+          "reservedMilli": 32,
+          "at": 1798477165
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1079,
+          "reservedMilli": 100,
+          "at": 1798477165,
+          "tokens": {
+            "input": 241,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 831,
+          "reservedMilli": 33,
+          "at": 1798477177
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 811,
+          "reservedMilli": 47,
+          "at": 1798477180
+        }
+      ],
+      "duration": 25079,
+      "failedCalls": [],
+      "events": [
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Simulated",
+        "Completed",
+        "Simulated",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Simulated",
+        "Completed",
+        "Completed"
+      ],
+      "audio": 0.086535,
+      "reload": "Case resolved · 25.1 seconds"
+    },
+    "errors": []
+  },
+  {
+    "lang": "te-IN",
+    "pre": {
+      "version": "bdd8c4d50e9f170596c99e0f458a3308e7926c9e",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1724
+    },
+    "post": {
+      "version": "bdd8c4d50e9f170596c99e0f458a3308e7926c9e",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1494
+    },
+    "data": {
+      "id": "099e1047-34b9-9207-f42f-ad444b22f674",
+      "state": "Completed",
+      "step": 26,
+      "storage": "D1 checkpoint",
+      "mode": "live",
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 379,
+          "reservedMilli": 32,
+          "at": 1798477201
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 463,
+          "reservedMilli": 100,
+          "at": 1798477201,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 753,
+          "reservedMilli": 40,
+          "at": 1798477211
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 613,
+          "reservedMilli": 58,
+          "at": 1798477214
+        }
+      ],
+      "duration": 22867,
+      "failedCalls": [],
+      "events": [
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Simulated",
+        "Completed",
+        "Simulated",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Simulated",
+        "Completed",
+        "Completed"
+      ],
+      "audio": 0.156269,
+      "reload": "Case resolved · 22.9 seconds"
+    },
+    "errors": []
+  },
+  {
+    "lang": "en-IN",
+    "pre": {
+      "version": "bdd8c4d50e9f170596c99e0f458a3308e7926c9e",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 1164
+    },
+    "post": {
+      "version": "bdd8c4d50e9f170596c99e0f458a3308e7926c9e",
+      "database": "ok",
+      "providerConfigured": true,
+      "remainingMilli": 966
+    },
+    "data": {
+      "id": "b1689be6-ae64-3765-295f-458cc45873f2",
+      "state": "Completed",
+      "step": 26,
+      "storage": "D1 checkpoint",
+      "mode": "live",
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1357,
+          "reservedMilli": 100,
+          "at": 1798477338,
+          "tokens": {
+            "input": 246,
+            "output": 106
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 812,
+          "reservedMilli": 40,
+          "at": 1798477349
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1378,
+          "reservedMilli": 58,
+          "at": 1798477352
+        }
+      ],
+      "duration": 23850,
+      "failedCalls": [],
+      "events": [
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Skipped",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Simulated",
+        "Completed",
+        "Simulated",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Completed",
+        "Simulated",
+        "Simulated",
+        "Completed",
+        "Completed"
+      ],
+      "audio": 0.222414,
+      "reload": "Case resolved · 23.9 seconds"
+    },
+    "errors": []
+  }
+]
