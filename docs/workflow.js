@@ -21,35 +21,65 @@ function products(){
   const e=r?.events[n-1],a=n===7?r?.events[4]:e
   const path={5:'speech-to-text',7:'v2/chat/completions',18:'translate',19:'text-to-speech'}[n]
   const receipt=r?.providerReceipts?.find(item=>item.endpoint===path)
-  const state=!n||e?.status==='Skipped'||!r&&($('mode').value==='synthetic'||n===5&&$('kind').value==='text')?'Not required for this run':e?.status||'Pending'
+  const state=!n||e?.status==='Skipped'||!r&&($('mode').value==='synthetic'||n===5&&$('kind').value==='text')?'Not required for this run':e?.status||'Awaiting execution'
   const worker=(n===7&&r?.kind==='text'?e:a)?.calls?.filter(c=>['sync','text','translate','voice'].includes(c.action))||[]
   details($(n?'products':'optional'),name,state,[why,...worker.map(c=>'Worker HTTP '+c.http+' · '+c.ms+' ms'),receipt?'Sarvam HTTP '+receipt.status+' · '+receipt.elapsedMs+' ms · ₹'+(receipt.reservedMilli/1000).toFixed(3)+' reserved'+(receipt.tokens?' · '+receipt.tokens.input+' input / '+receipt.tokens.output+' output tokens':''):worker.length?'Provider metadata unavailable':'',e?.output].filter(Boolean).join('\n'))
+ }
+}
+let timer
+const phases=[[1,'Intake'],[5,'Transcription and extraction'],[9,'Evidence and confirmation'],[13,'Inspection and approval'],[18,'Translation and speech'],[21,'Acknowledgement and closure']]
+function timeline(events,step,done,failure){
+ const open=new Set(Array.from($('timeline').querySelectorAll('details[open]'),x=>x.dataset.key))
+ $('timeline').replaceChildren()
+ let group
+ for(const e of events){
+  const phase=phases.findIndex(([n])=>n===e.number)
+  if(phase!==-1){
+   const chunk=events.slice(e.number-1,(phases[phase+1]?.[0]||26)-1)
+   group=put($('timeline'),'details','')
+   group.dataset.key='phase'+phase
+   const current=chunk.find(x=>x.number===step)
+   group.open=open.has(group.dataset.key)||!!(current&&!done)
+   const title=put(group,'summary',phases[phase][1])
+   const finished=chunk.filter(x=>['Completed','Simulated','Skipped'].includes(x.status)).length
+   put(title,'span',finished===chunk.length?finished+' / '+chunk.length:current?.status||chunk[0].status)
+  }
+  details(group,String(e.number).padStart(2,'0')+'  '+e.name,e.status==='Skipped'?'Not required for this run':e.status,[e.type,e.output,e.ms!=null?e.ms+' ms · '+new Date(e.start).toISOString()+' · retries '+e.retries:'',...(e.calls||[]).map(c=>c.action+' · Worker HTTP '+c.http+' · '+c.ms+' ms')].filter(Boolean).join('\n'))
+  group.lastChild.dataset.key=String(e.number)
+  group.lastChild.open=open.has(String(e.number))||failure&&e.number===step
  }
 }
 function render(data){
  r=data;id=r.id
  const done=r.state==='Completed',wait=r.state==='Awaiting human approval'
  $('config').disabled=true;$('run').hidden=true;$('reset').hidden=false
- $('cancel').hidden=done||r.state==='Cancelled'
+ const failure=r.state==='Failed'
+ const limited=failure&&r.events[r.step-1]?.status==='Rate limited'
+ $('cancel').hidden=!['Running','Awaiting input','Awaiting human approval'].includes(r.state)
+ $('demo').hidden=!failure
+ clearTimeout(timer)
+ $('retry').disabled=true
+ function retryClock(){
+  const left=Math.ceil((r.retryAt-Date.now())/1000)
+  $('retry').disabled=left>0
+  $('retry').textContent=left>0?'Retry in '+left+' s':'Retry stage'
+  if(left>0)timer=setTimeout(retryClock,1000)
+ }
+ if(failure&&Number.isFinite(r.retryAt))retryClock()
  $('again').hidden=(!done&&r.state!=='Cancelled')||r.kind!=='demo'
- $('retry').hidden=r.state!=='Failed'||r.attempt>=2
+ $('retry').hidden=r.state!=='Failed'||r.attempt>=2||!Number.isFinite(r.retryAt)
  $('clarify').hidden=r.state!=='Awaiting input'
- $('status').textContent=done?(r.mode==='live'?'Live API Demonstration Completed — Human Actions Simulated':'Synthetic demonstration completed'):wait?'Paused · verified staff access is unavailable':r.state
+ $('status').textContent=done?(r.mode==='live'?'Live API Demonstration Completed — Human Actions Simulated':'Synthetic demonstration completed'):wait?'Paused · verified staff access is unavailable':limited?'Rate limited':r.state
  $('id').textContent='Run '+r.id+' · '+(r.storage||'Session checkpoint')
  $('quoteSource').textContent=r.source||''
  const count=s=>r.events.filter(e=>e.status===s).length
  if(done&&r.mode==='manual')$('status').textContent='Manual review'
  $('bar').value=count('Completed')+count('Skipped')+count('Simulated')
  $('stats').replaceChildren()
- for(const [k,v] of Object.entries({Stages:25,Completed:count('Completed'),'Case':r.caseState||'pending',[r.providerReceipts?.length?'Sarvam receipts':'Live API steps']:r.providerReceipts?.length||r.events.filter(e=>e.type==='Live external API').length,Simulated:count('Simulated'),Failed:count('Failed'),Duration:(r.duration/1000).toFixed(1)+' s',[r.tokenEstimate!=null?'Estimated cost':'Est. excl. 105B']:'₹'+(r.estimate+(r.tokenEstimate||0)).toFixed(3)})){
+ for(const [k,v] of Object.entries({Stages:25,Completed:count('Completed'),'Case':r.caseState||'pending',[r.providerReceipts?.length?'Sarvam receipts':'Live API steps']:r.providerReceipts?.length||r.events.filter(e=>e.type==='Live external API').length,Simulated:count('Simulated'),Failed:count('Failed')+count('Rate limited'),Duration:(r.duration/1000).toFixed(1)+' s',[r.tokenEstimate!=null?'Estimated cost':'Est. excl. 105B']:'₹'+(r.estimate+(r.tokenEstimate||0)).toFixed(3)})){
   put(put($('stats'),'div',k),'b',v)
  }
- const open=Array.from($('timeline').children).map(x=>x.open)
- $('timeline').replaceChildren()
- for(const e of r.events){
-  details($('timeline'),String(e.number).padStart(2,'0')+'  '+e.name,e.status==='Skipped'?'Not required for this run':e.status,[e.type,e.output,e.ms!=null?e.ms+' ms · '+new Date(e.start).toISOString()+' · retries '+e.retries:'',...(e.calls||[]).map(c=>c.action+' · Worker HTTP '+c.http+' · '+c.ms+' ms')].filter(Boolean).join('\n'))
-  $('timeline').lastChild.open=!!open[e.number-1]
- }
+ timeline(r.events,r.step,done,failure)
  if(r.source){
   $('report').hidden=false
   $('evidence').textContent=JSON.stringify({case:r.caseId,state:r.caseState,source:r.source,extracted:r.evidence,warnings:r.flags,approved:r.update,referenceLanguage:r.referenceLanguage,reference:r.translation,events:r.history},null,2)
@@ -63,7 +93,7 @@ function render(data){
   $('update').lang=r.outputLanguage||r.lang
   $('audioNote').textContent=r.audioHash?'Bulbul speech · approved original. Acknowledgement was simulated.':'Synthetic demo · no speech requested.'
  }
- if(r.error)message(r.error+' · Retry after '+new Date(r.retryAt).toLocaleTimeString())
+ if(r.error)message(r.error+(Number.isFinite(r.retryAt)?' · Retry after '+new Date(r.retryAt).toLocaleString():' · No retry time supplied. Use the no-credit demo.'))
  products()
 }
 async function loop(data){
@@ -88,7 +118,7 @@ async function execute(fn){
  if(busy)return
  busy=true;stop=false;message('');$('resume').hidden=true;$('run').disabled=true
  try{await fn()}catch(e){message(e.message);$('resume').hidden=!id;$('reset').hidden=false}
- finally{busy=false;$('run').disabled=false}
+ finally{busy=false;$('run').disabled=false;$('demo').disabled=false}
 }
 function controls(){
  const kind=$('kind').value,custom=kind!=='demo',voice=custom&&kind!=='text'
@@ -152,6 +182,16 @@ async function begin(){
  config={mode,lang,kind,audio,permission:kind==='demo'?undefined:'non-sensitive-v1',english:!$('detectBox').hidden&&$('detect').checked,text:kind==='text'?$('text').value:undefined,key:crypto.randomUUID(),mixed:!$('mixedBox').hidden&&$('mixed').checked,consent:true}
  await loop(await api('run',config))
 }
+$('demo').onclick=()=>execute(async()=>{
+ if(id){
+  if(!confirm('Delete the failed run and its private case to start the no-credit demo?'))return
+  await api('reset',{})
+  location.replace('/workflow-runner?demo=1')
+  return
+ }
+ $('mode').value='synthetic';$('kind').value='demo';controls()
+ await begin()
+})
 $('run').onclick=()=>execute(begin)
 $('retry').onclick=()=>execute(async()=>loop(await api('retry',{})))
 $('resume').onclick=()=>execute(async()=>loop(await api('status')))
@@ -168,10 +208,14 @@ $('copy').onclick=async()=>{await navigator.clipboard.writeText(location.origin+
 controls();products()
 execute(async()=>{
  const c=await api('config');online=c.online;native=!!c.native;controls()
- $('availability').textContent=online?'Worker connected · shared quota':'Live service unavailable. Select Synthetic Demo to continue.'
+ $('availability').textContent=online?'Live service connected · '+(Number.isFinite(c.remainingMilli)?(c.remainingMilli/1000).toFixed(3)+' INR shared allowance remaining':'shared allowance unknown'):'Live quota unavailable. Run the no-credit demo.'
  const link=new URLSearchParams(location.search).get('run')
  if(link&&link!==c.active)throw Error('This report belongs to another session or has expired.')
- if(c.active){
+ if(!c.active&&c.stages)timeline(c.stages.map((name,i)=>({name,number:i+1,status:'Awaiting execution'})),0,false,false)
+ if(!c.active&&location.search==='?demo=1'){
+  history.replaceState(null,'','/workflow-runner')
+  $('mode').value='synthetic';controls();await begin()
+ }else if(c.active){
   id=c.active
   const data=await api('status')
   for(const k of ['kind','mode'])$(k).value=data[k]

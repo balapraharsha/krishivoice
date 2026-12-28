@@ -86,7 +86,7 @@ export default async function workflow(req,res){
   if(op==='config'){
    const info=await request('list')
    restore(info)
-   return await reply({online:!!info.online,native:!!s.native,active:s.id,manual:false,remainingMilli:info.remainingMilli})
+   return await reply({online:!!info.online,native:!!s.native,active:s.id,manual:false,stages,remainingMilli:info.remainingMilli})
   }
   ensure(s,'Open the lab first',401)
   if(!read){
