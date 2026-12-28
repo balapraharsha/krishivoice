@@ -329,3 +329,10 @@ test('KV-21 vocabulary hints require an explicit built-in benchmark',async()=>{
   assert.deepEqual(JSON.parse(lastTerms),kind==='demo'?['धान','पत्तियाँ','पीली']:null)
  }
 })
+
+test('KV-05 English synthetic rehearsal preserves the full observation time',async()=>{
+ const v=visitor(),b={...input(),mode:'synthetic',lang:'en-IN'}
+ await v('config')
+ const d=await drive(v,b,await v('run',b))
+ assert.match(d.update,/Rice.*yellow yesterday/)
+})

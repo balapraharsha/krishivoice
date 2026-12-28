@@ -3,7 +3,7 @@
 const templates={
  'hi-IN':['फसल','लक्षण','रिपोर्ट दर्ज है। अगला कदम समीक्षा है। कारण की पुष्टि नहीं हुई।',/^(धान|कपास|गेहूं|मक्का|टमाटर)$/, /^(पत्तियाँ|पत्तियां|पत्ते) (पीली|पीले|सूखी|मुड़े)( हैं)?$/],
  'te-IN':['పంట','లక్షణం','నివేదిక నమోదైంది. తదుపరి దశ సమీక్ష. కారణం నిర్ధారణ కాలేదు.',/^(వరి|పత్తి|మొక్కజొన్న|టమాటా)$/, /^ఆకులు (పసుపుగా|పసుపు రంగులో|ఎండిపోయి|ముడుచుకొని)( ఉన్నాయి)?$/],
- 'en-IN':['Crop','Sign','Report logged for review. Cause unconfirmed.',/^(rice|cotton|wheat|maize|tomato|millet)$/i,/^(?:leaves )?(?:turned |are )?(?:yellow|curled|dry|wilting|yellow spots|curled leaves)$/i]
+ 'en-IN':['Crop','Sign','Report logged for review. Cause unconfirmed.',/^(rice|cotton|wheat|maize|tomato|millet)$/i,/^(?:leaves )?(?:turned |are )?(?:yellow|curled|dry|wilting|yellow spots|curled leaves)(?: yesterday)?$/i]
 }
 const samples={
  'ta-IN':['நெல்','இலைகள் மஞ்சள் நிறம்','பதிவு செய்யப்பட்டது. மதிப்பாய்வு நிலுவையில் உள்ளது.'],

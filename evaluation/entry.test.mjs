@@ -37,3 +37,15 @@ test('KV-25 rehearsal retains the finding through resolution and clears it on re
  assert.equal(act('resolve','supervisor').finding,'verify')
  assert.equal(act('reopen','farmer').finding,undefined)
 })
+
+test('KV-19 activation removes only old KrishiVoice shell caches',async()=>{
+ const src=readFileSync('docs/sw.js','utf8')
+ const active=src.match(/const shell='([^']+)'/)[1]
+ const deleted=[]
+ const self={addEventListener(){},clients:{claim(){}}}
+ runInNewContext(src,{self,importScripts(){},caches:{
+  keys:async()=>['krishivoice-v28',active,'foreign-v28'],delete:async name=>deleted.push(name)
+ }})
+ await self.onactivate({waitUntil:p=>p})
+ assert.deepEqual(deleted,['krishivoice-v28'])
+})
