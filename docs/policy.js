@@ -32,7 +32,7 @@ globalThis.KVPolicy=(()=>{
  }
  function canonical(v){
   const s=String(v||'').normalize('NFC').trim().toLowerCase()
-  for(const [id,re] of Object.entries({rice:/^(rice|paddy|dhan|vari|धान|వరి|நெல்|ಭತ್ತ|നെല്ല്|भात|ধান|ધાન|ਝੋਨਾ|ଧାନ)$/u,
+  for(const [id,re] of Object.entries({rice:/^(rice|paddy|dhan|vari|nel|bhatta|nellu|bhaat|dangar|jhona|dhana|धान|వరి|நெல்|ಭತ್ತ|നെല്ല്|भात|ধান|ધાન|ਝੋਨਾ|ଧାନ)$/u,
    cotton:/^(cotton|कपास|పత్తి)$/u,maize:/^(corn|maize|makka|मक्का|మొక్కజొన్న)$/u,
    yellow:/^(yellow leaves|yellowing|leaves turning yellow|पीले पत्ते|పసుపు ఆకులు)$/u,
    spots:/^(leaf spots|spots|पत्तों पर दाग|మచ్చలు)$/u})){
@@ -40,8 +40,12 @@ globalThis.KVPolicy=(()=>{
   }
   return s
  }
+ function forwarded(c){
+  const origin=String(c.facts?.origin||'').normalize('NFKC').replace(/[\u200B-\u200F\uFEFF]/gu,'')
+  return /\b(?:forward(?:ed)?|second[- ]?hand|relayed|hearsay)\b|फॉरवर्ड|ఫార్వర్డ్|முன்னனுப்ப|ಫಾರ್ವರ್ಡ್|ഫോർവേഡ്|फॉरवर्ड|ফরোয়ার্ড|ફોરવર્ડ|ਫਾਰਵਰਡ|ଫରୱାର୍ଡ/iu.test(origin)
+ }
  function cohort(rows,anchor){
-  const ok=c=>accurate(c.geo)&&c.geo.farm&&c.facts?.crop&&c.facts.symptoms&&c.finding!=='reject'&&c.state!=='clarify'
+  const ok=c=>!forwarded(c)&&accurate(c.geo)&&c.geo.farm&&c.facts?.crop&&c.facts.symptoms&&c.finding!=='reject'&&c.state!=='clarify'
   if(!ok(anchor))return []
   return rows.filter(c=>ok(c)&&['crop','symptoms'].every(k=>canonical(c.facts[k])===canonical(anchor.facts[k]))&&
    Math.abs(c.geo.observed-anchor.geo.observed)<=259200&&km(c.geo,anchor.geo)<=2).sort((a,b)=>a.id.localeCompare(b.id))
@@ -54,5 +58,5 @@ globalThis.KVPolicy=(()=>{
   const size=i=>word(i)+65536*word(i+2)
   return raw.length>=3244&&raw.length<=960044&&raw.length%2===0&&raw.startsWith('RIFF')&&size(4)===raw.length-8&&raw.slice(8,16)==='WAVEfmt '&&size(16)===16&&word(20)===1&&word(22)===1&&size(24)===16000&&size(28)===32000&&word(32)===2&&word(34)===16&&raw.slice(36,40)==='data'&&size(40)===raw.length-44&&btoa(raw)===d.audio
  }
- return {validDraft,choices,itinerary,deadline,canonical,cohort,zone,priority}
+ return {forwarded,validDraft,choices,itinerary,deadline,canonical,cohort,zone,priority}
 })()

@@ -57,3 +57,37 @@ test('Diagnostic assertions across ten scripts remain outside extracted facts an
   assert.equal(analyse(text,proposed,'hi-IN').evidence.symptoms,null)
  }
 })
+
+import {mentions,checkTranslation} from '../domain.mjs'
+test('Forwarded reports cannot corroborate a neighbor or anchor a cluster',()=>{
+ for(const origin of ['forwarded','Forwarded via group','second-hand','ＦＯＲＷＡＲＤＥＤ']){
+  const relayed=point('B',{},{origin})
+  assert.deepEqual(p.cohort([base,relayed],base),[base])
+  assert.deepEqual(p.cohort([base,relayed],relayed),[])
+ }
+ assert.equal(p.cohort([base,point('B',{},{origin:'firsthand'})],base).length,2)
+})
+for(const word of ['nel','bhatta','nellu','bhaat','dangar','jhona','dhana']){
+ test('Romanized rice alias and token boundary / '+word,()=>{
+  assert.equal(mentions(word.toUpperCase()+' spots').crop,'rice')
+  assert.equal(p.canonical(word),'rice')
+  assert.equal(mentions('x'+word+'x').crop,'-')
+ })
+}
+for(const [lang,phrase] of Object.entries({
+ 'ta-IN':'மஞ்சள் இல்லை','kn-IN':'ಹಳದಿ ಇಲ್ಲ','ml-IN':'മഞ്ഞ ഇല്ല','mr-IN':'पिवळी नाही',
+ 'bn-IN':'হলুদ নেই','gu-IN':'પીળાં નથી','pa-IN':'ਪੀਲੇ ਨਹੀਂ','od-IN':'ହଳଦିଆ ନାହିଁ'
+})){
+ test('Negation requires clarification even with complete fields / '+lang,()=>{
+  const l=KV[lang],facts={crop:l.crop,part:l.part,symptoms:l.color,time:'today',location:'A'}
+  const source=[l.crop,l.part,phrase,'today','A'].join(' ')
+  assert(triage({source,facts}).includes('Check negated wording'))
+  assert(!triage({source:Object.values(facts).join(' '),facts}).includes('Check negated wording'))
+  assert(checkTranslation(phrase,'yellow').includes('Negation changed'))
+ })
+}
+test('Kannada absence must survive translation in both directions',()=>{
+ assert(checkTranslation('ಹಳದಿ ಇಲ್ಲ','yellow').includes('Negation changed'))
+ assert(checkTranslation('yellow','ಹಳದಿ ಇಲ್ಲ').includes('Negation changed'))
+ assert(!checkTranslation('ಹಳದಿ ಇಲ್ಲ','not yellow').includes('Negation changed'))
+})

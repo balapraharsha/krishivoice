@@ -8,7 +8,8 @@ function eligible(points,q){
 }
 function neighborhood(points,p,km,hours){
  const norm=globalThis.KVPolicy?.canonical||((v)=>v.toLowerCase())
- return points.filter(t=>norm(t.crop)===norm(p.crop)&&norm(t.symptoms)===norm(p.symptoms)&&Math.abs(t.observed-p.observed)<=hours*3600&&nearby(t,p)<=km)
+ if(p.forwarded)return []
+ return points.filter(t=>!t.forwarded&&norm(t.crop)===norm(p.crop)&&norm(t.symptoms)===norm(p.symptoms)&&Math.abs(t.observed-p.observed)<=hours*3600&&nearby(t,p)<=km)
 }
 function zoneOf(point){return !Number.isFinite(point?.lat)?'Unknown':point.lat>=20?'North':'South'}
 function rankCase(c,now){
@@ -21,7 +22,7 @@ function rankCase(c,now){
 function territory(){
  const now=Math.floor(Date.now()/1000)
  const demo=['A','B','C','A','D'].map((farm,i)=>({farm,id:'Scenario '+(i+1),lat:16.31+[0,.006,-.004,.001,.009][i],lon:80.43+i*.003,observed:now-i*7200,synced:now,accuracy:40,status:i===1?'verified':'reported',crop:i===4?'Cotton':'Rice',symptoms:'Yellow leaves'}))
- const points=rows.filter(c=>c.geo&&c.facts&&c.state!=='clarify').map(c=>({...c.geo,id:c.id,crop:c.facts.crop,symptoms:c.facts.symptoms,priority:rankCase(c,now).reason,pending:c.state==='assigned',status:({verify:'verified',reject:'rejected',uncertain:'inconclusive'})[c.finding]||'reported'}))
+ const points=rows.filter(c=>c.geo&&c.facts&&c.state!=='clarify').map(c=>({...c.geo,forwarded:KVPolicy.forwarded(c),id:c.id,crop:c.facts.crop,symptoms:c.facts.symptoms,priority:rankCase(c,now).reason,pending:c.state==='assigned',status:({verify:'verified',reject:'rejected',uncertain:'inconclusive'})[c.finding]||'reported'}))
  const form=$('filters'),q=Object.fromEntries(new FormData(form))
  const raw=q.source==='demo'?demo:points
  q.from=Date.parse(q.from)/1000||0;q.to=Date.parse(q.to)/1000+86399||Infinity
@@ -37,7 +38,7 @@ function territory(){
  const group=neighborhood(list.filter(t=>t.status!=='rejected'),p,km,hours)
  const count=new Set(group.map(t=>t.farm.toUpperCase())).size
  return '<p tabindex="-1" id="marker'+i+'"><b>'+(i+1)+' / '+esc('Reported · '+p.crop+' · '+p.symptoms+' · '+(p.status==='verified'?'observation reviewed':p.status))+'</b><br>'+esc(p.farm)+' · '+zoneOf(p)+' · uncertainty ±'+p.accuracy+' m · '+esc(p.priority||'Scenario')+(p.pending?' · Inspection pending':'')+' · '+Math.max(0,Math.floor((now-p.observed)/3600))+' h old · Observed '+stamp(p.observed)+' · Synced '+stamp(p.synced)+'<br>'+
- (p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' observation reviews) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports')+' · Members '+group.map(t=>esc(t.id.slice(0,10))).join(', '))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
+ (p.forwarded?'Forwarded report · excluded from farm count':p.status==='rejected'?'Excluded after review':count+' independent farms ('+new Set(group.filter(t=>t.status==='verified').map(t=>t.farm)).size+' observation reviews) within '+km+' km and ±'+hours+' h · '+(count>=3?'Candidate cluster · inspect nearby farms':'Monitor for other reports')+' · Members '+group.map(t=>esc(t.id.slice(0,10))).join(', '))+' · '+(q.source==='demo'?p.id:'<a href="#'+p.id+'">View case</a>')+'</p>'
  }).join('')
 }
 function download(data,name){

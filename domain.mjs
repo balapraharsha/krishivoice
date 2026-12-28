@@ -1,7 +1,7 @@
 import './docs/locales.js'
 export const keys=['crop','symptoms','time','location','severity','variety','stage','part','precision','area','unit','origin','uncertain']
 const aliases={
- rice:['rice','paddy','dhan','vari','వడ్లు','चावल','भात','நெல்','ನೆಲ್ಲು','നെല്ലിലെ','ਝੋਨੇ','ਧਾਨ',...Object.values(KV).map(l=>l.crop)],
+ rice:['rice','paddy','dhan','vari','nel','bhatta','nellu','bhaat','dangar','jhona','dhana','వడ్లు','चावल','भात','நெல்','ನೆಲ್ಲು','നെല്ലിലെ','ਝੋਨੇ','ਧਾਨ',...Object.values(KV).map(l=>l.crop)],
  maize:['maize','corn','makka','ಮೆಕ್ಕೆಜೋಳ','மக்காச்சோளம்','మొక్కజొన్న','मक्का'],
  cotton:['cotton','పత్తి','कपास','பருத்தி','ಹತ್ತಿ'],
  leaf:['leaves','leaf','పత్రాలు','पत्तियां','पत्ते','पत्तों','ఆకులపై','ఆకు','পাতার','पानां','ఆకులు','இலை',...Object.values(KV).map(l=>l.part)],
@@ -81,10 +81,10 @@ export function analyse(source,raw,lang){
  const asks=['part','location','time'].filter(k=>!evidence[k]).map(k=>KV[lang][{part:'question',location:'where',time:'when'}[k]])
  return {evidence,refs,flags:[...flags,...issues(evidence,source)],missing,asks,version:'agri-2',model:'sarvam-105b'}
 }
+const negative=s=>/(?:\b(?:no|not|never|without)\b|नहीं|नही|मत |లేదు|కాదు|இல்லை|ಅಲ್ಲ|ಇಲ್ಲ|ഇല്ല|नाही|নেই|નથી|ਨਹੀਂ|ନାହିଁ)/iu.test(normalizedReviewText(s))
 export function checkTranslation(source,text){
  const numbers=s=>JSON.stringify((s.match(/\p{Nd}+(?:[.,]\p{Nd}+)?/gu)||[]).sort())
  const warnings=[]
- const negative=s=>/(?:\b(?:no|not|never|without)\b|नहीं|नही|मत |లేదు|కాదు|இல்லை|ಅಲ್ಲ|ഇല്ല|नाही|নেই|નથી|ਨਹੀਂ|ନାହିଁ)/iu.test(normalizedReviewText(s))
  if(negative(source)!==negative(text))warnings.push('Negation changed')
  if(numbers(source)!==numbers(text))warnings.push('Numbers changed')
  const crop=s=>findTerm(s,['rice','maize','cotton'])?.id
@@ -102,7 +102,7 @@ export function triage(c){
  if(c.source){
   const source=mentions(c.source),reported=mentions([f.crop,f.symptoms].join(' '))
   if(source.crop!==reported.crop||source.term!==reported.term)reasons.add('Check source mentions against report')
-  if(/\b(no|not|never)\b|नहीं|లేదు|కాదు/iu.test(c.source))reasons.add('Check negated wording')
+  if(negative(c.source)||negative(f.symptoms||''))reasons.add('Check negated wording')
  }
  if(c.reportedCause)reasons.add('Reported cause is unverified')
  if(c.source&&/(?:\?|perhaps|suspect|possibly|maybe|शायद|అనుమానం|సందేహం)/iu.test(c.source))reasons.add('Check uncertainty with reporter')

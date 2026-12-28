@@ -47,9 +47,10 @@ function deviceStamp(item){
 }
 const validDraft=KVPolicy.validDraft
 async function outbox(){
- const saved=await store('getAll')
+ const active=await activeRecordings()
+ const saved=(await store('getAll')).filter(d=>!active.has(d.id))
  const items=saved.filter(validDraft)
- $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
+ $('outbox').innerHTML=items.length?'<h2>Device outbox</h2>'+items.map(d=>`<article>${d.partial?'<strong>Recovered partial recording · listen before syncing</strong><br>':''}Saved · ${d.lang} · ${KV[d.lang].saved} · ${d.id.slice(0,8)}${deviceStamp(d)}<audio controls src="data:audio/wav;base64,${d.audio}"></audio><button data-sync="${d.id}" ${localDemo?"disabled":""}>${localDemo?"Cloud sync unavailable":KV[d.lang].sync+" · Sync report"}</button> <button data-delete="${d.id}">Delete draft</button></article>`).join(''):''
  for(const d of saved.filter(d=>!items.includes(d))){
   const panel=document.createElement('article')
   panel.className='warn'
@@ -182,7 +183,9 @@ async function wav(blob){
  const ctx=new OfflineAudioContext(1,480000,16000)
  const decoded=await ctx.decodeAudioData(await blob.arrayBuffer())
  if(decoded.duration>30.05)throw Error('Use up to 30 seconds')
- const samples=decoded.getChannelData(0).slice(0,480000)
+ return encodeWav(decoded.getChannelData(0).slice(0,480000))
+}
+function encodeWav(samples){
  const buf=new ArrayBuffer(44+2*samples.length), v=new DataView(buf)
  function tag(i,s){for(const c of s)v.setUint8(i++,c.charCodeAt(0))}
  tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data')
@@ -229,26 +232,74 @@ function microphonePlot(mic){
 function speechPreferences(){
  return enhanced?{detect:$('detect').checked,mixed:$('mixed').checked}:{}
 }
+const captureKey=id=>'kv-recording-'+id
+async function activeRecordings(){
+ const locks=await navigator.locks?.query?.().catch(()=>null)
+ return new Set((locks?.held||[]).filter(l=>l.name.startsWith('kv-recording-')).map(l=>l.name.slice('kv-recording-'.length)))
+}
+async function checkpoint(mic,draft){
+ const ctx=new AudioContext({sampleRate:16000})
+ try{
+  await ctx.audioWorklet.addModule('./capture.js')
+  await ctx.resume()
+  const input=ctx.createMediaStreamSource(mic)
+  const capture=new AudioWorkletNode(ctx,'capture',{channelCount:1,channelCountMode:'explicit'})
+  const samples=new Float32Array(480000)
+  let length=0,failed=false
+  capture.port.onmessage=({data})=>{
+   if(failed||length+data.length>samples.length)return
+   samples.set(data,length)
+   length+=data.length
+   // One ID for all snapshots. IndexedDB orders read/write transactions,
+   // so the final recording replaces the last partial clip on normal stop.
+   store('put',{...draft,partial:true,audio:encodeWav(samples.subarray(0,length))}).catch(()=>{
+    failed=true
+    say('Automatic recovery unavailable. Stop and save before leaving.')
+   })
+  }
+  input.connect(capture)
+  capture.connect(ctx.destination) // The worklet outputs silence.
+  return ()=>{capture.port.onmessage=null;input.disconnect();capture.disconnect();ctx.close().catch(()=>{})}
+ }catch(error){await ctx.close();throw error}
+}
 async function record(){
  if(rec?.state==='recording'){rec.stop();return}
  const chunks=[],lang=$('lang').value
  stream=await navigator.mediaDevices.getUserMedia({audio:true})
  rec=new MediaRecorder(stream)
- const capturedAt=Date.now(),preferences=speechPreferences()
- let stopPlot=()=>{}
- rec.ondataavailable=e=>chunks.push(e.data)
- rec.onstop=async()=>{
-  clearTimeout(timer);stopPlot()
-  stream.getTracks().forEach(t=>t.stop())
-  $('lang').disabled=false;$('record').classList.remove('live');$('lang').onchange()
-  try{
-   const audio=await wav(new Blob(chunks))
-   await store('put',{id:crypto.randomUUID(),lang,audio,capturedAt,...preferences,action:'sync'})
-   await outbox();say('Saved on device. Sync when connected.')
-  }catch(e){say('Could not save recording: '+e.message)}
+ const draft={id:crypto.randomUUID(),lang,capturedAt:Date.now(),...speechPreferences(),action:'sync'}
+ const recorder=rec,mic=stream
+ let stopPlot=()=>{},stopCheckpoint=()=>{},release=()=>{}
+ if(navigator.locks){
+  const finished=new Promise(resolve=>{release=resolve})
+  const unlock=release
+  let held
+  await new Promise((ok,bad)=>{
+   held=navigator.locks.request(captureKey(draft.id),()=>{ok();return finished})
+   held.catch(bad)
+  })
+  release=async()=>{unlock();await held}
  }
- rec.start();try{stopPlot=microphonePlot(stream)}catch{};$('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
- timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},29500)
+ try{
+  try{stopCheckpoint=await checkpoint(mic,draft)}
+  catch{say('Automatic recovery unavailable. Stop and save before leaving.')}
+  recorder.ondataavailable=e=>chunks.push(e.data)
+  recorder.onstop=async()=>{
+   clearTimeout(timer);stopPlot();stopCheckpoint()
+   mic.getTracks().forEach(t=>t.stop())
+   $('lang').disabled=false;$('record').classList.remove('live');$('lang').onchange()
+   try{
+    const audio=await wav(new Blob(chunks))
+    await store('put',{...draft,audio})
+    say('Saved on device. Sync when connected.')
+   }catch(e){say('Could not save recording: '+e.message)}
+   finally{await release();await outbox()}
+  }
+  recorder.start()
+  try{stopPlot=microphonePlot(mic)}catch{}
+  $('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
+  timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},29500)
+ }catch(error){stopCheckpoint();release();throw error}
 }
 $('guide').oninput=()=>{
  $('readback').textContent=''
