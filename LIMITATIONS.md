@@ -1,0 +1,32 @@
+# Limitations
+
+Candidate changes are local until the approved deployment.
+
+## Evidence
+- All recorded provider runs used synthetic speech or typed text. No consented human recording has been tested.
+- No native speaker has reviewed prompts, translations or audio. No agronomist has reviewed the workflow or its safety rules.
+- Extraction accuracy rests on 12 recordings and 36 fields. It is not a field accuracy estimate.
+- There has been no farmer interview, pilot or field trial.
+
+## Simulation
+- Public modes simulate every person. The Workflow Lab sends a fixed "Report received." message whatever the observation says.
+- "Duplicates and priority" in the lab confirms the case ID is unique in that session. It does not compare reports.
+- Territory is a split at latitude 20° N. Geographic scenarios are synthetic.
+- Nothing is sent to a farmer's phone. "Delivery" means the message is visible in the desk.
+
+## Safety
+- The release checks support expert review. They do not replace it. Unknown terms and obfuscations can still get through.
+- Eight audit prompts were flagged. Other languages and paraphrases need independent checks.
+- Units such as gunta, and bigha in Devanagari, are discarded with a warning.
+
+## Availability
+- Live runs share one spend allowance. Reservations are higher than real cost, so the allowance runs out early and can stop a run after the case is approved.
+- The isolated lab limit is 1,200 Worker requests per IP per minute. Sessions still share the provider allowance.
+- Offline use covers recording, drafts and the rehearsal. The Workflow Lab does not load offline.
+
+## Pilot access
+- Accounts are issued by the operator. Adding a case to a farmer's allowlist requires changing a deployment secret and releasing again.
+- Login codes do not verify professional qualifications.
+
+## Cost
+- Displayed costs are estimates from list prices or reservations, excluding taxes. They are not invoices.
