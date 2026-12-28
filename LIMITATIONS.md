@@ -1,6 +1,6 @@
 # Limitations
 
-Candidate changes are local until the approved deployment.
+Phase 2 is deployed at `3c8d96b`. Phase 3 changes require a separate approved release.
 
 ## Evidence
 - All recorded provider runs used synthetic speech or typed text. No consented human recording has been tested.
@@ -9,7 +9,7 @@ Candidate changes are local until the approved deployment.
 - There has been no farmer interview, pilot or field trial.
 
 ## Simulation
-- Public modes simulate every person. The deployed Phase 1 lab used generic receipts. The Phase 2 branch adds bounded observation templates with a generic fallback. Native review is pending.
+- Public modes simulate every person. The deployed Phase 1 lab used generic receipts. Phase 2 adds bounded observation templates with a generic fallback. Native review is pending.
 - "Case uniqueness and priority" in the lab confirms the case ID is unique in that session. It does not compare reports.
 - Territory is a split at latitude 20° N. Geographic scenarios are synthetic.
 - Nothing is sent to a farmer's phone. "Delivery" means the message is visible in the desk.

@@ -254,7 +254,14 @@ Schemas, errors and examples are in [API.md](API.md).
 
 ## Evaluation
 
-[Public verification and candidate changes](evaluation/PHASE2.md) separate paid-service APIs funded by free credits from mock tests. The latest public check used synthetic voices in Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. All eleven runs completed with generated audio and case readback. Their original messages were generic receipts.
+[Case-specific audio on production 3c8d96b](evaluation/case-audio.json) · [Deployment](https://github.com/balapraharsha/krishivoice/actions/runs/52385621888) · [Human evaluation protocol](evaluation/HUMAN_SPEECH.md) · [Demo script and submission checklist](DEMO_SCRIPT.md)
+
+Eleven synthetic speech runs produced eleven distinct farmer recordings. All 44 provider responses returned HTTP 200. Every resolved case had a matching report ID and the saved audio digest matched the browser audio after reload. Muted playback reached the end with nonzero signal in all eleven cases. The run reserved ₹6.086. There has been no human listening assessment of pronunciation, translation quality or agricultural accuracy.
+
+The original approved receipt contained both quoted fields. The Mayura review copy was not used as speech. Hindi and Telugu raised uncertainty warnings. The Hindi reference also contained “Report No.” and the Odia reference omitted the plant part. Phase 3 adds review warnings for those two issues. These checks are not a guarantee of semantic equivalence.
+
+
+[Public verification and candidate changes](evaluation/PHASE2.md) separate paid-service APIs funded by free credits from mock tests. The Phase 1 public check used synthetic voices in Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. All eleven runs completed with generated audio and case readback. Their original messages were generic receipts.
 
 
 Candidate verification used local SQLite and a provider mock. Ten concurrent synthetic runs from one IP completed at 25 Worker requests each. All eleven embedded language cases reached resolution, including English text. Twenty synthetic audio files played in Edge across ten Indian languages. This does not establish speech recognition quality.
@@ -266,7 +273,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 225 Node and 14 Python | Phase 2 candidate |
+| Automated tests | 235 Node and 14 Python | Phase 3 branch |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |

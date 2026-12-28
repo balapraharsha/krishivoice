@@ -47,3 +47,14 @@ test('KV-21 sample prompts are bounded and limited to selected language',async()
  assert.deepEqual(probabilities({clarify:.75,routine:.25}),{clarify:.75,routine:.25})
  for(const p of [null,{clarify:1.5,routine:-.5},{clarify:0,routine:0},{clarify:'1',routine:0}])assert.equal(probabilities(p),null)
 })
+
+test('KV-05 warn on lost plant parts and invented report identifiers in saved translations',()=>{
+ const {runs}=JSON.parse(readFileSync('evaluation/case-audio.json','utf8'))
+ const check=lang=>{
+  const r=runs.find(row=>row.lang===lang)
+  return checkTranslation(r.update,r.translation)
+ }
+ assert.ok(check('od-IN').includes('Plant part missing'))
+ assert.ok(check('hi-IN').includes('Check report identifier'))
+ assert.ok(check('te-IN').includes('Uncertainty changed'))
+})

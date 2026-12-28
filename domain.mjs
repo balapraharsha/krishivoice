@@ -107,6 +107,9 @@ export function checkTranslation(source,text){
  const numbers=s=>JSON.stringify((s.match(/\p{Nd}+(?:[.,]\p{Nd}+)?/gu)||[]).sort())
  const warnings=[]
  if(negative(source)!==negative(text))warnings.push('Negation changed')
+ if(findTerm(source,['leaf'])&&!findTerm(text,['leaf']))warnings.push('Plant part missing')
+ const identifier=/\breport\s+(?:no\.|number\b|#)/iu
+ if(identifier.test(text)&&!identifier.test(source))warnings.push('Check report identifier')
  if(numbers(source)!==numbers(text))warnings.push('Numbers changed')
  const crop=s=>['rice','maize','cotton'].filter(k=>findTerm(s,[k])).join(',')+
    [/\btomato(?:es)?\b|टमाटर|టమాటా/iu,/eggplant|brinjal|बैंगन|వంకాయ/iu,/wheat|गेहूँ|गेहूं|గోధుమ/iu].map(re=>re.test(s)).join()

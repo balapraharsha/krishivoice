@@ -1,3 +1,7 @@
+# Current verification
+
+See [the eleven public case-specific audio runs](evaluation/case-audio.json), [the mutation suite](evaluation/mutations.json), and [the consent and scoring protocol](evaluation/HUMAN_SPEECH.md). Older entries below refer to their own release dates. Archived measurements do not establish human accuracy.
+
 # 105B multilingual rerun
 
 **33 of 38 raw responses matched the crop and symptom expectations. All 38 stored reports matched after source-based correction.** These are repeat development examples, not an unseen benchmark. The parser was refined after inspecting the run. This is evidence of regression closure, not perfect model accuracy.
