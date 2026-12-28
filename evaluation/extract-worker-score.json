@@ -336,7 +336,9 @@
         "uncertain": "शायद"
       },
       "changes": {},
-      "warnings": []
+      "warnings": [
+        "Uncertain report. Check quantities and observations."
+      ]
     },
     {
       "id": 27,

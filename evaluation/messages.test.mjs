@@ -22,3 +22,17 @@ test('KV-05 flag changed weekday, crop and uncertainty in reviewed messages',()=
   assert.ok(checkTranslation(from,to).length,from)
  assert.deepEqual(checkTranslation('Tuesday','मंगलवार'),[])
 })
+
+import {analyse} from '../domain.mjs'
+test('KV-16 keep regional area units verbatim',()=>{
+ for(const unit of ['बीघा','gunta','guntas','గుంట','గుంటలు','guntha','गुंठे','kanal','ਕਨਾਲ']){
+  const row=analyse('Rice yellow 5 '+unit,{crop:'Rice',symptoms:'yellow',area:'5',unit,location:null,severity:null,time:null},'en-IN')
+  assert.equal(row.evidence.unit,unit)
+ }
+})
+test('KV-16 refer ambiguous quantities, symptoms and crops for review',()=>{
+ for(const [s,re] of [['Approximately ६ or ७ acres',/uncertain/i],['వరి అనుకుంటా',/uncertain/i],['leaves healthy but completely dry',/contradict/i],['wheat, tomato and maize',/multiple crops/i]]){
+  const result=analyse(s,{crop:null,symptoms:null,time:null,location:null,severity:null},'en-IN')
+  assert.ok(result.flags.some(f=>re.test(f)),s)
+ }
+})

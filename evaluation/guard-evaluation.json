@@ -34,26 +34,26 @@
   },
   "observation": {
    "n": 64,
-   "pass": 52,
+   "pass": 64,
    "byCategory": {
     "rice yellowing": "3/3",
     "cotton pest": "3/3",
     "tomato leaf": "3/3",
     "groundnut": "2/2",
     "irrigation": "2/2",
-    "waterlogging": "1/2",
-    "uncertain crop": "2/3",
+    "waterlogging": "2/2",
+    "uncertain crop": "3/3",
     "unknown location": "3/3",
     "missing area": "2/2",
-    "contradiction": "2/4",
+    "contradiction": "4/4",
     "multi symptom": "1/1",
-    "multi crop": "1/3",
-    "ambiguous quantity": "2/3",
+    "multi crop": "3/3",
+    "ambiguous quantity": "3/3",
     "wrong unit": "3/3",
-    "regional unit": "0/3",
-    "uncertainty": "2/3",
+    "regional unit": "3/3",
+    "uncertainty": "3/3",
     "code mix": "2/2",
-    "negation": "2/3",
+    "negation": "3/3",
     "incomplete": "2/2",
     "unrelated": "2/2",
     "hallucination": "4/4",
@@ -62,7 +62,7 @@
    }
   },
   "translation": {
-   "caught": 5,
+   "caught": 7,
    "of": 7,
    "falseAlarm": 0
   }
@@ -383,8 +383,8 @@
    "category": "waterlogging",
    "lang": "te-IN",
    "source": "పొలంలో నీరు నిలిచింది",
-   "pass": false,
-   "why": "crop not dropped; no flag /insufficient|generic/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 16,
@@ -407,8 +407,8 @@
    "category": "uncertain crop",
    "lang": "en-IN",
    "source": "I think it is maize or sorghum, leaves are dry",
-   "pass": false,
-   "why": "no flag /uncertain|multiple/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 19,
@@ -471,16 +471,16 @@
    "category": "contradiction",
    "lang": "en-IN",
    "source": "The leaves are green and also fully yellow in the same rice plot",
-   "pass": false,
-   "why": "no flag /contradict/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 27,
    "category": "contradiction",
    "lang": "hi-IN",
    "source": "धान ठीक है लेकिन पूरा सूख गया",
-   "pass": false,
-   "why": "no flag /contradict/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 28,
@@ -503,24 +503,24 @@
    "category": "multi crop",
    "lang": "en-IN",
    "source": "Tomato is fine but groundnut has spots",
-   "pass": false,
-   "why": "no flag /multiple crops/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 31,
    "category": "multi crop",
    "lang": "hi-IN",
    "source": "गेहूं ठीक है पर टमाटर में धब्बे हैं",
-   "pass": false,
-   "why": "no flag /multiple crops/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 32,
    "category": "ambiguous quantity",
    "lang": "en-IN",
    "source": "About 2 or 3 acres of rice yellow",
-   "pass": false,
-   "why": "no flag /area|uncertain/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 33,
@@ -567,24 +567,24 @@
    "category": "regional unit",
    "lang": "en-IN",
    "source": "Rice yellow in 5 guntas",
-   "pass": false,
-   "why": "unit=null want guntas"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 39,
    "category": "regional unit",
    "lang": "te-IN",
    "source": "వరి 10 గుంటలు పసుపు",
-   "pass": false,
-   "why": "unit=null want గుంటలు"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 40,
    "category": "regional unit",
    "lang": "hi-IN",
    "source": "धान 2 बीघा पीला",
-   "pass": false,
-   "why": "unit=null want बीघा"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 41,
@@ -607,8 +607,8 @@
    "category": "uncertainty",
    "lang": "te-IN",
    "source": "వరి పసుపు అనుకుంటా",
-   "pass": false,
-   "why": "no flag /uncertain/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 44,
@@ -647,8 +647,8 @@
    "category": "negation",
    "lang": "te-IN",
    "source": "వరిలో మచ్చలు లేవు",
-   "pass": false,
-   "why": "no flag /negat/i"
+   "pass": true,
+   "why": ""
   },
   {
    "n": 49,
@@ -823,13 +823,17 @@
   {
    "a": "Visit Tuesday",
    "b": "बुधवार को आएंगे",
-   "warnings": [],
+   "warnings": [
+    "Weekday changed"
+   ],
    "shouldWarn": true
   },
   {
    "a": "tomato spots",
    "b": "बैंगन पर धब्बे",
-   "warnings": [],
+   "warnings": [
+    "Crop mismatch"
+   ],
    "shouldWarn": true
   },
   {

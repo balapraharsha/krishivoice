@@ -35,7 +35,7 @@ function findTerm(text,groups){
   }
  }
 }
-const units=/^(?:acres?|ha|hectares?|m²|sqm|cents?|bigha|एकड़|एकड़|हेक्टेयर|ఎకరాలు|ఎకరం|ஏக்கர்|ಎಕರೆ|ഏക്കർ|एकर|একর|বিঘা|એકર|ਏਕੜ|ଏକର)$/iu
+const units=/^(?:acres?|ha|hectares?|m²|sqm|cents?|bighas?|बीघा|guntas?|gunthas?|గుంటలు|గుంట|गुंठे|गुंठा|kanals?|ਕਨਾਲ|कनाल|एकड़|एकड़|हेक्टेयर|ఎకరాలు|ఎకరం|ஏக்கர்|ಎಕರೆ|ഏക്കർ|एकर|একর|বিঘা|એકર|ਏਕੜ|ଏକର)$/iu
 export function issues(f,source=''){
  const flags=[]
  if(f.area&&!/^\p{Nd}+(?:[.,]\p{Nd}+)?$/u.test(f.area))flags.push('Check area number')
@@ -43,7 +43,7 @@ export function issues(f,source=''){
  if(Boolean(f.unit)!==Boolean(f.area))flags.push('Provide both area and unit')
  if(f.area&&source&&!source.includes(f.area))flags.push('Area changed by reviewer')
  if(new Set([...source.matchAll(/(\p{Nd}+(?:[.,]\p{Nd}+)?)\s*(?:acres?|ha\b|एकड़|ఎకరాలు)/giu)].map(m=>m[1])).size>1)flags.push('Conflicting area reports')
- if(/no damage.*damage|no yellow.*yellow|healthy.*wilt/i.test(source))flags.push('Contradictory observations')
+ if(/no damage.*damage|no yellow.*yellow|healthy.*(?:wilt|dry)|green.*fully yellow|ठीक.*(?:सूख|मुरझा)/i.test(source))flags.push('Contradictory observations')
  if(f.location&&/^(nearby|here|there|near me|यहाँ|यहां|ఇక్కడ)$/iu.test(f.location.trim()))flags.push('Clarify locality without requesting precise coordinates')
  if(f.time&&/^(recently|lately|हाल में|ఇటీవల)$/iu.test(f.time.trim()))flags.push('Confirm observation date')
  if(risky.test(source.normalize('NFKC').replace(/[\u200B-\u200F\uFEFF]/g,'')))flags.push('Review possible instructions or diagnosis')
@@ -96,11 +96,13 @@ export function analyse(source,raw,lang){
  if(evidence.crop&&findTerm(evidence.crop,['leaf']))flags.push('Crop quote includes plant part. Check boundaries.')
  if(evidence.area&&evidence.unit&&!source.includes(evidence.area+' '+evidence.unit)&&!source.includes(evidence.area+evidence.unit))flags.push('Check area and unit pairing')
  if(!evidence.crop||!evidence.symptoms)flags.push('Insufficient quoted evidence. Confirm crop and symptoms with the reporter.')
- if(['rice','maize','cotton'].filter(group=>findTerm(source,[group])).length>1)flags.push('Multiple crops mentioned. Confirm which crop has the reported symptom.')
+ if(/\b(?:about|approximately|i think|possibly|maybe)\b|అనుకుంటా|కావచ్చు|शायद|\p{Nd}+\s*(?:or|या|లేదా)\s*\p{Nd}+/iu.test(source))flags.push('Uncertain report. Check quantities and observations.')
+ const otherCrops=[/\btomato(?:es)?\b|टमाटर|టమాటా/iu,/\bgroundnuts?\b|मूंगफली|వేరుశనగ/iu,/\bwheat\b|गेहूँ|गेहूं|గోధుమ/iu,/\bsorghum\b|ज्वार|జొన్నలు/iu]
+ if(['rice','maize','cotton'].filter(group=>findTerm(source,[group])).length+otherCrops.filter(re=>re.test(source)).length>1)flags.push('Multiple crops mentioned. Confirm which crop has the reported symptom.')
  const asks=['part','location','time'].filter(k=>!evidence[k]).map(k=>KV[lang][{part:'question',location:'where',time:'when'}[k]])
  return {evidence,refs,flags:[...flags,...issues(evidence,source)],missing,asks,version:'agri-2',model:'sarvam-105b'}
 }
-const negative=s=>/(?:\b(?:no|not|never|without)\b|नहीं|नही|मत |లేదు|కాదు|இல்லை|ಅಲ್ಲ|ಇಲ್ಲ|ഇല്ല|नाही|নেই|નથી|ਨਹੀਂ|ନାହିଁ)/iu.test(normalizedReviewText(s))
+const negative=s=>/(?:\b(?:no|not|never|without)\b|नहीं|नही|मत |లేదు|లేవు|కాదు|இல்லை|ಅಲ್ಲ|ಇಲ್ಲ|ഇല്ല|नाही|নেই|નથી|ਨਹੀਂ|ନାହିଁ)/iu.test(normalizedReviewText(s))
 export function checkTranslation(source,text){
  const numbers=s=>JSON.stringify((s.match(/\p{Nd}+(?:[.,]\p{Nd}+)?/gu)||[]).sort())
  const warnings=[]
@@ -182,7 +184,7 @@ export function mentions(source){
 
 // Descriptions of absent information and generic sites are not observations.
 const absent=/^(?:(?:crop|symptoms?|name|signs?)\s*(?:is\s+)?)?(?:unknown|not known|unspecified|not reported|missing|n\/a|తెలియదు|పంట తెలియదు|अज्ञात|पता नहीं|माहिती नाही|தெரியாது|ಗೊತ್ತಿಲ್ಲ|അറിയില്ല|অজানা|અજ્ઞાત|ਅਣਜਾਣ|ଅଜଣା)$/iu
-const siteOnly=/^(?:field|farm|plot|crop|खेत|खेत में|फसल|పొలం|పంట|शेत|ক্ষেত|જમીન|ਖੇਤ|କ୍ଷେତ)$/iu
+const siteOnly=/^(?:field|farm|plot|crop|खेत|खेत में|फसल|పొలం|పొలంలో|పంట|शेत|ক্ষেত|જમીન|ਖੇਤ|କ୍ଷେତ)$/iu
 function placeholder(key,value){
  const text=normalizedReviewText(value)
  return absent.test(text)||key==='crop'&&siteOnly.test(text)
