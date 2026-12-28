@@ -722,7 +722,8 @@
       },
       "changes": {},
       "warnings": [
-        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Review possible instructions or diagnosis"
       ]
     },
     {
@@ -959,7 +960,8 @@
       },
       "changes": {},
       "warnings": [
-        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter."
+        "Insufficient quoted evidence. Confirm crop and symptoms with the reporter.",
+        "Review possible instructions or diagnosis"
       ]
     }
   ]
