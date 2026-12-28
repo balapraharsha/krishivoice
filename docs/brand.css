@@ -71,3 +71,14 @@ article{padding-block:28px;margin:0}
 }
 @media(max-width:510px){header a:first-child{width:100%}header a:nth-child(2){margin-right:auto}.hero .row{font-size:13px}}
 
+
+.hero{background:#f9f8ee;color:#123d2e;grid-template-columns:1.55fr 1fr}
+.hero h1{font-size:clamp(36px,5.4vw,83px);max-width:19ch;text-wrap:balance}
+.hero em{color:#546944;font-family:Georgia,serif}
+.hero .pill{background:#153e2f;color:white;min-height:50px}
+.hero .pill:hover{background:#285740}
+.hero .caption{font-size:14px;margin:14px 0 0}
+.listening{background:#e9eddb;border-radius:24px;padding:clamp(18px,3vw,44px);font-size:16px}
+.listening blockquote{font-size:clamp(23px,2vw,34px);line-height:1.5;background:none;padding:0}
+.listening audio{width:100%}
+@media(max-width:1050px){.listening{margin-top:28px}.hero{padding-block:32px}.hero h1{margin-bottom:16px}}

@@ -1,6 +1,16 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Reported only · unverified|केवल दर्ज · पुष्टि बाकी|నమోదు మాత్రమే · నిర్ధారణ కాలేదు
+const catalog=`Every field has a voice.|हर खेत की एक आवाज़ है।|ప్రతి పొలానికీ ఒక స్వరం ఉంది.
+Every observation deserves action.|हर अवलोकन पर कार्रवाई ज़रूरी है।|ప్రతి పరిశీలనకూ చర్య అవసరం.
+Record a crop problem offline, check the evidence and let the farmer hear an expert-approved update.|फसल की समस्या ऑफ़लाइन दर्ज करें, प्रमाण जाँचें और किसान को विशेषज्ञ का स्वीकृत संदेश सुनाएँ।|పంట సమస్యను ఆఫ్‌లైన్‌లో నమోదు చేసి, ఆధారాలు పరిశీలించి, నిపుణులు ఆమోదించిన సందేశాన్ని రైతుకు వినిపించండి.
+Try Guided Journey|डेमो शुरू करें|డెమో ప్రారంభించండి
+Live API demo|लाइव API डेमो|లైవ్ API డెమో
+No credits needed for the guided run. Synthetic case and simulated decisions.|डेमो निःशुल्क है। मामला और निर्णय काल्पनिक हैं।|డెమో ఉచితం. ఈ కేసు, నిర్ణయాలు కల్పితం.
+Sample observation|नमूना अवलोकन|నమూనా పరిశీలన
+Rice · Yellow leaves · Awaiting review|धान · पीली पत्तियाँ · समीक्षा बाकी|వరి · పసుపు ఆకులు · సమీక్ష కోసం
+Try all four roles|चारों भूमिकाएँ आज़माएँ|నాలుగు పాత్రలను ప్రయత్నించండి
+Staff sign-in|कर्मचारी लॉगिन|సిబ్బంది లాగిన్
+Reported only · unverified|केवल दर्ज · पुष्टि बाकी|నమోదు మాత్రమే · నిర్ధారణ కాలేదు
 Standard follow-up|नियमित जाँच|సాధారణ అనుసరణ
 Unassigned|किसी को नहीं सौंपा|ఇంకా అప్పగించలేదు
 Escalation requested|वरिष्ठ समीक्षा का अनुरोध|పైస్థాయి సమీక్ష అభ్యర్థన
