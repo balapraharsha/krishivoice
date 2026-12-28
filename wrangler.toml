@@ -1,0 +1,16 @@
+name = "krishivoice-api"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+KV_DEPLOYED = "1"
+KV_DAILY_MILLI = "0"
+KV_HARD_MILLI = "0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "krishivoice-field"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

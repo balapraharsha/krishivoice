@@ -14,3 +14,7 @@ dist/
 !.env.example
 
 .closure-reserve*
+
+.wrangler/
+wrangler.release.toml
+.dev.vars*

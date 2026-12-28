@@ -1,0 +1,14 @@
+import {execFileSync} from 'node:child_process'
+import {mkdirSync,copyFileSync,existsSync} from 'node:fs'
+import {dirname} from 'node:path'
+
+const dest='dist/vercel'
+if(existsSync(dest)) throw Error('Stage into a clean checkout to prevent stale files')
+const files=execFileSync('git',['ls-files','-z','docs','vercel'],{encoding:'utf8'}).split('\0').filter(Boolean)
+for(const file of files){
+ const target=dest+'/'+file.replace(/^docs\//,'public/').replace(/^vercel\//,'')
+ mkdirSync(dirname(target),{recursive:true})
+ copyFileSync(file,target)
+}
+for(const file of ['api/workflow.mjs','api/[endpoint].mjs','vercel.json','public/workflow.html','public/proof/hi-IN.wav','public/proof/te-IN.wav'])
+ if(!existsSync(dest+'/'+file))throw Error('Missing asset '+file)
