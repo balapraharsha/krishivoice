@@ -9,7 +9,7 @@ const server=await stack(process.cwd())
 const browser=await chromium.launch({
  channel:process.platform==='win32'?'msedge':'chromium',
  args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
-       '--use-file-for-fake-audio-capture='+resolve('docs/proof/hi-IN.wav')]
+       ...(process.platform==='win32'?['--use-file-for-fake-audio-capture='+resolve('docs/proof/hi-IN.wav')]:[])]
 })
 try{
  const errors=[]
@@ -77,15 +77,21 @@ try{
  await mic.selectOption('#lang','hi-IN')
  await mic.context().setOffline(true)
  const before=server.ctl.calls.length
- await mic.click('#record')
+ await mic.waitForFunction(()=>!navigator.onLine&&!!db&&!busy&&document.querySelector('#allowLive').checked)
+ await mic.locator('#record').focus()
+ await mic.keyboard.press('Enter')
  await mic.waitForSelector('#record.live',{timeout:10000}).catch(async error=>{
   console.log('Virtual mic startup',await mic.textContent('#message'),await mic.evaluate(()=>({
-   capture:!!navigator.mediaDevices?.getUserMedia,recorder:typeof MediaRecorder,secure:isSecureContext
+   capture:!!navigator.mediaDevices?.getUserMedia,recorder:typeof MediaRecorder,secure:isSecureContext,
+   state:rec?.state,stream:stream?.active,busy,button:document.querySelector('#record').className,
+   focus:document.activeElement.id,errors:document.querySelector('#allowLive').checked
   })))
   throw error
  })
  await mic.waitForTimeout(2100)
- await mic.click('#record')
+ await mic.waitForFunction(()=>!navigator.onLine&&!!db&&!busy&&document.querySelector('#allowLive').checked)
+ await mic.locator('#record').focus()
+ await mic.keyboard.press('Enter')
  await mic.waitForSelector('[data-sync]')
  const key=await mic.getAttribute('[data-sync]','data-sync')
  await mic.reload()
