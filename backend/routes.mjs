@@ -1589,14 +1589,15 @@ export async function handle(req, env) {
               .filter(Boolean)
               .join('। ')
           : c.update
-      const voiceKey = live || staff
-        ? JSON.stringify([
-            language,
-            c.versions?.length || 0,
-            localized ? c.localized.id : null,
-            msg,
-          ])
-        : msg
+      const voiceKey =
+        live || staff
+          ? JSON.stringify([
+              language,
+              c.versions?.length || 0,
+              localized ? c.localized.id : null,
+              msg,
+            ])
+          : msg
       const hit = await stmt(
         'SELECT sound FROM kv_voice WHERE sid=? AND id=? AND msg=?',
         sid,
@@ -1738,7 +1739,8 @@ export async function handle(req, env) {
       delete c.plan
     }
     if (a === 'approve') {
-      if (live || staff) check(note.length <= 120, 'Keep the update within 120 characters for playback')
+      if (live || staff)
+        check(note.length <= 120, 'Keep the update within 120 characters for playback')
       check(
         b.cycle === c.cycle && b.version === (c.versions?.length || 0),
         'Review changed. Refresh before approving.',
