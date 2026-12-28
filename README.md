@@ -1,5 +1,9 @@
 ![KrishiVoice — From Field Voice to Field Action.](evidence/showcase/social.png)
 
+**[Live Sandbox status and testing](LIVE_SANDBOX.md)** · [Check availability](https://krishivoice-vercel.vercel.app/desk.html?live) · [No-credit Demo Mode](https://krishivoice-vercel.vercel.app/desk.html?rehearse)
+
+The Vercel client and proxy are deployed. Live capture stays disabled until the matching Worker is published. A private Edge session completed a synthetic microphone-to-resolution case with real Sarvam APIs against local SQLite. Public D1 and human speech remain unverified.
+
 KrishiVoice is an offline-first agricultural operations workspace. Extension workers can record an observation in their own language without a connection. Once online, they check the extracted evidence, supervisors coordinate inspections, and experts approve the update a farmer can hear and acknowledge.
 
 **[Live Application](https://krishivoice-vercel.vercel.app/)** · **[Demo](https://krishivoice-vercel.vercel.app/desk.html?rehearse)** · **[Integration Lab](https://krishivoice-vercel.vercel.app/lab.html)** · **[Architecture](ARCHITECTURE.md)** · **[Evaluation](EVALUATION.md)**
@@ -8,13 +12,13 @@ KrishiVoice is an offline-first agricultural operations workspace. Extension wor
 
 [Remediation evidence](SPRINT_VERIFICATION.md) · [Requirements and scores](FEATURE_COMPLETION_REPORT.md) · [Open work](REMAINING_WORK.md)
 
-The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Use synthetic examples throughout. The eleven historical Sarvam paths include simulator and operator workflows. All eleven have workflow evidence within the [sandbox criteria](CLOSURE.md), including external and simulated steps. The mandatory engineering count is 58/58. [Evaluation coverage](EVALUATION.md) reached 120/120 scenarios. The [38-case 105B rerun](EVALUATION.md) matched both scored labels in 33 raw responses and all 38 after source-based correction. These synthetic development cases do not measure field accuracy.
+The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Keep the legacy desk and Demo Mode synthetic. The eleven historical Sarvam paths include simulator and operator workflows. All eleven have workflow evidence within the [sandbox criteria](CLOSURE.md), including external and simulated steps. The mandatory engineering count is 58/58. [Evaluation coverage](EVALUATION.md) reached 120/120 scenarios. The [38-case 105B rerun](EVALUATION.md) matched both scored labels in 33 raw responses and all 38 after source-based correction. These synthetic development cases do not measure field accuracy.
 
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 
-| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [145 passing tests](AUDIT_VERIFICATION.md) |
+| [11 workflows](SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [150 passing tests](LIVE_SANDBOX.md) |
 |---|---|---|
-| API, simulator and operator runs | 30 synthetic recordings | 131 JavaScript and 14 Python |
+| API, simulator and operator runs | 30 synthetic recordings | 136 JavaScript and 14 Python |
 
 [Day 4 release gates](DAY_4_VALIDATION_REPORT.md) · [Security checks](SECURITY_VALIDATION.md) · [Demo script](DEMO_SCRIPT.md)
 

@@ -53,7 +53,7 @@ function inspections(c){
   '<label>Review inspection note<textarea class="note" maxlength="2000">'+esc(d.draft)+'</textarea></label><div class="grid">'+['crop','part','time'].map(k=>'<label>Inspection '+k+'<input data-note="'+k+'" maxlength="100" value="'+esc(d[k]??c.facts?.[k]??'')+'"></label>').join('')+'</div><button data-tool="save">Save draft</button> <button data-tool="confirm">Attach reviewed note</button>':
   '<p>'+esc([d.crop,d.part,d.time].filter(Boolean).join(' · '))+'</p><pre>'+esc(d.draft)+'</pre>'}</details>`
  }).join('')
- return entries+(writable?`<details><summary>Field inspection · Dictate</summary><p>Use invented inspection notes only. Record a clip or select audio in ${c.lang}. Up to four 30-second clips. Send each clip to Sarvam separately. Save form edits first.</p><button data-tool="mic">Record inspection</button><label>Inspection recording<input class="clip" type="file" accept="audio/*"></label><audio class="listen" controls></audio><button data-tool="dictate">Process with Dictate</button></details>`:'')
+ return entries+(writable?`<details><summary>Field inspection · Dictate</summary><p>${liveMode?'Use consented, non-sensitive notes only.':'Use invented inspection notes only.'} Record a clip or select audio in ${c.lang}. Up to four 30-second clips. Send each clip to Sarvam separately. Save form edits first.</p><button data-tool="mic">Record inspection</button><label>Inspection recording<input class="clip" type="file" accept="audio/*"></label><audio class="listen" controls></audio><button data-tool="dictate">Process with Dictate</button></details>`:'')
 }
 async function extension(b,box,id,tool){
  const panel=b.closest('details')
@@ -78,13 +78,13 @@ async function extension(b,box,id,tool){
   let image
   if(tool==='parsePage'){
    const file=panel.querySelector('.page').files[0]
-   if(!file||file.size>220000)throw Error('Select the downloaded sample PNG')
+   if(!file||file.size>220000)throw Error(liveMode?'Choose one PNG up to 220 KB':'Select the downloaded sample PNG')
    image=btoa(Array.from(new Uint8Array(await file.arrayBuffer()),v=>String.fromCharCode(v)).join(''))
   }
   for(let n=0;n<6;n++){
-   say('Reading synthetic inspection page…')
+   say(liveMode?'Reading your inspection page…':'Reading synthetic inspection page…')
    const result=await api({id,action:n?'resumePage':tool,image:n?undefined:image})
-   if(!result.pending){review(box,result,true);say('Live Document AI result · verify the fields');return}
+   if(!result.pending){review(box,result,!liveMode);say('Live Document AI result · verify the fields');return}
    await new Promise(ok=>setTimeout(ok,3000))
   }
   say('Still processing. Resume to check without submitting again.');return
@@ -96,7 +96,7 @@ async function extension(b,box,id,tool){
 }
 function handoffs(c){
  const script=c.script,rec=c.recommendation
- if(!['supervisor','expert'].includes(role))return ''
+ if(liveMode||!['supervisor','expert'].includes(role))return ''
  const button=(tool,title)=>'<button data-tool="'+tool+'">'+title+'</button> '
  return '<details><summary>Communication studio · manual handoff</summary><p>Prepare a script for operator processing. <a href="lab.html#studio">Play the approved Hindi and Telugu example</a>. No automatic distribution.</p>'+
  (role==='supervisor'?'<label>Purpose<select class="topic"><option value="report">Report an observation</option><option value="visit">Prepare for inspection</option></select></label> <label>Intended language<select class="target">'+options+'</select></label> '+button('prepareContent','Prepare script'):'')+
@@ -119,7 +119,7 @@ function caseTools(c){
  (role==='supervisor'&&s==='confirmed'?'<details '+(p?'open':'')+'><summary>Plan inspection · 105B</summary>Review the selected worker before execution. '+(!p?btn('brief','Request focus'):esc(p.focus==='context'?'Check missing context before visiting':'Inspect reported symptoms')+' · '+p.status+' '+(p.status==='pending'?btn('acceptPlan','Accept plan')+btn('dismissPlan','Dismiss plan'):p.status==='accepted'?btn('executePlan','Execute assignment'):''))+'</details>':'')+
  (role==='supervisor'&&s==='assigned'?btn('reassign','Reassign worker'):'')+
  (c.documents||[]).map(d=>'<details><summary>Inspection · page 1 · '+esc(d.crop)+'</summary>'+esc(d.symptoms+' · '+d.location)+'<pre>'+esc(d.text)+'</pre></details>').join('')+
- (role==='worker'&&['received','clarify','confirmed'].includes(s)?`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><p><a href="./inspection.png" download>Download synthetic form</a> · This is the only page accepted by live OCR in this public demo.</p><label>Upload sample PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button> <button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
+ (role==='worker'&&['received','clarify','confirmed'].includes(s)?liveMode?'<details><summary>Inspection document</summary><p>One non-sensitive English PNG, up to 220 KB and 2400 pixels per side. Strip metadata. Review OCR before attaching.</p><label>Inspection PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button><div class="review"></div></details>':`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><p><a href="./inspection.png" download>Download synthetic form</a> · This is the only page accepted by live OCR in this public demo.</p><label>Upload sample PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button> <button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
  <details><summary>Locate observation</summary><form class="geo grid">`+['farm','lat','lon','accuracy','observed'].map((k,i)=>'<label>'+['Synthetic farm ID','Latitude','Longitude','Accuracy (m)','Observed locally'][i]+'<input required name="'+k+'" type="'+(i===4?'datetime-local':i?'number':'text')+'" step="any"></label>').join('')+'<button type="button" data-tool="locate">Save location</button></form></details>':'')+
  '<p><button class="secondary" data-tool="json">JSON</button> <button class="secondary" data-tool="csv">CSV</button> <button class="secondary" data-tool="print">Print summary</button></p>'
 }
@@ -191,7 +191,7 @@ function workflowTools(c){
  return html
 }
 async function recordReceipt(box){
- if(!confirm('Record a four-second synthetic acknowledgement? Replay it before confirming. Only a fingerprint and duration are retained.'))return
+ if(!confirm(liveMode?'Record a four-second acknowledgement? Confirm after replay.':'Record a four-second synthetic acknowledgement? Replay it before confirming. Only a fingerprint and duration are retained.'))return
  const mic=await navigator.mediaDevices.getUserMedia({audio:true})
  try{
   const recorder=new MediaRecorder(mic),parts=[]

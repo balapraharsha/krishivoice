@@ -7,6 +7,7 @@ import {keys} from '../domain.mjs'
 process.chdir(new URL('../',import.meta.url).pathname.slice(1))
 const {chromium}=createRequire(resolve('../kv-browser-test/package.json'))('playwright-core')
 const profile=mkdtempSync(resolve(tmpdir(),'kv-audit-'))
+const live=process.argv.includes('--live-mode')
 const calls=[]
 const facts={...Object.fromEntries(keys.map(k=>[k,null])),crop:'धान',part:'पत्तियाँ',symptoms:'पत्तियाँ पीली हैं'}
 globalThis.fetch=async url=>{
@@ -26,7 +27,7 @@ async function launch(){
  await ctx.route('**/*',async r=>{
  const req=r.request(),url=req.url()
  if(!url.startsWith(origin+'/'))return r.abort()
- const f=url.slice(origin.length+1)
+ const f=new URL(url).pathname.slice(1)
  if(!f.startsWith('api/'))return r.fulfill({path:'docs/'+f})
  const body=req.postData()||undefined,headers=await req.allHeaders()
  if(body)headers['content-length']=String(Buffer.byteLength(body))
@@ -34,7 +35,8 @@ async function launch(){
  if(body&&JSON.parse(body).action==='sync'&&lost&&res.ok){lost=false;console.log('dropping committed receipt');return r.abort()}
  await r.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})
  })
- await p.goto(origin+'/desk.html')
+ await p.goto(origin+'/desk.html'+(live?'?live':''))
+ if(live)await p.check('#allowLive')
  await p.locator('#provider').filter({hasText:'Sarvam'}).waitFor()
 }
 async function click(s){await p.locator(s).first().click();await p.waitForFunction(()=>document.body.getAttribute('aria-busy')!=='true')}
@@ -60,7 +62,7 @@ try{
  await p.locator('audio').first().evaluate(a=>{a.muted=true;return a.play()})
  await p.getByText(/Playback completed/).first().waitFor({timeout:20000})
  await act('acknowledge');await role('supervisor');await act('resolve')
- await p.reload();await p.getByRole('heading',{name:/resolved/}).waitFor()
+ await p.reload();if(live)await p.check('#allowLive');await p.getByRole('heading',{name:/resolved/}).waitFor()
  await role('farmer');await act('reopen');await role('worker')
  const download=p.waitForEvent('download')
  await click('[data-tool=json]')

@@ -1,5 +1,13 @@
 # Architecture
 
+## Live Sandbox candidate
+
+The deployed Vercel proxy relays X-KV-Mode live to the existing Worker. It requires a live capability and workspace hash from GET /api/list. An older upstream returns no such marker and the proxy fails closed. Publish the matching Worker to enable input. The test adapter uses SQLite. Production D1 publication remains open.
+
+Browser-only Demo Mode uses sandbox.js. Live mode uses an independent HttpOnly session cookie, a live-prefixed database scope, session-bound IndexedDB and explicit sync. The server verifies workspace, origin, consent version and active role before processing. Uploaded audio is normalized to mono PCM. Typed observations enter extraction directly. Source quotes, corrections, approved message versions, localized text, audio keys and acknowledgement are separate. Only the reviewed version can be requested for translated playback.
+
+See [current implementation and evidence](LIVE_SANDBOX.md). Older release sections below describe the legacy desk.
+
 ## Runtime boundaries
 
 | Entry point | Execution | Storage |

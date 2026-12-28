@@ -1,0 +1,672 @@
+{
+  "environment": "Local Worker / isolated Edge / in-memory SQLite / real Sarvam / synthetic input / role simulation",
+  "reservedMilliINR": 1943,
+  "runs": {
+    "en-b": {
+      "which": "en",
+      "provider": [
+        {
+          "api": "speech-to-text",
+          "status": 200,
+          "ms": 370
+        },
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 387,
+          "tokens": [
+            249,
+            77
+          ]
+        },
+        {
+          "api": "translate",
+          "status": 200,
+          "ms": 662
+        }
+      ],
+      "actions": [
+        {
+          "action": "sync",
+          "status": 200,
+          "state": "received"
+        },
+        {
+          "action": "confirm",
+          "status": 200,
+          "state": "confirmed"
+        },
+        {
+          "action": "switch",
+          "status": 200
+        },
+        {
+          "action": "assign",
+          "status": 200,
+          "state": "assigned"
+        },
+        {
+          "action": "switch",
+          "status": 200
+        },
+        {
+          "action": "verify",
+          "status": 200,
+          "state": "verified"
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "state": "approved"
+        },
+        {
+          "action": "translate",
+          "status": 200,
+          "state": "approved"
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field. Yesterday I noticed.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "the northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "translation": "हम कल मैदान का निरीक्षण करेंगे।",
+      "reserved": 260,
+      "database": [
+        {
+          "rev": 6,
+          "state": "approved",
+          "history": [
+            "sync",
+            "confirm",
+            "assign",
+            "verify",
+            "approve",
+            "translate"
+          ],
+          "receipts": [
+            {
+              "endpoint": "speech-to-text",
+              "status": 200,
+              "elapsedMs": 373,
+              "reservedMilli": 72,
+              "at": 1798472271
+            },
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 393,
+              "reservedMilli": 100,
+              "at": 1798472271
+            },
+            {
+              "endpoint": "translate",
+              "status": 200,
+              "elapsedMs": 664,
+              "reservedMilli": 88,
+              "at": 1798472273
+            }
+          ]
+        }
+      ]
+    },
+    "en-c": {
+      "which": "en",
+      "provider": [
+        {
+          "api": "speech-to-text",
+          "status": 200,
+          "ms": 468
+        },
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 490,
+          "tokens": [
+            249,
+            76
+          ]
+        },
+        {
+          "api": "doc-ai/v1/job/parse",
+          "status": 201,
+          "ms": 273
+        },
+        {
+          "api": "doc-ai/v1/job/status",
+          "status": 200,
+          "ms": 57
+        },
+        {
+          "api": "doc-ai/v1/job/status",
+          "status": 200,
+          "ms": 41
+        },
+        {
+          "api": "doc-ai/v1/job/results",
+          "status": 200,
+          "ms": 45
+        },
+        {
+          "api": "translate",
+          "status": 200,
+          "ms": 714
+        },
+        {
+          "api": "text-to-speech",
+          "status": 200,
+          "ms": 533
+        }
+      ],
+      "actions": [
+        {
+          "action": "sync",
+          "status": 200,
+          "state": "received"
+        },
+        {
+          "action": "parsePage",
+          "status": 200
+        },
+        {
+          "action": "resumePage",
+          "status": 200
+        },
+        {
+          "action": "attach",
+          "status": 200,
+          "state": "received"
+        },
+        {
+          "action": "confirm",
+          "status": 200,
+          "state": "confirmed"
+        },
+        {
+          "action": "switch",
+          "status": 200
+        },
+        {
+          "action": "assign",
+          "status": 200,
+          "state": "assigned"
+        },
+        {
+          "action": "switch",
+          "status": 200
+        },
+        {
+          "action": "verify",
+          "status": 200,
+          "state": "verified"
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "state": "approved"
+        },
+        {
+          "action": "translate",
+          "status": 200,
+          "state": "approved"
+        },
+        {
+          "action": "approveTranslation",
+          "status": 200,
+          "state": "approved"
+        },
+        {
+          "action": "switch",
+          "status": 200
+        },
+        {
+          "action": "voice",
+          "status": 200
+        },
+        {
+          "action": "played",
+          "status": 200,
+          "state": "approved"
+        },
+        {
+          "action": "acknowledge",
+          "status": 200,
+          "state": "acknowledged"
+        },
+        {
+          "action": "switch",
+          "status": 200
+        },
+        {
+          "action": "resolve",
+          "status": 200,
+          "state": "resolved"
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field. Yesterday I noticed.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "ocr": "Field inspection\nCrop: Pearl millet\nSymptoms: Curled leaves\nLocation: North plot",
+      "translation": "हम कल मैदान का निरीक्षण करेंगे।",
+      "reviewed": "हम कल खेत का निरीक्षण करेंगे।",
+      "wavBytes": 82834,
+      "overflow": 0,
+      "reserved": 965,
+      "database": [
+        {
+          "rev": 14,
+          "state": "resolved",
+          "history": [
+            "sync",
+            "parsePage",
+            "resumePage",
+            "attach",
+            "confirm",
+            "assign",
+            "verify",
+            "approve",
+            "translate",
+            "approveTranslation",
+            "voice",
+            "played",
+            "acknowledge",
+            "resolve"
+          ],
+          "receipts": [
+            {
+              "endpoint": "speech-to-text",
+              "status": 200,
+              "elapsedMs": 471,
+              "reservedMilli": 72,
+              "at": 1798472303
+            },
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 495,
+              "reservedMilli": 100,
+              "at": 1798472303
+            },
+            {
+              "endpoint": "doc-ai/v1/job/parse",
+              "status": 201,
+              "elapsedMs": 276,
+              "reservedMilli": 600,
+              "at": 1798472305
+            },
+            {
+              "endpoint": "translate",
+              "status": 200,
+              "elapsedMs": 717,
+              "reservedMilli": 88,
+              "at": 1798472310
+            },
+            {
+              "endpoint": "text-to-speech",
+              "status": 200,
+              "elapsedMs": 537,
+              "reservedMilli": 105,
+              "at": 1798472311
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "which": "en",
+      "provider": [
+        {
+          "api": "speech-to-text",
+          "status": 200,
+          "ms": 501
+        },
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 441,
+          "tokens": [
+            249,
+            82
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action": "sync",
+          "status": 200,
+          "state": "received"
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field. Yesterday I noticed.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "the northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": "the northern field",
+        "area": null,
+        "unit": null,
+        "origin": "I noticed",
+        "uncertain": null
+      },
+      "reserved": 172,
+      "database": [
+        {
+          "rev": 1,
+          "state": "received",
+          "history": [
+            "sync"
+          ],
+          "receipts": [
+            {
+              "endpoint": "speech-to-text",
+              "status": 200,
+              "elapsedMs": 504,
+              "reservedMilli": 72,
+              "at": 1798472228
+            },
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 448,
+              "reservedMilli": 100,
+              "at": 1798472228
+            }
+          ]
+        }
+      ]
+    },
+    "hi-b": {
+      "which": "hi",
+      "provider": [
+        {
+          "api": "speech-to-text",
+          "status": 200,
+          "ms": 319
+        },
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 351,
+          "tokens": [
+            241,
+            77
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action": "sync",
+          "status": 200,
+          "state": "received"
+        }
+      ],
+      "source": "धान की पत्तियाँ पीली हैं।",
+      "evidence": {
+        "crop": "धान",
+        "symptoms": "पत्तियाँ पीली हैं",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्तियाँ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "overflow": 0,
+      "reserved": 132,
+      "database": [
+        {
+          "rev": 1,
+          "state": "received",
+          "history": [
+            "sync"
+          ],
+          "receipts": [
+            {
+              "endpoint": "speech-to-text",
+              "status": 200,
+              "elapsedMs": 323,
+              "reservedMilli": 32,
+              "at": 1798472267
+            },
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 355,
+              "reservedMilli": 100,
+              "at": 1798472267
+            }
+          ]
+        }
+      ]
+    },
+    "mixed-b": {
+      "which": "mixed",
+      "provider": [
+        {
+          "api": "speech-to-text",
+          "status": 200,
+          "ms": 402
+        },
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 322,
+          "tokens": [
+            253,
+            82
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action": "sync",
+          "status": 200,
+          "state": "received"
+        }
+      ],
+      "source": "धान की पत्तियाँ पीली हैं। Yesterday I noticed curled leaves on millet in the northern field.",
+      "evidence": {
+        "crop": "धान",
+        "symptoms": "पत्तियाँ पीली हैं",
+        "time": "Yesterday",
+        "location": "northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्तियाँ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": "I noticed",
+        "uncertain": null
+      },
+      "overflow": 0,
+      "reserved": 182,
+      "database": [
+        {
+          "rev": 1,
+          "state": "received",
+          "history": [
+            "sync"
+          ],
+          "receipts": [
+            {
+              "endpoint": "speech-to-text",
+              "status": 200,
+              "elapsedMs": 404,
+              "reservedMilli": 82,
+              "at": 1798472283
+            },
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 327,
+              "reservedMilli": 100,
+              "at": 1798472283
+            }
+          ]
+        }
+      ]
+    },
+    "te-b": {
+      "which": "te",
+      "provider": [
+        {
+          "api": "speech-to-text",
+          "status": 200,
+          "ms": 363
+        },
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 298,
+          "tokens": [
+            242,
+            77
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action": "sync",
+          "status": 200,
+          "state": "received"
+        }
+      ],
+      "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+      "evidence": {
+        "crop": "వరి",
+        "symptoms": "ఆకులు పసుపుగా ఉన్నాయి",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ఆకులు",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "overflow": 0,
+      "reserved": 132,
+      "database": [
+        {
+          "rev": 1,
+          "state": "received",
+          "history": [
+            "sync"
+          ],
+          "receipts": [
+            {
+              "endpoint": "speech-to-text",
+              "status": 200,
+              "elapsedMs": 366,
+              "reservedMilli": 32,
+              "at": 1798472276
+            },
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 302,
+              "reservedMilli": 100,
+              "at": 1798472276
+            }
+          ]
+        }
+      ]
+    },
+    "text-c": {
+      "which": "text",
+      "provider": [
+        {
+          "api": "v2/chat/completions",
+          "status": 200,
+          "ms": 450,
+          "tokens": [
+            250,
+            80
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "action": "text",
+          "status": 200,
+          "state": "received"
+        }
+      ],
+      "source": "At dawn some pearl millet leaves curled in the north plot. The stem looked normal.",
+      "evidence": {
+        "crop": "pearl millet",
+        "symptoms": "leaves curled",
+        "time": "At dawn",
+        "location": "the north plot",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": "the north plot",
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "overflow": 0,
+      "reserved": 100,
+      "database": [
+        {
+          "rev": 1,
+          "state": "received",
+          "history": [
+            "text"
+          ],
+          "receipts": [
+            {
+              "endpoint": "v2/chat/completions",
+              "status": 200,
+              "elapsedMs": 457,
+              "reservedMilli": 100,
+              "at": 1798472326
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

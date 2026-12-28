@@ -1,4 +1,20 @@
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const liveMode=!localDemo&&new URLSearchParams(location.search).has('live')
+const modeHeaders=liveMode?{'X-KV-Mode':'live'}:{}
+let textDraft
+function consent(){
+ if(!liveMode)return {}
+ if(!$('allowLive').checked){$('allowLive').focus();throw Error('Read and accept the live sandbox terms first.')}
+ return {liveConsent:'review-v1',workspace:activeSpace}
+}
+if(liveMode){
+ $('privacy').hidden=$('typed').hidden=false
+ for(const k of ['roles','capture','reset','refresh'])$(k).hidden=true
+ $('evaluation').hidden=$('sample').hidden=true
+ $('mode').textContent='Live Sandbox · roles are simulated'
+ $('notice').textContent='Check your draft before sending it to Sarvam. No personal information.'
+ $('reset').textContent='Delete live cases and drafts'
+}
 const roles=['worker','supervisor','expert','farmer']
 const fields=['crop','symptoms','time','location','severity','variety','stage','part','precision','area','unit','origin','uncertain']
 const names=['Crop','Symptoms','Time','Location','Severity','Variety','Growth stage','Plant part','Location precision','Affected area','Unit','First-hand or forwarded','Uncertain wording']
@@ -71,25 +87,30 @@ async function outbox(){
 }
 async function api(body){
  if(localDemo)return sandbox(body,role)
- const r=await fetch(body?'/api/'+role:'/api/list',body?{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify(body)}:{})
+ const r=await fetch(body?'/api/'+role:'/api/list',body?{method:'POST',headers:{...modeHeaders,'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({...body,...(liveMode?{workspace:activeSpace}:{}),...(['logout','reset'].includes(body.action)?{}:consent())})}:{headers:modeHeaders})
  const data=await r.json()
  if(r.status===401){
   $('signin').hidden=false
   rows=[];serverReady=false;$('cases').replaceChildren();$('daily').replaceChildren();$('map').replaceChildren();$('casebar').hidden=true
   for(const id of ['capture','outbox','cases','roles','regional','guided','logout','reset'])$(id).hidden=true
  }
+ if(liveMode&&!body&&(!r.ok||!data.live))throw Error('Live processing is unavailable. No input was sent. Use Demo Mode or try again later.')
+ if(!r.ok&&data.receipts?.length)throw Error(data.detail+' '+data.receipts.map(x=>x.endpoint+' HTTP '+(x.status||'unreachable')+' · '+x.elapsedMs+' ms').join(', '))
  if(!r.ok) throw Error(typeof data.detail==='string'?data.detail:'Check the report fields')
  return data
 }
 async function refresh(){
  const r=await api()
+ if(liveMode&&(!r.live||!r.workspace))throw Error('Live backend unavailable')
+ if(liveMode)$('availability').textContent=r.online?'Live workspace connected · shared credits apply.':'Provider unavailable or credits exhausted. You can still review saved cases.'
+ if(liveMode&&activeSpace!==r.workspace){serverReady=false;throw Error('Workspace changed. Reload before continuing.')}
  serverReady=true;managed=!!r.managed
  $('signin').hidden=true
  $('cases').hidden=false
  $('roles').hidden=managed
  $('reset').hidden=managed
  $('logout').hidden=localDemo||!r.role
- $('sample').hidden=managed
+ $('sample').hidden=managed||liveMode
  if(managed)$('mode').textContent=r.role==='admin'?'Organization administrator · '+r.count+' cases · aggregate access only':r.actor+' · '+r.role+' · organization workspace'
  workforce=r.team||[];visits=r.routes||[];sla=r.hours||24;enhanced=!!r.dispatch
  $('speechOptions').hidden=!enhanced
@@ -100,13 +121,13 @@ async function refresh(){
   $('lang').onchange()
  }
  if(r.role){hosted=true;role=r.role;connectivity()}
- $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Sarvam enabled · shared quota':'Voice unavailable · synthetic workflow available'
+ $('provider').textContent=localDemo?'Browser storage · no cloud calls':r.online?'Sarvam enabled · shared quota':liveMode?'Provider unavailable or shared quota exhausted':'Voice unavailable · synthetic workflow available'
  render()
 }
 function render(){
  $('roles').innerHTML=roles.map(r=>`<button class="${role===r?'active':''}" data-role="${r}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')
  $('toolKey').type='password';$('toolKey').value=''
- $('guided').hidden=managed||!hosted||localDemo||role!=='worker'
+ $('guided').hidden=liveMode||managed||!hosted||localDemo||role!=='worker'
  $('capture').hidden=$('outbox').hidden=role!=='worker'
  $('heading').textContent={admin:'Organization summary',worker:'Field cases',supervisor:'Operations',expert:'Agronomist review',farmer:'Approved messages'}[role]
  $('regional').hidden=role!=='supervisor'
@@ -133,11 +154,12 @@ function render(){
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
- return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
+ return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${liveMode&&c.receipts?.length?'<details><summary>Sarvam requests · '+c.receipts.length+'</summary>'+c.receipts.map(x=>'<p>'+esc(x.endpoint)+' · HTTP '+x.status+' · '+x.elapsedMs+' ms · ₹'+(x.reservedMilli/1000).toFixed(3)+' reserved</p>').join('')+'</details>':''}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
  <h2>${s==='verified'?'Observation reviewed':esc(f.crop||'Observation')+' · '+s}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
  ${role==='farmer'&&enhanced?'<p>'+(c.state!=='resolved'&&c.due?'Follow-up due '+new Date(c.due*1000).toLocaleString():'')+(c.openedAt?' · Opened':'')+(c.playedAt?' · Playback completed':'')+'</p>'+(c.update&&!c.openedAt?'<button data-action="opened">Mark as read</button>':'')+(s==='approved'?'<button data-record-receipt>Record spoken acknowledgement</button><div data-preview></div>':''):''} ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
+ ${liveMode&&edit&&c.mixed?'<label><input type="checkbox" data-one-incident> I checked that crop, symptoms, timing and location describe one incident. I removed unrelated details and will record other incidents separately.</label>':''}
  ${edit?'<small>Check against the original · '+Object.keys(c.refs||{}).length+' quoted fields · unknowns need review</small>':''}
  ${!c.evidence?'Extraction incomplete. Retry from outbox.':`<div class="grid">${active.slice(0,5).map(edit?input:detail).join('')}</div>
  ${active.length>5?`<details><summary>${terms[14]} · ${f.part?esc(f.part):terms[13]} · ${active.filter(k=>!f[k]).length} ${terms[13]}</summary><div class="grid">${active.slice(5).map((k,i)=>(edit?input:detail)(k,i+5)).join('')}</div></details>`:''}`}
@@ -150,15 +172,16 @@ function render(){
  ${enhanced&&role==='worker'&&['received','clarify'].includes(s)?'<label>Suspected cause, if reported · exact quote<input data-cause></label>':''}
  ${enhanced&&role==='expert'&&s==='assigned'?'<label>Observation only<select data-sign><option value="record-reviewed">Record reviewed</option><option value="spots">Spots</option><option value="discoloration">Discoloration</option><option value="wilting">Wilting</option><option value="visible-damage">Visible damage</option></select></label>':''}
  ${c.localized?`<blockquote>Reviewed translation · ${esc(c.localized.target)} · ${esc(c.localized.text)}</blockquote>`:''}
+ ${liveMode&&role==='farmer'&&c.localized?'<button data-action="voice" data-localized-audio>Listen to reviewed translation</button>':''}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${role!=='farmer'&&s==='clarify'?esc(c.history.at(-1).note):''}
- ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice':'Review notes or clarification request'}"></textarea>`:''}
+ ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice'+(liveMode?' · 120 characters max':''):'Review notes or clarification request'}"></textarea>`:''}
  ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
  ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small>${trans.id&&trans.purpose==='reference'&&role==='expert'&&s==='approved'&&c.localized?.id!==trans.id?'<label>Enter reviewed translation<textarea class="note" data-localized></textarea></label><button data-action="approveTranslation">Approve reviewed translation</button>':''}</details>`:''}
  <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:enhanced?'Assign selected worker':'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
  ${showTools&&((role==='supervisor'&&s==='confirmed')||(role==='expert'&&['assigned','verified','rejected','inconclusive','approved'].includes(s)))?`<details><summary>Language and evidence tools</summary>
  ${['assigned','confirmed'].includes(s)?'<button class="secondary" data-action="review">Prism · check gaps</button>':''}
- ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'Choose a reference language. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p>${s==='approved'&&enhanced?'<label>Reference language<select data-reference><option value="en-IN">English</option>'+options+'</select></label>':''}<button class="secondary" data-action="translate">Mayura · translate</button>`:''}
+ ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'Choose a reference language. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p>${s==='approved'&&enhanced?'<label>Reference language<select data-reference>'+(liveMode?'':'<option value="en-IN">English</option>')+options+'</select></label>':''}<button class="secondary" data-action="translate">Mayura · translate</button>`:''}
  </details>`:''}</article>`
  }).join('')||'<article>No cases here yet.</article>'
  filterCases()
@@ -328,6 +351,15 @@ document.onclick=async e=>{
  busy=true;b.disabled=true;document.body.setAttribute('aria-busy','true');say('Working…')
  try{
   const {role:r,sync,action}=b.dataset
+  if(liveMode&&!b.dataset.delete&&!['logout','reset','refresh'].includes(b.id)&&rec?.state!=='recording')consent()
+  if(b.id==='extract'&&liveMode){
+   const text=$('observation').value.trim(),lang=chosen().id
+   if(!textDraft||textDraft.text!==text||textDraft.lang!==lang)textDraft={text,lang,action:'text',id:crypto.randomUUID()}
+   const report=await api(textDraft)
+   if(!report.evidence)throw Error('Review extraction before continuing')
+   $('observation').value='';textDraft=null;clearFilters()
+   await refresh();say('Received · check the quoted evidence');return
+  }
   if(b.hasAttribute('data-record-receipt'))return await recordReceipt(b.closest('article'))
   if(b.hasAttribute('data-route')){
    const route=visits[Number(b.dataset.route)]
@@ -335,9 +367,10 @@ document.onclick=async e=>{
    await refresh();say('Visit order approved');return
   }
   if(b.id==='logout'){
-   if(!confirm('End this session? Judge cases will be erased.'))return
+   if(!confirm('End this session and erase its cases?'))return
    if((await store('getAll')).length)throw Error('Sync or delete local drafts before ending this session.')
    await api({action:'logout',id:crypto.randomUUID()})
+   if(liveMode){db.close();indexedDB.deleteDatabase('kv-live-'+activeSpace);localStorage.removeItem('kv-last-live')}
    location.replace('./desk.html');return
   }
   if(b.id==='copyKey'){if(!$('toolKey').value)throw Error('Create a temporary key first');await navigator.clipboard.writeText($('toolKey').value);say('Copied. Clear clipboard after configuring the private secret.');return}
@@ -350,7 +383,7 @@ document.onclick=async e=>{
   if(r){
    clearFilters()
    if(hosted){
-    const response=await fetch('/api/switch',{method:'POST',headers:{'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({role:r})})
+    const response=await fetch('/api/switch',{method:'POST',headers:{...modeHeaders,'Content-Type':'application/json','X-Field':'1'},body:JSON.stringify({role:r,...consent()})})
     if(!response.ok)throw Error('Cannot switch role. Refresh or try later.')
     await refresh()
    }else{role=r;render()}
@@ -363,7 +396,7 @@ document.onclick=async e=>{
    if(!navigator.onLine)throw Error('Offline. Connect before sending.')
    if(!serverReady)await refresh()
    if(role!=='worker')throw Error('Select Worker before sync.')
-   if(!confirm('Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
+   if(!confirm(liveMode?'Send this consented, non-sensitive recording for transcription and extraction?':'Send this authorized recording to Sarvam for transcription? Use synthetic data in the judge workspace.'))return
    say('Uploading…')
    try{const body=await store('get',sync)
    if(!validDraft(body)){await outbox();throw Error('Missing or damaged draft. Refresh the outbox.')}
@@ -371,13 +404,13 @@ document.onclick=async e=>{
   if(b.id==='sample'||sync)clearFilters()
   if(b.id==='sample')await api({action:'sample',id:crypto.randomUUID(),lang:$('lang').value})
   if(b.id==='reset'){
-   if(!confirm('Erase this demo and device drafts?'))return
+   if(!confirm(liveMode?'Delete this live workspace’s cases and local drafts?':'Erase this demo and device drafts?'))return
    await api({action:'reset',id:crypto.randomUUID()});await store('clear');await outbox()
   }
   if(action){
    const box=b.closest('article')
    const current=rows.find(c=>c.id===box.id)
-   const extra=enhanced?{worker:box.querySelector('[data-owner]')?.value,cycle:current.cycle,version:role==='farmer'?current.version:(current.versions?.length??0),target:box.querySelector('[data-reference]')?.value,
+   const extra=enhanced?{oneIncident:box.querySelector('[data-one-incident]')?.checked,localized:b.hasAttribute('data-localized-audio'),worker:box.querySelector('[data-owner]')?.value,cycle:current.cycle,version:role==='farmer'?current.version:(current.versions?.length??0),target:box.querySelector('[data-reference]')?.value,
     sign:box.querySelector('[data-sign]')?.value,cause:box.querySelector('[data-cause]')?.value,
     translationId:current.translation?.id,reviewedText:box.querySelector('[data-localized]')?.value,
     checkedFields:[...box.querySelectorAll('[data-checked]:checked')].map(el=>el.dataset.checked)}:{}
@@ -413,10 +446,11 @@ $('upload').onchange=async e=>{
  const file=e.target.files[0],lang=chosen().id
  if(!file)return
  try{
+  consent()
   if(file.size>4000000||!file.type.startsWith('audio/'))throw Error('Maximum 4 MB')
   await store('put',{id:crypto.randomUUID(),lang,...speechPreferences(),importedAt:Date.now(),audio:await wav(file),action:'sync'})
   await outbox();say('Saved on device')
- }catch{say('Use a valid audio clip up to 30 seconds and 4 MB')}
+ }catch(err){say(liveMode&&!$('allowLive').checked?err.message:'Use a valid audio clip up to 30 seconds and 4 MB')}
  e.target.value=''
 }
 document.addEventListener('change',async e=>{
@@ -437,8 +471,33 @@ $('signin').onsubmit=async e=>{
   await refresh();say('Signed in')
  }catch(error){say(error.message)}
 }
-const openDB=indexedDB.open(localDemo?'kv-rehearsal':'field',1)
+let activeSpace
+async function boot(){
+ if(liveMode){
+  if(navigator.onLine){
+   const r=await api()
+   if(!r.live||!r.workspace)throw Error('Live Sandbox unavailable')
+   activeSpace=r.workspace
+   const old=localStorage.getItem('kv-last-live')
+   if(old&&old!==activeSpace&&/^[a-f0-9]{24}$/.test(old)){
+    if(!confirm('The previous session expired or changed. Opening a new private workspace removes old unsent drafts from this browser. Continue?'))throw Error('Previous drafts retained. New workspace closed.')
+    indexedDB.deleteDatabase('kv-live-'+old)
+   }
+   localStorage.setItem('kv-last-live',activeSpace)
+  }else activeSpace=localStorage.getItem('kv-last-live')
+  if(!activeSpace)throw Error('Connect once to set up offline recording')
+ }
+if(liveMode){
+ $('availability').textContent=navigator.onLine?'Workspace connected. Review the terms before recording.':'Offline · drafts stay on this device.'
+ $('liveTerms').hidden=$('refresh').hidden=false
+}
+const openDB=indexedDB.open(liveMode?'kv-live-'+activeSpace:localDemo?'kv-rehearsal':'field',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('drafts',{keyPath:'id'})
-openDB.onsuccess=async()=>{db=openDB.result;await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}
+openDB.onsuccess=async()=>{db=openDB.result;db.onversionchange=()=>db.close();await outbox();render();refresh().catch(()=>say('Server unavailable · capture locally'))}
 openDB.onerror=()=>say('Storage unavailable. Enable IndexedDB.')
+}
+boot().catch(e=>{
+ if(liveMode)$('availability').textContent=e.message
+ else say(e.message)
+})
 

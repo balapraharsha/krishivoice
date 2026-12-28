@@ -1,3 +1,11 @@
+# Live Sandbox security boundary
+
+Live mode is for authorized, non-sensitive evaluation. Role switching is a simulation and cannot authenticate a professional. Contact-pattern checks are incomplete. The provider receives audio and documents before transcript or OCR review. No sensitive personal information, private farm records, exact coordinates or medical data. Use a private browser profile and clear downloads separately.
+
+Live writes require a workspace hash, explicit consent marker for processing, same-origin browser checks and session cookie. Limits include 35 writes per minute per session, ten cases, eight chargeable calls and the existing shared ₹4.60 reservation counter across sessions. This counter is not a verified balance or external spending guarantee. Accounts can create new sessions. Confirm account billing controls before enabling public access.
+
+Server access expires after 24 hours. Expired server records are cleaned in batches on new sessions. End session removes cases, audio and transcript data. Device drafts require deletion or synchronization before logout. Browser storage, provider retention, downloads and backups have separate lifetimes. Public D1 expiry and deletion await verification. See [live limitations](LIVE_SANDBOX.md).
+
 # [Release closure](CLOSURE.md)
 
 The server accepts only quoted observation fields from extraction. An exact reported-cause quote remains unverified. Expert decisions carry a closed observation code and cycle. Review notes, routing, inspection records, manual recommendations and translation drafts carry no decision authority. Farmer text and speech require agreement with the current expert version. Legacy messages without that metadata are withheld and need re-review or a new synthetic case. An operator can still approve wrong text or switch roles in this rehearsal. Never use it for treatment or real patient or farm data.

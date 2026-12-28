@@ -13,6 +13,8 @@ const data={
 'pa-IN':'ਪੰਜਾਬੀ|ਝੋਨਾ|ਪੱਤੇ|ਪੀਲੇ|ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ|ਕੱਲ੍ਹ ਵੇਖਾਂਗੇ|ਰਿਕਾਰਡ ਕਰੋ|ਰੋਕੋ ਤੇ ਸੰਭਾਲੋ|ਆਫਲਾਈਨ|ਭੇਜੋ|ਪੁਸ਼ਟੀ ਕਰੋ|ਕਿਹੜਾ ਹਿੱਸਾ ਪ੍ਰਭਾਵਿਤ ਹੈ?|ਮਿਲਿਆ|ਪੁਸ਼ਟੀ|ਸੌਂਪਿਆ|ਮਨਜ਼ੂਰ|ਮਿਲਿਆ|ਹੱਲ ਹੋਇਆ|ਸੁਣੋ|ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ|ਕਿੱਥੇ?|ਕਦੋਂ?|ਸੰਭਾਲਿਆ|Gurmukhi only',
 'od-IN':'ଓଡ଼ିଆ|ଧାନ|ପତ୍ର|ହଳଦିଆ|ଧାନ ପତ୍ର ହଳଦିଆ|କାଲି ଦେଖିବା|ରେକର୍ଡ କରନ୍ତୁ|ବନ୍ଦ କରି ରଖନ୍ତୁ|ଅଫଲାଇନ୍|ପଠାନ୍ତୁ|ନିଶ୍ଚିତ କରନ୍ତୁ|କେଉଁ ଅଂଶ ପ୍ରଭାବିତ?|ପ୍ରାପ୍ତ|ନିଶ୍ଚିତ|ଦାୟିତ୍ୱ ଦିଆଗଲା|ଅନୁମୋଦିତ|ପାଇଲି|ସମାଧାନ|ଶୁଣନ୍ତୁ|ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ|କେଉଁଠି?|କେବେ?|ସଞ୍ଚିତ|Sarvam uses od-IN rather than or-IN'
 }
+if(typeof location==='undefined'||new URLSearchParams(location.search).has('live'))
+ data['en-IN']='English|Rice|leaves|yellow|Rice leaves turned yellow yesterday|We will check the field tomorrow|Record|Stop|Offline|Send|Confirm|Which plant part is affected?|Received|Confirmed|Assigned|Approved|Acknowledged|Resolved|Listen|Try again|Which broad area?|When?|Saved|Review observations'
 globalThis.KV=Object.fromEntries(Object.entries(data).map(([id,line])=>{
  const values=line.split('|')
  if(values.length!==columns.length)throw Error(id)
@@ -24,6 +26,7 @@ globalThis.KV=Object.fromEntries(Object.entries(data).map(([id,line])=>{
 // Draft confirmation terminology. Keep the signed-off source text separate.
 ;(()=>{
  const labels={
+ en:'Crop|Symptoms|Time|Location|Severity|Variety|Growth stage|Plant part|Location precision|Affected area|Unit|Source|Uncertainty|Unknown|Details|Additional details',
  te:'పంట|లక్షణాలు|సమయం|ప్రాంతం|తీవ్రత|రకం|ఎదుగుదల దశ|మొక్క భాగం|స్థాన ఖచ్చితత్వం|ప్రభావిత విస్తీర్ణం|ప్రమాణం|ప్రత్యక్షమా లేదా ఇతరుల సమాచారమా|అనిశ్చితి|తెలియదు|వివరాలు|అదనపు సమాచారం',
  hi:'फसल|लक्षण|समय|स्थान|गंभीरता|किस्म|विकास चरण|पौधे का भाग|स्थान की सटीकता|प्रभावित क्षेत्र|इकाई|प्रत्यक्ष या साझा जानकारी|अनिश्चितता|अज्ञात|विवरण|अतिरिक्त जानकारी',
  ta:'பயிர்|அறிகுறிகள்|நேரம்|இடம்|தீவிரம்|வகை|வளர்ச்சி நிலை|தாவரப் பகுதி|இடத் துல்லியம்|பாதித்த பரப்பு|அலகு|நேரடி அல்லது பகிரப்பட்ட தகவல்|நிச்சயமின்மை|தெரியாது|விவரங்கள்|கூடுதல் தகவல்',

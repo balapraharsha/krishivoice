@@ -130,7 +130,11 @@ async function handle(req,env){
   check(changed.meta.changes===1,'Refresh draft',409)
   return receipt()
  }
- let sid=(req.headers.get('cookie')||'').match(/(?:^|; *)__Host-kv=([a-f0-9-]{36})(?:;|$)/)?.[1]
+ const live=req.headers.get('x-kv-mode')==='live'
+ check(!live||!managed,'Use the organization workspace',403)
+ const cookieName=live?'__Host-kvl':'__Host-kv'
+ let sid=(req.headers.get('cookie')||'').match(new RegExp('(?:^|; *)'+cookieName+'=([a-f0-9-]{36})(?:;|$)'))?.[1]
+ if(live&&sid)sid='live:'+sid
  let authSid=sid,principal,accounts=[]
  if(managed){
   accounts=JSON.parse(env.KV_ACCOUNTS||'[]')
@@ -169,19 +173,19 @@ async function handle(req,env){
  if(path==='/api/list'&&req.method==='GET'){
   let headers={}
   if(!session){
-   if(Math.random()<0.1){
+   if(live||Math.random()<0.1){
     await db.batch([
      stmt('DELETE FROM kv_lock WHERE expiry<=?',now),
     stmt('DELETE FROM kv_transcript WHERE expiry<=?',now),
      stmt('DELETE FROM kv_voice WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now),
      stmt('DELETE FROM kv_case WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now),
-     stmt("DELETE FROM kv_cost WHERE substr(key,1,36) IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)",now),
+     stmt("DELETE FROM kv_cost WHERE substr(key,1,CASE WHEN key LIKE 'live:%' THEN 41 ELSE 36 END) IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)",now),
      stmt('DELETE FROM kv_session WHERE sid IN (SELECT sid FROM kv_session WHERE expiry<=? LIMIT 30)',now)
     ])
    }
-   sid=crypto.randomUUID()
+   sid=(live?'live:':'')+crypto.randomUUID()
    await stmt("INSERT INTO kv_session VALUES(?,'worker',?)",sid,now+86400).run()
-   headers['set-cookie']='__Host-kv='+sid+'; HttpOnly; Secure; Path=/; SameSite=Strict; Max-Age=86400'
+   headers['set-cookie']=cookieName+'='+sid.slice(-36)+'; HttpOnly; Secure; Path=/; SameSite=Strict; Max-Age=86400'
   }
   const list=role==='admin'?[]:await allCases()
   if(role==='supervisor'){
@@ -197,7 +201,7 @@ async function handle(req,env){
   }
   if(role==='admin')return send({role,managed,actor,cases:[],count:(await stmt('SELECT COUNT(*) AS n FROM kv_case WHERE sid=?',sid).first()).n},headers)
   const spent=(await stmt("SELECT n FROM kv_cost WHERE key='free-v1'").first())?.n||0
-  return send({role,managed,actor,dispatch:true,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
+  return send({role,managed,actor,...(live?{live:true,remainingMilli:Math.max(0,4600-spent),workspace:(await tokenHash(sid)).slice(0,24)}:{}),dispatch:true,features:'agri-2',online:!!env.SARVAM_API_KEY&&spent<4600,...(role==='supervisor'?{team,hours,routes:KVPolicy.itinerary(team,list,now)}:{}),cases:list.filter(c=>permitted(c.id)&&visible(c)).map(project)},headers)
  }
  check(req.method==='POST'&&session&&req.headers.get('x-field')==='1'&&req.headers.get('origin')===url.origin,'Reload this demo to start a session',403)
  check(Number(req.headers.get('content-length')||Infinity)<=1300000,'Too large',413)
@@ -209,6 +213,14 @@ async function handle(req,env){
  let b
  try{b=await req.json()}catch{check(false,'Invalid JSON')}
  check(b&&typeof b==='object'&&!Array.isArray(b),'Invalid request')
+ if(live)check(b.workspace===(await tokenHash(sid)).slice(0,24),'Workspace changed. Reload first.',409)
+ if(live&&(path==='/api/switch'||!['logout','reset'].includes(b.action))){
+  check(b.liveConsent==='review-v1','Consent to non-sensitive sandbox processing required',403)
+  check(!['grant','guided','sample','locate','prepareContent','approveContent','recommend','reviewRecommendation'].includes(b.action),'Unavailable in live sandbox',403)
+  const sensitive=/(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u
+  for(const v of [b.text,b.answer,b.note,b.reviewedText,b.cause,...Object.values(b.facts||{}),b.document?.text,b.document?.crop,b.document?.symptoms,b.document?.location])
+   if(typeof v==='string')check(!sensitive.test(v),'Remove contact and identifying details')
+ }
  if(path==='/api/switch'){
   check(roles.includes(b.role),'Invalid sandbox role')
   await stmt('UPDATE kv_session SET role=? WHERE sid=?',b.role,sid).run()
@@ -220,7 +232,7 @@ async function handle(req,env){
  if(a==='logout'){
   if(managed)await stmt('DELETE FROM kv_identity WHERE sid=?',authSid).run()
   else await db.batch(['kv_session','kv_grant','kv_voice','kv_case','kv_transcript'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
-  return send({signedOut:true},{'set-cookie':'__Host-kv=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
+  return send({signedOut:true},{'set-cookie':cookieName+'=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
  }
  check(role!=='admin'&&permitted(id),'Access denied',403)
  check(!managed||!['grant','reset','sample','guided','recommend','reviewRecommendation'].includes(a),'Unavailable in organization mode',403)
@@ -235,6 +247,7 @@ async function handle(req,env){
   await db.batch(['kv_grant','kv_voice','kv_case','kv_transcript'].map(t=>stmt('DELETE FROM '+t+' WHERE sid=?',sid)))
   return send({})
  }
+ const receipts=[]
  const call=async(endpoint,payload,cost)=>{
   check(env.SARVAM_API_KEY,'Speech service is not configured',503)
   await budget(sid+':calls',1,8)
@@ -243,12 +256,18 @@ async function handle(req,env){
   const form=payload instanceof FormData
   if(!form)headers['content-type']='application/json'
   let res
+  const started=Date.now()
   try{res=await fetch('https://api.sarvam.ai/'+endpoint,{method:'POST',headers,body:form?payload:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(30000)})}catch{}
+  if(live){
+   const receipt={endpoint,status:res?.status||0,elapsedMs:Date.now()-started,reservedMilli:cost,at:now}
+   receipts.push(receipt)
+   if(!res?.ok)return Promise.reject(Response.json({detail:endpoint+' failed. Check the input or retry later.',receipts},{status:res?.status===429?429:502,headers:{'cache-control':'no-store'}}))
+  }
   check(res?.status!==429,'Provider rate limited. Retry later.',429)
   check(res?.ok,endpoint+' unavailable. Draft retained or read the text.',502)
   return res.json().catch(()=>check(false,'Provider response unreadable. Retry.',502))
  }
- const exclusive=['dictate','inspection','parsePage','resumePage','sync','voice','translate','review','answer','brief'].includes(b.action)
+ const exclusive=['text','dictate','inspection','parsePage','resumePage','sync','voice','translate','review','answer','brief'].includes(b.action)
  const owner=crypto.randomUUID()
  if(exclusive){
   const claim=await stmt('INSERT INTO kv_lock VALUES(?,?,?,?) ON CONFLICT(sid,id) DO UPDATE SET owner=excluded.owner,expiry=excluded.expiry WHERE expiry<? RETURNING owner',sid,b.id,owner,now+100,now).first()
@@ -268,7 +287,9 @@ async function handle(req,env){
  }
  const event=note=>c.history.push({at:now,action:a,role,actor,note})
  const guard=managed?'kv_identity WHERE sid=? AND digest=?':'kv_session WHERE sid=? AND role=?'
+ const flush=()=>{if(live&&receipts.length)(c.receipts??=[]).push(...receipts.splice(0))}
  const save=async()=>{
+  flush()
   const r=await stmt('UPDATE kv_case SET body=?,rev=rev+1 WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',JSON.stringify(c),sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
   check(r.meta.changes===1,'Case changed. Refresh.',409)
   row.rev++
@@ -288,14 +309,16 @@ async function handle(req,env){
   check(created.meta.changes===1,'Refresh this report',409)
   return send(c)
  }
- if(a==='sample'||a==='sync'){
+ if(a==='text'||a==='sample'||a==='sync'){
+  const typed=a==='text'
+  if(typed)check(live&&typeof b.text==='string'&&b.text.trim().length>=3&&b.text.length<=600,'Enter 3–600 characters in live mode')
   check(role==='worker'&&Object.hasOwn(KV,lang),'Worker and supported language required',403)
   if(!c){
    const staged=a==='sync'&&await stmt('SELECT fingerprint,body FROM kv_transcript WHERE sid=? AND id=?',sid,id).first()
    if(!staged)await budget(sid+':cases',1,10)
    const sample=a==='sample'
    c={id,lang,sample,createdBy:actor,history:[],state:'received',source:'',evidence:null}
-   if(sample){
+   if(typed){c.source=b.text.trim();c.typed=true}else if(sample){
     const l=KV[lang]
     c.source=l.source
     const crop=c.source.includes(l.crop)?l.crop:c.source.split(' ')[0]
@@ -329,6 +352,10 @@ async function handle(req,env){
       await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=? AND body IS NULL',sid,id).run()
       throw error
      }
+     if(live&&/(?:\p{Nd}[ -]?){10,}|\S+@\S+\.\S+/u.test(result.transcript)){
+      await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=?',sid,id).run()
+      check(false,'Record again without personal information')
+     }
      c.source=result.transcript
      c.requestedLang=lang
      c.mixed=b.mixed===true;c.detect=b.detect===true
@@ -342,12 +369,18 @@ async function handle(req,env){
      check(written.meta.changes===1,'Session changed. Keep the draft.',409)
     }
    }
+   if(live){
+    c.consent={policy:b.liveConsent,at:now}
+    check(!/(?:\d[ -]?){10,}|\S+@\S+\.\S+/u.test(c.source),'Remove personal details before reporting')
+    flush()
+   }
    event('Received')
-   const r=await stmt('INSERT OR IGNORE INTO kv_case SELECT ?,?,0,?,? WHERE EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,JSON.stringify(c),sample?null:b.audio,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
+   const r=await stmt('INSERT OR IGNORE INTO kv_case SELECT ?,?,0,?,? WHERE EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,JSON.stringify(c),sample||typed?null:b.audio,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).run()
    check(r.meta.changes===1,'Report received concurrently. Retry.',409)
    if(!sample)await stmt('DELETE FROM kv_transcript WHERE sid=? AND id=?',sid,id).run()
    row={rev:0}
   }
+  if(typed)check(c.typed&&c.source===b.text.trim(),'Report ID conflict',409)
   if(a==='sync'&&!c.sample&&row?.body){
    const same=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND audio=?',sid,id,b.audio||'').first()
    check(same,'Recording differs from original. Keep both drafts.',409)
@@ -450,11 +483,27 @@ async function handle(req,env){
    event(d.reviewed?'Inspection reviewed and attached':'Inspection draft saved')
    await save();return send(d)
   }
-  const digest='ac2e07f19c3da4528fb186ea333d08887d74b8d4f1b91a1cfab60020aac8afa2'
+  let digest=live?c.pageDigest:'ac2e07f19c3da4528fb186ea333d08887d74b8d4f1b91a1cfab60020aac8afa2'
   check(!c.documents?.some(d=>d.sha256===digest),'Already attached',409)
   if(a==='parsePage'){
-   check(typeof b.image==='string'&&b.image.length<300000&&/^[A-Za-z0-9+/]+=*$/.test(b.image),'Upload the synthetic inspection PNG')
+   check(typeof b.image==='string'&&b.image.length<300000&&/^[A-Za-z0-9+/]+=*$/.test(b.image),'Upload an inspection PNG')
    const bytes=Uint8Array.from(atob(b.image),ch=>ch.charCodeAt(0))
+   if(live){
+    const view=new DataView(bytes.buffer)
+    check(bytes.length>45&&view.getUint32(0)===0x89504e47&&view.getUint32(4)===0x0d0a1a0a&&view.getUint32(8)===13&&view.getUint32(12)===0x49484452&&[16,20].every(i=>view.getUint32(i)>0&&view.getUint32(i)<=2400),'Use a single PNG up to 2400 pixels per side')
+    let end=8,hasData=false
+    while(end+12<=bytes.length){
+     const type=view.getUint32(end+4),size=view.getUint32(end)
+     check([0x49484452,0x504c5445,0x49444154,0x49454e44,0x74524e53,0x73524742,0x67414d41,0x6348524d,0x70485973].includes(type),'Remove PNG metadata before sending')
+     end+=12+size
+     if(type===0x49444154)hasData=true
+     if(type===0x49454e44)break
+    }
+    check(hasData&&end===bytes.length&&view.getUint32(end-8)===0x49454e44,'Incomplete PNG')
+    const fingerprint=await hash(bytes)
+    check(!digest||digest===fingerprint,'Resume the existing page',409)
+    digest=c.pageDigest=fingerprint
+   }
    check(await hash(bytes)===digest,'Only the supplied synthetic inspection PNG is permitted')
    if(!c.pageJob){
     const form=new FormData()
@@ -474,7 +523,7 @@ async function handle(req,env){
   }
   const status=await readJob('status')
   if(['failed','rejected','partially_completed'].includes(status.status)){
-   delete c.pageJob;event('Document processing failed');await save();check(false,'Page failed. Check the original before retrying.',502)
+   delete c.pageJob;delete c.pageDigest;event('Document processing failed');await save();check(false,'Page failed. Check the original before retrying.',502)
   }
   if(status.status!=='completed')return send({pending:true})
   const data=await readJob('results')
@@ -490,6 +539,7 @@ async function handle(req,env){
    check(role==='worker'&&['received','clarify','confirmed'].includes(c.state),'Worker draft required',403)
    const d=b.document
    check(d&&typeof d.sha256==='string'&&/^[a-f0-9]{64}$/.test(d.sha256)&&['crop','symptoms','location','text'].every(k=>typeof d[k]==='string'&&d[k].length<=(k==='text'?3000:120))&&d.text.trim()&&d.crop.trim()&&d.symptoms.trim(),'Check document fields')
+   if(live)check(d.text===c.pageText&&d.sha256===c.pageDigest,'Review the processed page first')
    c.documents??=[]
    check(c.documents.length<4&&!c.documents.some(x=>x.sha256===d.sha256),'Duplicate document or attachment limit',409)
    c.documents.push({provider:d.text===c.pageText?'Sarvam Document AI':'Imported',sha256:d.sha256,text:d.text,crop:d.crop,symptoms:d.symptoms,location:d.location,page:1,at:now})
@@ -557,6 +607,8 @@ async function handle(req,env){
   const t=c.translation,v=approvedMessage(c),text=b.reviewedText?.trim?.()
   check(role==='expert'&&c.state==='approved'&&v,'Expert approval required',403)
   check(t?.id&&t.id===b.translationId&&t.purpose==='reference'&&t.original===v.text&&t.version===v.number&&!c.localizations?.some(x=>x.id===t.id),'Refresh translation',409)
+  if(live)check(typeof text==='string'&&text.length<=120,'Keep the reviewed translation within 120 characters for playback')
+  if(live)check(!issues({},text).some(x=>x.includes('instructions')),'Review observation only')
   check(validText(text,400)&&!checkTranslation(v.text,text).length,'Correct the translation before approval')
   c.localized={id:t.id,version:v.number,original:v.text,target:t.target,text,actor,at:now}
   ;(c.localizations??=[]).push(c.localized)
@@ -572,6 +624,7 @@ async function handle(req,env){
   const original=draft?b.note?.trim():approved?c.update:b.note?.trim()||[c.facts.crop,c.facts.symptoms,c.facts.time,c.facts.location].filter(Boolean).join(', ')
   const from=draft||report&&b.note?.trim()?'en-IN':c.lang
   check(typeof original==='string'&&original.length&&original.length<=150&&from!==target,'Choose another language and use up to 150 characters')
+  if(live&&approved&&c.translation?.purpose==='reference'&&c.translation.version===c.versions.length&&c.translation.target===target&&c.translation.original===original)return send(c)
   const result=await call('translate',{model:'mayura:v1',input:original,source_language_code:from,target_language_code:target,mode:'formal'},Math.ceil(original.length*2.5))
   const text=result.translated_text
   check(validText(text,400),'Translation unavailable',502)
@@ -582,17 +635,22 @@ async function handle(req,env){
  if(a==='voice'){
   const read=role==='worker'&&c.state==='confirmed'
   check(read||role==='farmer'&&approvedMessage(c),'Approval required',403)
-  const msg=read?fields.slice(0,5).map(k=>c.facts[k]).filter(Boolean).join('। '):c.update
-  const hit=await stmt('SELECT sound FROM kv_voice WHERE sid=? AND id=? AND msg=?',sid,id,msg).first()
+  const localized=live&&!read&&b.localized===true
+  if(localized)check(c.localized&&c.localized.version===c.versions.length&&c.localized.original===c.update,'Review this translation first',409)
+  const language=localized?c.localized.target:c.lang
+  const msg=localized?c.localized.text:read?fields.slice(0,5).map(k=>c.facts[k]).filter(Boolean).join('। '):c.update
+  const voiceKey=live?JSON.stringify([language,c.versions?.length||0,localized?c.localized.id:null,msg]):msg
+  const hit=await stmt('SELECT sound FROM kv_voice WHERE sid=? AND id=? AND msg=?',sid,id,voiceKey).first()
   if(hit&&validSpeech(hit.sound))return send({audio:hit.sound,cached:true})
-  if(hit)await stmt('DELETE FROM kv_voice WHERE sid=? AND id=? AND msg=?',sid,id,msg).run()
+  if(hit)await stmt('DELETE FROM kv_voice WHERE sid=? AND id=? AND msg=?',sid,id,voiceKey).run()
   check(msg.length<=120,'Read the text. Audio is limited to 120 characters.',422)
-  const result=await call('text-to-speech',{model:'bulbul:v3',speaker:'shubh',target_language_code:c.lang,text:msg},Math.ceil(msg.length*3.6))
+  const result=await call('text-to-speech',{model:'bulbul:v3',speaker:'shubh',target_language_code:language,text:msg},Math.ceil(msg.length*3.6))
   const sound=result.audios?.[0]
   check(validSpeech(sound),'No usable audio. Read the text.',502)
   const valid=await stmt('SELECT 1 AS ok FROM kv_case WHERE sid=? AND id=? AND rev=? AND EXISTS(SELECT 1 FROM '+guard+' AND expiry>?)',sid,id,row.rev,authSid,managed?principal.digest:role,Math.floor(Date.now()/1000)).first()
   check(valid,'Session or approved version changed. Refresh.',409)
-  await stmt('INSERT OR IGNORE INTO kv_voice VALUES(?,?,?,?)',sid,id,msg,sound).run()
+  await stmt('INSERT OR IGNORE INTO kv_voice VALUES(?,?,?,?)',sid,id,voiceKey,sound).run()
+  if(live){event('Generated speech '+language);await save()}
   return send({audio:sound,cached:false})
  }
  check(typeof a==='string'&&Object.hasOwn(flow,a)&&flow[a][0]===role,'Role cannot perform this action',403)
@@ -603,6 +661,10 @@ async function handle(req,env){
  check(!note||validText(note,400),'Shorten note')
  if(['approve','verify','uncertain','reject','clarify'].includes(a))check(note,'Enter review details')
  if(a==='confirm'){
+  if(live&&c.mixed){
+   check(b.oneIncident===true,'Check that all fields refer to one incident. Remove unrelated details before confirming.')
+   ;(c.incidentReviews??=[]).push({actor,at:now,cycle:(c.cycle||0)+1})
+  }
   check(b.facts&&Object.keys(b.facts).every(k=>fields.includes(k)),'Unknown observation')
   if(b.cause){
    check(validText(b.cause,120)&&c.source.includes(b.cause),'Quote a suspected cause exactly')
@@ -629,6 +691,7 @@ async function handle(req,env){
  }
  if(a==='assign'){await assignWorker();note=c.owner;delete c.plan}
  if(a==='approve'){
+  if(live)check(note.length<=120,'Keep the update within 120 characters for playback')
   check(b.cycle===c.cycle&&b.version===(c.versions?.length||0),'Review changed. Refresh before approving.',409)
   check(c.assessment?.kind==='observation-review'&&c.assessment.cycle===c.cycle&&c.assessment.outcome===c.finding,'Current expert review required',409)
   check(!issues({},note).some(x=>x.includes('instructions')),'Remove diagnostic or chemical instructions')

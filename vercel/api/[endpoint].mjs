@@ -9,7 +9,11 @@ export default async function handler(req, res) {
   const write = endpoint !== 'list'
   if (req.method !== (write ? 'POST' : 'GET')) return fail(405, 'Unsupported method')
   const headers = {}
-  const session = req.headers.cookie?.match(/(?:^|; *)__Host-kv=[a-f0-9-]{36}(?=;|$)/)?.[0].trim().replace(/^; */, '')
+  const live=endpoint!=='intake'&&req.headers['x-kv-mode']==='live'
+  const name=live?'__Host-kvl':'__Host-kv'
+  if(live)headers['x-kv-mode']='live'
+  const session = req.headers.cookie?.match(new RegExp('(?:^|; *)'+name+'=[a-f0-9-]{36}(?=;|$)'))?.[0].trim().replace(/^; */, '')
+  if(live&&write&&!session)return fail(403,'Open a live workspace first')
   if (session && endpoint!=='intake') headers.cookie = session
   let body
   if (write) {
@@ -47,9 +51,10 @@ export default async function handler(req, res) {
     })
     if (!result.headers.get('content-type')?.includes('application/json'))
       return fail(502, 'Service unavailable. Keep the draft and retry.')
-    const cookie = result.headers.getSetCookie().find(value=>value.startsWith('__Host-kv='))
+    const cookie = result.headers.getSetCookie().find(value=>value.startsWith(name+'='))
     if (cookie) res.setHeader('Set-Cookie', cookie)
     const data=await result.json()
+    if(live&&!write&&(!data.live||!data.workspace))return fail(503,'Live workspace unavailable')
     if(endpoint==='intake' && !result.ok){
       // Only categorical diagnostics. Never log grants, request bodies or identifiers.
       const reasons=['Unsupported tool','Explicit consent and readback confirmation required',
