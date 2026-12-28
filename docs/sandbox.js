@@ -38,13 +38,13 @@ function sandbox(b,actor){
    if(!b.facts.crop.trim()||!b.facts.symptoms.trim())throw Error('Enter crop and symptoms')
    c.facts=b.facts
   }
-  if(['verify','reject','uncertain'].includes(action))c.assessment={kind:'observation-review',outcome:action}
+  if(['verify','reject','uncertain'].includes(action)){c.finding=action;c.assessment={kind:'observation-review',outcome:action}}
   if(action==='approve'){
    if(!c.assessment)throw Error('Review required')
    ;(c.versions??=[]).push({text:b.note,authority:'expert'})
    c.update=b.note
   }
-  if(action==='reopen'){delete c.assessment;delete c.update}
+  if(action==='reopen'){delete c.assessment;delete c.finding;delete c.update}
   c.state=rule[2]
  }
  c.history.push({at:Math.floor(Date.now()/1000),role:actor,action,note:b.note||''})
