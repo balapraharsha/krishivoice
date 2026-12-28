@@ -26,11 +26,11 @@ The Worker retains changed provider values alongside curated quotes. These heuri
 
 One authorized live pass with no retries. Latency ranged from 194 to 746 ms, median 253 ms. Reported usage was 9,124 input and 2,890 output tokens. At the [published rates](https://docs.sarvam.ai/api/getting-started/pricing), the uncached estimate is ₹0.16349. The harness reserved ₹3.80 under ₹4 in confirmed free credits. Account billing was not independently reconciled.
 
-Run `node evaluation/extract-score.mjs` and `node evaluation/extract-worker.mjs` offline. The second script checks actual case storage and all persisted quote offsets. CI compares both output files against the committed results. The [earlier 240-check audit](AUDIT_VERIFICATION.md) is a separate denominator. No additional scenario credit was added.
+Run `node evaluation/extract-score.mjs` and `node evaluation/extract-worker.mjs` offline. The second script checks actual case storage and all persisted quote offsets. CI compares both output files against the committed results. The [earlier 240-check audit](docs-archive/AUDIT_VERIFICATION.md) is a separate denominator. No additional scenario credit was added.
 
 ## Historical first run at 4d38756
 
-**120/120 scenario slots exercised.** This counts failures. The [previous ledger](SPRINT_VERIFICATION.md) covered 12 extraction inputs and 70 other scenarios (20 grounding, 15 spatial, 15 lifecycle and access, 10 offline and concurrency, 10 provider recovery). E13–50 add 38 live text inputs across ten languages. The offline scorer checks uniqueness across all 50 extraction texts. The earlier 12 used synthetic speech. No new transcription, farm recordings or human annotations were involved.
+**120/120 scenario slots exercised.** This counts failures. The [previous ledger](docs-archive/SPRINT_VERIFICATION.md) covered 12 extraction inputs and 70 other scenarios (20 grounding, 15 spatial, 15 lifecycle and access, 10 offline and concurrency, 10 provider recovery). E13–50 add 38 live text inputs across ten languages. The offline scorer checks uniqueness across all 50 extraction texts. The earlier 12 used synthetic speech. No new transcription, farm recordings or human annotations were involved.
 
 [Inputs frozen at 2020b92](https://github.com/balapraharsha/krishivoice/blob/2020b92/evaluation/closure-input.json) · [original request harness](https://github.com/balapraharsha/krishivoice/blob/4d38756/evaluation/extract-live.mjs) · [first responses](evaluation/extract-live.json) · [per-case scores](evaluation/extract-score.json) · [original scorer](https://github.com/balapraharsha/krishivoice/blob/4d38756/evaluation/extract-score.mjs)
 
@@ -100,7 +100,7 @@ The local probes reserved ₹0.722 plus ₹0.087 for the browser fixture. The de
 
 ## Day 2 update
 
-The figures above describe Day 1. See [multilingual results](MULTILINGUAL_EVALUATION.md), [release checks](DAY_2_VALIDATION_REPORT.md) and [machine-readable metrics](evaluation/metrics.json). Reproduce scoring without provider access using node evaluation/score.mjs. The evaluation panel shows a recorded snapshot. It does not poll provider health.
+The figures above describe Day 1. See [multilingual results](docs-archive/MULTILINGUAL_EVALUATION.md), [release checks](docs-archive/DAY_2_VALIDATION_REPORT.md) and [machine-readable metrics](evaluation/metrics.json). Reproduce scoring without provider access using node evaluation/score.mjs. The evaluation panel shows a recorded snapshot. It does not poll provider health.
 
 ## 27 December · three-field comparison
 
@@ -122,14 +122,14 @@ The final ten reports completed on their first attempt, 60 HTTP 200 responses ac
 
 ## Extended release · Hindi inspection
 
-A fresh Vercel browser session uploaded [the synthetic cotton narration](docs/proof/held-hi-IN.wav) as an inspection clip, separate from farmer intake. Sarvam Dictate returned “कपास के पत्तों पर धब्बे हैं।” in 2,482 ms through the application. The worker entered plant part, saved a draft, reloaded and confirmed it. Both reviewer roles then saw the inspection. This is one functional test of Hindi clip mode, not a long-form dictation benchmark. [Draft screenshot](evidence/dictation.png) · [Direct OCR verification](DOCUMENT_AI_EVALUATION.md).
+A fresh Vercel browser session uploaded [the synthetic cotton narration](docs/proof/held-hi-IN.wav) as an inspection clip, separate from farmer intake. Sarvam Dictate returned “कपास के पत्तों पर धब्बे हैं।” in 2,482 ms through the application. The worker entered plant part, saved a draft, reloaded and confirmed it. Both reviewer roles then saw the inspection. This is one functional test of Hindi clip mode, not a long-form dictation benchmark. [Draft screenshot](evidence/dictation.png) · [Direct OCR verification](docs-archive/DOCUMENT_AI_EVALUATION.md).
 
 The first preview test switched to the old cached JavaScript on reload. A controlled preview without the service worker and then an independent public browser with the service worker both completed. Dictate was exercised three times and direct OCR twice across these tests. The first preview did not reach OCR. No synthetic provider responses are included in those counts.
 
 
 ## Reproduce without provider calls
 
-Use Node 24. Run `node evaluation/score.mjs` for Day 2, then `node evaluation/grade.mjs` and `node evaluation/grade.mjs --held` for Day 3. These commands rewrite the score JSON from recorded outputs. They do not rerun model inference. See the [clean-clone results](VALIDATION.md) and [Samvaad persistence check](evaluation/samvaad-persistence.json).
+Use Node 24. Run `node evaluation/score.mjs` for Day 2, then `node evaluation/grade.mjs` and `node evaluation/grade.mjs --held` for Day 3. These commands rewrite the score JSON from recorded outputs. They do not rerun model inference. See the [clean-clone results](docs-archive/VALIDATION.md) and [Samvaad persistence check](evaluation/samvaad-persistence.json).
 
 
 ## Day 4 · targeted deterministic checks
@@ -145,7 +145,7 @@ Run `node evaluation/vocabulary.mjs`. The eight [authored fixtures](evaluation/d
 | Code mixing and vocabulary variation | Test transliterated rice and maize plus Tamil and Kannada aliases. Unknown terms remain literal. |
 | Translation drift | Check crop, symptoms and numbers. Preserve the source. |
 
-The two old unseen scripts were not used as a new test of Day 4 generalization. No human recordings were collected. [Day 4 measurements](DAY_4_VALIDATION_REPORT.md).
+The two old unseen scripts were not used as a new test of Day 4 generalization. No human recordings were collected. [Day 4 measurements](docs-archive/DAY_4_VALIDATION_REPORT.md).
 
 ## Workflow Lab execution
 

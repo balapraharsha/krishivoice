@@ -47,5 +47,5 @@ Codorithm’s Day 4 build is available at https://krishivoice-vercel.vercel.app/
 - [ ] Verify credit availability before any new billable demonstration. Use no real personal data.
 - [ ] Record the [90-second walkthrough](../DEMO_SCRIPT.md) with clear labels for saved media, simulation and the judge role selector.
 - [ ] Finish slides and captions. Ask a consenting native speaker to review the selected wording if available.
-- [ ] Attach the repository, website, lab and final video. Include [prior work](../BASELINE.md), limitations and [validation](../DAY_4_VALIDATION_REPORT.md).
+- [ ] Attach the repository, website, lab and final video. Include [prior work](BASELINE.md), limitations and [validation](DAY_4_VALIDATION_REPORT.md).
 - [ ] Review the final claims and obtain authorization for submission and each external post. Save actual receipts. Do not self-award a status or points.

@@ -10,7 +10,7 @@ The deployed Vercel proxy relays X-KV-Mode live to the existing Worker. It requi
 
 Browser-only Demo Mode uses sandbox.js. Live mode uses an independent HttpOnly session cookie, a live-prefixed database scope, session-bound IndexedDB and explicit sync. The server verifies workspace, origin, consent version and active role before processing. Uploaded audio is normalized to mono PCM. Typed observations enter extraction directly. Source quotes, corrections, approved message versions, localized text, audio keys and acknowledgement are separate. Only the reviewed version can be requested for translated playback.
 
-See [current implementation and evidence](LIVE_SANDBOX.md). Older release sections below describe the legacy desk.
+See [current implementation and evidence](docs-archive/LIVE_SANDBOX.md). Older release sections below describe the legacy desk.
 
 ## Runtime boundaries
 
@@ -37,7 +37,7 @@ The [security notes](SECURITY.md) explain demo identity and retention. A draft i
 
 [clusters.py](clusters.py) accepts farm identifiers, canonical crop and symptom labels, observation timestamps, coordinates, accuracy and review tier. Each eligible observation anchors a backward-looking neighborhood. Defaults are 72 hours, 2 km Haversine distance, at least three distinct farms and at most 100 m reported position error.
 
-The algorithm keeps the latest qualifying observation per farm, separates reported and verified tiers and returns membership with a reason. Neighborhoods may overlap. The deployed desk uses a separate [client-side grid](GEOSPATIAL_INTELLIGENCE.md) with optional worker-entered coordinates and a symmetric time window. These candidates have no demonstrated predictive or biological validity.
+The algorithm keeps the latest qualifying observation per farm, separates reported and verified tiers and returns membership with a reason. Neighborhoods may overlap. The deployed desk uses a separate [client-side grid](docs-archive/GEOSPATIAL_INTELLIGENCE.md) with optional worker-entered coordinates and a symmetric time window. These candidates have no demonstrated predictive or biological validity.
 
 ## Day 2 data path
 
@@ -78,7 +78,7 @@ All new commands use the existing POST /api/{role} boundary, session, origin che
 | prepareContent / approveContent | Supervisor / expert | Fixed source scripts and target language. Export only after expert review |
 | recommend / reviewRecommendation | Supervisor | Synthetic record, exact ID and enumerated tasks. Acceptance records an outcome without assignment |
 
-The scoped /api/intake tool endpoint and the operator-run integrations are described in [Agent workflows](AGENT_WORKFLOWS.md). A draft flag requests human attention inside the sandbox. Each Dictate clip and new Parse job consumes a provider-call slot. The ₹4.60 lifetime reservation ceiling and eight-call session cap are unchanged. Cases are demonstration records, not authenticated staff identities.
+The scoped /api/intake tool endpoint and the operator-run integrations are described in [Agent workflows](docs-archive/AGENT_WORKFLOWS.md). A draft flag requests human attention inside the sandbox. Each Dictate clip and new Parse job consumes a provider-call slot. The ₹4.60 lifetime reservation ceiling and eight-call session cap are unchanged. Cases are demonstration records, not authenticated staff identities.
 
 
 ## Deployment procedure
@@ -115,7 +115,7 @@ console.log(record.id === id, record.state, record.sample) // true, received, tr
 {"action":"submit_confirmed","lang":"hi-IN","crop":"cotton","part":"leaves","symptoms":"spots","time":"today","consent":true,"confirmed":true}
 ```
 
-The receipt contains `reference` (UUID), `state`, `farmerConfirmed` and `helpRequested`. The server records draft and confirmation atomically under one grant. Same evidence replays the receipt. Changed evidence returns 409. The case remains received until a worker checks it. See [other tool actions and access](AGENT_WORKFLOWS.md).
+The receipt contains `reference` (UUID), `state`, `farmerConfirmed` and `helpRequested`. The server records draft and confirmation atomically under one grant. Same evidence replays the receipt. Changed evidence returns 409. The case remains received until a worker checks it. See [other tool actions and access](docs-archive/AGENT_WORKFLOWS.md).
 
 ## System architecture
 
@@ -239,7 +239,7 @@ The [voice-to-case diagram](README.md#how-a-case-moves) shows the ordinary worke
 
 ## Day 4 access modes
 
-The public deployment retains the [isolated judge model](SECURITY_VALIDATION.md). The separate Worker setting `KV_MODE=organization` requires an independently provisioned `KV_ACCOUNTS` server secret and a separate origin and database. An empty roster denies login. Never configure a real roster on the public demo. The SQLite reference does not implement organization mode.
+The public deployment retains the [isolated judge model](docs-archive/SECURITY_VALIDATION.md). The separate Worker setting `KV_MODE=organization` requires an independently provisioned `KV_ACCOUNTS` server secret and a separate origin and database. An empty roster denies login. Never configure a real roster on the public demo. The SQLite reference does not implement organization mode.
 
 Each roster entry has `actor`, `org`, `role`, `digest` and optionally `records` for farmer case UUIDs. Provision a unique cryptographically random 32-byte access key per test identity, encoded as 64 lowercase hex characters. Store only SHA-256 over the UTF-8 key string in the digest field as lowercase hex. Use a private access channel. Shared or human-chosen passwords are unsuitable. Verify each identity and role outside the application. This limited evaluation mechanism is not SSO.
 

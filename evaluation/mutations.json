@@ -55,8 +55,9 @@
     "\u2139 fail 1"
   ],
   [
-    "n/a",
-    "pattern not found"
+    "drop review cycle check",
+    "detected",
+    "\u2139 fail 1"
   ],
   [
     "expire wrong audio",

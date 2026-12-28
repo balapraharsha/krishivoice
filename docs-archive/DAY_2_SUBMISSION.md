@@ -2,7 +2,7 @@
 
 **From Field Voice to Field Action.**
 
-[Progress form](https://www.sarvam.ai/year-end-hackathon) · [GitHub](https://github.com/balapraharsha/krishivoice) · [Live Vercel application](https://krishivoice-vercel.vercel.app/) · [Day 1 video](https://drive.google.com/file/d/1WsmBaO3h6isOOiqmBGBSNNPCpFlgTDnI/view?usp=drive_link) · [Evaluation](../MULTILINGUAL_EVALUATION.md) · [Validation](../DAY_2_VALIDATION_REPORT.md)
+[Progress form](https://www.sarvam.ai/year-end-hackathon) · [GitHub](https://github.com/balapraharsha/krishivoice) · [Live Vercel application](https://krishivoice-vercel.vercel.app/) · [Day 1 video](https://drive.google.com/file/d/1WsmBaO3h6isOOiqmBGBSNNPCpFlgTDnI/view?usp=drive_link) · [Evaluation](MULTILINGUAL_EVALUATION.md) · [Validation](DAY_2_VALIDATION_REPORT.md)
 
 Use the registered email and Discord identity. Choose **Building** and Open Initiative if eligible. The video landing page was reachable, but the video predates these changes. No published Day 2 checkpoint prompt was found on the event page. No external submission was made by this release.
 
@@ -10,7 +10,7 @@ Use the registered email and Discord identity. Choose **Building** and Open Init
 
 > Codorithm expanded KrishiVoice to ten Indian languages and five live Sarvam products. Saaras transcribes, 105B proposes quoted facts, Mayura translates drafts, Prism flags review gaps and Bulbul reads approved updates. Ten synthetic voice cases reached resolution, eight on the first attempt. Thirty proposed fields matched transcript spans, but only 21 exactly matched our references. On Vercel we recorded Hindi offline, restarted the browser, synced, reviewed the evidence and approved a message before acknowledgement. Forty automated tests passed. Real field validation remains open.
 
-Languages tested with one synthetic fixture each were Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. Kannada and Punjabi required retries. The Vercel browser check covered Hindi. The ten-language harness used the Worker with live provider APIs. See [commit history](../HACKATHON_PROGRESS.md).
+Languages tested with one synthetic fixture each were Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. Kannada and Punjabi required retries. The Vercel browser check covered Hindi. The ten-language harness used the Worker with live provider APIs. See [commit history](HACKATHON_PROGRESS.md).
 
 ## Conditional scoring
 

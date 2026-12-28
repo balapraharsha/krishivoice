@@ -4,6 +4,6 @@ Follow the [local setup](README.md#run-locally). Open a focused change with a re
 
 - Run both regression suites and the Worker build. Use the Node SQLite adapter to test session isolation, invalid roles and duplicate submissions.
 - For extraction work, run `node evaluation/score.mjs`, `node evaluation/grade.mjs` and `node evaluation/grade.mjs --held`. These rewrite score files from saved data. Inspect the diff. Keep development and unseen sets distinct.
-- Never run live probes as a routine test. Obtain a budget and access first. Python operator scripts additionally require `python -m pip install requests`. Read [workspace boundaries](AGENT_WORKFLOWS.md).
+- Never run live probes as a routine test. Obtain a budget and access first. Python operator scripts additionally require `python -m pip install requests`. Read [workspace boundaries](docs-archive/AGENT_WORKFLOWS.md).
 - Keep recordings, farm coordinates, tokens, signed URLs and raw operator logs out of issues and commits. Report security issues privately to the maintainer.
-- Before proposing a release, check [links, rendering and evidence](VALIDATION.md). [Architecture](ARCHITECTURE.md) explains why the local reference differs from the Worker.
+- Before proposing a release, check [links, rendering and evidence](docs-archive/VALIDATION.md). [Architecture](ARCHITECTURE.md) explains why the local reference differs from the Worker.

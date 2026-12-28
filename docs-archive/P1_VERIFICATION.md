@@ -22,13 +22,13 @@ The representative application journey ran offline capture, browser restart, dro
 
 All 110 regression tests passed (96 Node and 14 Python). The Worker build and syntax checks passed. The frozen scoring replays were unchanged. Python emitted a TestClient deprecation warning.
 
-The [baseline](audit/baseline.csv) and [rerun](audit/ADVERSARIAL_TEST_MATRIX.csv) cover the same 240 check rows. **216 → 222 met expectations, 24 → 18 unmet.** Six checks changed from failure to pass and none regressed. These are check counts, not independent user scenarios. IDs probes-66, probes-68, delivery-10, delivery-11, extra-70 and E1 correspond to KV01 through KV05 in order. Inputs for legitimate actions now carry required versions. The capture timestamp varies by run. The stale and missing-version expectations remain 409. Recovery checks now read the browser log. No failure was waived.
+The [baseline](../audit/baseline.csv) and [rerun](../audit/ADVERSARIAL_TEST_MATRIX.csv) cover the same 240 check rows. **216 → 222 met expectations, 24 → 18 unmet.** Six checks changed from failure to pass and none regressed. These are check counts, not independent user scenarios. IDs probes-66, probes-68, delivery-10, delivery-11, extra-70 and E1 correspond to KV01 through KV05 in order. Inputs for legitimate actions now carry required versions. The capture timestamp varies by run. The stale and missing-version expectations remain 409. Recovery checks now read the browser log. No failure was waived.
 
 Unmet expectations remain for interruption before Stop & Save (one), forwarded report provenance (one), romanized aliases (seven), source negation flags (eight) and Kannada translation negation drift (one). Maintain a supervised synthetic demonstration. No claim of general field readiness or official certification.
 
 |Gate|Result|
 |---|---|
-|1 Lifecycle|Public sample and [mocked provider journey](audit/journey.log) passed. No new live provider journey.|
+|1 Lifecycle|Public sample and [mocked provider journey](../audit/journey.log) passed. No new live provider journey.|
 |2 Integrations|Eleven historical uses, seven native. No new credentials or calls.|
 |3 Media|32 saved clips and mocked cache recovery passed.|
 |4 Offline|Restart, simulated retry, quota warning and quarantine passed. Stopping before save remains important.|
@@ -36,9 +36,9 @@ Unmet expectations remain for interruption before Stop & Save (one), forwarded r
 |6 Operations|Public exports and assignment passed. Forwarded provenance still open.|
 |7 Safety|All five targeted defects passed. Negation limitations remain.|
 |8 Critical clearance|No new critical failure observed. No production certification.|
-|9 Regression|[Node](audit/node.txt), [Python](audit/python.txt) and offline scoring passed.|
+|9 Regression|[Node](../audit/node.txt), [Python](../audit/python.txt) and offline scoring passed.|
 |10 Layout|21 page and viewport checks, 56 state widths and keyboard traversal exercised. No visual redesign.|
-|11 Evidence|[418-row reconciliation](audit/requirements.csv), [local benchmark](audit/PERFORMANCE_BENCHMARK.md) and [browser recovery](audit/recovery.log). Prior roadmap claims remain distinct from independent verification.|
+|11 Evidence|[418-row reconciliation](../audit/requirements.csv), [local benchmark](../audit/PERFORMANCE_BENCHMARK.md) and [browser recovery](../audit/recovery.log). Prior roadmap claims remain distinct from independent verification.|
 |12 Deployment|13 public assets matched, public flow reached reopen. Backend source 4ead272, deployment appgdep_6b326585fdf08191945f5326cdef45b8 and Vercel dpl_5j7NjuZZyPGC1dBSnVfShZ2AaEbA.|
 
-Local replay from the repo root with Node 24 uses node audit/probes.mjs, node audit/extra.mjs, node audit/delivery.mjs, node audit/lifecycle.mjs and node audit/load.mjs. Run in a disposable checkout because these overwrite JSON outputs. Browser evidence used Edge with playwright-core in a sibling kv-browser-test directory. Fresh public UI tests included no provider spending. See [public sample](audit/flow4.log), [keyboard](audit/keyboard.log), [layouts](audit/d4.log), [mobile destinations](audit/cta.log) and [asset comparison](audit/verifyBrand.log).
+Local replay from the repo root with Node 24 uses node audit/probes.mjs, node audit/extra.mjs, node audit/delivery.mjs, node audit/lifecycle.mjs and node audit/load.mjs. Run in a disposable checkout because these overwrite JSON outputs. Browser evidence used Edge with playwright-core in a sibling kv-browser-test directory. Fresh public UI tests included no provider spending. See [public sample](../audit/flow4.log), [keyboard](../audit/keyboard.log), [layouts](../audit/d4.log), [mobile destinations](../audit/cta.log) and [asset comparison](../audit/verifyBrand.log).

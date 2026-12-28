@@ -1,6 +1,7 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Include sample vocabulary hints (rice, leaves, yellow). This is a prompted benchmark.|उदाहरण के शब्द जोड़ें (धान, पत्तियाँ, पीली)। यह संकेतों के साथ परीक्षण है।|నమూనా పదాలను సూచించండి (వరి, ఆకులు, పసుపు). ఇది సూచనలతో చేసే పరీక్ష.
+const catalog=`Operator-run|संचालक द्वारा चलाया गया|నిర్వాహకుడు నిర్వహించారు
+Include sample vocabulary hints (rice, leaves, yellow). This is a prompted benchmark.|उदाहरण के शब्द जोड़ें (धान, पत्तियाँ, पीली)। यह संकेतों के साथ परीक्षण है।|నమూనా పదాలను సూచించండి (వరి, ఆకులు, పసుపు). ఇది సూచనలతో చేసే పరీక్ష.
 Technical JSON|तकनीकी JSON|సాంకేతిక JSON
 Transcript received|लिखित विवरण मिला|లిప్యంతరణ అందింది
 Case uniqueness and priority|मामले की विशिष्टता और प्राथमिकता|కేసు ప్రత్యేకత, ప్రాధాన్యం
@@ -385,8 +386,8 @@ Real APIs · authorized synthetic recording · simulated human actions. No real 
 Real APIs · your consented input · simulated human actions. No real field intervention.|वास्तविक API · आपकी सहमति से दी जानकारी · काल्पनिक भूमिकाएँ। खेत में कोई कार्रवाई नहीं।|నిజమైన APIలు · మీ సమ్మతితో సమాచారం · పాత్రల అనుకరణ. పొలంలో చర్యలు ఉండవు.
 No provider calls. Synthetic data. No real field intervention.|कोई API कॉल नहीं। काल्पनिक जानकारी। खेत में कोई कार्रवाई नहीं।|API కాల్స్ లేవు. నమూనా సమాచారం. పొలంలో చర్యలు ఉండవు.
 Real processing stops before staff confirmation. No staff identities are provisioned. No real field intervention.|कर्मी की पुष्टि के पहले प्रक्रिया रुकेगी। यहाँ कर्मी की पहचान या खेत में कार्रवाई नहीं है।|సిబ్బంది నిర్ధారణకు ముందే ఆగుతుంది. ఇక్కడ సిబ్బంది గుర్తింపు లేదా పొలంలో చర్యలు లేవు.
-Previous live examples took 23–26 seconds. Timing varies.|पिछले लाइव उदाहरणों में 23–26 सेकंड लगे। समय बदल सकता है।|మునుపటి ప్రత్యక్ష పరీక్షలకు 23–26 సెకన్లు పట్టింది. సమయం మారవచ్చు.
-Previous no-credit examples took 18–19 seconds.|बिना क्रेडिट के उदाहरणों में 18–19 सेकंड लगे।|క్రెడిట్లు లేని నమూనాలకు 18–19 సెకన్లు పట్టింది.
+Live timing varies with speech length and network conditions.|लाइव समय ऑडियो और नेटवर्क पर निर्भर है।|ప్రత్యక్ష పరీక్ష సమయం ఆడియో, నెట్‌వర్క్‌పై ఆధారపడి ఉంటుంది.
+Previous no-credit examples took about 9 seconds.|निःशुल्क उदाहरण लगभग 9 सेकंड में पूरे हुए।|ఉచిత నమూనాలకు సుమారు 9 సెకన్లు పట్టింది.
 Enter the full observation for 105B|105B के लिए पूरा विवरण लिखें|105B కోసం పూర్తి వివరాలు రాయండి
 Review the text before sending.|भेजने से पहले लिखी बात जाँचें।|పంపే ముందు వివరాలు చూడండి.
 Preview your recording before sending. Maximum 30 seconds, 4 MB.|भेजने से पहले सुनें। अधिकतम 30 सेकंड, 4 MB।|పంపే ముందు వినండి. గరిష్ఠంగా 30 సెకన్లు, 4 MB.
@@ -430,8 +431,8 @@ Open the supervisor queue|पर्यवेक्षक की कतार ख
 Act.|कार्रवाई करें।|చర్య తీసుకోండి.
 Play the Hindi update|हिन्दी संदेश सुनें|హిందీ సందేశం వినండి
 Powered by Sarvam|Sarvam की मदद से|Sarvam సహకారంతో
-Eleven workflows.|ग्यारह प्रक्रियाएँ।|పదకొండు ప్రక్రియలు.
-One evidence trail.|प्रमाण का एक क्रम।|ఒకే ఆధారాల క్రమం.
+Seven in-app products.|ऐप में सात उत्पाद।|యాప్‌లో ఏడు ఉత్పత్తులు.
+Four operator workflows.|चार संचालक प्रक्रियाएँ।|నిర్వాహకుల కోసం నాలుగు ప్రక్రియలు.
 Measured on synthetic reports|काल्पनिक रिपोर्ट पर मापन|నమూనా నివేదికలపై కొలత
 What survived extraction?|क्या सही निकला?|ఏ వివరాలు సరిపోయాయి?
 Review the evaluation and offline checks|मूल्यांकन और ऑफ़लाइन जाँच देखें|మూల్యాంకనం, ఆఫ్‌లైన్ తనిఖీలు చూడండి
@@ -497,13 +498,13 @@ Live processing is unavailable. No input was sent. Use Demo Mode or try again la
 03 Operations|03 संचालन|03 కార్యకలాపాలు
 04 Communication|04 संवाद|04 సమాచారం
 Cowork operations review|Cowork संचालन समीक्षा|Cowork కార్యకలాపాల సమీక్ష
-30 language clips across 10 languages. 145 automated checks. Day 4 ·|10 भाषाओं में 30 क्लिप। 145 स्वचालित जाँच। दिन 4 ·|10 భాషల్లో 30 క్లిప్పులు. 145 స్వయంచాలక తనిఖీలు. నాలుగో రోజు ·
+30 language clips across 10 languages. Historical Day 4 evaluation ·|10 भाषाओं में 30 क्लिप। चौथे दिन का मूल्यांकन ·|10 భాషల్లో 30 క్లిప్పులు. నాలుగో రోజు పరీక్షలు ·
 12 sandbox gates passed|12 परीक्षण शर्तें पूरी हुईं|12 పరీక్షలు విజయవంతం
 · no agricultural field trial|· खेत में परीक्षण नहीं हुआ|· క్షేత్రస్థాయి ప్రయోగం జరగలేదు
 Day 2 · 21 of 30|दिन 2 · 30 में 21|రెండో రోజు · 30లో 21
 Day 3 · 28 of 30|दिन 3 · 30 में 28|మూడో రోజు · 30లో 28
 Unseen · 4 of 6|नए उदाहरण · 6 में 4|కొత్త ఉదాహరణలు · 6లో 4
-Day 4 sandbox checks · 145 automated tests · Prism flagged all four probes · Mayura returned 20 translations in ten language pairs · offline restart tested in Edge. The public desk uses isolated judge sessions.|दिन 4 के 145 स्वचालित परीक्षण। Prism ने चारों मामलों को चिह्नित किया। Mayura ने दस भाषा जोड़ियों में 20 अनुवाद दिए। Edge में ऑफ़लाइन पुनरारंभ जाँचा गया। प्रत्येक निर्णायक का अलग सत्र है।|నాలుగో రోజు 145 స్వయంచాలక పరీక్షలు. Prism నాలుగు పరీక్షలనూ గుర్తించింది. Mayura పది భాషా జతల్లో 20 అనువాదాలు అందించింది. Edgeలో ఆఫ్‌లైన్ పునఃప్రారంభం పరీక్షించాం. ప్రతి న్యాయనిర్ణేతకు వేరు సెషన్.
+Historical Day 4 sandbox checks · Prism flagged all four probes · Mayura returned 20 translations in ten language pairs · offline restart tested in Edge. The public desk uses isolated judge sessions.|दिन 4 के परीक्षण। Prism ने चारों मामलों को चिह्नित किया। Mayura ने दस भाषा जोड़ियों में 20 अनुवाद दिए। Edge में ऑफ़लाइन पुनरारंभ जाँचा गया। प्रत्येक निर्णायक का अलग सत्र है।|నాలుగో రోజు పరీక్షలు. Prism నాలుగు పరీక్షలనూ గుర్తించింది. Mayura పది భాషా జతల్లో 20 అనువాదాలు అందించింది. Edgeలో ఆఫ్‌లైన్ పునఃప్రారంభం పరీక్షించాం. ప్రతి న్యాయనిర్ణేతకు వేరు సెషన్.
 Document AI / sample page|Document AI / नमूना पृष्ठ|Document AI / నమూనా పేజీ
 One synthetic cotton inspection sheet. A worker reviews the extracted words and attaches corrected fields to the case. The screenshot uses saved OCR.|कपास की काल्पनिक निरीक्षण शीट। कर्मी निकाले शब्द जाँचकर सुधारे विवरण मामले में जोड़ता है। चित्र में सहेजा OCR है।|పత్తి నమూనా తనిఖీ పత్రం. సిబ్బంది సేకరించిన పదాలు చూసి సవరించిన వివరాలు కేసుకు చేరుస్తారు. చిత్రంలో నిల్వ చేసిన OCR ఉంది.
 Inspect live Parse evidence|लाइव पार्स प्रमाण देखें|ప్రత్యక్ష పత్ర విశ్లేషణ ఆధారాలు చూడండి

@@ -26,7 +26,7 @@ Each row has five equally weighted gates, fixed before development. A partial or
 | Offline | Complete | 5 | 10 | Edge with synthetic microphone, Hindi, offline restart, replay returned one case |
 | Lifecycle | Complete | 5 | 15 | [Resolved case](../evidence/d3-live-resolved.png) after inconclusive decision and explicit approval |
 | Geo | Complete | 5 | 10 | [Unit tests](../evaluation/ops.test.mjs), five observations, three distinct matching farms and working case drill-down |
-| Documents | Complete | 5 | 10 | [One page](../DOCUMENT_AI_EVALUATION.md), preview, correction, attachment and 409 on repeat. Operator-assisted only |
+| Documents | Complete | 5 | 10 | [One page](DOCUMENT_AI_EVALUATION.md), preview, correction, attachment and 409 on repeat. Operator-assisted only |
 | Assistant | Partial | 4 | 8 | 24 h deadline, live matching 105B focus, accept and execute, rejection tested locally. Territory capacity pending |
 | Communication | Partial | 2 | 2 | CSV and JSON downloads. Print invocation checked, printed output not audited. No Voice Agents or WhatsApp delivery |
 | Security | Partial | 4 | 4 | Session enforcement, spending limit, invalid WAV and credential scan. Independent identities pending |
@@ -74,4 +74,4 @@ At release 6009fa1, ten paths had verified outputs. The eleventh, Voice Agents, 
 
 ## Samvaad follow-up · eleven verified workflows
 
-The [fourth Hindi simulation](../evaluation/samvaad-v4.md) produced a genuine UUID receipt and one farmer-confirmed report in a fresh worker session. The [stored observations and audit events](../evaluation/samvaad-persistence.json) survived reload. The first three executions returned 422. All 43 JavaScript and 13 Python tests passed. This result covers the simulator, with no phone calls or automatic human approval. [Documentation verification](../VALIDATION.md).
+The [fourth Hindi simulation](../evaluation/samvaad-v4.md) produced a genuine UUID receipt and one farmer-confirmed report in a fresh worker session. The [stored observations and audit events](../evaluation/samvaad-persistence.json) survived reload. The first three executions returned 422. All 43 JavaScript and 13 Python tests passed. This result covers the simulator, with no phone calls or automatic human approval. [Documentation verification](VALIDATION.md).

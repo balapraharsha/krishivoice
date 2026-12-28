@@ -8,9 +8,9 @@ Live mode is for authorized, non-sensitive evaluation. Role switching is a simul
 
 Live writes require a workspace hash, explicit consent marker for processing, same-origin browser checks and session cookie. Limits include 35 writes per minute per session, ten cases, eight chargeable calls and the existing shared ₹4.60 reservation counter across sessions. This counter is not a verified balance or external spending guarantee. Accounts can create new sessions. Confirm account billing controls before enabling public access.
 
-Server access expires after 24 hours. Expired server records are cleaned in batches on new sessions. End session removes cases, audio and transcript data. Device drafts require deletion or synchronization before logout. Browser storage, provider retention, downloads and backups have separate lifetimes. Public D1 expiry and deletion await verification. See [live limitations](LIVE_SANDBOX.md).
+Server access expires after 24 hours. Expired server records are cleaned in batches on new sessions. End session removes cases, audio and transcript data. Device drafts require deletion or synchronization before logout. Browser storage, provider retention, downloads and backups have separate lifetimes. Public D1 expiry and deletion await verification. See [live limitations](docs-archive/LIVE_SANDBOX.md).
 
-# [Release closure](CLOSURE.md)
+# [Release closure](docs-archive/CLOSURE.md)
 
 The server accepts only quoted observation fields from extraction. An exact reported-cause quote remains unverified. Expert decisions carry a closed observation code and cycle. Review notes, routing, inspection records, manual recommendations and translation drafts carry no decision authority. Farmer text and speech require agreement with the current expert version. Legacy messages without that metadata are withheld and need re-review or a new synthetic case. An operator can still approve wrong text or switch roles in this rehearsal. Never use it for treatment or real patient or farm data.
 
@@ -47,7 +47,7 @@ The [v4 tool](evaluation/samvaad-v4.md) accepts a single post-readback submissio
 
 ## Day 4 boundary
 
-See [validation](SECURITY_VALIDATION.md) and [provisioning](ARCHITECTURE.md#day-4-access-modes). Judge logout removes cases, scoped access and session credentials. Local storage is browser-profile scoped. Use a dedicated profile and clear local data before handing a device to another operator. Never mix named staff and public judge data on one origin. The demo role selector is unavailable in provisioned mode.
+See [validation](docs-archive/SECURITY_VALIDATION.md) and [provisioning](ARCHITECTURE.md#day-4-access-modes). Judge logout removes cases, scoped access and session credentials. Local storage is browser-profile scoped. Use a dedicated profile and clear local data before handing a device to another operator. Never mix named staff and public judge data on one origin. The demo role selector is unavailable in provisioned mode.
 
 ## Remediation boundaries
 

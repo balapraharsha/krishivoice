@@ -4,7 +4,7 @@
 
 - Review [sandbox security](SECURITY.md), rate limits, clipboard handling and provider failures.
 - Recruit consenting native speakers for dialect and translation checks. Repeat offline restart tests on affordable Android devices and under storage pressure.
-- Rehearse the [demo](DEMO_SCRIPT.md), refresh the [validation record](VALIDATION.md), check the final documentation and submit only after reviewing [eligibility and evidence](DAY_3_SUBMISSION.md).
+- Rehearse the [demo](DEMO_SCRIPT.md), refresh the [validation record](docs-archive/VALIDATION.md), check the final documentation and submit only after reviewing [eligibility and evidence](docs-archive/DAY_3_SUBMISSION.md).
 
 ## After the hackathon
 
@@ -13,4 +13,4 @@
 - Compare correction burden, time to assignment, missed follow-ups and acknowledgement rates against the partner’s current process. Publish denominators and failures alongside results.
 
 
-Use the [Day 5 checklist](DAY_4_SUBMISSION.md#day-5-submission-checklist) for the final demonstration. The [provisioned access path](SECURITY_VALIDATION.md) requires an independent deployment review before a partner trial.
+Use the [Day 5 checklist](docs-archive/DAY_4_SUBMISSION.md#day-5-submission-checklist) for the final demonstration. The [provisioned access path](docs-archive/SECURITY_VALIDATION.md) requires an independent deployment review before a partner trial.

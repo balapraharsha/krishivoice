@@ -33,8 +33,8 @@ The revised case retained the original evidence and text clarification. Prism su
 
 ## Deployment and rollback
 
-Vercel production `dpl_DT3mQN3CqXMKAGGxHb1urE1HG3iR` forwards to Worker source `ecac812fdbeaac828c4a93e01ac27d3a65de158f`, deployment `appgdep_6b2feba1e86081919a82d8e295b7e9db`. D1 uses the existing six tables. No destructive migrations. The [Day 1 rollback references](../DAY_2_PLAN.md) remain available. A restoration should keep the current D1 data and test existing records before reopening access.
+Vercel production `dpl_DT3mQN3CqXMKAGGxHb1urE1HG3iR` forwards to Worker source `ecac812fdbeaac828c4a93e01ac27d3a65de158f`, deployment `appgdep_6b2feba1e86081919a82d8e295b7e9db`. D1 uses the existing six tables. No destructive migrations. The [Day 1 rollback references](DAY_2_PLAN.md) remain available. A restoration should keep the current D1 data and test existing records before reopening access.
 
 The hosted budget counter rose from ₹0.473 to ₹0.866. A ₹0.393 change is consistent with the browser run but the counter is shared. Including controlled probes, the Day 2 observed reservation change was ₹3.887. The free-credit allocation is a ceiling, not an invoice. Day 2 live tests do not establish native-speaker usability, field accuracy or a paid service SLA.
 
-See [benchmark methodology](../MULTILINGUAL_EVALUATION.md). Document ingestion and geographic redesign were deferred. Voice clarification is implemented but was not separately validated with live audio.
+See [benchmark methodology](MULTILINGUAL_EVALUATION.md). Document ingestion and geographic redesign were deferred. Voice clarification is implemented but was not separately validated with live audio.

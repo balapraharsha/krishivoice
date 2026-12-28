@@ -146,7 +146,7 @@ function controls(){
  $('prompt').textContent=synthetic?'Enter crop | symptoms':native?'Enter the full observation for 105B':'Live text requires the Worker upgrade. Choose Synthetic Demo to enter guided fields.'
  $('text').disabled=!synthetic&&!native
  $('selected').textContent=!custom?KV[$('lang').value].source:voice?'Preview your recording before sending. Maximum 30 seconds, 4 MB.':'Review the text before sending.'
- $('expected').textContent=synthetic?'Previous no-credit examples took 18–19 seconds.':'Previous live examples took 23–26 seconds. Timing varies.'
+ $('expected').textContent=synthetic?'Previous no-credit examples took about 9 seconds.':'Live timing varies with speech length and network conditions.'
  $('consent').checked=false
  $('record').hidden=kind!=='microphone';$('upload').hidden=kind!=='upload';$('typed').hidden=kind!=='text'
  $('terms').hidden=!custom;$('mixedBox').hidden=!voice;$('preview').hidden=custom||$('mode').value==='synthetic'

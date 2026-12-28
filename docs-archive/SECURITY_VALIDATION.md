@@ -1,6 +1,6 @@
 # Security validation · Day 4
 
-[Baseline findings](DAY_4_BASELINE_AUDIT.md) · [Security policy](SECURITY.md) · [Worker tests](worker.test.mjs)
+[Baseline findings](DAY_4_BASELINE_AUDIT.md) · [Security policy](../SECURITY.md) · [Worker tests](../worker.test.mjs)
 
 ## Boundary tested
 
@@ -15,7 +15,7 @@ The public deployment uses an isolated synthetic judge session. The visitor may 
 | Reliability and idempotency | Concurrent sync and extraction retries are covered. Reusing the ID with different audio now returns 409. Long prior history no longer blocks acknowledgement or resolution. The audit trail is mutable application data. |
 | Input and output | Tests cover malformed WAV, missing key, unsupported facts, provider outage, quota limits, malformed suggestions, translation drift and degraded Dictate results. The public document path pins one synthetic page. Role projections hide private inspection drafts. |
 | Cost and disclosure | Provider calls stay server-side. The judge session uses a 35-write minute bucket, ten case attempts and eight provider requests, plus a shared ₹4.60 reservation limit. Operator scripts have separate budgets. No new provider credits were used in Day 4 checks. |
-| Dependencies | pip-audit initially returned 16 entries, including repeated IDs, against Starlette 0.38.6 and python-dotenv 1.0.1. After updating [pins](requirements.txt), the resolver scan reported no known vulnerabilities. Starlette warns that its current TestClient HTTPX adapter is deprecated. There are no deployed npm dependencies in the Worker bundle. |
+| Dependencies | pip-audit initially returned 16 entries, including repeated IDs, against Starlette 0.38.6 and python-dotenv 1.0.1. After updating [pins](../requirements.txt), the resolver scan reported no known vulnerabilities. Starlette warns that its current TestClient HTTPX adapter is deprecated. There are no deployed npm dependencies in the Worker bundle. |
 
 ## Limits and follow-up
 

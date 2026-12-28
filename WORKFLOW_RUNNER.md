@@ -4,9 +4,9 @@
 
 [Open the deployed runner](https://krishivoice-vercel.vercel.app/workflow-runner) and click **Run Complete Workflow**. The default Hindi recording is project-authorized synthetic speech. Choose Telugu for a different source and response. No reviewer credentials are required. Use invented, non-sensitive observations only. Audio is processed by Sarvam. The receipt stays in the private demonstration desk.
 
-The live demonstration uses real services and simulated human decisions. It demonstrates a receipt, never a diagnosis, pesticide recommendation, verified visit or real intervention. The no-credit option must be selected explicitly when the original Worker has no credits. The Worker exposes only a coarse online flag, so a run may still stop when the next reservation exceeds the remaining balance.
+The live demonstration uses real services and simulated human decisions. It demonstrates a receipt, never a diagnosis, pesticide recommendation, verified visit or real intervention. The no-credit option must be selected explicitly when the original Worker has no credits. Admission checks the whole estimated run. Concurrent sessions may spend the shared allowance after admission.
 
-## Owned Worker release candidate
+## Public Workflow Lab
 
 Use **Run no-credit demo** for a synthetic case. The six phase groups retain the original 25 stages. The technical report preserves Skipped for an unnecessary step. Rate-limited runs block subsequent steps and permit a retry only with a known deadline and remaining attempts. For a hard ceiling, choose the explicit synthetic path or reset. Reset deletes the current private case after confirmation. The public deployment must pass the [cutover checks](DEPLOYMENT.md) before relying on the new controls.
 
@@ -29,9 +29,9 @@ On the original Worker only, publish the matching source using the owner account
 ## Reviewer guide
 
 - Keep the tab open during execution. Expand the timeline to inspect Worker HTTP requests. A single sync operation bundles transcription and extraction. Its elapsed time overlaps both rows.
-- In Live API Demonstration, listen to the original clip and generated regional-language receipt. Mayura produces an English review reference. The original Worker speaks the approved source text, so translated speech in a third language is unavailable.
-- Record your own voice or upload authorized audio after reading the consent statement. Choose Mixed speech for code switching or language detection for English input. The deployed desk supports Hindi and Telugu responses. Verify the transcription before relying on it. Choose 0.1–30 seconds, at most 4 MB before conversion to 16 kHz mono PCM. A mixed or incomplete report pauses for exact crop and symptom quotes. Reset and correct the observation if either is missing from the source.
-- Synthetic Demo uses the original sample or typed guided intake in the format crop | symptoms. Database and state transitions still execute. Live typed 105B intake needs the unpublished Worker upgrade.
+- In Live API Demonstration, listen to the original clip and generated regional-language receipt. Mayura produces an English review reference or Hindi for English input. The original Worker speaks the approved source text, so translated speech in a third language is unavailable.
+- Record your own voice or upload authorized audio after reading the consent statement. Choose Mixed speech for code switching or language detection for English input. The deployed desk supports ten Indian languages and English. Verify the transcription before relying on it. Choose 0.1–30 seconds, at most 4 MB before conversion to 16 kHz mono PCM. A mixed or incomplete report pauses for exact crop and symptom quotes. Reset and correct the observation if either is missing from the source.
+- Synthetic Demo uses the original sample or typed guided intake in the format crop | symptoms. Database and state transitions still execute. For live typed extraction, select Live API demonstration and enter a complete observation.
 - Manual live stops at the first human checkpoint. Staff identities are unavailable on the original public judge Worker. Use the [existing desk](https://krishivoice-vercel.vercel.app/desk.html) for manual role rehearsal. The runner never promotes a public visitor to an authenticated expert.
 - Download JSON or text after resolution. The private link requires the same browser cookie and expires within 23 hours. Each browser session owns one run. Reset and Run again delete the prior case. Download first.
 

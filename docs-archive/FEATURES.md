@@ -11,7 +11,7 @@
 | Close or reopen | Supervisor or farmer | In-app acknowledgement only |
 | Export | Non-farmer case controls | JSON includes history. CSV includes facts. Print uses browser layout |
 
-The [integration lab](https://krishivoice-vercel.vercel.app/lab.html) works from stored evidence. See [access limits](SECURITY.md).
+The [integration lab](https://krishivoice-vercel.vercel.app/lab.html) works from stored evidence. See [access limits](../SECURITY.md).
 
 ## Inspection and external handoffs
 
@@ -22,7 +22,7 @@ The [integration lab](https://krishivoice-vercel.vercel.app/lab.html) works from
 - **Operations → external review** exports synthetic references, states, approximate territories and overdue flags. An operator can stage a matching returned task for acceptance or dismissal. Cowork was exercised with a controlled export. No automatic execution.
 
 
-[Open the illustrated walkthrough](evidence/showcase/README.md) · [Inspect the separate Samvaad simulator path](evaluation/samvaad-v4.md) · [Return to the project](README.md)
+[Open the illustrated walkthrough](../evidence/showcase/README.md) · [Inspect the separate Samvaad simulator path](../evaluation/samvaad-v4.md) · [Return to the project](../README.md)
 
 
 ## Day 4 workspace

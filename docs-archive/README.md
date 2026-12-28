@@ -8,7 +8,7 @@ The owned Worker migration requires a successful Actions release and a matching 
 
 The [Workflow Lab release audit](../WORKFLOW_RUNNER.md#release-freeze) covers the original Worker, consented microphone and upload controls, and real Sarvam calls. No reviewer credentials are required. A live Hindi case resolved. The latest public Telugu upload returned HTTP 429. Select Synthetic Demo for the verified no-credit path when the shared quota is unavailable. Worker, supervisor, expert and farmer actions are simulated. The separate consented-input sandbox below still needs its Worker release.
 
-**[Live Sandbox status and testing](../LIVE_SANDBOX.md)** · [Check availability](https://krishivoice-vercel.vercel.app/desk.html?live) · [No-credit Demo Mode](https://krishivoice-vercel.vercel.app/desk.html?rehearse)
+**[Live Sandbox status and testing](LIVE_SANDBOX.md)** · [Check availability](https://krishivoice-vercel.vercel.app/desk.html?live) · [No-credit Demo Mode](https://krishivoice-vercel.vercel.app/desk.html?rehearse)
 
 The Vercel client and proxy are deployed. In the separate Live Sandbox desk, live capture stays disabled until the matching Worker is published. A private Edge session completed a synthetic microphone-to-resolution case with real Sarvam APIs against local SQLite. Public D1 and human speech remain unverified.
 
@@ -18,17 +18,17 @@ KrishiVoice is an offline-first agricultural operations workspace. Extension wor
 
 [![The deployed worker desk with Hindi selected, microphone, upload and synthetic case controls](../evidence/showcase/capture.png)](https://krishivoice-vercel.vercel.app/desk.html)
 
-[Remediation evidence](../SPRINT_VERIFICATION.md) · [Requirements and scores](../FEATURE_COMPLETION_REPORT.md) · [Open work](../REMAINING_WORK.md)
+[Remediation evidence](SPRINT_VERIFICATION.md) · [Requirements and scores](FEATURE_COMPLETION_REPORT.md) · [Open work](REMAINING_WORK.md)
 
-The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Keep the legacy desk and Demo Mode synthetic. The eleven historical Sarvam paths include simulator and operator workflows. All eleven have workflow evidence within the [sandbox criteria](../CLOSURE.md), including external and simulated steps. The mandatory engineering count is 58/58. [Evaluation coverage](../EVALUATION.md) reached 120/120 scenarios. The [38-case 105B rerun](../EVALUATION.md) matched both scored labels in 33 raw responses and all 38 after source-based correction. These synthetic development cases do not measure field accuracy.
+The supervisor can choose an eligible owner, review straight-line visit order and record inspection leads. Deadlines are checked on supervisor refresh. Farmer receipts separate availability, reading, playback and explicit acknowledgement. A short optional recording uses local preview and stores only fingerprint metadata after confirmation. Keep the legacy desk and Demo Mode synthetic. The eleven historical Sarvam paths include simulator and operator workflows. All eleven have workflow evidence within the [sandbox criteria](CLOSURE.md), including external and simulated steps. The mandatory engineering count is 58/58. [Evaluation coverage](../EVALUATION.md) reached 120/120 scenarios. The [38-case 105B rerun](../EVALUATION.md) matched both scored labels in 33 raw responses and all 38 after source-based correction. These synthetic development cases do not measure field accuracy.
 
 **Team Codorithm** · Sarvam AI Year-End Hackathon 2026 · Open Initiative
 
-| [11 workflows](../SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [169 passing tests](../LIVE_SANDBOX.md) |
+| [11 workflows](../SARVAM_INTEGRATIONS.md) | [10 languages](#listen-to-the-evidence) | [169 passing tests](LIVE_SANDBOX.md) |
 |---|---|---|
 | API, simulator and operator runs | 30 synthetic recordings | 155 JavaScript and 14 Python |
 
-[Day 4 release gates](../DAY_4_VALIDATION_REPORT.md) · [Security checks](../SECURITY_VALIDATION.md) · [Demo script](../DEMO_SCRIPT.md)
+[Day 4 release gates](DAY_4_VALIDATION_REPORT.md) · [Security checks](SECURITY_VALIDATION.md) · [Demo script](../DEMO_SCRIPT.md)
 
 ## Follow one report
 
@@ -40,7 +40,7 @@ A worker hears “धान की पत्तियाँ पीली है�
 |---|---|---|
 | [![Hindi report and editable fields](../evidence/showcase/review.png)](../evidence/showcase/review.png) | [![Supervisor queue and follow-up target](../evidence/showcase/desk.png)](../evidence/showcase/desk.png) | [![History after acknowledgement and resolution](../evidence/showcase/timeline.png)](../evidence/showcase/timeline.png) |
 
-[Release checks](../DESIGN_RELEASE.md) · [Explore the full product gallery](../evidence/showcase/README.md) · [Read the field guide](../FEATURES.md)
+[Release checks](DESIGN_RELEASE.md) · [Explore the full product gallery](../evidence/showcase/README.md) · [Read the field guide](FEATURES.md)
 
 ## Why capture in the field?
 
@@ -67,8 +67,8 @@ flowchart TD
 | Module | What the team can do |
 |---|---|
 | Voice intelligence | Review quoted spans across 13 fields, clarify gaps or use [conversational intake](../evaluation/samvaad-v4.md) in the simulator. |
-| Document intelligence | [Parse the approved sample page](../DOCUMENT_AI_EVALUATION.md), correct OCR and attach reviewed fields alongside the original text. |
-| Geographic intelligence | [Filter nearby reports](../GEOSPATIAL_INTELLIGENCE.md) by crop, symptom, time and review state. Count distinct farms to prioritize inspection. |
+| Document intelligence | [Parse the approved sample page](DOCUMENT_AI_EVALUATION.md), correct OCR and attach reviewed fields alongside the original text. |
+| Geographic intelligence | [Filter nearby reports](GEOSPATIAL_INTELLIGENCE.md) by crop, symptom, time and review state. Count distinct farms to prioritize inspection. |
 | Field operations | Track assignments, 24-hour follow-up targets and decision history. Accept or dismiss recommendations before a separate execution step. |
 | Multilingual communication | Check translations, play approved updates, acknowledge receipt and review dubbed instructions before sharing. |
 | Offline reliability | Keep stopped recordings in IndexedDB. Retry manually with the same ID after reconnecting. |
@@ -80,14 +80,14 @@ Each row links to an implementation and a recorded outcome. An ordinary report u
 
 | Sarvam product | KrishiVoice use case | Integration method | Source code | Verification evidence |
 |---|---|---|---|---|
-| Sarvam 105B | Extract observations and propose inspection focus | Chat API | [Worker](../worker.mjs) · [Rules](../domain.mjs) | [Outputs](../evaluation/day3.json) · [Plan test](../DAY_3_VALIDATION_REPORT.md) |
+| Sarvam 105B | Extract observations and propose inspection focus | Chat API | [Worker](../worker.mjs) · [Rules](../domain.mjs) | [Outputs](../evaluation/day3.json) · [Plan test](DAY_3_VALIDATION_REPORT.md) |
 | Token Factory | Compare two extractions with Gemma 4 | Evaluation script | [Compare](../evaluation/compare.mjs) | [Disagreements](../evaluation/compare.json) |
 | Sarvam Prism | Flag missing evidence | SystemOne API | [Worker](../worker.mjs) | [Routes](../evaluation/day3.json) |
 | Saaras | Transcribe field audio | Speech API | [Worker](../worker.mjs) | [Transcripts](../evaluation/day3.json) |
-| Bulbul | Read confirmed facts and approved replies | Speech synthesis API | [Worker](../worker.mjs) | [Audio](../docs/proof/) |
+| Bulbul | Read confirmed facts and approved replies | Speech synthesis API | [Worker](../worker.mjs) | [Audio](../docs/proof) |
 | Dictate | Draft inspection notes | Clip API | [Desk](../docs/ops.js) · [Worker](../worker.mjs) | [Hindi note](../evidence/dictation.png) |
 | Mayura / Translate | Translate reports and drafts | Translation API | [Checks](../domain.mjs) | [Warnings](../evaluation/day3.json) |
-| Document AI | Parse a synthetic inspection page | Parse API | [Worker](../worker.mjs) · [Script](../evaluation/parse.py) | [OCR review](../DOCUMENT_AI_EVALUATION.md) |
+| Document AI | Parse a synthetic inspection page | Parse API | [Worker](../worker.mjs) · [Script](../evaluation/parse.py) | [OCR review](DOCUMENT_AI_EVALUATION.md) |
 | Voice Agents | Create a farmer-confirmed report | Samvaad simulator and scoped HTTP tool | [Tests](../evaluation/samvaad.py) · [Proxy](../vercel/api/%5Bendpoint%5D.mjs) | [Trace](../evaluation/samvaad-v4.md) · [Saved case](../evaluation/samvaad-persistence.json) |
 | Content Studio | Dub a Hindi instruction into Telugu | Dubbing REST API | [Job](../evaluation/dub.py) | [Export](../evaluation/dubbing.json) · [Listen](https://krishivoice-vercel.vercel.app/lab.html#studio) |
 | Cowork | Review four cases and recommend follow-ups | Manual JSON handoff and separate Managed Agents API run | [Agent](../evaluation/operations.py) | [Cowork report](../evaluation/cowork.md) · [API output](../evaluation/operations-report.md) |
@@ -110,7 +110,7 @@ One scripted example per language cannot establish dialect coverage, native-spea
 
 ## Engineering results
 
-| Metric | [Day 1](../EVALUATION.md) | [Day 2](../DAY_2_VALIDATION_REPORT.md) | [Day 3](../DAY_3_VALIDATION_REPORT.md) |
+| Metric | [Day 1](../EVALUATION.md) | [Day 2](DAY_2_VALIDATION_REPORT.md) | [Day 3](DAY_3_VALIDATION_REPORT.md) |
 |---|---:|---:|---:|
 | Sarvam product workflows | 3 | 5 | 11 |
 | Languages tested | 2 | 10 | 10 |
@@ -123,7 +123,7 @@ The familiar set initially regressed to 18/30. Separating leaf terms from crop n
 
 **Held out separately · 4/6.** Two unseen synthetic reports were scored before the boundary correction. Recognition missed the Telugu crop and extraction omitted the Hindi symptom. WER was 10.00% and CER 1.69%. The two samples cannot estimate generalization. The Day 3 speech harness reserved ₹6.440 across both familiar runs and the unseen pair. Reservations are estimates, not invoiced costs.
 
-[Method and failure cases](../EVALUATION.md) · [Language baseline](../MULTILINGUAL_EVALUATION.md) · [Regression and documentation checks](../VALIDATION.md)
+[Method and failure cases](../EVALUATION.md) · [Language baseline](MULTILINGUAL_EVALUATION.md) · [Regression and documentation checks](VALIDATION.md)
 
 ## Run locally
 
@@ -152,7 +152,7 @@ node --test worker.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs e
 node build.mjs
 ```
 
-[Deployment and API contracts](../ARCHITECTURE.md) · [Workspace credentials](../AGENT_WORKFLOWS.md) · [Contributing](../CONTRIBUTING.md) · [CI runs](https://github.com/balapraharsha/krishivoice/actions)
+[Deployment and API contracts](../ARCHITECTURE.md) · [Workspace credentials](AGENT_WORKFLOWS.md) · [Contributing](../CONTRIBUTING.md) · [CI runs](https://github.com/balapraharsha/krishivoice/actions)
 
 ## Trust boundaries
 
@@ -183,12 +183,12 @@ verify_live.py     Opt-in provider probes that consume credits
 
 | Milestone | Engineering change |
 |---|---|
-| [Prior work](../BASELINE.md) | Earlier recording screens, reports and pest analytics |
+| [Prior work](BASELINE.md) | Earlier recording screens, reports and pest analytics |
 | Day 1 | [Persistent sessions, offline reporting and concurrency controls](https://github.com/balapraharsha/krishivoice/commit/59b1a92) |
 | Day 2 | [Ten-language checkpoint and extraction baseline](https://github.com/balapraharsha/krishivoice/commit/19be59a) |
 | Day 3 | [Geographic review](https://github.com/balapraharsha/krishivoice/commit/b080a92), [inspection evidence](https://github.com/balapraharsha/krishivoice/commit/b64b331), [dubbing and operations](https://github.com/balapraharsha/krishivoice/commit/6009fa1) and [Samvaad persistence](https://github.com/balapraharsha/krishivoice/commit/b45fd4c) |
 | Day 4 | [Access controls](https://github.com/balapraharsha/krishivoice/commit/b6a3d44), [workload and evidence review](https://github.com/balapraharsha/krishivoice/commit/930569e) and [Workspace redesign](https://github.com/balapraharsha/krishivoice/commit/356b217) |
 
-[Changelog](../CHANGELOG.md) · [Submission draft](../DAY_4_SUBMISSION.md) · [Brand guide](../BRAND_GUIDELINES.md)
+[Changelog](../CHANGELOG.md) · [Submission draft](DAY_4_SUBMISSION.md) · [Brand guide](BRAND_GUIDELINES.md)
 
 **Codorithm** · [MIT License](../LICENSE)

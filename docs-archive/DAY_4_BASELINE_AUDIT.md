@@ -30,4 +30,4 @@ The public and local main branch matched [d8edd14](https://github.com/balaprahar
 11. Matching public documentation and artifacts.
 12. Verified public revision and deployed application.
 
-The historical 93/100 rubric is not carried forward. [Day 4 results](../DAY_4_VALIDATION_REPORT.md) assess each gate separately.
+The historical 93/100 rubric is not carried forward. [Day 4 results](DAY_4_VALIDATION_REPORT.md) assess each gate separately.

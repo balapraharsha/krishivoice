@@ -26,11 +26,11 @@ const register=[
  ['Mayura','Live-tested','10 English report translations. Review numbers, wording and warnings before use.','evaluation/day3.json'],
  ['Bulbul','Live-tested','20 WAV outputs. Use approved written text if synthesis fails.','evaluation/day3.json'],
  ['Document AI','Live-tested','Worker → Inspection document. One approved synthetic PNG via Parse, then human correction. Resume a pending job instead of resubmitting.','DOCUMENT_AI_EVALUATION.md'],
- ['Token Factory','Live-tested','Gemma 4 compared two transcripts via a separate evaluation script. Hindi disagreement needs human review.','evaluation/compare.json'],
+ ['Token Factory','Operator-run','Gemma 4 compared two transcripts via a separate evaluation script. Hindi disagreement needs human review.','evaluation/compare.json'],
  ['Dictate','Live-tested','Worker → Field inspection. Hindi audio → edited note → reviewer access. Four 30-second clips maximum. Degraded responses cannot become finished notes.','evidence/dictation.png'],
  ['Voice Agents','Simulator verified','Samvaad v4 · one Hindi conversation saved one matching case with draft and confirmation events. Three earlier attempts returned HTTP 422. Worker review pending. No phone deployment.','evaluation/samvaad-v4.md'],
- ['Content Studio','Live-tested','Dubbing REST API · Hindi to Telugu using Ishita. Approved playback above. Incomplete exports stay private.','evaluation/dubbing.json'],
- ['Cowork','Live-tested','Signed-in Cowork run with four synthetic cases. Agent created by API, export supplied manually. Review before taking any action.','evaluation/cowork.md']
+ ['Content Studio','Operator-run','Dubbing REST API · Hindi to Telugu using Ishita. Approved playback above. Incomplete exports stay private.','evaluation/dubbing.json'],
+ ['Cowork','Operator-run','Signed-in Cowork run with four synthetic cases. Agent created by API, export supplied manually. Review before taking any action.','evaluation/cowork.md']
 ]
 const delivery={
  'Token Factory':'Operator script · separate API key allowance · two comparison requests. Keep original extraction on disagreement.',

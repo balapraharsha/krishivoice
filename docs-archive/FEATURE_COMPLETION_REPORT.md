@@ -1,6 +1,6 @@
 # Closure from c56efda
 
-[Extraction freeze](EVALUATION.md) closes 14-01 and 19-29 on coverage. [Final evidence](CLOSURE.md). Sprint retests below are historical.
+[Extraction freeze](../EVALUATION.md) closes 14-01 and 19-29 on coverage. [Final evidence](CLOSURE.md). Sprint retests below are historical.
 
 |Scope|Frozen N|Before|After|After %|
 |---|---|---|---|---|
@@ -91,7 +91,7 @@ The original vision is an auditable decomposition of the eight pillars, outcomes
 
 **E3 · browser.** All three pages fit at 360, 390, 768, 1024 and 1440 CSS px. At 1440 px the home, desk and Lab load events took 100, 139 and 186 ms. One sequential Edge session, cache effects, no field percentiles. Axe reported zero initial-view violations at 360 and 1440. Tab reached links and Enter reached the demo, all walkthrough images decoded. Ten selector changes displayed native recording labels at 360. Eleven catalogue details. 32 audio tracks had valid metadata and advanced in a separate muted playback probe, including 30 language and two dubbed-workflow clips. This is neither linguistic validation nor accessibility certification.
 
-**E4 · frozen evaluation.** Run `node evaluation/score.mjs`, `node evaluation/grade.mjs`, `node evaluation/grade.mjs --held` and `node evaluation/vocabulary.mjs`. No tracked evaluation changes in the clone. Inspected [grader](evaluation/grade.mjs), [ten sets of calls](evaluation/day3.json), [unseen](evaluation/unseen.json), [scores](evaluation/day3-score.json) and [held scores](evaluation/unseen-score.json). Ten rows had completed flags, review and translation. 60 stored 200s. Both dubbing WAV SHA-256s matched [the export](evaluation/dubbing.json), both comparison requests recorded 200. One saved Samvaad receipt shows received, draft then confirm and reload. Cowork is a transcription with KV-101…104 and a separate Managed Agents artifact. Neither independent provider provenance nor current account access was tested.
+**E4 · frozen evaluation.** Run `node evaluation/score.mjs`, `node evaluation/grade.mjs`, `node evaluation/grade.mjs --held` and `node evaluation/vocabulary.mjs`. No tracked evaluation changes in the clone. Inspected [grader](../evaluation/grade.mjs), [ten sets of calls](../evaluation/day3.json), [unseen](../evaluation/unseen.json), [scores](../evaluation/day3-score.json) and [held scores](../evaluation/unseen-score.json). Ten rows had completed flags, review and translation. 60 stored 200s. Both dubbing WAV SHA-256s matched [the export](../evaluation/dubbing.json), both comparison requests recorded 200. One saved Samvaad receipt shows received, draft then confirm and reload. Cowork is a transcription with KV-101…104 and a separate Managed Agents artifact. Neither independent provider provenance nor current account access was tested.
 
 | Metric | Reproduced result | Scope |
 |---|---|---|
@@ -112,7 +112,7 @@ Desk KV_RESULTS parsed equal to evaluation/metrics.json (Day 2). Lab progress ma
 
 **E6 · print.** Live role-controlled sample, print media emulation and click through data-tool=print with a window.print measurement hook. Both main and the selected article measured 0 px. The desk inline rule hides every direct child except #cases, but #cases is inside main. No evidence of a previously passing print render, so no regression inferred.
 
-**E7 · history.** Author dates Dec 25–28 show 7, 5, 17 and 6 commits respectively. No five-day streak proof. Tags day1-d133cbd, day2-19be59a, day3-d8edd14, day4-805ef46. Reviewed [baseline](BASELINE.md), [architecture](ARCHITECTURE.md), [field guide](FEATURES.md), [security](SECURITY_VALIDATION.md), [Day 1](DAY_1_SUBMISSION.md), [Day 2](DAY_2_VALIDATION_REPORT.md), [Day 3](DAY_3_VALIDATION_REPORT.md), [Day 4 gates](DAY_4_VALIDATION_REPORT.md) and [release](DESIGN_RELEASE.md). Screening tracked files for known key patterns cannot prove absence of every secret or rights to every dataset.
+**E7 · history.** Author dates Dec 25–28 show 7, 5, 17 and 6 commits respectively. No five-day streak proof. Tags day1-d133cbd, day2-19be59a, day3-d8edd14, day4-805ef46. Reviewed [baseline](BASELINE.md), [architecture](../ARCHITECTURE.md), [field guide](FEATURES.md), [security](SECURITY_VALIDATION.md), [Day 1](DAY_1_SUBMISSION.md), [Day 2](DAY_2_VALIDATION_REPORT.md), [Day 3](DAY_3_VALIDATION_REPORT.md), [Day 4 gates](DAY_4_VALIDATION_REPORT.md) and [release](DESIGN_RELEASE.md). Screening tracked files for known key patterns cannot prove absence of every secret or rights to every dataset.
 
 ## Distinct scenario ledger
 

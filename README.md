@@ -33,7 +33,7 @@ It is not a chatbot and does not diagnose disease. Every extracted value must be
 
 ## Quick demonstration
 
-The candidate home action opens the [no-credit workflow](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). It needs a connection. This is the engineering timeline, with simulated decisions. A separate controls-based simulator is pending. The replacement video has not been published.
+The home action opens the [no-credit workflow](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). It needs a connection. This is the engineering timeline, with simulated decisions. A separate controls-based simulator is pending. The replacement video has not been published.
 
 
 1. Open the [Workflow Lab](https://krishivoice-vercel.vercel.app/workflow-runner).
@@ -117,7 +117,7 @@ The Workflow Lab simulates confirmation, assignment, review, approval, acknowled
 | Bulbul | `bulbul:v3` | Speak the approved message | Core workflow | [Live, 28 Dec](evaluation/owned-worker.json) |
 | Prism | `sarvam-prism` | Advisory "clarify or routine" | Desk, optional | [Live, 27 Dec](evaluation/day3.json) |
 | Dictate | `/v2/dictate` | Inspection notes | Desk, optional | [Reviewed draft](evidence/dictation.png) |
-| Document AI | `/doc-ai/v1` parse | Read one inspection page | Desk, optional | [Parse evidence](DOCUMENT_AI_EVALUATION.md) |
+| Document AI | `/doc-ai/v1` parse | Read one inspection page | Desk, optional | [Parse evidence](docs-archive/DOCUMENT_AI_EVALUATION.md) |
 
 Token Factory, Voice Agents, Content Studio and Cowork were used in operator scripts or external consoles, not inside the application. [SARVAM_INTEGRATIONS.md](SARVAM_INTEGRATIONS.md) covers all eleven.
 
@@ -182,6 +182,13 @@ scripts/        Staging, release and browser checks
 ```
 
 ## Getting started
+
+For a complete local simulation with Node 24, run `node scripts/local-stack.mjs` from the repository root and open the printed loopback address. Use only synthetic data. The yellow banner identifies mock Sarvam responses. Both the Vercel handlers and Worker execute locally with disposable SQLite. Use Ctrl+C to stop and discard the server session. The desk may still have local drafts in your browser.
+
+For browser regression checks, install `playwright-core@1.55.0` in a separate folder, set `KV_BROWSER_DIR` to that folder and run `node evaluation/stack-browser.mjs`. The Windows harness uses Edge. On Linux install the corresponding Playwright Chromium binary as shown in the [regression workflow](.github/workflows/regression.yml).
+
+[Mutation results](evaluation/mutations.json) cover twelve changed controls and one message-only control. Run `python scripts/mutate.py` on a committed checkout to repeat.
+
 
 Requires Git, Python 3.11 or newer and Node 24 (22.24 also passes the tests).
 

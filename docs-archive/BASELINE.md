@@ -13,4 +13,4 @@ The audit found a canned transcription fallback, fixed recording coordinates and
 | [d4c6034](https://github.com/balapraharsha/krishivoice/commit/d4c6034afedb8ca5d29d3cc11ad80b9d82783553) | Browser-only rehearsal and opt-in live verification harness |
 | [59b1a92](https://github.com/balapraharsha/krishivoice/commit/59b1a9202674ac82f5a229900b71786fa8344b36) | Hosted Worker, session checks, persistent case history, report locks and shared budget |
 
-The three import commits preserve selected milestones. They do not represent additional days of development. [Evaluation](EVALUATION.md) records what was actually tested. Organizer eligibility is a separate decision.
+The three import commits preserve selected milestones. They do not represent additional days of development. [Evaluation](../EVALUATION.md) records what was actually tested. Organizer eligibility is a separate decision.

@@ -33,9 +33,9 @@ for prior,current in zip(old[1:],matrix[1:]):
  assert (current[6]=='PASS')==(str(current[4])==str(current[5])),current[0]
 save(d/'ADVERSARIAL_TEST_MATRIX.csv',matrix)
 print(len(matrix)-1,collections.Counter(x[6] for x in matrix[1:]))
-s=Path('FEATURE_COMPLETION_REPORT.md').read_text('utf8')
+s=Path('docs-archive/FEATURE_COMPLETION_REPORT.md').read_text('utf8')
 sets=[set(re.findall(r'\d\d-\d\d',b)) for a,b in re.findall(r'^\*\*([^*]+)\*\* (\d\d-\d\d.*)',s,re.M)]
-claims=list(csv.reader(open('feature-audit.csv',encoding='utf8')))[1:]
+claims=list(csv.reader(open('docs-archive/feature-audit.csv',encoding='utf8')))[1:]
 assert len(claims)==len({r[0] for r in claims})==418
 mapping={}
 def mark(ids,state,source):

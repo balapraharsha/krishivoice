@@ -1,4 +1,4 @@
-> **Deployment update** · The [owned Worker release](evaluation/OWNED_WORKER.md) verified the live workspace, three Workflow Lab cases and durable checkpoints on D1. See [current setup](DEPLOYMENT.md). References below to the blocked Sites release and embedded build are historical.
+> **Deployment update** · The [owned Worker release](../evaluation/OWNED_WORKER.md) verified the live workspace, three Workflow Lab cases and durable checkpoints on D1. See [current setup](../DEPLOYMENT.md). References below to the blocked Sites release and embedded build are historical.
 
 # Live Sandbox verification
 
@@ -18,7 +18,7 @@ Fresh private Edge contexts at 390 and 1440 pixels observed HTTP 503 for the liv
 
 ## Execution evidence
 
-[Per-run JSON](evaluation/live-sandbox.json) records actual Sarvam responses as status, timing and selected outputs. Edge private contexts at 390 px used the local Worker with its SQLite test adapter. The server key stayed outside the browser. All speech was synthetic. Tests entered through the UI with no mocked provider responses. The simulated reviewer used an explicitly reviewed Hindi string. No human speech, independent agronomist or deployed D1 result is claimed.
+[Per-run JSON](../evaluation/live-sandbox.json) records actual Sarvam responses as status, timing and selected outputs. Edge private contexts at 390 px used the local Worker with its SQLite test adapter. The server key stayed outside the browser. All speech was synthetic. Tests entered through the UI with no mocked provider responses. The simulated reviewer used an explicitly reviewed Hindi string. No human speech, independent agronomist or deployed D1 result is claimed.
 
 | Run | Outcome |
 | --- | --- |
