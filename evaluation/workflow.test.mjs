@@ -4,7 +4,7 @@ import test from 'node:test'
 const {default:workflow}=await import('../vercel/api/workflow.mjs')
 import {worker,env,assert,fixture,sql} from '../audit/helper.mjs'
 process.env.KV_RUNNER_SECRET=crypto.randomUUID()
-let cap,workerRequests=0
+let cap,lastTerms,workerRequests=0
 let fail='',calls=[],empty=false,legacy=false
 globalThis.fetch=async(url,init)=>{
  if(url.includes('chatgpt.site')){
@@ -19,6 +19,7 @@ globalThis.fetch=async(url,init)=>{
   return response
  }
  const api=url.split('/').pop()
+ if(api==='speech-to-text')lastTerms=init.body.get('keyterms')
  calls.push(api)
  if(fail==='timeout')throw Error('timeout')
  if(fail==='delay')return Response.json({},{status:429,headers:{'retry-after':'41'}})
@@ -315,5 +316,16 @@ test('KV-05 all observed public samples can use a safe grounded receipt',async()
   const text=observationReceipt({...r,facts:r.evidence},'fallback')
   assert.notEqual(text,'fallback',r.lang)
   assert.ok(text.includes(r.evidence.crop)&&text.includes(r.evidence.symptoms)&&text.length<=120)
+ }
+})
+
+test('KV-21 vocabulary hints require an explicit built-in benchmark',async()=>{
+ for(const kind of ['upload','demo']){
+  const v=visitor(),b={...input(),benchmark:true,kind,permission:'non-sensitive-v1'}
+  await v('config')
+  const start=await v('run',b)
+  const d=await v('step',{...b,step:start.step})
+  assert.equal(d.step,11,d.error)
+  assert.deepEqual(JSON.parse(lastTerms),kind==='demo'?['धान','पत्तियाँ','पीली']:null)
  }
 })

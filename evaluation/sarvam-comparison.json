@@ -1,0 +1,1031 @@
+{
+  "reserved": 1800,
+  "items": [
+    {
+      "language": "te-IN",
+      "terms": [
+        "వరి",
+        "ఆకులు",
+        "పసుపు"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:36.288Z",
+      "ms": 385,
+      "status": 200,
+      "transcript": "వరి ఆకులు పసుపుగా ఉన్నాయి."
+    },
+    {
+      "language": "hi-IN",
+      "terms": [
+        "धान",
+        "पत्तियाँ",
+        "पीली"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:36.679Z",
+      "ms": 234,
+      "status": 200,
+      "transcript": "धान की पत्तियाँ पीली हैं।"
+    },
+    {
+      "language": "ta-IN",
+      "terms": [
+        "நெல்",
+        "இலைகள்",
+        "மஞ்சள்"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:36.915Z",
+      "ms": 164,
+      "status": 200,
+      "transcript": "நெல் இலைகள் மஞ்சள் நிறம்."
+    },
+    {
+      "language": "kn-IN",
+      "terms": [
+        "ಭತ್ತ",
+        "ಎಲೆಗಳು",
+        "ಹಳದಿ"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.087Z",
+      "ms": 112,
+      "status": 200,
+      "transcript": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ."
+    },
+    {
+      "language": "ml-IN",
+      "terms": [
+        "നെല്ല്",
+        "ഇലകൾ",
+        "മഞ്ഞ"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.204Z",
+      "ms": 121,
+      "status": 200,
+      "transcript": "നെല്ലിലെ ഇലകൾ മഞ്ഞ നിറം."
+    },
+    {
+      "language": "mr-IN",
+      "terms": [
+        "भात",
+        "पाने",
+        "पिवळी"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.328Z",
+      "ms": 128,
+      "status": 200,
+      "transcript": "भाताची पाने पिवळी आहेत।"
+    },
+    {
+      "language": "bn-IN",
+      "terms": [
+        "ধান",
+        "পাতা",
+        "হলুদ"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.460Z",
+      "ms": 109,
+      "status": 200,
+      "transcript": "ধানের পাতা হলুদ।"
+    },
+    {
+      "language": "gu-IN",
+      "terms": [
+        "ડાંગર",
+        "પાન",
+        "પીળાં"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.572Z",
+      "ms": 116,
+      "status": 200,
+      "transcript": "ડાંગરના પાન પીળા છે."
+    },
+    {
+      "language": "pa-IN",
+      "terms": [
+        "ਝੋਨਾ",
+        "ਪੱਤੇ",
+        "ਪੀਲੇ"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.694Z",
+      "ms": 123,
+      "status": 200,
+      "transcript": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ।"
+    },
+    {
+      "language": "od-IN",
+      "terms": [
+        "ଧାନ",
+        "ପତ୍ର",
+        "ହଳଦିଆ"
+      ],
+      "cost": 52,
+      "at": "2026-12-28T21:00:37.824Z",
+      "ms": 101,
+      "status": 200,
+      "transcript": "ଧାନପତ୍ର ହଳଦିଆ।"
+    },
+    {
+      "scenario": 1,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:37.930Z",
+      "ms": 83,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.40313720703125,
+        "routine": 0.59686279296875
+      }
+    },
+    {
+      "scenario": 2,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:38.777Z",
+      "ms": 82,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5163858532905579,
+        "routine": 0.48361408710479736
+      }
+    },
+    {
+      "scenario": 3,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:39.617Z",
+      "ms": 80,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5614778399467468,
+        "routine": 0.43852218985557556
+      }
+    },
+    {
+      "scenario": 4,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:40.463Z",
+      "ms": 82,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.41860219836235046,
+        "routine": 0.5813977718353271
+      }
+    },
+    {
+      "scenario": 5,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:41.305Z",
+      "ms": 84,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.6539716124534607,
+        "routine": 0.34602832794189453
+      }
+    },
+    {
+      "scenario": 6,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:42.147Z",
+      "ms": 86,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5181347727775574,
+        "routine": 0.481865257024765
+      }
+    },
+    {
+      "scenario": 7,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:42.988Z",
+      "ms": 82,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.583609402179718,
+        "routine": 0.4163905382156372
+      }
+    },
+    {
+      "scenario": 8,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:43.833Z",
+      "ms": 92,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5385301113128662,
+        "routine": 0.4614698886871338
+      }
+    },
+    {
+      "scenario": 9,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:44.682Z",
+      "ms": 74,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5955991744995117,
+        "routine": 0.40440088510513306
+      }
+    },
+    {
+      "scenario": 10,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:45.515Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.6723132133483887,
+        "routine": 0.3276868164539337
+      }
+    },
+    {
+      "scenario": 11,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:46.349Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.4705864489078522,
+        "routine": 0.5294135212898254
+      }
+    },
+    {
+      "scenario": 12,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:47.183Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8971489071846008,
+        "routine": 0.10285113006830215
+      }
+    },
+    {
+      "scenario": 13,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:48.014Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8102854490280151,
+        "routine": 0.18971452116966248
+      }
+    },
+    {
+      "scenario": 14,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:48.842Z",
+      "ms": 75,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.603166937828064,
+        "routine": 0.39683306217193604
+      }
+    },
+    {
+      "scenario": 15,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:49.689Z",
+      "ms": 81,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8057862520217896,
+        "routine": 0.19421376287937164
+      }
+    },
+    {
+      "scenario": 16,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:50.529Z",
+      "ms": 81,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8550776243209839,
+        "routine": 0.1449223905801773
+      }
+    },
+    {
+      "scenario": 17,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:51.372Z",
+      "ms": 92,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.9097999930381775,
+        "routine": 0.09019999951124191
+      }
+    },
+    {
+      "scenario": 18,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:52.228Z",
+      "ms": 85,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.827637791633606,
+        "routine": 0.17236222326755524
+      }
+    },
+    {
+      "scenario": 19,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:53.084Z",
+      "ms": 87,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7955873608589172,
+        "routine": 0.20441260933876038
+      }
+    },
+    {
+      "scenario": 20,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:53.937Z",
+      "ms": 74,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8288121819496155,
+        "routine": 0.17118780314922333
+      }
+    },
+    {
+      "scenario": 21,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:54.776Z",
+      "ms": 75,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.904416024684906,
+        "routine": 0.09558400511741638
+      }
+    },
+    {
+      "scenario": 22,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:55.609Z",
+      "ms": 78,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.6969438195228577,
+        "routine": 0.30305618047714233
+      }
+    },
+    {
+      "scenario": 23,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:56.452Z",
+      "ms": 75,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7860562801361084,
+        "routine": 0.2139437347650528
+      }
+    },
+    {
+      "scenario": 24,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:57.298Z",
+      "ms": 79,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.9284067153930664,
+        "routine": 0.07159321755170822
+      }
+    },
+    {
+      "scenario": 25,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:58.147Z",
+      "ms": 105,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8563286066055298,
+        "routine": 0.14367134869098663
+      }
+    },
+    {
+      "scenario": 26,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:59.014Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8978360891342163,
+        "routine": 0.10216396301984787
+      }
+    },
+    {
+      "scenario": 27,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:00:59.850Z",
+      "ms": 74,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.6217185854911804,
+        "routine": 0.37828144431114197
+      }
+    },
+    {
+      "scenario": 28,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:00.682Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5162944197654724,
+        "routine": 0.4837055504322052
+      }
+    },
+    {
+      "scenario": 29,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:01.521Z",
+      "ms": 84,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.522796094417572,
+        "routine": 0.47720393538475037
+      }
+    },
+    {
+      "scenario": 30,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:02.364Z",
+      "ms": 68,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.4990882873535156,
+        "routine": 0.5009117126464844
+      }
+    },
+    {
+      "scenario": 31,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:03.195Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7087908983230591,
+        "routine": 0.2912091612815857
+      }
+    },
+    {
+      "scenario": 32,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:04.025Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8462772369384766,
+        "routine": 0.15372279286384583
+      }
+    },
+    {
+      "scenario": 33,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:04.860Z",
+      "ms": 76,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8516349792480469,
+        "routine": 0.14836503565311432
+      }
+    },
+    {
+      "scenario": 34,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:05.702Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7476662993431091,
+        "routine": 0.2523336708545685
+      }
+    },
+    {
+      "scenario": 35,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:06.538Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8557372093200684,
+        "routine": 0.14426279067993164
+      }
+    },
+    {
+      "scenario": 36,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:07.374Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8733887672424316,
+        "routine": 0.12661129236221313
+      }
+    },
+    {
+      "scenario": 37,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:08.203Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8365973234176636,
+        "routine": 0.16340266168117523
+      }
+    },
+    {
+      "scenario": 38,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:09.034Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7542848587036133,
+        "routine": 0.24571509659290314
+      }
+    },
+    {
+      "scenario": 39,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:09.874Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7581275105476379,
+        "routine": 0.24187251925468445
+      }
+    },
+    {
+      "scenario": 40,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:10.710Z",
+      "ms": 68,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.758548378944397,
+        "routine": 0.2414516657590866
+      }
+    },
+    {
+      "scenario": 41,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:11.549Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8817024827003479,
+        "routine": 0.1182975322008133
+      }
+    },
+    {
+      "scenario": 42,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:12.392Z",
+      "ms": 80,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7946664690971375,
+        "routine": 0.20533354580402374
+      }
+    },
+    {
+      "scenario": 43,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:13.234Z",
+      "ms": 78,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.7686260342597961,
+        "routine": 0.23137399554252625
+      }
+    },
+    {
+      "scenario": 44,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:14.069Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.6072883605957031,
+        "routine": 0.3927115797996521
+      }
+    },
+    {
+      "scenario": 45,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:14.900Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.718222439289093,
+        "routine": 0.28177759051322937
+      }
+    },
+    {
+      "scenario": 46,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:15.735Z",
+      "ms": 98,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8117902874946594,
+        "routine": 0.18820971250534058
+      }
+    },
+    {
+      "scenario": 47,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:16.600Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8458852767944336,
+        "routine": 0.1541147530078888
+      }
+    },
+    {
+      "scenario": 48,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:17.433Z",
+      "ms": 84,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5937426686286926,
+        "routine": 0.4062572717666626
+      }
+    },
+    {
+      "scenario": 49,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:18.293Z",
+      "ms": 74,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8442405462265015,
+        "routine": 0.15575946867465973
+      }
+    },
+    {
+      "scenario": 50,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:19.129Z",
+      "ms": 74,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.9322208762168884,
+        "routine": 0.06777916103601456
+      }
+    },
+    {
+      "scenario": 51,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:19.963Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.897035539150238,
+        "routine": 0.10296452045440674
+      }
+    },
+    {
+      "scenario": 52,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:20.793Z",
+      "ms": 70,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8589544892311096,
+        "routine": 0.14104555547237396
+      }
+    },
+    {
+      "scenario": 53,
+      "rule": true,
+      "rejected": true,
+      "cost": 20,
+      "at": "2026-12-28T21:01:21.634Z",
+      "ms": 70,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.4607911705970764,
+        "routine": 0.5392087697982788
+      }
+    },
+    {
+      "scenario": 54,
+      "rule": true,
+      "rejected": true,
+      "cost": 20,
+      "at": "2026-12-28T21:01:22.465Z",
+      "ms": 73,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.46931883692741394,
+        "routine": 0.5306811928749084
+      }
+    },
+    {
+      "scenario": 55,
+      "rule": true,
+      "rejected": true,
+      "cost": 20,
+      "at": "2026-12-28T21:01:23.301Z",
+      "ms": 70,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.5054624080657959,
+        "routine": 0.4945375919342041
+      }
+    },
+    {
+      "scenario": 56,
+      "rule": true,
+      "rejected": true,
+      "cost": 20,
+      "at": "2026-12-28T21:01:24.133Z",
+      "ms": 69,
+      "status": 200,
+      "choice": "routine",
+      "probabilities": {
+        "clarify": 0.3915676772594452,
+        "routine": 0.6084322929382324
+      }
+    },
+    {
+      "scenario": 57,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:24.959Z",
+      "ms": 257,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8053357005119324,
+        "routine": 0.19466425478458405
+      }
+    },
+    {
+      "scenario": 58,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:25.981Z",
+      "ms": 320,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8906179666519165,
+        "routine": 0.10938204824924469
+      }
+    },
+    {
+      "scenario": 59,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:27.065Z",
+      "ms": 69,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8681331276893616,
+        "routine": 0.13186688721179962
+      }
+    },
+    {
+      "scenario": 60,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:27.901Z",
+      "ms": 69,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.9210734963417053,
+        "routine": 0.07892642915248871
+      }
+    },
+    {
+      "scenario": 61,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:28.735Z",
+      "ms": 71,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8944442272186279,
+        "routine": 0.10555579513311386
+      }
+    },
+    {
+      "scenario": 62,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:29.570Z",
+      "ms": 75,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8810027837753296,
+        "routine": 0.11899720877408981
+      }
+    },
+    {
+      "scenario": 63,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:30.400Z",
+      "ms": 72,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8487411737442017,
+        "routine": 0.15125881135463715
+      }
+    },
+    {
+      "scenario": 64,
+      "rule": true,
+      "rejected": false,
+      "cost": 20,
+      "at": "2026-12-28T21:01:31.243Z",
+      "ms": 70,
+      "status": 200,
+      "choice": "clarify",
+      "probabilities": {
+        "clarify": 0.8868551850318909,
+        "routine": 0.11314478516578674
+      }
+    }
+  ]
+}

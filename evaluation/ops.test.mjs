@@ -50,3 +50,9 @@ test('High severity isolated reports and overdue inspections remain visible',()=
  assert.equal(ctx.rankCase({due:100,state:'resolved'},200).score,0)
  assert.equal(ctx.zoneOf(null),'Unknown')
 })
+
+test('Prism tie breaker cannot override urgency or deadline',()=>{
+ const c=(id,due,p,extra={})=>({id,due,review:{probabilities:{clarify:p}},...extra})
+ const rows=[c('late',20,0),c('high',300,.01,{helpRequested:true}),c('first',120,.1),c('tie1',180,.25),c('tie2',180,.95)]
+ assert.deepEqual(rows.reverse().sort((a,b)=>ctx.compareQueue(a,b,100)).map(c=>c.id),['late','high','first','tie2','tie1'])
+})

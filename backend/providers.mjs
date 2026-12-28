@@ -1,3 +1,20 @@
+// Restricted to the labelled rice benchmark. Do not seed unknown reports.
+export function keyterms(locale) {
+  return [...new Set([locale.crop, locale.part, locale.color])].filter(
+    (term) => typeof term === 'string' && term.length > 0 && term.length <= 64,
+  )
+}
+
+export function probabilities(values) {
+  const { clarify, routine } = values || {}
+  if (
+    ![clarify, routine].every((n) => Number.isFinite(n) && n >= 0 && n <= 1) ||
+    Math.abs(clarify + routine - 1) > 0.001
+  )
+    return null
+  return { clarify, routine }
+}
+
 export function providerClient({
   env,
   budget,

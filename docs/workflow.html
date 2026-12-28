@@ -34,7 +34,8 @@ progress{height:19px;margin-bottom:12px}.Rate,.Blocked{color:#923b12}
 <label>Execution mode<select id="mode"><option value="live">Live API demonstration</option><option value="synthetic">Synthetic demo · no credits</option><option value="manual">Manual live · stops before confirmation</option></select></label>
 <label>Farmer language<select id="lang"><option value="hi-IN">Hindi · हिन्दी</option><option value="te-IN">Telugu · తెలుగు</option><option id="en" value="en-IN" disabled hidden>English</option></select></label>
 <label>Observation<select id="kind"><option value="demo">Authorized demo · rice leaves</option><option value="microphone">Record demonstration</option><option value="upload">Upload audio</option><option value="text">Typed observation</option></select></label>
-<div id="selected" aria-live="polite"></div><button id="record" hidden>Start recording</button><input type="file" id="upload" accept="audio/*" aria-label="Upload short recording" hidden>
+<label id="benchmarkPanel" hidden><input type="checkbox" id="benchmark"> Include sample vocabulary hints (rice, leaves, yellow). This is a prompted benchmark.</label>
+<div id="selected"  aria-live="polite"></div><button id="record" hidden>Start recording</button><input type="file" id="upload" accept="audio/*" aria-label="Upload short recording" hidden>
 <label id="typed" hidden><span id="prompt">Observation</span><textarea id="text" maxlength="600" placeholder="Rice leaves turned yellow yesterday"></textarea></label>
 <audio controls id="preview" aria-label="Source recording"></audio>
 <label id="detectBox" hidden><input id="detect" type="checkbox"> Detect spoken language, including English. The reply uses the detected language when available, otherwise the selected language.</label><label id="mixedBox" hidden><input type="checkbox" id="mixed"> Mixed speech · pause to check fields</label>

@@ -196,7 +196,7 @@ function render(){
  if(role!=='supervisor'){$('daily').replaceChildren();$('map').replaceChildren()}
  if(role==='supervisor'){
   const now=Date.now()/1000
-  const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>rankCase(b,now).score-rankCase(a,now).score||(a.due||Infinity)-(b.due||Infinity))
+  const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>compareQueue(a,b,now))
   $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><div class="stats">'+[['Overdue',open.filter(c=>c.due<now).length],['Expert queue',open.filter(c=>c.state==='assigned').length],['Awaiting approval',open.filter(c=>['verified','rejected','inconclusive'].includes(c.state)).length]].map(([title,n])=>'<div><strong>'+n+'</strong>'+title+'</div>').join('')+'</div><p>'+(!open.length?'No outstanding reports. Confirm a case as Worker to begin.':'Priority, then due date · '+sla+' h from confirmation')+'</p><small>'+[...new Set(open.map(c=>c.owner||'Unassigned'))].map(name=>esc(name)+' · '+open.filter(c=>(c.owner||'Unassigned')===name).length).join(' / ')+'</small>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+zoneOf(c.geo)+' · '+rankCase(c,now).reason+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
   if(enhanced)$('daily').insertAdjacentHTML('beforeend',dispatchPanel())
   territory()
@@ -238,7 +238,7 @@ function render(){
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${role!=='farmer'&&s==='clarify'?esc(c.history.at(-1).note):''}
  ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice'+(liveMode?' · 120 characters max':''):'Review notes or clarification request'}"></textarea>`:''}
- ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
+ ${showTools&&c.review?`<p>Prism review · ${esc(c.review.route)}${c.review.probabilities?' · P(clarify) '+Math.round(100*c.review.probabilities.clarify)+'%':''} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
  ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small>${trans.id&&trans.purpose==='reference'&&role==='expert'&&s==='approved'&&c.localized?.id!==trans.id?'<label>Enter reviewed translation<textarea class="note" data-localized></textarea></label><button data-action="approveTranslation">Approve reviewed translation</button>':''}</details>`:''}
  <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:enhanced?'Assign selected worker':'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
  ${showTools&&((role==='supervisor'&&s==='confirmed')||(role==='expert'&&['assigned','verified','rejected','inconclusive','approved'].includes(s)))?`<details><summary>Language and evidence tools</summary>

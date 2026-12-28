@@ -12,6 +12,11 @@ function neighborhood(points,p,km,hours){
  return points.filter(t=>!t.forwarded&&norm(t.crop)===norm(p.crop)&&norm(t.symptoms)===norm(p.symptoms)&&Math.abs(t.observed-p.observed)<=hours*3600&&nearby(t,p)<=km)
 }
 function zoneOf(point){return !Number.isFinite(point?.lat)?'Unknown':point.lat>=20?'North':'South'}
+function compareQueue(a,b,now){
+ const p=c=>c.review?.probabilities?.clarify??0
+ return rankCase(b,now).score-rankCase(a,now).score||
+    (a.due||Infinity)-(b.due||Infinity)||p(b)-p(a)
+}
 function rankCase(c,now){
  const late=c.due&&c.due<now&&c.state!=='resolved'
  const severe=/high|severe|urgent|गंभीर|తీవ్ర/i.test(c.facts?.severity||'')

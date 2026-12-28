@@ -1,6 +1,7 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Technical JSON|तकनीकी JSON|సాంకేతిక JSON
+const catalog=`Include sample vocabulary hints (rice, leaves, yellow). This is a prompted benchmark.|उदाहरण के शब्द जोड़ें (धान, पत्तियाँ, पीली)। यह संकेतों के साथ परीक्षण है।|నమూనా పదాలను సూచించండి (వరి, ఆకులు, పసుపు). ఇది సూచనలతో చేసే పరీక్ష.
+Technical JSON|तकनीकी JSON|సాంకేతిక JSON
 Transcript received|लिखित विवरण मिला|లిప్యంతరణ అందింది
 Case uniqueness and priority|मामले की विशिष्टता और प्राथमिकता|కేసు ప్రత్యేకత, ప్రాధాన్యం
 Review flags|समीक्षा के बिंदु|సమీక్ష అంశాలు

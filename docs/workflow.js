@@ -141,6 +141,7 @@ function controls(){
  const synthetic=$('mode').value==='synthetic'
  $('en').disabled=$('en').hidden=!native||(!custom&&!synthetic)
  if($('en').disabled&&$('lang').value==='en-IN')$('lang').value='hi-IN'
+ $('benchmarkPanel').hidden=custom||synthetic
  $('detectBox').hidden=!voice
  $('prompt').textContent=synthetic?'Enter crop | symptoms':native?'Enter the full observation for 105B':'Live text requires the Worker upgrade. Choose Synthetic Demo to enter guided fields.'
  $('text').disabled=!synthetic&&!native
@@ -195,7 +196,7 @@ async function begin(){
  if(!online&&mode!=='synthetic')throw Error('Shared live quota unavailable. Select Synthetic Demo explicitly.')
  if(!native&&mode!=='synthetic'&&kind==='text')throw Error('Typed input requires Synthetic Demo on this Worker.')
  const audio=mode==='synthetic'||kind==='text'?undefined:await wav(kind==='demo'?await demo(lang):kind==='microphone'?(clipKind===kind?blob:null):$('upload').files[0])
- config={mode,lang,kind,audio,permission:kind==='demo'?undefined:'non-sensitive-v1',english:!$('detectBox').hidden&&$('detect').checked,text:kind==='text'?$('text').value:undefined,key:crypto.randomUUID(),mixed:!$('mixedBox').hidden&&$('mixed').checked,consent:true}
+ config={mode,lang,kind,audio,benchmark:!$('benchmarkPanel').hidden&&$('benchmark').checked,permission:kind==='demo'?undefined:'non-sensitive-v1',english:!$('detectBox').hidden&&$('detect').checked,text:kind==='text'?$('text').value:undefined,key:crypto.randomUUID(),mixed:!$('mixedBox').hidden&&$('mixed').checked,consent:true}
  await loop(await api('run',config))
 }
 $('demo').onclick=()=>execute(async()=>{
@@ -235,7 +236,7 @@ execute(async()=>{
   id=c.active
   const data=await api('status')
   for(const k of ['kind','mode'])$(k).value=data[k]
-  controls();$('lang').value=data.lang;$('detect').checked=!!data.english;$('mixed').checked=!!data.mixed
+  controls();$('lang').value=data.lang;$('detect').checked=!!data.english;$('mixed').checked=!!data.mixed;$('benchmark').checked=!!data.benchmark
   controls()
   await loop(data)
  }

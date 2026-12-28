@@ -1,4 +1,4 @@
-import { providerClient } from './providers.mjs'
+import { providerClient, keyterms, probabilities } from './providers.mjs'
 import { initialize } from './database.mjs'
 import { intake } from './intake.mjs'
 import '../docs/policy.js'
@@ -810,6 +810,8 @@ export async function handle(req, env) {
           form.set('model', 'saaras:v4')
           form.set('mode', b.mixed === true ? 'codemix' : 'transcribe')
           form.set('language_code', b.detect === true ? 'unknown' : lang)
+          if (runner && b.riceBenchmark === true && !b.detect && !b.mixed)
+            form.set('keyterms', JSON.stringify(keyterms(KV[lang])))
           form.set('file', new Blob([audio], { type: 'audio/wav' }), 'field.wav')
           // Keep the successful STT result independent of case insertion. An
           // unresolved reservation must never silently trigger a second charge.
@@ -1453,6 +1455,7 @@ export async function handle(req, env) {
       c.review = {
         route: reasons.length ? 'clarify' : route,
         providerRoute: route,
+        probabilities: probabilities(result.answers.route.probabilities),
         reasons,
         model: 'sarvam-prism',
       }
@@ -1842,7 +1845,10 @@ export async function handle(req, env) {
   } catch (error) {
     // Include the latest provider receipt even when validation rejects an HTTP 200.
     if (runner && error instanceof Response && receipts.length) {
-      const body = await error.clone().json().catch(() => null)
+      const body = await error
+        .clone()
+        .json()
+        .catch(() => null)
       if (body && !body.receipts)
         throw Response.json({ ...body, receipts }, { status: error.status, headers: error.headers })
     }

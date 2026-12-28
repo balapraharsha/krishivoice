@@ -36,3 +36,14 @@ test('KV-16 refer ambiguous quantities, symptoms and crops for review',()=>{
   assert.ok(result.flags.some(f=>re.test(f)),s)
  }
 })
+
+test('KV-21 sample prompts are bounded and limited to selected language',async()=>{
+ const {keyterms,probabilities}=await import('../backend/providers.mjs')
+ for(const lang of Object.keys(KV)){
+  const terms=keyterms(KV[lang])
+  assert.ok(terms.length<=50&&terms.every(t=>t.length<=64))
+  assert.ok(terms.includes(KV[lang].crop))
+ }
+ assert.deepEqual(probabilities({clarify:.75,routine:.25}),{clarify:.75,routine:.25})
+ for(const p of [null,{clarify:1.5,routine:-.5},{clarify:0,routine:0},{clarify:'1',routine:0}])assert.equal(probabilities(p),null)
+})
