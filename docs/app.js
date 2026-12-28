@@ -212,12 +212,12 @@ function render(){
  const active=advanced||localDemo?fields:fields.slice(0,5)
  const terms=l.labels||names,language=c.lang==='od-IN'?'or-IN':c.lang
  const input=(k,i)=>`<label lang="${language}">${terms[i]}${!f[k]?' · '+terms[13]:''}<input maxlength="120" name="${k}" value="${esc(f[k])}"></label>`
- const detail=(k,i)=>`<p><small lang="${language}">${terms[i]}</small><br>${esc(f[k]||'Unknown')}</p>`
+ const detail=(k,i)=>`<p><small lang="${language}">${terms[i]}</small><br>${f[k]?'<span data-original>'+esc(f[k])+'</span>':'<span data-label>Unknown</span>'}</p>`
  const trans=c.translation
  const showTools=advanced&&role!=='farmer'
  const edit=actions.includes('confirm')&&c.evidence
  return `<article id="${c.id}"><small>${c.sample?'SYNTHETIC':'REPORTED'} · ${c.lang} · ${c.id.slice(0,8)}</small>${deviceStamp(c)}${liveMode&&c.receipts?.length?'<details><summary>Sarvam requests · '+c.receipts.length+'</summary>'+c.receipts.map(x=>'<p>'+esc(x.endpoint)+' · HTTP '+x.status+' · '+x.elapsedMs+' ms · ₹'+(x.reservedMilli/1000).toFixed(3)+' reserved</p>').join('')+'</details>':''}${c.detect?' · Detected '+esc(c.detected||'unknown')+' · verify wording':''}
- <h2>${s==='verified'?'Observation reviewed':esc(f.crop||'Observation')+' · '+s}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
+ <h2>${s==='verified'?'Observation reviewed':'<span data-original>'+esc(f.crop||'Observation')+'</span> · <span data-label>'+s+'</span>'}</h2><div class="status">${role==='farmer'?(c.update?'Expert-approved update':'Report received'):c.finding?({verify:'Expert checked the observation · no diagnosis',reject:'Expert rejected',uncertain:'Inconclusive'})[c.finding]:'Reported observation · pending verification'}${c.delivery?' / '+esc(c.delivery):''}</div><p>${esc(l[s]||'')}</p><b>${role==='farmer'?'Case '+c.id:hint}</b>
  ${role==='farmer'&&enhanced?'<p>'+(c.state!=='resolved'&&c.due?'Follow-up due '+new Date(c.due*1000).toLocaleString():'')+(c.openedAt?' · Opened':'')+(c.playedAt?' · Playback completed':'')+'</p>'+(c.update&&!c.openedAt?'<button data-action="opened">Mark as read</button>':'')+(s==='approved'?'<button data-record-receipt>Record spoken acknowledgement</button><div data-preview></div>':''):''} ${c.model==='tool-draft'?(c.farmerConfirmed?'Readback confirmed · ':'Readback unconfirmed · '):''}${c.helpRequested?'Human follow-up requested':''}
  ${hosted&&!localDemo&&role!=='farmer'?caseTools(c):''}
  ${role==='farmer'?'':`<blockquote lang="${c.lang==='od-IN'?'or-IN':c.lang}">${esc(c.source)}</blockquote>
@@ -230,7 +230,7 @@ function render(){
  <button class="secondary" data-answer-voice>Voice clarification · ${l.record}</button><small> Up to 10s online. Check the answer before confirming.</small>`:''}
  ${(c.clarifications||[]).map(q=>'<blockquote>'+esc(q.text)+'</blockquote>').join('')}
  <details><summary>Evidence & history</summary>${active.map(k=>esc(k+' → '+(c.evidence?.[k]||'unknown')+(c.refs?.[k]?' ['+c.refs[k].start+', '+c.refs[k].end+') · '+c.refs[k].normalized:''))).join('<br>')}<ol>${c.history.map(h=>`<li>${new Date(h.at*1000).toLocaleString()} · ${esc(h.actor||h.role)} · ${esc(h.role)} · ${esc(h.action)} ${esc(h.note)}</li>`).join('')}</ol></details>`}
- ${role!=='farmer'?`<p>Reported only · unverified · ${esc(f.crop||'Observation')}</p>${c.reportedCause?'<p>Suspected cause · unverified · '+esc(c.reportedCause.quote)+'</p>':''}${c.assessment?.sign?'<p>Reviewed sign · '+esc(c.assessment.sign)+'</p>':''}`:''}
+ ${role!=='farmer'?`<p><span data-label>Reported only · unverified</span> · <span data-original>${esc(f.crop||'Observation')}</span></p>${c.reportedCause?'<p>Suspected cause · unverified · '+esc(c.reportedCause.quote)+'</p>':''}${c.assessment?.sign?'<p>Reviewed sign · '+esc(c.assessment.sign)+'</p>':''}`:''}
  ${enhanced&&role==='worker'&&['received','clarify'].includes(s)?'<label>Suspected cause, if reported · exact quote<input data-cause></label>':''}
  ${enhanced&&role==='expert'&&s==='assigned'?'<label>Observation only<select data-sign><option value="record-reviewed">Record reviewed</option><option value="spots">Spots</option><option value="discoloration">Discoloration</option><option value="wilting">Wilting</option><option value="visible-damage">Visible damage</option></select></label>':''}
  ${c.localized?`<blockquote>Reviewed translation · ${esc(c.localized.target)} · ${esc(c.localized.text)}</blockquote>`:''}
@@ -263,7 +263,7 @@ $('casebar').oninput=filterCases
 function clearFilters(){$('find').value=$('stage').value=$('zone').value='';filterCases()}
 $('daily').onclick=clearFilters
 $('cases').addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))clearFilters()})
-$('map').onclick=e=>{if(e.target.closest('a')?.textContent==='View case')clearFilters()}
+$('map').onclick=e=>{if(e.target.closest('a[href^="#"]'))clearFilters()}
 async function wav(blob){
  const ctx=new OfflineAudioContext(1,480000,16000)
  const decoded=await ctx.decodeAudioData(await blob.arrayBuffer())
@@ -506,7 +506,7 @@ document.onclick=async e=>{
   }
   await refresh()
  }catch(err){say(chosen().error+' · '+err.message+(b.dataset.sync?' · draft retained':''));if(b.id==='record')stream?.getTracks().forEach(t=>t.stop())}
- finally{busy=false;b.disabled=false;document.body.removeAttribute('aria-busy');if($('message').textContent==='Working…')say('')}
+ finally{busy=false;b.disabled=false;document.body.removeAttribute('aria-busy');if(['Working…','काम जारी है…','పని జరుగుతోంది…'].includes($('message').textContent))say('')}
 }
 $('filters').oninput=territory
 $('upload').onchange=async e=>{

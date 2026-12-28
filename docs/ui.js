@@ -1,6 +1,19 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Expert checked the observation · no diagnosis|विशेषज्ञ ने अवलोकन जाँचा · रोग का निदान नहीं|నిపుణులు పరిశీలించారు · వ్యాధి నిర్ధారణ కాదు
+const catalog=`Reported only · unverified|केवल दर्ज · पुष्टि बाकी|నమోదు మాత్రమే · నిర్ధారణ కాలేదు
+Standard follow-up|नियमित जाँच|సాధారణ అనుసరణ
+Unassigned|किसी को नहीं सौंपा|ఇంకా అప్పగించలేదు
+Escalation requested|वरिष्ठ समीक्षा का अनुरोध|పైస్థాయి సమీక్ష అభ్యర్థన
+High reported severity|अधिक गंभीरता बताई गई|తీవ్రత ఎక్కువగా నివేదించారు
+Priority, then due date|पहले प्राथमिकता, फिर अंतिम तिथि|ముందుగా ప్రాధాన్యం, తర్వాత గడువు
+View case|मामला देखें|కేసు చూడండి
+Up to 10s online. Check the answer before confirming.|ऑनलाइन 10 सेकंड तक। पुष्टि से पहले उत्तर जाँचें।|ఆన్‌లైన్‌లో 10 సెకన్ల వరకు. నిర్ధారించే ముందు జవాబు చూడండి.
+I checked that crop, symptoms, timing and location describe one incident. I removed unrelated details and will record other incidents separately.|मैंने जाँचा कि फसल, लक्षण, समय और स्थान एक ही घटना के हैं। असंबंधित विवरण हटा दिए हैं। अन्य घटनाएँ अलग दर्ज करूँगा।|పంట, లక్షణాలు, సమయం, ప్రదేశం ఒకే ఘటనకు చెందినవని తనిఖీ చేశాను. సంబంధం లేని వివరాలు తీసేశాను. ఇతర ఘటనలను విడిగా నమోదు చేస్తాను.
+Check numbers, crop and instructions before using the text.|उपयोग से पहले संख्या, फसल और निर्देश जाँचें।|వాడే ముందు సంఖ్యలు, పంట, సూచనలు తనిఖీ చేయండి.
+Enter an English update above. Review the translated draft, then edit it before approval.|ऊपर अंग्रेज़ी संदेश लिखें। अनुवाद जाँचकर स्वीकृति से पहले सुधारें।|పైన ఆంగ్ల సందేశం రాయండి. అనువాదం చూసి ఆమోదానికి ముందు సవరించండి.
+Choose a reference language. The approved original stays unchanged.|संदर्भ भाषा चुनें। स्वीकृत मूल संदेश नहीं बदलेगा।|సూచన భాష ఎంచుకోండి. ఆమోదించిన అసలు సందేశం మారదు.
+Leave notes blank for an English report or enter an English clarification to translate into the report language.|अंग्रेज़ी रिपोर्ट के लिए टिप्पणी खाली रखें या रिपोर्ट की भाषा में अनुवाद करने के लिए अंग्रेज़ी स्पष्टीकरण दें।|ఆంగ్ల నివేదికకు గమనిక ఖాళీగా ఉంచండి లేదా నివేదిక భాషలోకి అనువదించడానికి ఆంగ్ల వివరణ ఇవ్వండి.
+Expert checked the observation · no diagnosis|विशेषज्ञ ने अवलोकन जाँचा · रोग का निदान नहीं|నిపుణులు పరిశీలించారు · వ్యాధి నిర్ధారణ కాదు
 Expert rejected|विशेषज्ञ ने अस्वीकार किया|నిపుణులు తిరస్కరించారు
 Reported observation · pending verification|दर्ज अवलोकन · जाँच बाकी|నమోదైన పరిశీలన · తనిఖీ మిగిలి ఉంది
 Observation reviewed|अवलोकन की समीक्षा हुई|పరిశీలన సమీక్షించారు
@@ -503,6 +516,16 @@ const original=new WeakMap()
 function translate(s){
  if(lang==='en')return s
  const key=clean(s)
+ const count=key.match(/^(\d+) shown$/)
+ if(count)return count[1]+(lang==='te'?' చూపిస్తున్నాం':' दिखाए गए')
+ const quote=key.match(/^Check against the original · (\d+) quoted fields · unknowns need review$/)
+ if(quote)return lang==='te'?'అసలుతో పోల్చండి · '+quote[1]+' ఆధారాలున్న వివరాలు · లోటుపాట్లు చూడండి':'मूल से मिलाएँ · '+quote[1]+' उद्धृत विवरण · अज्ञात विवरण जाँचें'
+ const receipt=key.match(/^Case ([a-f0-9-]+)( · (.+))?$/)
+ if(receipt)return t('Case')+' '+receipt[1]+(receipt[3]?' · '+t(receipt[3]):'')
+ const fields=key.match(/^Missing ([a-z, ]+)$/)
+ if(fields)return (lang==='te'?'లేని వివరాలు · ':'अधूरी जानकारी · ')+fields[1].split(', ').map(k=>({time:['समय','సమయం'],location:['स्थान','ప్రదేశం'],crop:['फसल','పంట'],symptoms:['लक्षण','లక్షణాలు'],part:['भाग','భాగం'],none:['कुछ नहीं','ఏదీ లేదు']})[k]?.[lang==='te'?1:0]||k).join(', ')
+ const due=key.match(/^(\d+) h from confirmation$/)
+ if(due)return lang==='te'?'నిర్ధారణ నుంచి '+due[1]+' గంటలు':'पुष्टि से '+due[1]+' घंटे'
  const retry=key.match(/^Retry in (\d+) s$/)
  if(retry)return retry[1]+(lang==='te'?' సెకన్ల తర్వాత ప్రయత్నించండి':' सेकंड बाद प्रयास करें')
  const brief=key.match(/^Daily briefing · (\d+) open · (\d+) awaiting inspection$/)
@@ -517,13 +540,13 @@ function translate(s){
  const done=key.match(/^Case resolved · ([\d.]+) seconds$/)
  if(done)return t('resolved')+' · '+done[1]+(lang==='hi'?' सेकंड':' సెకన్లు')
  if(/^(Live service connected|Sarvam enabled) · /.test(key))return key.split(' · ').map(x=>t(x).replace('INR shared allowance remaining',t('INR shared allowance remaining'))).join(' · ')
- if(key.includes(' · '))return s.split(' · ').map(x=>t(x)).join(' · ')
+ if(s.includes(' · '))return s.split(' · ').map(x=>x.trim()?translate(x):x).join(' · ')
  return s
 }
 function apply(node){
  const el=node.parentElement
  if(!el||el.closest('script,style,pre,code,blockquote,textarea,svg,[data-original],#update,#quoteSource,#readback,#interface,#lang,.grid [lang]'))return
- if(el.closest('#cases')&&!el.closest('button,summary,label,option,.status,small,b'))return
+ if(el.closest('#cases')&&!el.closest('button,summary,label,option,.status,small,b,[data-label]'))return
  if(el.closest('#cases summary')&&node.data.includes(' · ')&&!messages.has(clean(node.data)))return
  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.text
  const memo=original.get(node)
