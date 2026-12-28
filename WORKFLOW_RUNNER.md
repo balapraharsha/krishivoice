@@ -1,3 +1,5 @@
+> **Deployment update** · The [owned Worker release](evaluation/OWNED_WORKER.md) verified the live workspace, three Workflow Lab cases and durable checkpoints on D1. See [current setup](DEPLOYMENT.md). References below to the blocked Sites release and embedded build are historical.
+
 # KrishiVoice Workflow Lab
 
 [Open the deployed runner](https://krishivoice-vercel.vercel.app/workflow-runner) and click **Run Complete Workflow**. The default Hindi recording is project-authorized synthetic speech. Choose Telugu for a different source and response. No reviewer credentials are required. Use invented, non-sensitive observations only. Audio is processed by Sarvam. The receipt stays in the private demonstration desk.

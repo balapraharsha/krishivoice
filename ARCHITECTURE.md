@@ -1,3 +1,5 @@
+> **Deployment update** · The [owned Worker release](evaluation/OWNED_WORKER.md) verified the live workspace, three Workflow Lab cases and durable checkpoints on D1. See [current setup](DEPLOYMENT.md). References below to the blocked Sites release and embedded build are historical.
+
 # Architecture
 
 The [Workflow Lab](WORKFLOW_RUNNER.md) uses a Vercel coordinator and the original Worker APIs. Each private run uses a dedicated Worker session and one D1 case. The browser holds an encrypted orchestration checkpoint. No database migration or separate Worker was introduced.

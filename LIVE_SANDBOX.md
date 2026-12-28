@@ -1,3 +1,5 @@
+> **Deployment update** · The [owned Worker release](evaluation/OWNED_WORKER.md) verified the live workspace, three Workflow Lab cases and durable checkpoints on D1. See [current setup](DEPLOYMENT.md). References below to the blocked Sites release and embedded build are historical.
+
 # Live Sandbox verification
 
 **Public acceptance is open.** The new client checks the Worker before enabling input. The Vercel proxy refuses a legacy response. The Sites connection returned 404 “Sites project not found” for both source credentials and D1 inspection, and listed zero editable sites. Restore editor access to the original site, publish the matching Worker and repeat testing through Vercel before inviting reviewers to record. The previous 240 checks describe the earlier release.
