@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 
 const server=await stack(process.cwd())
 const browser=await chromium.launch({
- ...(process.platform==='win32'?{channel:'msedge'}:{}),
+ channel:process.platform==='win32'?'msedge':'chromium',
  args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
        '--use-file-for-fake-audio-capture='+resolve('docs/proof/hi-IN.wav')]
 })
@@ -70,6 +70,7 @@ try{
  const mic=await browser.newPage({viewport:{width:390,height:900}})
  mic.on('pageerror',e=>errors.push(e.message))
  mic.on('dialog',d=>d.accept())
+ await mic.context().grantPermissions(['microphone'],{origin:server.url})
  await mic.goto(server.url+'/desk.html?live',{waitUntil:'networkidle'})
  await mic.evaluate(async()=>{await navigator.serviceWorker.ready})
  await mic.check('#allowLive')
@@ -77,7 +78,12 @@ try{
  await mic.context().setOffline(true)
  const before=server.ctl.calls.length
  await mic.click('#record')
- await mic.waitForSelector('#record.live',{timeout:10000})
+ await mic.waitForSelector('#record.live',{timeout:10000}).catch(async error=>{
+  console.log('Virtual mic startup',await mic.textContent('#message'),await mic.evaluate(()=>({
+   capture:!!navigator.mediaDevices?.getUserMedia,recorder:typeof MediaRecorder,secure:isSecureContext
+  })))
+  throw error
+ })
  await mic.waitForTimeout(2100)
  await mic.click('#record')
  await mic.waitForSelector('[data-sync]')
