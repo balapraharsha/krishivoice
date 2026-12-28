@@ -106,10 +106,17 @@ try{
  await role('supervisor')
  const end=await doAction('resolve')
  assert.equal(end.state,'resolved')
- await p.reload()
+ const [readback]=await Promise.all([
+  p.waitForResponse(r=>new URL(r.url()).pathname==='/api/list'&&r.request().headers()['x-kv-mode']==='live'),
+  p.reload()
+ ])
+ assert.equal(readback.status(),200)
  await p.waitForSelector('[id="'+report.id+'"]')
- const fresh=await (await p.request.get(base+'/api/list',{headers:{'x-kv-mode':'live'}})).json()
+ const fresh=await readback.json()
+ assert.equal(fresh.live,true)
+ assert.equal(fresh.cases.length,1)
  const row=fresh.cases.find(c=>c.id===report.id)
+ assert.ok(row,'Reload must return the same case through the browser session')
  assert.equal(row.state,'resolved')
  assert.equal(row.source,text)
  log.persisted=row.state
