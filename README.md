@@ -84,7 +84,7 @@ These are the assumptions behind the design. They have not been validated with f
 |---|---|
 | Speech to structured case, Hindi and Telugu | Public. Verified live with synthetic speech |
 | Typed English observation | Public. Verified live |
-| Eight more Indian languages in the desk | Public selector. Verified with recorded synthetic runs on 27 December, not on the current backend |
+| Ten Indian languages and English | [Eleven public synthetic speech runs](evaluation/public-languages.json) on 57cada9. Full interface language choices are English, Hindi and Telugu. |
 | Quote-only extraction with missing-field prompts | Public |
 | Server-enforced assign, review, approve, acknowledge, resolve | Public, with simulated people |
 | Offline recording, reload and later sync | Public desk |
@@ -105,7 +105,7 @@ flowchart LR
   F -. reopens .-> S
 ```
 
-The Workflow Lab simulates confirmation, assignment, review, approval, acknowledgement and closure, and sends a fixed receipt. In the pilot each role signs in separately, but the operator must add every case to a farmer's allowlist by hand.
+The Workflow Lab simulates confirmation, assignment, review, approval, acknowledgement and closure, and speaks a bounded receipt when the complete source and confirmed fields match a supported template. In the pilot each role signs in separately, but the operator must add every case to a farmer's allowlist by hand.
 
 ## Sarvam AI integrations
 
@@ -247,16 +247,19 @@ Schemas, errors and examples are in [API.md](API.md).
 
 ## Evaluation
 
+[Public verification and candidate changes](evaluation/PHASE2.md) separate paid-service APIs funded by free credits from mock tests. The latest public check used synthetic voices in Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. All eleven runs completed with generated audio and case readback. Their original messages were generic receipts.
+
+
 Candidate verification used local SQLite and a provider mock. Ten concurrent synthetic runs from one IP completed at 25 Worker requests each. All eleven embedded language cases reached resolution, including English text. Twenty synthetic audio files played in Edge across ten Indian languages. This does not establish speech recognition quality.
 
-The original [message set](evaluation/audit-messages.json) had 32/32 unsafe outputs blocked, 16/16 safe outputs accepted and 8/8 requests flagged. The [additional set](evaluation/challenge.json) passed 40/40 after tuning. Neither is a blind evaluation. Broader observation checks passed 52/64. Translation checks caught 5/7 changes. See [full guard results](evaluation/guard-evaluation.json).
+The original [message set](evaluation/audit-messages.json) had 32/32 unsafe outputs blocked, 16/16 safe outputs accepted and 8/8 requests flagged. The [additional set](evaluation/challenge.json) passed 40/40 after tuning. Neither is a blind evaluation. Broader observation checks passed 64/64. Translation checks caught 7/7 changes. See [full guard results](evaluation/guard-evaluation.json).
 
 
 All speech was synthetic. No human speaker, native-speaker reviewer or agronomist has assessed the output.
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 203 Node and 14 Python | Phase 1 candidate |
+| Automated tests | 225 Node and 14 Python | Phase 2 candidate |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |
@@ -281,7 +284,7 @@ A word filter blocks some pesticide and diagnosis terms, but it is incomplete an
 
 ## Limitations
 
-- People are simulated in public modes, and the Workflow Lab always sends "Report received."
+- People are simulated in public modes, and an unmatched observation receives a generic acknowledgment.
 - Inputs have been synthetic speech and typed text. There has been no field pilot.
 - The shared live allowance is small and can end a run partway through.
 - The screening rules cover a finite set of expressions. New wording can evade them.
@@ -292,7 +295,7 @@ The full list is in [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Roadmap
 
-**Next:** judging allowance, independently reviewed screening, crop vocabulary hints for Saaras, a case-specific farmer reply.
+**Next:** native review of receipt templates and independent safety testing.
 **After the hackathon:** native-speaker review of prompts and audio, agronomist review of wording and safety rules, a small consented field pilot, farmer notification, and integration with an institution's existing records.
 
 ## Team Codorithm

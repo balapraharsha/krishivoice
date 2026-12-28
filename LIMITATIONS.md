@@ -9,15 +9,15 @@ Candidate changes are local until the approved deployment.
 - There has been no farmer interview, pilot or field trial.
 
 ## Simulation
-- Public modes simulate every person. The Workflow Lab sends a fixed "Report received." message whatever the observation says.
-- "Duplicates and priority" in the lab confirms the case ID is unique in that session. It does not compare reports.
+- Public modes simulate every person. The deployed Phase 1 lab used generic receipts. The Phase 2 branch adds bounded observation templates with a generic fallback. Native review is pending.
+- "Case uniqueness and priority" in the lab confirms the case ID is unique in that session. It does not compare reports.
 - Territory is a split at latitude 20° N. Geographic scenarios are synthetic.
 - Nothing is sent to a farmer's phone. "Delivery" means the message is visible in the desk.
 
 ## Safety
 - The release checks support expert review. They do not replace it. Unknown terms and obfuscations can still get through.
 - Eight audit prompts were flagged. Other languages and paraphrases need independent checks.
-- Units such as gunta, and bigha in Devanagari, are discarded with a warning.
+- Regional units are retained verbatim. No acreage conversion is inferred.
 
 ## Availability
 - Live runs share one spend allowance. Reservations are higher than real cost, so the allowance runs out early and can stop a run after the case is approved.
