@@ -11,7 +11,7 @@ M=[('backend/routes.mjs',"approve: ['expert', 'verified rejected inconclusive', 
 ('backend/providers.mjs',"AND total+?<=?","AND total+?<=?+999999",'raise hard spend ceiling'),
 ('vercel/api/workflow.mjs',"s.attempt<2&&","",'unlimited retries'),
 ('vercel/api/workflow.mjs',"ensure(!locks.has(s.sid),'An operation is running',409)","",'drop in-flight lock'),
-('backend/routes.mjs',"            b.cycle === c.cycle && ","            ",'n/a'),
+('backend/routes.mjs',"b.cycle === c.cycle && ","",'drop review cycle check'),
 ('backend/database.mjs',"WHERE expires<=?","WHERE expires>=?",'expire wrong audio')]
 
 out=[]
@@ -32,6 +32,6 @@ with tempfile.TemporaryDirectory() as tmp:
         target.write_text(src.replace(before,after,1),'utf8')
         result=run()
         target.write_text(src,'utf8')
-        out.append([name,'detected' if result.returncode else 'SURVIVED',next((l for l in result.stdout.splitlines() if 'fail ' in l),'')])
-        print(out[-1],flush=True)
+        out.append([name,'detected' if result.returncode else 'SURVIVED',next((l for l in result.stdout.splitlines() if l.startswith(('ℹ fail ','# fail '))),'')])
+        print(ascii(out[-1]),flush=True)
 pathlib.Path('evaluation/mutations.json').write_text(json.dumps(out,indent=2)+'\n','utf8')

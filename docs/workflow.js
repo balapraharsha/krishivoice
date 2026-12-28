@@ -46,7 +46,7 @@ function timeline(events,step,done,failure){
   }
   details(group,String(e.number).padStart(2,'0')+'  '+e.name,e.status==='Skipped'?'Not required for this run':e.status,[e.type,e.output,e.ms!=null?e.ms+' ms · '+new Date(e.start).toISOString()+' · retries '+e.retries:'',...(e.calls||[]).map(c=>c.action+' · Worker HTTP '+c.http+' · '+c.ms+' ms')].filter(Boolean).join('\n'))
   group.lastChild.dataset.key=String(e.number)
-  group.lastChild.open=open.has(String(e.number))||failure&&e.number===step
+  group.lastChild.open=!done&&(open.has(String(e.number))||failure&&e.number===step)
  }
 }
 function render(data){

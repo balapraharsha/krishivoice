@@ -1,0 +1,59 @@
+// Run in an isolated process. The local stack intercepts all provider HTTP requests.
+import {stack} from '../scripts/local-stack.mjs'
+import {createRequire} from 'node:module'
+import {resolve} from 'node:path'
+const {chromium}=createRequire(resolve(process.env.KV_BROWSER_DIR||'.','package.json'))('playwright-core')
+import assert from 'node:assert/strict'
+
+const server=await stack(process.cwd())
+const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
+try{
+ const errors=[]
+ for(const width of [390,1440]){
+  const p=await browser.newPage({viewport:{width,height:900}})
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.goto(server.url)
+  await p.locator('a[href="./workflow-runner?demo=1"]').first().click()
+  await p.waitForSelector('#outcome')
+  assert.equal(await p.evaluate(()=>r.caseState),'resolved')
+  assert.equal(server.ctl.calls.length,0)
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+  await p.close()
+ }
+ const p=await browser.newPage()
+ p.on('pageerror',e=>errors.push(e.message))
+ server.ctl.fail['v2/chat/completions']={status:500,once:true}
+ await p.goto(server.url+'/workflow-runner')
+ await p.click('#run')
+ await p.waitForFunction(()=>r?.state==='Failed')
+ assert.equal(await p.evaluate(()=>r.step),7)
+ await p.reload()
+ await p.waitForSelector('#retry')
+ await p.click('#retry')
+ await p.waitForSelector('#outcome')
+ assert.equal(await p.evaluate(()=>r.caseState),'resolved')
+ assert.equal(server.ctl.calls.filter(x=>x==='speech-to-text').length,1)
+ assert.equal(await p.locator('#timeline details[open]').count(),0)
+ await p.goto(server.url+'/desk.html?live',{waitUntil:'networkidle'})
+ await p.evaluate(async()=>{await navigator.serviceWorker.ready})
+ await p.check('#allowLive')
+ await p.selectOption('#lang','hi-IN')
+ await p.context().setOffline(true)
+ await p.setInputFiles('#upload','docs/proof/hi-IN.wav')
+ await p.waitForSelector('[data-sync]')
+ await p.reload()
+ await p.waitForSelector('[data-sync]')
+ await p.check('#allowLive')
+ await p.check('#automatic')
+ await p.waitForFunction(()=>document.querySelector('#outbox').innerText.includes('Queued'))
+ await p.context().setOffline(false)
+ await p.waitForSelector('[data-action=confirm]')
+ assert.equal(await p.locator('[data-sync]').count(),0)
+ assert.equal(server.ctl.calls.filter(x=>x==='speech-to-text').length,2)
+ assert.deepEqual(errors,[])
+ console.log('Passed home runs, failed stage, reload and retry, offline reload and one reconnect sync (mock Sarvam)')
+}finally{
+ await browser.close()
+ server.srv.close()
+ server.sql.close()
+}
