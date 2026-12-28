@@ -12,7 +12,8 @@ globalThis.fetch=async(url,init)=>{
   if(legacy)delete init.headers['x-kv-runner']
   if(init.body)init.headers['content-length']=String(Buffer.byteLength(init.body))
   if(fail==='DB')throw Error('offline')
-  const response=await worker.fetch(new Request(url,init),env)
+  if(loadMode)init.headers['x-kv-ip']='192.0.2.1'
+  const response=await worker.fetch(new Request(url,init),loadMode?{...env,KV_DEPLOYED:'1',KV_PROXY_SECRET:'test-only'}:env)
   response.headers.append('set-cookie','__cf_bm=mock; Secure')
   if(cap!==undefined&&url.endsWith('/list'))return Response.json({...await response.json(),remainingMilli:cap},{headers:response.headers})
   return response
@@ -223,4 +224,27 @@ test('KV-01 insufficient whole-run funds refuse before any AI spend and leave de
   assert.equal((await drive(v,demo,await v('run',demo))).state,'Completed')
   assert.equal(calls.length,before)
  }finally{cap=undefined}
+})
+
+let loadMode=false
+test('KV-04 ten simultaneous isolated synthetic runs behind one proxy IP',async()=>{
+ await visitor()('config')
+ sql.exec((await import('node:fs')).readFileSync('migrations/0002_limits.sql','utf8'))
+ await visitor()('config')
+ loadMode=true
+ workerRequests=0
+ try{
+  const results=await Promise.allSettled(Array.from({length:10},async()=>{
+   const v=visitor(),b={...input(),mode:'synthetic'}
+   await v('config')
+   const d=await drive(v,b,await v('run',b))
+   assert.equal(d.state,'Completed',d.error)
+   assert.equal(d.events.length,25)
+   return d.id
+  }))
+  assert.equal(results.filter(x=>x.status==='fulfilled').length,10,String(results.find(x=>x.reason)?.reason))
+  assert.equal(new Set(results.map(x=>x.value)).size,10)
+  console.log('Worker requests per run',workerRequests/10)
+  assert.ok(workerRequests<=300)
+ }finally{loadMode=false}
 })

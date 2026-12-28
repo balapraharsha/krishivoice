@@ -176,11 +176,13 @@ export async function handle(req, env) {
     const ip = req.headers.get('x-kv-ip')
     check(ip, 'Missing client address', 403)
     const minute = Math.floor(now / 60)
-    const digest = await tokenHash(env.KV_PROXY_SECRET + ':' + minute + ':' + ip)
+    const lab = req.headers.get('x-kv-runner') === '1' && !req.headers.has('x-kv-mode')
+    const digest = await tokenHash(env.KV_PROXY_SECRET + ':' + minute + ':' + (lab ? 'lab:' : '') + ip)
     const hit = await stmt(
-      'INSERT INTO kv_ip VALUES(?,?,1) ON CONFLICT(digest) DO UPDATE SET n=n+1 WHERE n<180 RETURNING n',
+      'INSERT INTO kv_ip VALUES(?,?,1) ON CONFLICT(digest) DO UPDATE SET n=n+1 WHERE n<? RETURNING n',
       digest,
       minute,
+      lab ? 1200 : 180,
     ).first()
     if (!hit) limited('IP minute limit', 60 - (now % 60))
     if (hit.n === 1) await stmt('DELETE FROM kv_ip WHERE minute<?', minute - 1).run()

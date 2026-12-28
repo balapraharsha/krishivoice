@@ -100,8 +100,10 @@ export default async function workflow(req,res){
    ensure(!locks.has(s.sid),'An operation is running',409)
    locked=s.sid;locks.add(locked)
   }
+  let snapshot
   const list=async()=>{
-   const info=await request('list')
+   const info=snapshot||await request('list')
+   snapshot=null
    role=info.role
    row=info.cases.find(c=>c.id===s.id)
    return info
@@ -116,7 +118,7 @@ export default async function workflow(req,res){
    return res.status(200).json({deleted:true})
   }
   if(s.native){
-   try{restore(await request('list'))}
+   try{snapshot=await request('list');restore(snapshot)}
    catch(e){
     if(e.status||!s.id||s.id!==id||op!=='step'||s.state!=='Running')throw e
     s.offlineFailure=true;s.ended=now()
@@ -179,6 +181,9 @@ export default async function workflow(req,res){
   }
   if(op==='step'&&!s.offlineFailure){
    ensure(s.state==='Running'&&s.step===b.step,'Stale execution step',409)
+   // Batch only adjacent automatic transitions. Each action still uses the
+   // Worker state machine. Never cross a manual, retry or paid-call boundary.
+   do {
    const n=s.step,t=now()
    try{
     const info=await list()
@@ -292,6 +297,12 @@ export default async function workflow(req,res){
     s.retryAt=e.status===429?e.retryAt:now()+2000*2**s.attempt
     s.events[s.step-1]={number:s.step,status:e.status===429?'Rate limited':'Failed',start:t,end:now(),ms:now()-t,output:s.error,retries:s.attempt,calls:operations}
    }
+   if(s.state!=='Running'||s.step<=n)break
+   // Reuse the mutation response only within this request. The farmer
+   // projection and final persistence check always require a fresh read.
+   if(row&&[15,17,18,19,23].includes(s.step))snapshot={role,cases:[row]}
+   operations=[]
+   }while([15,17,23,24].includes(s.step)||(fixture&&[18,19,20].includes(s.step)))
   }
   if(read||op==='input'||op==='retry'||op==='cancel')await list()
   if(op==='report')ensure(s.state==='Completed'&&row?.state==='resolved','Report pending or unavailable',409)
