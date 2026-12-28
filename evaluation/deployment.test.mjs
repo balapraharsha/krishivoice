@@ -107,3 +107,11 @@ test('case receipt matches the returned row even with trigger writes counted by 
  assert.equal(saved.evidence.crop,'rice')
  assert.ok(sql.prepare('SELECT expires FROM kv_audio_expiry WHERE id=?').get(saved.id))
 })
+
+test('KV-18 a forwarded IP does not replace a valid proxy secret',async()=>{
+ for(const secret of ['', 'wrong']){
+  const res=await get('list',{...headers,'x-kv-proxy':secret})
+  assert.equal(res.status,403)
+  assert.equal((await res.json()).detail,'Proxy required')
+ }
+})

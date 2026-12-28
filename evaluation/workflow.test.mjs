@@ -2,7 +2,7 @@ process.env.KV_WORKER_URL='https://test.chatgpt.site'
 process.env.KV_PROXY_SECRET='test-only'
 import test from 'node:test'
 const {default:workflow}=await import('../vercel/api/workflow.mjs')
-import {worker,env,assert,fixture,sql} from '../audit/helper.mjs'
+import {worker,env,assert,fixture,sql,visitor as desk} from '../audit/helper.mjs'
 process.env.KV_RUNNER_SECRET=crypto.randomUUID()
 let cap,lastTerms,workerRequests=0
 let fail='',calls=[],empty=false,legacy=false
@@ -335,4 +335,41 @@ test('KV-05 English synthetic rehearsal preserves the full observation time',asy
  await v('config')
  const d=await drive(v,b,await v('run',b))
  assert.match(d.update,/Rice.*yellow yesterday/)
+})
+
+test('KV-18 approval from assigned is rejected by transition gate before review',async()=>{
+ const send=await desk(),id=crypto.randomUUID()
+ async function post(role,body){return send(role,{id,...body})}
+ const row=await (await post('worker',{action:'sample',lang:'hi-IN'})).json()
+ assert.equal((await post('worker',{action:'confirm',facts:{crop:row.evidence.crop,symptoms:row.evidence.symptoms}})).status,200)
+ await send('switch',{role:'supervisor'})
+ assert.equal((await post('supervisor',{action:'assign'})).status,200)
+ await send('switch',{role:'expert'})
+ const early=await post('expert',{action:'approve',note:'Report received.',cycle:1,version:0})
+ assert.equal(early.status,409)
+ assert.equal((await early.json()).detail,'Refresh this case')
+})
+test('KV-18 lock refuses same-session overlap before the second request reaches D1',async()=>{
+ const v=visitor(),b={...input(),mode:'synthetic'}
+ await v('config')
+ const first=v('run',b)
+ const rejected=await v('run',b,409)
+ assert.equal(rejected.detail,'An operation is running')
+ await first
+})
+test('KV-18 a third retry is refused even after the backoff',async()=>{
+ const v=visitor(),b=input(),time=Date.now
+ await v('config')
+ let run=await v('run',b)
+ try{
+  fail='DB'
+  for(let i=0;i<3;i++){
+   const d=await drive(v,b,run)
+   assert.equal(d.state,'Failed')
+   fail=''
+   Date.now=()=>d.retryAt+500
+   if(i<2){run=await v('retry');fail='DB'}
+   else await v('retry',{},409)
+  }
+ }finally{fail='';Date.now=time}
 })
