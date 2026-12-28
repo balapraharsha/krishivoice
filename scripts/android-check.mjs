@@ -9,15 +9,19 @@ function screen(name){
  writeFileSync('android-'+name+'.png',execFileSync('adb',['exec-out','screencap','-p'],{maxBuffer:8000000}))
 }
 try{
- for(let i=0;i<9;i++){
+ for(let i=0;i<20;i++){
   await wait(2800)
   const tabs=await fetch('http://127.0.0.1:9222/json/list').then(r=>r.json()).catch(()=>[])
   if(tabs.some(t=>t.url.startsWith('https://krishivoice-vercel.vercel.app/')))break
-  adb('shell','uiautomator','dump','/sdcard/view.xml')
-  const xml=adb('shell','cat','/sdcard/view.xml')
+  if(i%5===0)adb('shell','am','start','-a','android.intent.action.VIEW','-d','https://krishivoice-vercel.vercel.app/desk.html?rehearse','com.android.chrome')
+  const xml=adb('shell','uiautomator','dump','/dev/tty')
+  if(!xml.includes('<node')){
+   console.log('Waiting for Android UI',xml.slice(0,80))
+   continue
+  }
   const nodes=xml.match(/<node [^>]+>/g)||[]
   console.log(nodes.map(x=>x.match(/text="([^"]{1,50})"/)?.[1]).filter(Boolean).slice(-12))
-  const target=nodes.find(n=>/text="(No thanks|Skip|Use without an account|Continue without an account|Not now|Accept &amp; continue|Got it|Continue|Just once)"/i.test(n))
+  const target=nodes.find(n=>/text="(No thanks|Skip|Use without an account|Not interested|I agree|Don’t allow|Only this time|Continue without an account|Not now|Accept &amp; continue|Got it|Continue|Just once)"/i.test(n))
   const coords=target?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/)?.slice(1).map(Number)
   if(coords)adb('shell','input','tap',String((coords[0]+coords[2])>>1),String((coords[1]+coords[3])>>1))
  }
@@ -30,7 +34,7 @@ try{
  await page.waitForSelector('#interface select')
  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
  const cd=await page.context().newCDPSession(page)
- console.log('Chrome',browser.version(),await cd.send('Page.getInstallabilityErrors'))
+ console.log('Chrome',browser.version(),await cd.send('Page.getInstallabilityErrors').catch(()=>null))
  for(const lang of ['te','hi','en']){
   await page.selectOption('#interface select',lang)
   await wait(400)

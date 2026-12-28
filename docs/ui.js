@@ -1,6 +1,78 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Home|मुख्य पृष्ठ|హోమ్
+const catalog=`Expert checked the observation · no diagnosis|विशेषज्ञ ने अवलोकन जाँचा · रोग का निदान नहीं|నిపుణులు పరిశీలించారు · వ్యాధి నిర్ధారణ కాదు
+Expert rejected|विशेषज्ञ ने अस्वीकार किया|నిపుణులు తిరస్కరించారు
+Reported observation · pending verification|दर्ज अवलोकन · जाँच बाकी|నమోదైన పరిశీలన · తనిఖీ మిగిలి ఉంది
+Observation reviewed|अवलोकन की समीक्षा हुई|పరిశీలన సమీక్షించారు
+Visible damage|दिखाई देने वाला नुकसान|కనిపించే నష్టం
+Review notes or clarification request|समीक्षा टिप्पणी या स्पष्टीकरण का अनुरोध|సమీక్ష గమనిక లేదా వివరణ అభ్యర్థన
+Mark as read|पढ़ा हुआ चिह्नित करें|చదివినట్లు గుర్తించండి
+Report an observation|अवलोकन दर्ज करें|పరిశీలన నమోదు చేయండి
+Prepare for inspection|निरीक्षण की तैयारी करें|తనిఖీకి సిద్ధం కండి
+Prepare script|मसौदा तैयार करें|ముసాయిదా సిద్ధం చేయండి
+Export approved script|स्वीकृत मसौदा निर्यात करें|ఆమోదించిన ముసాయిదా ఎగుమతి చేయండి
+Approve original script|मूल मसौदा स्वीकृत करें|అసలు ముసాయిదా ఆమోదించండి
+Export synthetic queue|काल्पनिक कतार निर्यात करें|నమూనా వరుస ఎగుమతి చేయండి
+Stage recommendation|सुझाव समीक्षा के लिए रखें|సూచనను సమీక్షకు ఉంచండి
+Accept recommendation|सुझाव स्वीकार करें|సూచన అంగీకరించండి
+Dismiss recommendation|सुझाव हटाएँ|సూచన తొలగించండి
+Approve visit order|दौरे का क्रम स्वीकृत करें|సందర్శన క్రమం ఆమోదించండి
+Attach reviewed note|जाँची टिप्पणी जोड़ें|సమీక్షించిన గమనిక చేర్చండి
+Communication studio · manual handoff|संदेश स्टूडियो · खुद सौंपें|సందేశ విభాగం · స్వయంగా అప్పగించండి
+Confirm and attach|पुष्टि करके जोड़ें|నిర్ధారించి చేర్చండి
+Daily operations sample|दैनिक संचालन नमूना|రోజువారీ పనుల నమూనా
+Download synthetic form|काल्पनिक फ़ॉर्म डाउनलोड करें|నమూనా ఫారం డౌన్‌లోడ్ చేయండి
+Field inspection · Dictate|खेत का निरीक्षण · Dictate|క్షేత్ర తనిఖీ · Dictate
+Field revisions|विवरण के बदलाव|వివరాల సవరణలు
+Fields checked individually|अलग-अलग जाँचे विवरण|విడివిడిగా తనిఖీ చేసిన వివరాలు
+Inspection document|निरीक्षण दस्तावेज़|తనిఖీ పత్రం
+Inspection lead history|निरीक्षण संकेत का इतिहास|తనిఖీ సూచనల చరిత్ర
+Inspection PNG|निरीक्षण PNG|తనిఖీ PNG
+Inspection recording|निरीक्षण की रिकॉर्डिंग|తనిఖీ రికార్డింగ్
+Load saved OCR|सहेजा OCR खोलें|నిల్వ చేసిన OCR తెరవండి
+Locate observation|अवलोकन का स्थान जोड़ें|పరిశీలన ప్రదేశం చేర్చండి
+Operations · external review|संचालन · बाहरी समीक्षा|కార్యకలాపాలు · బయటి సమీక్ష
+Or import operator JSON|या संचालक का JSON लाएँ|లేదా నిర్వాహకుని JSON దిగుమతి చేయండి
+Original Dictate output|Dictate का मूल परिणाम|Dictate అసలు ఫలితం
+Plan inspection · 105B|निरीक्षण योजना · 105B|తనిఖీ ప్రణాళిక · 105B
+Play the approved Hindi and Telugu example|स्वीकृत हिन्दी और तेलुगु उदाहरण सुनें|ఆమోదించిన హిందీ, తెలుగు ఉదాహరణ వినండి
+Print summary|सारांश प्रिंट करें|సారాంశం ముద్రించండి
+Process with Dictate|Dictate से संसाधित करें|Dictateతో ప్రాసెస్ చేయండి
+Record inspection|निरीक्षण रिकॉर्ड करें|తనిఖీ రికార్డు చేయండి
+Resume page|पृष्ठ जारी रखें|పేజీ కొనసాగించండి
+Review inspection lead · fixed 2 km / ±72 h|निरीक्षण संकेत जाँचें · 2 किमी / ±72 घंटे|తనిఖీ సూచన చూడండి · 2 కి.మీ. / ±72 గంటలు
+Review inspection note|निरीक्षण टिप्पणी जाँचें|తనిఖీ గమనిక చూడండి
+Run Document AI|Document AI चलाएँ|Document AI నడపండి
+Save draft|मसौदा सहेजें|ముసాయిదా భద్రపరచండి
+Save location|स्थान सहेजें|ప్రదేశం భద్రపరచండి
+Translation history|अनुवाद का इतिहास|అనువాద చరిత్ర
+Upload sample PNG|नमूना PNG अपलोड करें|నమూనా PNG అప్‌లోడ్ చేయండి
+Voice clarification|आवाज़ से स्पष्टीकरण|స్వర వివరణ
+No outstanding reports. Confirm a case as Worker to begin.|कोई रिपोर्ट बाकी नहीं। शुरू करने के लिए कर्मी के रूप में पुष्टि करें।|పెండింగ్ నివేదికలు లేవు. ప్రారంభానికి సిబ్బందిగా నిర్ధారించండి.
+Daily briefing|दैनिक सारांश|రోజువారీ సారాంశం
+SYNTHETIC|काल्पनिक|నమూనా
+REPORTED|दर्ज|నమోదైనది
+No matching device voice installed.|इस भाषा की आवाज़ उपकरण में उपलब्ध नहीं है।|పరికరంలో ఈ భాష స్వరం లేదు.
+Damaged draft · kept on this device. Sync blocked. Record a replacement before deleting.|क्षतिग्रस्त मसौदा इसी उपकरण पर है। सिंक रोका गया। मिटाने से पहले दोबारा रिकॉर्ड करें।|దెబ్బతిన్న ముసాయిదా పరికరంలో ఉంది. సింక్ ఆపాం. తొలగించే ముందు మళ్లీ రికార్డు చేయండి.
+Delete damaged draft|क्षतिग्रस्त मसौदा मिटाएँ|దెబ్బతిన్న ముసాయిదా తొలగించండి
+Sign out of your pilot workspace? Shared records remain.|निजी परीक्षण से बाहर निकलें? साझा रिकॉर्ड रहेंगे।|పైలట్ నుంచి నిష్క్రమించాలా? ఉమ్మడి వివరాలు అలాగే ఉంటాయి.
+Erase this demo and device drafts?|डेमो और उपकरण के मसौदे मिटाएँ?|డెమో, పరికరంలోని ముసాయిదాలు తొలగించాలా?
+Generated speech|बनाया गया ऑडियो|సృష్టించిన స్వరం
+Cached speech|सहेजा ऑडियो|నిల్వ చేసిన స్వరం
+Playback completed. Acknowledge separately.|ऑडियो पूरा हुआ। प्राप्ति अलग से स्वीकार करें।|ఆడియో పూర్తయింది. అందినట్లు విడిగా నిర్ధారించండి.
+Received · check the quoted evidence|प्राप्त · मूल उद्धरण जाँचें|అందింది · అసలు ఆధారాలు చూడండి
+Choose audio up to 4 MB.|4 MB तक का ऑडियो चुनें।|4 MB వరకు ఆడియో ఎంచుకోండి.
+Choose 0.1–30 seconds.|0.1–30 सेकंड चुनें।|0.1–30 సెకన్లు ఎంచుకోండి.
+Enter the full observation for 105B|105B के लिए पूरा विवरण लिखें|105B కోసం పూర్తి వివరాలు రాయండి
+Paused · verified staff access is unavailable|रुका · प्रमाणित कर्मी की पहुँच उपलब्ध नहीं|ఆగింది · ధృవీకరించిన సిబ్బంది ప్రవేశం లేదు
+Daily allowance exhausted|आज का कोटा समाप्त|ఈ రోజు కోటా అయిపోయింది
+Shared reservation ceiling|साझा सीमा पूरी हुई|ఉమ్మడి పరిమితి చేరింది
+IP minute limit|इस पते की एक मिनट की सीमा पूरी हुई|ఈ చిరునామా నిమిషపు పరిమితి చేరింది
+Session minute limit|सत्र की एक मिनट की सीमा पूरी हुई|సెషన్ నిమిషపు పరిమితి చేరింది
+No retry time supplied. Use the no-credit demo.|दोबारा प्रयास का समय नहीं मिला। बिना क्रेडिट का डेमो चलाएँ।|మళ్లీ ప్రయత్న సమయం లేదు. క్రెడిట్లు లేని డెమో నడపండి.
+Delete the failed run and its private case to start the no-credit demo?|बिना क्रेडिट का डेमो शुरू करने के लिए विफल प्रक्रिया और उसका निजी मामला मिटाएँ?|క్రెడిట్లు లేని డెమోకు విఫలమైన ప్రక్రియ, ప్రైవేట్ కేసు తొలగించాలా?
+Delete this case and start a fresh run with the same settings?|इसी सेटिंग से फिर शुरू करने के लिए मामला मिटाएँ?|ఇదే అమరికలతో మళ్లీ ప్రారంభించడానికి కేసు తొలగించాలా?
+Home|मुख्य पृष्ठ|హోమ్
 Who are you?|आपकी भूमिका क्या है?|మీ పాత్ర ఏమిటి?
 Platform|प्लैटफ़ॉर्म|వేదిక
 Intelligence Lab|विश्लेषण प्रयोगशाला|విశ్లేషణ కేంద్రం
@@ -431,6 +503,10 @@ const original=new WeakMap()
 function translate(s){
  if(lang==='en')return s
  const key=clean(s)
+ const retry=key.match(/^Retry in (\d+) s$/)
+ if(retry)return retry[1]+(lang==='te'?' సెకన్ల తర్వాత ప్రయత్నించండి':' सेकंड बाद प्रयास करें')
+ const brief=key.match(/^Daily briefing · (\d+) open · (\d+) awaiting inspection$/)
+ if(brief)return t('Daily briefing')+' · '+brief[1]+(lang==='te'?' తెరిచినవి · ':' खुले · ')+brief[2]+(lang==='te'?' తనిఖీకి వేచి ఉన్నాయి':' निरीक्षण बाकी')
  const direct=t(key)
  if(direct!==key)return s.replace(s.trim(),direct)
  const prefix=key.match(/^([A-Za-z]+) sign in$/)
@@ -447,8 +523,8 @@ function translate(s){
 function apply(node){
  const el=node.parentElement
  if(!el||el.closest('script,style,pre,code,blockquote,textarea,svg,[data-original],#update,#quoteSource,#readback,#interface,#lang,.grid [lang]'))return
- if(el.closest('#cases')&&!el.closest('button,summary,label,option,.status,small'))return
- if(el.closest('#cases summary')&&node.data.includes(' · '))return
+ if(el.closest('#cases')&&!el.closest('button,summary,label,option,.status,small,b'))return
+ if(el.closest('#cases summary')&&node.data.includes(' · ')&&!messages.has(clean(node.data)))return
  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.text
  const memo=original.get(node)
  const source=memo?.shown===node.data?memo.source:node.data
@@ -484,6 +560,9 @@ function change(){
  dispatchEvent(new Event('kv-language'))
  picker.value=lang
  install.textContent=t('Install app')
+ const heading=document.querySelector('.hero h1,#intro h1')?.textContent
+ if(heading)document.title='KrishiVoice · '+t(document.querySelector('.hero')?'Who are you?':'Workflow Lab')
+ else document.title=t(document.querySelector('#capture')?'KrishiVoice Workspace':'Intelligence Lab')
  render(document.body)
 }
 picker.onchange=()=>{

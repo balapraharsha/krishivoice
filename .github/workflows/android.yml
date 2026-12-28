@@ -34,7 +34,12 @@ jobs:
           emulator -avd kv -no-window -no-snapshot -gpu swiftshader_indirect -no-audio -no-boot-anim -memory 2048 > /tmp/emu.log 2>&1 &
           trap 'tail -25 /tmp/emu.log' ERR
           timeout 270 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done'
+          sleep 15
+          adb shell wm dismiss-keyguard
           adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
           adb shell pm list packages | grep -E 'chrome|webview'
           adb shell am start -a android.intent.action.VIEW -d https://krishivoice-vercel.vercel.app/desk.html?rehearse com.android.chrome
           adb forward tcp:9222 localabstract:chrome_devtools_remote
