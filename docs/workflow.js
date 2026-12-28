@@ -18,11 +18,11 @@ function details(parent,title,status,body){
 function products(){
  $('products').replaceChildren();$('optional').replaceChildren()
  for(const [name,n,why] of names){
-  const e=r?.events[n-1],a=n===7?r?.events[4]:e
+  const e=r?.events[n-1],a=n===7&&!e?.calls?.length?r?.events[4]:e
   const path={5:'speech-to-text',7:'v2/chat/completions',18:'translate',19:'text-to-speech'}[n]
   const receipt=r?.events.flatMap(event=>event.calls||[]).flatMap(call=>call.provider||[]).findLast(item=>item.endpoint===path)||r?.providerReceipts?.find(item=>item.endpoint===path)
   const state=!n||e?.status==='Skipped'||!r&&($('mode').value==='synthetic'||n===5&&$('kind').value==='text')?'Not required for this run':e?.status||'Awaiting execution'
-  const worker=(n===7&&r?.kind==='text'?e:a)?.calls?.filter(c=>['sync','text','translate','voice'].includes(c.action))||[]
+  const worker=a?.calls?.filter(c=>['sync','text','translate','voice'].includes(c.action))||[]
   details($(n?'products':'optional'),name,state,[why,...worker.map(c=>'Worker HTTP '+c.http+' · '+c.ms+' ms'),receipt?(receipt.status?'Sarvam HTTP '+receipt.status:'No provider response · '+(receipt.transport||'transport failure'))+' · '+receipt.elapsedMs+' ms · ₹'+(receipt.reservedMilli/1000).toFixed(3)+' reserved'+(receipt.tokens?' · '+receipt.tokens.input+' input / '+receipt.tokens.output+' output tokens':''):worker.length?'Provider metadata unavailable':'',e?.output].filter(Boolean).join('\n'))
  }
 }
@@ -39,7 +39,7 @@ function timeline(events,step,done,failure){
    group=put($('timeline'),'details','')
    group.dataset.key='phase'+phase
    const current=chunk.find(x=>x.number===step)
-   group.open=open.has(group.dataset.key)||!!(current&&!done)
+   group.open=!done&&(open.has(group.dataset.key)||!!current)
    const title=put(group,'summary',phases[phase][1])
    const finished=chunk.filter(x=>['Completed','Simulated','Skipped'].includes(x.status)).length
    put(title,'span',finished===chunk.length?finished+' / '+chunk.length:current?.status||chunk[0].status)
@@ -82,7 +82,20 @@ function render(data){
  timeline(r.events,r.step,done,failure)
  if(r.source){
   $('report').hidden=false
-  $('evidence').textContent=JSON.stringify({case:r.caseId,state:r.caseState,source:r.source,extracted:r.evidence,warnings:r.flags,approved:r.update,referenceLanguage:r.referenceLanguage,reference:r.translation,events:r.history},null,2)
+  if(done)$('outcome').after($('report'))
+  const table=$('caseTable')
+  table.replaceChildren()
+  for(const [label,value] of Object.entries({
+   'Case':r.caseState,'Transcript':r.source,'Crop':r.evidence?.crop,'Symptoms':r.evidence?.symptoms,
+   'Review flags':r.flags?.join(' · '),'Approved update':r.update,
+   'Reference only':r.translation,'Translation warnings':r.translationWarnings?.join(' · ')
+  })){
+   if(!value)continue
+   const tr=put(table,'tr','')
+   put(tr,'th',label).scope='row'
+   put(tr,'td',value).dataset.original=''
+  }
+  $('evidence').textContent=JSON.stringify({case:r.caseId,state:r.caseState,source:r.source,extracted:r.evidence,warnings:r.flags,approved:r.update,referenceLanguage:r.referenceLanguage,reference:r.translation,translationWarnings:r.translationWarnings,events:r.history},null,2)
  }
  if(r.audio){$('speech').src='data:audio/wav;base64,'+r.audio;$('speech').hidden=false;delete r.audio}
  $('downloads').hidden=!done

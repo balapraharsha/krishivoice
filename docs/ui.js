@@ -1,6 +1,13 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Every field has a voice.|हर खेत की एक आवाज़ है।|ప్రతి పొలానికీ ఒక స్వరం ఉంది.
+const catalog=`Technical JSON|तकनीकी JSON|సాంకేతిక JSON
+Transcript received|लिखित विवरण मिला|లిప్యంతరణ అందింది
+Case uniqueness and priority|मामले की विशिष्टता और प्राथमिकता|కేసు ప్రత్యేకత, ప్రాధాన్యం
+Review flags|समीक्षा के बिंदु|సమీక్ష అంశాలు
+Reference only|केवल संदर्भ हेतु|సూచన కోసం మాత్రమే
+Translation warnings|अनुवाद की चेतावनियाँ|అనువాద హెచ్చరికలు
+Workspace checkpoint|सहेजी गई स्थिति|భద్రపరిచిన స్థితి
+Every field has a voice.|हर खेत की एक आवाज़ है।|ప్రతి పొలానికీ ఒక స్వరం ఉంది.
 Every observation deserves action.|हर अवलोकन पर कार्रवाई ज़रूरी है।|ప్రతి పరిశీలనకూ చర్య అవసరం.
 Record a crop problem offline, check the evidence and let the farmer hear an expert-approved update.|फसल की समस्या ऑफ़लाइन दर्ज करें, प्रमाण जाँचें और किसान को विशेषज्ञ का स्वीकृत संदेश सुनाएँ।|పంట సమస్యను ఆఫ్‌లైన్‌లో నమోదు చేసి, ఆధారాలు పరిశీలించి, నిపుణులు ఆమోదించిన సందేశాన్ని రైతుకు వినిపించండి.
 Try Guided Journey|डेमो शुरू करें|డెమో ప్రారంభించండి

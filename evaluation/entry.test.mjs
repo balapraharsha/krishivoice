@@ -14,3 +14,26 @@ test('KV-13 privacy links use explicit AA foreground and background',()=>{
  const bg=html.match(/#privacy\{background:#(\w{6})/)?.[1]||'ffffff'
  assert.ok((lum(fg)+.05)/(lum(bg)+.05)>=4.5)
 })
+
+import {runInNewContext} from 'node:vm'
+test('KV-14 use the localized button text as the accessible name',()=>{
+ assert.doesNotMatch(readFileSync('docs/desk.html','utf8'),/id="promptAudio"[^>]*aria-label=/)
+})
+test('KV-15 present report values ahead of raw JSON and name stages accurately',()=>{
+ const page=readFileSync('docs/workflow.html','utf8')
+ assert.match(page,/<table id="caseTable"[\s\S]*<details><summary>Technical JSON/)
+ const coordinator=readFileSync('vercel/api/workflow.mjs','utf8')
+ for(const title of ['Case uniqueness and priority','Transcript received'])assert.ok(coordinator.includes(title))
+})
+test('KV-25 rehearsal retains the finding through resolution and clears it on reopen',()=>{
+ let items='[]'
+ const sandbox=runInNewContext(readFileSync('docs/sandbox.js','utf8')+';sandbox',{
+  location:{hostname:'localhost'},KV:{en:{source:'Rice leaves yellow',crop:'Rice',part:'leaves'}},
+  localStorage:{getItem:()=>items,setItem:(k,v)=>items=v}
+ })
+ const act=(action,role)=>sandbox({action,id:'1',lang:'en',facts:{crop:'Rice',symptoms:'yellow'},note:'Reviewed'},role)
+ act('sample','worker');act('confirm','worker');act('assign','supervisor');act('verify','expert')
+ act('approve','expert');act('acknowledge','farmer')
+ assert.equal(act('resolve','supervisor').finding,'verify')
+ assert.equal(act('reopen','farmer').finding,undefined)
+})

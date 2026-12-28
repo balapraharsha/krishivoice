@@ -3,7 +3,7 @@ import {createHash,randomBytes,createCipheriv,createDecipheriv} from 'node:crypt
 import {deflateRawSync,inflateRawSync} from 'node:zlib'
 // The Vercel project stages docs/ under public/. Worker tests load the same module.
 const origin=process.env.KV_WORKER_URL
-const stages=['Configuration','Consent and input','Private workspace','Observation intake','Saaras transcription','Transcript review','105B extraction','Structured observation','Source validation','Missing information','Worker confirmation','Case readback','Duplicates and priority','Assign inspection','Review record','Draft receipt','Approve source message','Translate receipt','Generate farmer speech','Verify audio storage','Farmer dashboard','Acknowledge','Resolve','Database readback','Execution report']
+const stages=['Configuration','Consent and input','Private workspace','Observation intake','Saaras transcription','Transcript received','105B extraction','Structured observation','Source validation','Missing information','Worker confirmation','Case readback','Case uniqueness and priority','Assign inspection','Review record','Draft receipt','Approve source message','Translate receipt','Generate farmer speech','Verify audio storage','Farmer dashboard','Acknowledge','Resolve','Database readback','Execution report']
 const simulated=[11,14,15,17,22,23]
 const hash=s=>createHash('sha256').update(s).digest('hex')
 function ensure(ok,message,status=422){if(!ok)throw Object.assign(new Error(message),{status})}
@@ -356,7 +356,7 @@ export default async function workflow(req,res){
    const number=i+1,event=s.events[i]
    const status=event?.status||(s.state==='Cancelled'?'Cancelled':s.step===number?s.state:s.state==='Failed'?'Blocked by upstream failure':'Awaiting execution')
    const type=status==='Simulated'?(simulated.includes(number)?'Simulated human action':'Synthetic fixture'):status==='Completed'?([5,7,18,19].includes(number)&&!fixture?'Live external API':'Backend operation'):'Not completed'
-   return {number,name,type,status,...event}
+   return {number,name:s.offlineFailure&&number===s.step?'Workspace checkpoint':name,type,status,...event}
   })
   const tokens=row?.receipts?.find(x=>x.endpoint==='v2/chat/completions')?.tokens
   const report={tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
