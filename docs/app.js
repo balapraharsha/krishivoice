@@ -197,13 +197,15 @@ function render(){
  if(role==='supervisor'){
   const now=Date.now()/1000
   const open=rows.filter(c=>c.state!=='resolved').sort((a,b)=>compareQueue(a,b,now))
-  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><div class="stats">'+[['Overdue',open.filter(c=>c.due<now).length],['Expert queue',open.filter(c=>c.state==='assigned').length],['Awaiting approval',open.filter(c=>['verified','rejected','inconclusive'].includes(c.state)).length]].map(([title,n])=>'<div><strong>'+n+'</strong>'+title+'</div>').join('')+'</div><p>'+(!open.length?'No outstanding reports. Confirm a case as Worker to begin.':'Priority, then due date · '+sla+' h from confirmation')+'</p><small>'+[...new Set(open.map(c=>c.owner||'Unassigned'))].map(name=>esc(name)+' · '+open.filter(c=>(c.owner||'Unassigned')===name).length).join(' / ')+'</small>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+zoneOf(c.geo)+' · '+rankCase(c,now).reason+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
+  $('daily').innerHTML='<b>Daily briefing · '+open.length+' open · '+open.filter(c=>c.state==='assigned').length+' awaiting inspection</b><div class="stats">'+[['Overdue',open.filter(c=>matchesAttention(c,'late',now)).length],['Expert queue',open.filter(c=>c.state==='assigned').length],['Awaiting approval',open.filter(c=>['verified','rejected','inconclusive'].includes(c.state)).length]].map(([title,n])=>'<div><strong>'+n+'</strong>'+title+'</div>').join('')+'</div><p>'+(!open.length?'No outstanding reports. Confirm a case as Worker to begin.':'Priority, then due date · '+sla+' h from confirmation')+'</p><small>'+[...new Set(open.map(c=>c.owner||'Unassigned'))].map(name=>esc(name)+' · '+open.filter(c=>(c.owner||'Unassigned')===name).length).join(' / ')+'</small>'+open.map(c=>'<p><a href="#'+c.id+'">'+c.id.slice(0,8)+'</a> · '+c.state+' · '+zoneOf(c.geo)+' · '+rankCase(c,now).reason+' · Missing '+(['time','location','part'].filter(k=>!c.facts?.[k]).join(', ')||'none')+'</p>').join('')
   if(enhanced)$('daily').insertAdjacentHTML('beforeend',dispatchPanel())
   territory()
  }
  const stage=$('stage'),prior=stage.value
  stage.innerHTML='<option value="">All stages</option>'+[...new Set(rows.map(c=>c.state))].map(s=>'<option>'+esc(s)+'</option>').join('')
  stage.value=rows.some(c=>c.state===prior)?prior:''
+ $('attentionLabel').hidden=role!=='supervisor'
+ if(role!=='supervisor')$('attention').value=''
  $('casebar').hidden=!rows.length||role==='farmer'
  $('cases').innerHTML=rows.filter(c=>role!=='farmer'||c.update||enhanced).map(c=>{
  const l=KV[c.lang], f=c.facts||c.evidence||{}, s=c.state
@@ -249,18 +251,19 @@ function render(){
  filterCases()
 }
 function filterCases(){
+ const now=Date.now()/1000
  const q=$('find').value.trim().toLocaleLowerCase(),zone=$('zone').value,stage=$('stage').value
  let n=0
  for(const c of rows){
   const item=$(c.id)
   if(!item)continue
-  item.hidden=role!=='farmer'&&!!((stage&&stage!==c.state)||(zone&&zone!==zoneOf(c.geo))||!([c.id,c.source,...Object.values(c.facts||c.evidence||{})].join(' ').toLocaleLowerCase().includes(q)))
+  item.hidden=role!=='farmer'&&!!((stage&&stage!==c.state)||(zone&&zone!==zoneOf(c.geo))||!matchesAttention(c,$('attention').value,now)||!([c.id,c.source,...Object.values(c.facts||c.evidence||{})].join(' ').toLocaleLowerCase().includes(q)))
   if(!item.hidden)n++
  }
  $('matches').textContent=n?n+' shown':'No matches'
 }
 $('casebar').oninput=filterCases
-function clearFilters(){$('find').value=$('stage').value=$('zone').value='';filterCases()}
+function clearFilters(){$('attention').value=$('find').value=$('stage').value=$('zone').value='';filterCases()}
 $('daily').onclick=clearFilters
 $('cases').addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))clearFilters()})
 $('map').onclick=e=>{if(e.target.closest('a[href^="#"]'))clearFilters()}

@@ -1,3 +1,8 @@
+function matchesAttention(c,filter,now){
+ if(!filter)return true
+ if(filter==='late')return c.state!=='resolved'&&Number.isFinite(c.due)&&c.due>0&&c.due<now
+ return {assign:'confirmed',inspect:'assigned',close:'acknowledged'}[filter]===c.state
+}
 function nearby(a,b){
  const r=Math.PI/180
  return 12742*Math.asin(Math.sqrt(Math.sin((a.lat-b.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((a.lon-b.lon)*r/2)**2))

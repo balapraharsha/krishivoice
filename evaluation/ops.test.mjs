@@ -56,3 +56,14 @@ test('Prism tie breaker cannot override urgency or deadline',()=>{
  const rows=[c('late',20,0),c('high',300,.01,{helpRequested:true}),c('first',120,.1),c('tie1',180,.25),c('tie2',180,.95)]
  assert.deepEqual(rows.reverse().sort((a,b)=>ctx.compareQueue(a,b,100)).map(c=>c.id),['late','high','first','tie2','tie1'])
 })
+
+test('supervisor attention filters use recorded status and a valid deadline',()=>{
+ const show=ctx.matchesAttention
+ for(const due of [null,undefined,0,1001,1000,'12'])assert.equal(show({state:'assigned',due},'late',1000),false)
+ assert.equal(show({state:'assigned',due:999},'late',1000),true)
+ assert.equal(show({state:'resolved',due:999},'late',1000),false)
+ for(const [filter,state] of Object.entries({assign:'confirmed',inspect:'assigned',close:'acknowledged'})){
+  assert.equal(show({state},filter,1000),true)
+  assert.equal(show({state:'resolved'},filter,1000),false)
+ }
+})

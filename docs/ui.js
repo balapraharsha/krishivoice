@@ -1,6 +1,18 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`Guided Journey|निर्देशित यात्रा|మార్గదర్శక ప్రయాణం
+const catalog=`Choose your assigned role. A personal staff key is required to sign in.|अपनी निर्धारित भूमिका चुनें। साइन इन करने के लिए व्यक्तिगत स्टाफ़ कुंजी चाहिए।|మీకు కేటాయించిన పాత్రను ఎంచుకోండి. ప్రవేశించడానికి వ్యక్తిగత సిబ్బంది కీ అవసరం.
+Record observations and confirm evidence.|अवलोकन दर्ज करें और साक्ष्य की पुष्टि करें।|పరిశీలనలు నమోదు చేసి ఆధారాలను నిర్ధారించండి.
+Assign inspections and track overdue cases.|निरीक्षण सौंपें और लंबित मामलों पर नज़र रखें।|తనిఖీలు కేటాయించి గడువు దాటిన కేసులను చూడండి.
+Review evidence and approve updates.|साक्ष्य जाँचें और संदेश मंज़ूर करें।|ఆధారాలు పరిశీలించి సందేశాలను ఆమోదించండి.
+Listen to approved messages and respond.|स्वीकृत संदेश सुनें और जवाब दें।|ఆమోదించిన సందేశాలను విని స్పందించండి.
+Review without a staff key|स्टाफ़ कुंजी के बिना देखें|సిబ్బంది కీ లేకుండా చూడండి
+Offline demo|ऑफ़लाइन डेमो|ఆఫ్‌లైన్ డెమో
+Needs attention|ध्यान दें|శ్రద్ధ అవసరం
+All cases|सभी मामले|అన్ని కేసులు
+Ready for assignment|सौंपने के लिए तैयार|కేటాయింపుకు సిద్ధం
+Awaiting inspection|निरीक्षण बाकी है|తనిఖీ కోసం వేచి ఉంది
+Ready to resolve|समापन के लिए तैयार|ముగించడానికి సిద్ధం
+Guided Journey|निर्देशित यात्रा|మార్గదర్శక ప్రయాణం
 Try Guided Journey|निर्देशित यात्रा आज़माएँ|మార్గదర్శక ప్రయాణాన్ని ప్రయత్నించండి
 One report, four roles.|एक रिपोर्ट, चार भूमिकाएँ।|ఒక నివేదిక, నాలుగు పాత్రలు.
 Play full journey|पूरी यात्रा चलाएँ|పూర్తి ప్రయాణాన్ని ప్రారంభించండి

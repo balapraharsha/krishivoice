@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KrishiVoice Workspace</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="theme.css">
+<script defer src="ui.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8ef;color:#163d2b;font:17px/1.5 system-ui}
+header,main{width:min(1080px,90vw);margin:auto}header{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #c8d6c6}
+main{padding:clamp(24px,5vw,68px) 0}h1{font:normal clamp(42px,6vw,78px)/1.06 Georgia;margin:0 0 18px}
+a{color:inherit;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:32px 0}
+nav a{display:grid;grid-template-columns:1fr auto;gap:6px 18px;background:white;border:1px solid #ccd7c7;border-radius:17px;padding:24px;text-decoration:none}
+strong{font-size:22px}nav span{grid-column:1;color:#4c6656}nav b{grid-column:2;grid-row:1/3;align-self:center;font-size:26px}
+nav a:hover{background:#ebf1db}a:focus-visible{outline:3px solid #186697;outline-offset:3px}
+aside{background:#163d2b;color:#f8f8ef;padding:20px 24px;border-radius:17px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}aside strong{margin-right:auto}
+aside a{padding:10px 0;color:#ecf8bf}
+@media(max-width:650px){nav{grid-template-columns:1fr;margin:18px 0;gap:10px}nav a{padding:16px}aside{display:grid;gap:4px}}
+</style></head>
+<body>
+<header><a href="./"><img src="wordmark-light.svg" width="168" height="36" alt="KrishiVoice"></a></header>
+<main>
+<h1>Who are you?</h1>
+<p>Choose your assigned role. A personal staff key is required to sign in.</p>
+<nav aria-label="Staff sign-in">
+<a href="./desk.html?staff=worker"><strong>Field worker</strong><span>Record observations and confirm evidence.</span><b aria-hidden="true">→</b></a>
+<a href="./desk.html?staff=supervisor"><strong>Supervisor</strong><span>Assign inspections and track overdue cases.</span><b aria-hidden="true">→</b></a>
+<a href="./desk.html?staff=expert"><strong>Expert</strong><span>Review evidence and approve updates.</span><b aria-hidden="true">→</b></a>
+<a href="./desk.html?staff=farmer"><strong>Farmer</strong><span>Listen to approved messages and respond.</span><b aria-hidden="true">→</b></a>
+</nav>
+<aside><strong>Review without a staff key</strong><a href="./simulation">Guided Journey</a><a href="./desk.html?live">Live Sandbox</a><a href="./desk.html?rehearse">Offline demo</a></aside>
+</main></body></html>

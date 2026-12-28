@@ -12,6 +12,18 @@ try{
  for(const width of [390,1440]){
   const p=await browser.newPage({viewport:{width,height:900}})
   p.on('pageerror',e=>errors.push(e.message))
+  await p.goto(server.url+'/workspace')
+  for(const language of ['hi','te','en']){
+   await p.selectOption('#interface select',language)
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
+  }
+  for(const role of ['worker','supervisor','expert','farmer']){
+   await p.click('a[href$="staff='+role+'"]')
+   await p.waitForSelector('#signin:visible',{timeout:6000})
+   assert.equal(await p.isVisible('#capture'),false)
+   assert.equal(await p.isVisible('#roles'),false)
+   await p.goto(server.url+'/workspace')
+  }
   await p.goto(server.url)
   await p.locator('a[href="./workflow-runner?demo=1"]').first().click()
   await p.waitForSelector('#outcome')
