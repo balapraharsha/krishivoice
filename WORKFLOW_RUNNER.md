@@ -105,3 +105,14 @@ Open **Try Guided Journey** from the home page or visit [the simulator](https://
 The guided candidate is tested by `evaluation/guided-browser.mjs` against the local coordinator, Worker and SQLite with mocked Sarvam endpoints. This covers desktop and mobile viewports, gates, pause, cancel, offline draft reload, archived playback and repeat without extra provider calls. [Phase 4 public Edge results](evaluation/phase4-public.json) at 470515f include a 390 px no-credit run and a 1440 px live Telugu run. Both reached resolution, replayed without further reservations and reloaded the same run ID. The live case used synthetic speech, four successful provider operations and ₹0.230 in reservations. Muted playback ended after 1.365 seconds. This check does not establish pronunciation or case-specific content. One earlier startup timed out before Play and another test process stalled. Neither started a live case.
 
 The workspace candidate refreshes the allowance from the coordinator, distinguishes generic acknowledgements from observation readbacks and provides a slow-connection message. These changes still need a public check. The staff entry screen does not provision keys. Authenticated field validation, real farmer delivery and human language review remain separate from this simulation.
+
+## Real-input checks
+
+At f2e746b, open [Workspace](https://krishivoice-vercel.vercel.app/workspace) and choose **Live Sandbox**. Read the consent and retention notice. Use non-sensitive observations only. Select the report language before typing or recording. Review the source and correct missing details before confirmation. In this sandbox the same visitor switches roles. In the staff pilot the server checks the assigned identity.
+
+[Public evidence](evaluation/phase5-public.json) records the following separate runs.
+
+* Typed English millet observation. The source was preserved. 105B, Mayura and Bulbul returned HTTP 200. Translation remained a reference. The approved English original played for 2.645 seconds and the case was resolved after acknowledgement. The shared allowance decreased by ₹0.430.
+* Previously generated English millet speech. The draft ID survived an offline reload. Automatic delivery after reconnect produced a matching received case and two HTTP 200 receipts. The page request observer did not count background requests. The outbox emptied and the allowance decreased by ₹0.162.
+
+The phase 6 candidate adds focused clarification prompts, staff incident confirmation, reviewed translation playback for authorized staff cases and direct deployment checks for both entry routes. Text entered offline stays in the open form only. Audio drafts use IndexedDB. The typed browser regression runs against local mocks by default. The virtual microphone regression uses synthetic input. Neither is human-speech evidence.

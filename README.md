@@ -33,7 +33,9 @@ It is not a chatbot and does not diagnose disease. Every extracted value must be
 
 ## Workspace access
 
-The [workspace candidate](docs/workspace.html) routes staff through `/workspace` to their assigned sign-in. A role selection grants no permissions. A provisioned pilot key is required. Reviewers can use Guided Journey, Live Sandbox or the offline rehearsal without staff credentials. Supervisor attention filters combine with search, territory and case stage. A missing deadline does not count as overdue.
+The [workspace](https://krishivoice-vercel.vercel.app/workspace) routes staff to their assigned sign-in. A role selection grants no permissions. A provisioned pilot key is required. Reviewers can use Guided Journey, Live Sandbox or the offline rehearsal without staff credentials. Supervisor attention filters combine with search, territory and case stage. A missing deadline does not count as overdue.
+
+[Public workspace verification](evaluation/phase5-public.json) covers [mobile Telugu](evidence/workspace-public-390.jpg), [desktop English](evidence/workspace-public-1440.jpg), Hindi navigation, a new typed report and an offline synthetic WAV upload. The typed case reached resolution with simulated decisions. The uploaded case stopped at worker review. No human speech or signed-in staff deployment is asserted.
 
 ## Quick demonstration
 
@@ -277,7 +279,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 237 Node and 14 Python | Workspace candidate |
+| Automated tests | 238 Node and 14 Python | Real-input candidate |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |

@@ -1,0 +1,244 @@
+{
+  "url": "https://krishivoice-vercel.vercel.app/workspace",
+  "scope": "Edge. Signed-out access checks, sandbox roles simulated. No staff secrets or human participants. pre/post and reservedMilli in milli-rupees. played in seconds. Page posts counter excludes service-worker requests.",
+  "workspaces": [
+    {
+      "width": 390,
+      "version": "f2e746b020460c42d6d1966d0c74dbf543ab9345",
+      "at": "2026-12-28T22:04:20.001Z",
+      "roles": [
+        [
+          "worker",
+          "Worker sign in"
+        ],
+        [
+          "supervisor",
+          "Supervisor sign in"
+        ],
+        [
+          "expert",
+          "Expert sign in"
+        ],
+        [
+          "farmer",
+          "Farmer sign in"
+        ]
+      ],
+      "langs": [
+        [
+          "hi",
+          "आपकी भूमिका क्या है?"
+        ],
+        [
+          "te",
+          "మీ పాత్ర ఏమిటి?"
+        ],
+        [
+          "en",
+          "Who are you?"
+        ]
+      ],
+      "errors": [],
+      "live": true
+    },
+    {
+      "width": 1440,
+      "version": "f2e746b020460c42d6d1966d0c74dbf543ab9345",
+      "at": "2026-12-28T22:04:29.549Z",
+      "roles": [
+        [
+          "worker",
+          "Worker sign in"
+        ],
+        [
+          "supervisor",
+          "Supervisor sign in"
+        ],
+        [
+          "expert",
+          "Expert sign in"
+        ],
+        [
+          "farmer",
+          "Farmer sign in"
+        ]
+      ],
+      "langs": [
+        [
+          "hi",
+          "आपकी भूमिका क्या है?"
+        ],
+        [
+          "te",
+          "మీ పాత్ర ఏమిటి?"
+        ],
+        [
+          "en",
+          "Who are you?"
+        ]
+      ],
+      "errors": [],
+      "live": true
+    }
+  ],
+  "typed": {
+    "at": "2026-12-28T22:09:46.787Z",
+    "mode": "public sandbox",
+    "text": "Yesterday I saw curled leaves on millet in the western field.",
+    "message": "Millet report received. A field inspection is pending.",
+    "actors": "simulated",
+    "actions": [
+      {
+        "action": "text",
+        "status": 200,
+        "state": "received"
+      },
+      {
+        "action": "confirm",
+        "status": 200,
+        "state": "confirmed"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "assign",
+        "status": 200,
+        "state": "assigned"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "verify",
+        "status": 200,
+        "state": "verified"
+      },
+      {
+        "action": "approve",
+        "status": 200,
+        "state": "approved"
+      },
+      {
+        "action": "translate",
+        "status": 200,
+        "state": "approved"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "voice",
+        "status": 200
+      },
+      {
+        "action": "acknowledge",
+        "status": 200,
+        "state": "acknowledged"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "resolve",
+        "status": 200,
+        "state": "resolved"
+      }
+    ],
+    "errors": [],
+    "version": "f2e746b020460c42d6d1966d0c74dbf543ab9345",
+    "pre": 8516,
+    "receipts": [
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1111,
+        "reservedMilli": 100,
+        "at": 1798495790
+      },
+      {
+        "endpoint": "translate",
+        "status": 200,
+        "elapsedMs": 1363,
+        "reservedMilli": 135,
+        "at": 1798495800
+      },
+      {
+        "endpoint": "text-to-speech",
+        "status": 200,
+        "elapsedMs": 993,
+        "reservedMilli": 195,
+        "at": 1798495804
+      }
+    ],
+    "id": "359d4094-7ae5-4b5a-bb18-0b94d3ca038b",
+    "evidence": {
+      "crop": "millet",
+      "symptoms": "curled leaves",
+      "time": "Yesterday",
+      "location": "the western field",
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "leaves",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "translationWarnings": [],
+    "played": 2.645351,
+    "persisted": "resolved",
+    "post": 8086
+  },
+  "offlineUpload": {
+    "version": "f2e746b020460c42d6d1966d0c74dbf543ab9345",
+    "at": "2026-12-28T22:12:33.170Z",
+    "pre": 8086,
+    "input": "Previously generated synthetic English millet recording, uploaded as WAV. No physical microphone.",
+    "errors": [],
+    "draftRestored": true,
+    "id": "1dc9a9d3-5116-420d-9da8-232276a6d15a",
+    "posts": 0,
+    "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+    "evidence": {
+      "crop": "millet",
+      "symptoms": "curled leaves",
+      "time": "Yesterday",
+      "location": "the northern field",
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "leaves",
+      "precision": "field",
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "receipts": [
+      {
+        "endpoint": "speech-to-text",
+        "status": 200,
+        "elapsedMs": 1485,
+        "reservedMilli": 62,
+        "at": 1798495959
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1110,
+        "reservedMilli": 100,
+        "at": 1798495959
+      }
+    ],
+    "state": "received",
+    "drafts": 0,
+    "post": 7924
+  }
+}
