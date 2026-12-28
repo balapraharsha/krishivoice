@@ -1,0 +1,731 @@
+{
+  "input": "Synthetic speech. English uploaded, ten Indian languages from bundled recordings. Simulated decisions. Audio field is playback position in seconds. Duration is milliseconds. Pre and post are shared milli-INR allowance.",
+  "runs": [
+    {
+      "lang": "bn-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:53:40.420Z",
+      "pre": 18718,
+      "id": "07c6ccb7-c543-6006-0984-9809291bd598",
+      "state": "Completed",
+      "duration": 15698,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 322,
+          "reservedMilli": 32,
+          "at": 1798491224
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 409,
+          "reservedMilli": 100,
+          "at": 1798491224,
+          "tokens": {
+            "input": 238,
+            "output": 72
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 777,
+          "reservedMilli": 50,
+          "at": 1798491231
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 592,
+          "reservedMilli": 72,
+          "at": 1798491233
+        }
+      ],
+      "source": "ধানের পাতা হলুদ।",
+      "evidence": {
+        "crop": "ধানের",
+        "symptoms": "পাতা হলুদ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "পাতা",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "রিপোর্ট পাওয়া গেছে।",
+      "translation": "The report has been received.",
+      "audio": 0.021819,
+      "report": true,
+      "persisted": true,
+      "post": 18464
+    },
+    {
+      "lang": "en-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:55:25.276Z",
+      "pre": 17822,
+      "id": "e4e69b41-c304-71eb-6acb-74f82e48db60",
+      "state": "Completed",
+      "duration": 15025,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 819,
+          "reservedMilli": 62,
+          "at": 1798491330
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 456,
+          "reservedMilli": 100,
+          "at": 1798491330,
+          "tokens": {
+            "input": 245,
+            "output": 76
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 744,
+          "reservedMilli": 40,
+          "at": 1798491336
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 519,
+          "reservedMilli": 58,
+          "at": 1798491339
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "Report received.",
+      "translation": "रिपोर्ट प्राप्त हुआ।",
+      "audio": 0.081785,
+      "report": true,
+      "persisted": true,
+      "post": 17562
+    },
+    {
+      "lang": "gu-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:54:07.145Z",
+      "pre": 18464,
+      "id": "0c4d863e-4d62-5b16-ce15-ee8a18fd6bd1",
+      "state": "Completed",
+      "duration": 16079,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1139,
+          "reservedMilli": 32,
+          "at": 1798491252
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1065,
+          "reservedMilli": 100,
+          "at": 1798491252,
+          "tokens": {
+            "input": 242,
+            "output": 75
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 788,
+          "reservedMilli": 33,
+          "at": 1798491260
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 452,
+          "reservedMilli": 47,
+          "at": 1798491262
+        }
+      ],
+      "source": "ડાંગરના પાન પીળા છે.",
+      "evidence": {
+        "crop": "ડાંગરના",
+        "symptoms": "પાન પીળા છે",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "પાન",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "અહેવાલ મળ્યો.",
+      "translation": "The report has been received.",
+      "audio": 0.044003,
+      "report": true,
+      "persisted": true,
+      "post": 18252
+    },
+    {
+      "lang": "hi-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:51:01.686Z",
+      "pre": 20144,
+      "id": "5ce463dc-3688-db98-279b-39296bee614f",
+      "state": "Completed",
+      "duration": 17741,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1179,
+          "reservedMilli": 32,
+          "at": 1798491067
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 469,
+          "reservedMilli": 100,
+          "at": 1798491067,
+          "tokens": {
+            "input": 241,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1403,
+          "reservedMilli": 33,
+          "at": 1798491074
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 638,
+          "reservedMilli": 47,
+          "at": 1798491077
+        }
+      ],
+      "source": "धान की पत्तियाँ पीली हैं।",
+      "evidence": {
+        "crop": "धान",
+        "symptoms": "पत्तियाँ पीली हैं",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्तियाँ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "रिपोर्ट मिली।",
+      "translation": "The report arrived.",
+      "audio": 0.018262,
+      "report": true,
+      "persisted": true,
+      "post": 19932
+    },
+    {
+      "lang": "kn-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:52:22.953Z",
+      "pre": 19438,
+      "id": "dd09a96d-d266-472c-8b4d-f7496f38882a",
+      "state": "Completed",
+      "duration": 16316,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 395,
+          "reservedMilli": 32,
+          "at": 1798491146
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 435,
+          "reservedMilli": 100,
+          "at": 1798491146,
+          "tokens": {
+            "input": 243,
+            "output": 79
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 768,
+          "reservedMilli": 50,
+          "at": 1798491154
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 637,
+          "reservedMilli": 72,
+          "at": 1798491156
+        }
+      ],
+      "source": "ಭತ್ತದ ಎಲೆಗಳು ಹಳದಿ.",
+      "evidence": {
+        "crop": "ಭತ್ತದ",
+        "symptoms": "ಎಲೆಗಳು ಹಳದಿ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ಎಲೆಗಳು",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ವರದಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ.",
+      "translation": "The report has been received.",
+      "audio": 0.053392,
+      "report": true,
+      "persisted": true,
+      "post": 19184
+    },
+    {
+      "lang": "ml-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:52:49.928Z",
+      "pre": 19184,
+      "id": "a8daa96b-ccf6-d3af-2f0c-70b4eb2fff8b",
+      "state": "Completed",
+      "duration": 15412,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 352,
+          "reservedMilli": 32,
+          "at": 1798491173
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 413,
+          "reservedMilli": 100,
+          "at": 1798491173,
+          "tokens": {
+            "input": 243,
+            "output": 80
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 766,
+          "reservedMilli": 50,
+          "at": 1798491180
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 557,
+          "reservedMilli": 72,
+          "at": 1798491182
+        }
+      ],
+      "source": "നെല്ലിലെ ഇലകൾ മഞ്ഞ നിറം.",
+      "evidence": {
+        "crop": "നെല്ലിലെ",
+        "symptoms": "ഇലകൾ മഞ്ഞ നിറം",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ഇലകൾ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "റിപ്പോർട്ട് ലഭിച്ചു.",
+      "translation": "The report has been received.",
+      "audio": 0.003237,
+      "report": true,
+      "persisted": true,
+      "post": 18930
+    },
+    {
+      "lang": "mr-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:53:15.792Z",
+      "pre": 18930,
+      "id": "c0ad6032-d773-6a85-cd83-dbfec9349b4d",
+      "state": "Completed",
+      "duration": 15026,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 374,
+          "reservedMilli": 32,
+          "at": 1798491199
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 437,
+          "reservedMilli": 100,
+          "at": 1798491199,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 765,
+          "reservedMilli": 33,
+          "at": 1798491206
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 459,
+          "reservedMilli": 47,
+          "at": 1798491208
+        }
+      ],
+      "source": "भाताची पाने पिवळी आहेत।",
+      "evidence": {
+        "crop": "भाताची",
+        "symptoms": "पाने पिवळी आहेत",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पाने",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "अहवाल मिळाला.",
+      "translation": "The report has arrived.",
+      "audio": 0.096479,
+      "report": true,
+      "persisted": true,
+      "post": 18718
+    },
+    {
+      "lang": "od-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:55:01.008Z",
+      "pre": 18046,
+      "id": "9f9d4410-e5de-5087-650e-e40ec7e7bc39",
+      "state": "Completed",
+      "duration": 13888,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 317,
+          "reservedMilli": 32,
+          "at": 1798491304
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 406,
+          "reservedMilli": 100,
+          "at": 1798491304,
+          "tokens": {
+            "input": 239,
+            "output": 72
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 750,
+          "reservedMilli": 38,
+          "at": 1798491310
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 478,
+          "reservedMilli": 54,
+          "at": 1798491312
+        }
+      ],
+      "source": "ଧାନପତ୍ର ହଳଦିଆ।",
+      "evidence": {
+        "crop": "ଧାନ",
+        "symptoms": "ପତ୍ର ହଳଦିଆ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ପତ୍ର",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ରିପୋର୍ଟ ମିଳିଲା।",
+      "translation": "The report has arrived.",
+      "audio": 0.064198,
+      "report": true,
+      "persisted": true,
+      "post": 17822
+    },
+    {
+      "lang": "pa-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:54:34.113Z",
+      "pre": 18252,
+      "id": "5982534b-32d7-1eff-3549-d6c16570a40b",
+      "state": "Completed",
+      "duration": 16411,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1126,
+          "reservedMilli": 32,
+          "at": 1798491279
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1030,
+          "reservedMilli": 100,
+          "at": 1798491279,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1382,
+          "reservedMilli": 30,
+          "at": 1798491286
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 663,
+          "reservedMilli": 44,
+          "at": 1798491289
+        }
+      ],
+      "source": "ਝੋਨੇ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹਨ।",
+      "evidence": {
+        "crop": "ਝੋਨੇ",
+        "symptoms": "ਪੱਤੇ ਪੀਲੇ ਹਨ",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ਪੱਤੇ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "ਰਿਪੋਰਟ ਮਿਲੀ।",
+      "translation": "The report has arrived.",
+      "audio": 0.085956,
+      "report": true,
+      "persisted": true,
+      "post": 18046
+    },
+    {
+      "lang": "ta-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:51:56.790Z",
+      "pre": 19702,
+      "id": "48aa5b42-f40a-29c6-b392-82ef50b11d50",
+      "state": "Completed",
+      "duration": 15358,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 542,
+          "reservedMilli": 42,
+          "at": 1798491120
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 517,
+          "reservedMilli": 100,
+          "at": 1798491120,
+          "tokens": {
+            "input": 242,
+            "output": 78
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 779,
+          "reservedMilli": 50,
+          "at": 1798491127
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 557,
+          "reservedMilli": 72,
+          "at": 1798491130
+        }
+      ],
+      "source": "நெல் இலைகள் மஞ்சள் நிறம்.",
+      "evidence": {
+        "crop": "நெல்",
+        "symptoms": "இலைகள் மஞ்சள் நிறம்",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "இலைகள்",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "அறிக்கை பெறப்பட்டது.",
+      "translation": "The report has been received.",
+      "audio": 0.092535,
+      "report": true,
+      "persisted": true,
+      "post": 19438
+    },
+    {
+      "lang": "te-IN",
+      "version": "57cada9f3f87e09f38347ddfc616b5c6752a8b0a",
+      "at": "2026-12-28T20:51:31.567Z",
+      "pre": 19932,
+      "id": "0104e7cf-0c14-d8c8-b3f0-c12eae328a5c",
+      "state": "Completed",
+      "duration": 15294,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 350,
+          "reservedMilli": 32,
+          "at": 1798491095
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 403,
+          "reservedMilli": 100,
+          "at": 1798491095,
+          "tokens": {
+            "input": 242,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 763,
+          "reservedMilli": 40,
+          "at": 1798491102
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 648,
+          "reservedMilli": 58,
+          "at": 1798491104
+        }
+      ],
+      "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+      "evidence": {
+        "crop": "వరి",
+        "symptoms": "ఆకులు పసుపుగా ఉన్నాయి",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ఆకులు",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "నివేదిక అందింది.",
+      "translation": "The report has arrived.",
+      "audio": 0.006253,
+      "report": true,
+      "persisted": true,
+      "post": 19702
+    }
+  ]
+}

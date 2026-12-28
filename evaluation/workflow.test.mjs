@@ -306,3 +306,14 @@ for(const status of [400,401,402,403,404,500,200])test('KV-06/07/08 extraction a
   }finally{Date.now=real}
  }
 })
+
+test('KV-05 all observed public samples can use a safe grounded receipt',async()=>{
+ const {observationReceipt}=await import('../vercel/receipts.mjs')
+ const {runs}=JSON.parse((await import('node:fs')).readFileSync('evaluation/public-languages.json'))
+ assert.equal(runs.length,11)
+ for(const r of runs){
+  const text=observationReceipt({...r,facts:r.evidence},'fallback')
+  assert.notEqual(text,'fallback',r.lang)
+  assert.ok(text.includes(r.evidence.crop)&&text.includes(r.evidence.symptoms)&&text.length<=120)
+ }
+})
