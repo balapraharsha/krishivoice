@@ -4,7 +4,13 @@
 
 The live demonstration uses real services and simulated human decisions. It demonstrates a receipt, never a diagnosis, pesticide recommendation, verified visit or real intervention. The no-credit option must be selected explicitly when the original Worker has no credits. The Worker exposes only a coarse online flag, so a run may still stop when the next reservation exceeds the remaining balance.
 
+## Owned Worker release candidate
+
+Use **Run no-credit demo** for a synthetic case. The six phase groups retain the original 25 stages. The technical report preserves Skipped for an unnecessary step. Rate-limited runs block subsequent steps and permit a retry only with a known deadline and remaining attempts. For a hard ceiling, choose the explicit synthetic path or reset. Reset deletes the current private case after confirmation. The public deployment must pass the [cutover checks](DEPLOYMENT.md) before relying on the new controls.
+
 ## Release freeze
+
+Historical release record follows.
 
 Vercel deployment dpl_Arh88Hw5U5xaeefJzXAdeWNx7TJL runs the updated interface and server function. The original Sites project returned 404 for write credentials and the account listed no editable projects. Its deployed Worker and D1 schema remain unchanged. No substitute backend was created.
 

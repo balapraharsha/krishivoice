@@ -15,6 +15,15 @@ async function cf(path,body){
   body:body&&JSON.stringify(body),redirect:'error'})
  const json=await response.json()
  if(!response.ok||!json.success){
+  if([401,403].includes(response.status)){
+   for(const scope of ['user','accounts/'+e.CLOUDFLARE_ACCOUNT_ID]){
+    const verification=await fetch('https://api.cloudflare.com/client/v4/'+scope+'/tokens/verify',{
+     headers:{authorization:'Bearer '+e.CLOUDFLARE_API_TOKEN},redirect:'error'})
+    const active=verification.ok&&(await verification.json()).result?.status==='active'
+    console.log(scope==='user'?'User token':'Account token',verification.status,active?'active':'unconfirmed')
+    if(active)break
+   }
+  }
   const codes=json.errors?.map(x=>x.code).join(',')
   throw Error('Cloudflare '+path+' HTTP '+response.status+' codes '+codes)
  }

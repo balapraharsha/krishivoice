@@ -1,5 +1,9 @@
 ![KrishiVoice — From Field Voice to Field Action.](evidence/showcase/social.png)
 
+[Release checks, setup and migration](DEPLOYMENT.md) · [Browser audit](evaluation/phase0.json) · [Worker 429 reproduction](evaluation/phase0-quota.json)
+
+The owned Worker migration requires a successful Actions release and a matching health version. Earlier public results below describe the legacy deployment. New D1 sessions do not import private records from the previous site.
+
 **[Run Complete Workflow](https://krishivoice-vercel.vercel.app/workflow-runner)** · [Reviewer guide and API](WORKFLOW_RUNNER.md) · [Public run evidence](evaluation/workflow-public.json)
 
 The [Workflow Lab release audit](WORKFLOW_RUNNER.md#release-freeze) covers the original Worker, consented microphone and upload controls, and real Sarvam calls. No reviewer credentials are required. A live Hindi case resolved. The latest public Telugu upload returned HTTP 429. Select Synthetic Demo for the verified no-credit path when the shared quota is unavailable. Worker, supervisor, expert and farmer actions are simulated. The separate consented-input sandbox below still needs its Worker release.

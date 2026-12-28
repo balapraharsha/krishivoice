@@ -20,7 +20,7 @@ function products(){
  for(const [name,n,why] of names){
   const e=r?.events[n-1],a=n===7?r?.events[4]:e
   const path={5:'speech-to-text',7:'v2/chat/completions',18:'translate',19:'text-to-speech'}[n]
-  const receipt=r?.providerReceipts?.find(item=>item.endpoint===path)
+  const receipt=r?.events.flatMap(event=>event.calls||[]).flatMap(call=>call.provider||[]).findLast(item=>item.endpoint===path)||r?.providerReceipts?.find(item=>item.endpoint===path)
   const state=!n||e?.status==='Skipped'||!r&&($('mode').value==='synthetic'||n===5&&$('kind').value==='text')?'Not required for this run':e?.status||'Awaiting execution'
   const worker=(n===7&&r?.kind==='text'?e:a)?.calls?.filter(c=>['sync','text','translate','voice'].includes(c.action))||[]
   details($(n?'products':'optional'),name,state,[why,...worker.map(c=>'Worker HTTP '+c.http+' · '+c.ms+' ms'),receipt?'Sarvam HTTP '+receipt.status+' · '+receipt.elapsedMs+' ms · ₹'+(receipt.reservedMilli/1000).toFixed(3)+' reserved'+(receipt.tokens?' · '+receipt.tokens.input+' input / '+receipt.tokens.output+' output tokens':''):worker.length?'Provider metadata unavailable':'',e?.output].filter(Boolean).join('\n'))
@@ -56,7 +56,7 @@ function render(data){
  const failure=r.state==='Failed'
  const limited=failure&&r.events[r.step-1]?.status==='Rate limited'
  $('cancel').hidden=!['Running','Awaiting input','Awaiting human approval'].includes(r.state)
- $('demo').hidden=!failure
+ $('demo').hidden=!failure||recording?.state==='recording'
  clearTimeout(timer)
  $('retry').disabled=true
  function retryClock(){
@@ -76,7 +76,7 @@ function render(data){
  if(done&&r.mode==='manual')$('status').textContent='Manual review'
  $('bar').value=count('Completed')+count('Skipped')+count('Simulated')
  $('stats').replaceChildren()
- for(const [k,v] of Object.entries({Stages:25,Completed:count('Completed'),'Case':r.caseState||'pending',[r.providerReceipts?.length?'Sarvam receipts':'Live API steps']:r.providerReceipts?.length||r.events.filter(e=>e.type==='Live external API').length,Simulated:count('Simulated'),Failed:count('Failed')+count('Rate limited'),Duration:(r.duration/1000).toFixed(1)+' s',[r.tokenEstimate!=null?'Estimated cost':'Est. excl. 105B']:'₹'+(r.estimate+(r.tokenEstimate||0)).toFixed(3)})){
+ for(const [k,v] of Object.entries({Stages:25,Completed:count('Completed'),'Case':r.caseState||(failure?'Not confirmed':r.state==='Cancelled'?'Cancelled':'Awaiting creation'),[r.providerReceipts?.length?'Sarvam receipts':'Live API steps']:r.providerReceipts?.length||r.events.filter(e=>e.type==='Live external API').length,Simulated:count('Simulated'),Failed:count('Failed')+count('Rate limited'),Duration:(r.duration/1000).toFixed(1)+' s',[r.tokenEstimate!=null?'Estimated cost':'Est. excl. 105B']:'₹'+(r.estimate+(r.tokenEstimate||0)).toFixed(3)})){
   put(put($('stats'),'div',k),'b',v)
  }
  timeline(r.events,r.step,done,failure)
@@ -107,7 +107,7 @@ async function loop(data){
   }
   render(await api('step',body))
  }
- if(stop&&r.state!=='Completed'&&r.state!=='Cancelled')render(await api('cancel',{}))
+ if(stop&&['Running','Awaiting input','Awaiting human approval'].includes(r.state))render(await api('cancel',{}))
  if(r.state==='Completed'){
   render(await api('report'))
   if(r.audioHash&&$('speech').hidden)render(await api('audio',{}))
@@ -166,8 +166,8 @@ $('record').onclick=async()=>{
   if(!window.MediaRecorder){stream.getTracks().forEach(t=>t.stop());throw Error('Unsupported recorder')}
   const rec=recording=new MediaRecorder(stream),chunks=[]
   rec.ondataavailable=e=>chunks.push(e.data)
-  rec.onstop=()=>{$('kind').disabled=false;stream.getTracks().forEach(t=>t.stop());show(new Blob(chunks,{type:rec.mimeType}));$('record').textContent='Record again';$('run').disabled=false}
-  rec.start();$('kind').disabled=true;$('record').textContent='Stop recording';$('run').disabled=true
+  rec.onstop=()=>{$('demo').disabled=false;$('kind').disabled=false;stream.getTracks().forEach(t=>t.stop());show(new Blob(chunks,{type:rec.mimeType}));$('record').textContent='Record again';$('run').disabled=false}
+  rec.start();$('demo').disabled=true;$('kind').disabled=true;$('record').textContent='Stop recording';$('run').disabled=true
   setTimeout(()=>{if(rec.state==='recording')rec.stop()},29000)
  }catch{message('Microphone unavailable. Upload a clip instead.')}
 }
