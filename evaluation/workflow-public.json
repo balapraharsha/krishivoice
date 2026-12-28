@@ -1,0 +1,2192 @@
+[
+  {
+    "id": "4c11f18e-c46c-db8c-896c-171de14171e1",
+    "caseId": "4c11f18e-c46c-db8c-896c-171de14171e1",
+    "state": "Completed",
+    "mode": "live",
+    "kind": "demo",
+    "lang": "hi-IN",
+    "started": 1798473374980,
+    "ended": 1798473390751,
+    "expires": 1798556173965,
+    "duration": 15771,
+    "step": 26,
+    "events": [
+      {
+        "number": 1,
+        "name": "Configuration",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "live · hi-IN",
+        "start": 1798473374980,
+        "end": 1798473374980,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 2,
+        "name": "Consent and input",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Demo consent recorded · demo",
+        "start": 1798473374980,
+        "end": 1798473374980,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 3,
+        "name": "Private workspace",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Isolated Worker session",
+        "start": 1798473374980,
+        "end": 1798473374980,
+        "ms": 0,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 161
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "name": "Observation intake",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "2 s WAV accepted",
+        "start": 1798473374980,
+        "end": 1798473374980,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 5,
+        "name": "Saaras transcription",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Saaras v4 · bundled sync",
+        "start": 1798473375663,
+        "end": 1798473378444,
+        "ms": 2781,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 167
+          },
+          {
+            "action": "sync",
+            "http": 200,
+            "ms": 2614
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "name": "Transcript review",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Source received",
+        "start": 1798473378444,
+        "end": 1798473378444,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 7,
+        "name": "105B extraction",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Sarvam 105B · same sync request",
+        "start": 1798473375663,
+        "end": 1798473378444,
+        "ms": 2781,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 8,
+        "name": "Structured observation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "3 populated fields",
+        "start": 1798473378444,
+        "end": 1798473378444,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 9,
+        "name": "Source validation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Nonempty values found in source",
+        "start": 1798473378444,
+        "end": 1798473378444,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 10,
+        "name": "Missing information",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Missing time, location",
+        "start": 1798473378444,
+        "end": 1798473378444,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 11,
+        "name": "Worker confirmation",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration worker",
+        "start": 1798473378703,
+        "end": 1798473379125,
+        "ms": 422,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 166
+          },
+          {
+            "action": "confirm",
+            "http": 200,
+            "ms": 256
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "name": "Case readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "4c11f18e-c46c-db8c-896c-171de14171e1",
+        "start": 1798473379125,
+        "end": 1798473379278,
+        "ms": 153,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 153
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "name": "Duplicates and priority",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "1 matching ID · due 1798559778 · no geographic data",
+        "start": 1798473379278,
+        "end": 1798473379278,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 14,
+        "name": "Assign inspection",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demo agronomist",
+        "start": 1798473379556,
+        "end": 1798473380219,
+        "ms": 663,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 161
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 205
+          },
+          {
+            "action": "assign",
+            "http": 200,
+            "ms": 297
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "name": "Review record",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Record reviewed only",
+        "start": 1798473380484,
+        "end": 1798473381128,
+        "ms": 644,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 164
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 216
+          },
+          {
+            "action": "verify",
+            "http": 200,
+            "ms": 264
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "name": "Draft receipt",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Receipt only for confirmed report 4c11f18e",
+        "start": 1798473381128,
+        "end": 1798473381128,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 17,
+        "name": "Approve source message",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "रिपोर्ट मिली।",
+        "start": 1798473381400,
+        "end": 1798473381886,
+        "ms": 486,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 200
+          },
+          {
+            "action": "approve",
+            "http": 200,
+            "ms": 285
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "name": "Translate receipt",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Mayura v1 · English reference only",
+        "start": 1798473382189,
+        "end": 1798473385208,
+        "ms": 3019,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 159
+          },
+          {
+            "action": "translate",
+            "http": 200,
+            "ms": 2860
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "name": "Generate farmer speech",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Bulbul v3 · approved original",
+        "start": 1798473385486,
+        "end": 1798473387350,
+        "ms": 1864,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 175
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 205
+          },
+          {
+            "action": "voice",
+            "http": 200,
+            "ms": 1483
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "name": "Verify audio storage",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Cache digest matched",
+        "start": 1798473388029,
+        "end": 1798473388593,
+        "ms": 564,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 185
+          },
+          {
+            "action": "voice",
+            "http": 200,
+            "ms": 379
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "name": "Farmer dashboard",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Available in isolated farmer desk",
+        "start": 1798473388593,
+        "end": 1798473388593,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 22,
+        "name": "Acknowledge",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration farmer",
+        "start": 1798473388965,
+        "end": 1798473389399,
+        "ms": 434,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 164
+          },
+          {
+            "action": "acknowledge",
+            "http": 200,
+            "ms": 270
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "name": "Resolve",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration supervisor",
+        "start": 1798473389668,
+        "end": 1798473390308,
+        "ms": 640,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 160
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 217
+          },
+          {
+            "action": "resolve",
+            "http": 200,
+            "ms": 263
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "name": "Database readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Resolved case, version and history read back",
+        "start": 1798473390588,
+        "end": 1798473390751,
+        "ms": 163,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 163
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "name": "Execution report",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Session report ready",
+        "start": 1798473390751,
+        "end": 1798473390751,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      }
+    ],
+    "attempt": 0,
+    "limitations": "Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. English reference translation is not released as advice.",
+    "audioHash": "0fec2a6b2ef46da5a1cd4081c924c3fcc6c0393e0095730bf08b262f95c69b20",
+    "source": "धान की पत्तियाँ पीली हैं।",
+    "evidence": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली हैं",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तियाँ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "धान",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 7,
+        "end": 24,
+        "quote": "पत्तियाँ पीली हैं",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 7,
+        "end": 15,
+        "quote": "पत्तियाँ",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "history": [
+      {
+        "role": "worker",
+        "action": "sync",
+        "at": 1798473375
+      },
+      {
+        "role": "worker",
+        "action": "confirm",
+        "at": 1798473378
+      },
+      {
+        "role": "supervisor",
+        "action": "assign",
+        "at": 1798473379
+      },
+      {
+        "role": "expert",
+        "action": "verify",
+        "at": 1798473380
+      },
+      {
+        "role": "expert",
+        "action": "approve",
+        "at": 1798473381
+      },
+      {
+        "role": "expert",
+        "action": "translate",
+        "at": 1798473382
+      },
+      {
+        "role": "farmer",
+        "action": "acknowledge",
+        "at": 1798473389
+      },
+      {
+        "role": "supervisor",
+        "action": "resolve",
+        "at": 1798473390
+      }
+    ],
+    "caseState": "resolved",
+    "update": "रिपोर्ट मिली।",
+    "translation": "The report arrived.",
+    "estimate": 0.08133333333333334
+  },
+  {
+    "id": "bbcf1bb7-a4a2-daea-97a8-deecc3b879f6",
+    "caseId": "bbcf1bb7-a4a2-daea-97a8-deecc3b879f6",
+    "state": "Completed",
+    "mode": "live",
+    "kind": "demo",
+    "lang": "te-IN",
+    "started": 1798473431317,
+    "ended": 1798473446460,
+    "expires": 1798556230046,
+    "duration": 15143,
+    "step": 26,
+    "events": [
+      {
+        "number": 1,
+        "name": "Configuration",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "live · te-IN",
+        "start": 1798473431317,
+        "end": 1798473431317,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 2,
+        "name": "Consent and input",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Demo consent recorded · demo",
+        "start": 1798473431317,
+        "end": 1798473431317,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 3,
+        "name": "Private workspace",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Isolated Worker session",
+        "start": 1798473431317,
+        "end": 1798473431317,
+        "ms": 0,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 171
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "name": "Observation intake",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "2 s WAV accepted",
+        "start": 1798473431317,
+        "end": 1798473431317,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 5,
+        "name": "Saaras transcription",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Saaras v4 · bundled sync",
+        "start": 1798473431978,
+        "end": 1798473435494,
+        "ms": 3516,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 172
+          },
+          {
+            "action": "sync",
+            "http": 200,
+            "ms": 3344
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "name": "Transcript review",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Source received",
+        "start": 1798473435494,
+        "end": 1798473435494,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 7,
+        "name": "105B extraction",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Sarvam 105B · same sync request",
+        "start": 1798473431978,
+        "end": 1798473435494,
+        "ms": 3516,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 8,
+        "name": "Structured observation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "3 populated fields",
+        "start": 1798473435494,
+        "end": 1798473435494,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 9,
+        "name": "Source validation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Nonempty values found in source",
+        "start": 1798473435494,
+        "end": 1798473435494,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 10,
+        "name": "Missing information",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Missing time, location",
+        "start": 1798473435495,
+        "end": 1798473435495,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 11,
+        "name": "Worker confirmation",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration worker",
+        "start": 1798473435767,
+        "end": 1798473436188,
+        "ms": 421,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 167
+          },
+          {
+            "action": "confirm",
+            "http": 200,
+            "ms": 254
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "name": "Case readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "bbcf1bb7-a4a2-daea-97a8-deecc3b879f6",
+        "start": 1798473436188,
+        "end": 1798473436344,
+        "ms": 156,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 156
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "name": "Duplicates and priority",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "1 matching ID · due 1798559835 · no geographic data",
+        "start": 1798473436344,
+        "end": 1798473436344,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 14,
+        "name": "Assign inspection",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demo agronomist",
+        "start": 1798473436644,
+        "end": 1798473437354,
+        "ms": 710,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 161
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 214
+          },
+          {
+            "action": "assign",
+            "http": 200,
+            "ms": 335
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "name": "Review record",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Record reviewed only",
+        "start": 1798473437649,
+        "end": 1798473438361,
+        "ms": 712,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 172
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 213
+          },
+          {
+            "action": "verify",
+            "http": 200,
+            "ms": 327
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "name": "Draft receipt",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Receipt only for confirmed report bbcf1bb7",
+        "start": 1798473438361,
+        "end": 1798473438361,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 17,
+        "name": "Approve source message",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "నివేదిక అందింది.",
+        "start": 1798473438656,
+        "end": 1798473439064,
+        "ms": 408,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 156
+          },
+          {
+            "action": "approve",
+            "http": 200,
+            "ms": 252
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "name": "Translate receipt",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Mayura v1 · English reference only",
+        "start": 1798473439337,
+        "end": 1798473440956,
+        "ms": 1619,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 145
+          },
+          {
+            "action": "translate",
+            "http": 200,
+            "ms": 1474
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "name": "Generate farmer speech",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Bulbul v3 · approved original",
+        "start": 1798473441249,
+        "end": 1798473443180,
+        "ms": 1931,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 150
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 214
+          },
+          {
+            "action": "voice",
+            "http": 200,
+            "ms": 1566
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "name": "Verify audio storage",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Cache digest matched",
+        "start": 1798473443879,
+        "end": 1798473444412,
+        "ms": 533,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 152
+          },
+          {
+            "action": "voice",
+            "http": 200,
+            "ms": 381
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "name": "Farmer dashboard",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Available in isolated farmer desk",
+        "start": 1798473444412,
+        "end": 1798473444412,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 22,
+        "name": "Acknowledge",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration farmer",
+        "start": 1798473444680,
+        "end": 1798473445143,
+        "ms": 463,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 161
+          },
+          {
+            "action": "acknowledge",
+            "http": 200,
+            "ms": 302
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "name": "Resolve",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration supervisor",
+        "start": 1798473445400,
+        "end": 1798473446033,
+        "ms": 633,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 178
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 199
+          },
+          {
+            "action": "resolve",
+            "http": 200,
+            "ms": 255
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "name": "Database readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Resolved case, version and history read back",
+        "start": 1798473446312,
+        "end": 1798473446460,
+        "ms": 148,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 148
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "name": "Execution report",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Session report ready",
+        "start": 1798473446460,
+        "end": 1798473446460,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      }
+    ],
+    "attempt": 0,
+    "limitations": "Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. English reference translation is not released as advice.",
+    "audioHash": "b45c186f530ff368e5035ba2d2868ee32707e6115e2970204b6c5a0dba70c92c",
+    "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+    "evidence": {
+      "crop": "వరి",
+      "symptoms": "ఆకులు పసుపుగా ఉన్నాయి",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ఆకులు",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "వరి",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 4,
+        "end": 25,
+        "quote": "ఆకులు పసుపుగా ఉన్నాయి",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 4,
+        "end": 9,
+        "quote": "ఆకులు",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "history": [
+      {
+        "role": "worker",
+        "action": "sync",
+        "at": 1798473432
+      },
+      {
+        "role": "worker",
+        "action": "confirm",
+        "at": 1798473435
+      },
+      {
+        "role": "supervisor",
+        "action": "assign",
+        "at": 1798473437
+      },
+      {
+        "role": "expert",
+        "action": "verify",
+        "at": 1798473438
+      },
+      {
+        "role": "expert",
+        "action": "approve",
+        "at": 1798473438
+      },
+      {
+        "role": "expert",
+        "action": "translate",
+        "at": 1798473439
+      },
+      {
+        "role": "farmer",
+        "action": "acknowledge",
+        "at": 1798473444
+      },
+      {
+        "role": "supervisor",
+        "action": "resolve",
+        "at": 1798473445
+      }
+    ],
+    "caseState": "resolved",
+    "update": "నివేదిక అందింది.",
+    "translation": "The report has arrived.",
+    "estimate": 0.09633333333333333
+  },
+  {
+    "id": "5f23cbad-d891-9a6d-cb45-66c8797bffba",
+    "caseId": "5f23cbad-d891-9a6d-cb45-66c8797bffba",
+    "failures": [],
+    "inputSeconds": 0,
+    "state": "Completed",
+    "mode": "synthetic",
+    "kind": "demo",
+    "lang": "hi-IN",
+    "started": 1798473556657,
+    "ended": 1798473565346,
+    "expires": 1798556356167,
+    "duration": 8689,
+    "step": 26,
+    "events": [
+      {
+        "number": 1,
+        "name": "Configuration",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "synthetic · hi-IN",
+        "start": 1798473556835,
+        "end": 1798473556835,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 2,
+        "name": "Consent and input",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Demo consent recorded · demo",
+        "start": 1798473556835,
+        "end": 1798473556835,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 3,
+        "name": "Private workspace",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Isolated Worker session",
+        "start": 1798473556657,
+        "end": 1798473556835,
+        "ms": 178,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 178
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "name": "Observation intake",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Synthetic input",
+        "start": 1798473556835,
+        "end": 1798473556835,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 5,
+        "name": "Saaras transcription",
+        "type": "Not completed",
+        "status": "Skipped",
+        "output": "No speech service",
+        "start": 1798473557104,
+        "end": 1798473557646,
+        "ms": 542,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 166
+          },
+          {
+            "action": "sample",
+            "http": 200,
+            "ms": 376
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "name": "Transcript review",
+        "type": "Synthetic fixture",
+        "status": "Simulated",
+        "output": "Source received",
+        "start": 1798473557646,
+        "end": 1798473557646,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 7,
+        "name": "105B extraction",
+        "type": "Synthetic fixture",
+        "status": "Simulated",
+        "output": "Fixture fields",
+        "start": 1798473557104,
+        "end": 1798473557646,
+        "ms": 542,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 8,
+        "name": "Structured observation",
+        "type": "Synthetic fixture",
+        "status": "Simulated",
+        "output": "3 populated fields",
+        "start": 1798473557646,
+        "end": 1798473557646,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 9,
+        "name": "Source validation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Nonempty values found in source",
+        "start": 1798473557646,
+        "end": 1798473557646,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 10,
+        "name": "Missing information",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Missing time, location",
+        "start": 1798473557646,
+        "end": 1798473557646,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 11,
+        "name": "Worker confirmation",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration worker",
+        "start": 1798473557936,
+        "end": 1798473558357,
+        "ms": 421,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 163
+          },
+          {
+            "action": "confirm",
+            "http": 200,
+            "ms": 258
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "name": "Case readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "5f23cbad-d891-9a6d-cb45-66c8797bffba",
+        "start": 1798473558357,
+        "end": 1798473558712,
+        "ms": 355,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 355
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "name": "Duplicates and priority",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "1 matching ID · priority 0 · due 2026-12-29T15:59:18.000Z · no geographic data",
+        "start": 1798473558714,
+        "end": 1798473558714,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 14,
+        "name": "Assign inspection",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demo agronomist",
+        "start": 1798473559048,
+        "end": 1798473559821,
+        "ms": 773,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 175
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 289
+          },
+          {
+            "action": "assign",
+            "http": 200,
+            "ms": 309
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "name": "Review record",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Record reviewed only",
+        "start": 1798473560099,
+        "end": 1798473560789,
+        "ms": 690,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 206
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 223
+          },
+          {
+            "action": "verify",
+            "http": 200,
+            "ms": 261
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "name": "Draft receipt",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Receipt only for confirmed report 5f23cbad",
+        "start": 1798473560789,
+        "end": 1798473560789,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 17,
+        "name": "Approve source message",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "रिपोर्ट मिली।",
+        "start": 1798473561097,
+        "end": 1798473561507,
+        "ms": 410,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 153
+          },
+          {
+            "action": "approve",
+            "http": 200,
+            "ms": 257
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "name": "Translate receipt",
+        "type": "Not completed",
+        "status": "Skipped",
+        "output": "No translation requested",
+        "start": 1798473561808,
+        "end": 1798473562012,
+        "ms": 204,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 204
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "name": "Generate farmer speech",
+        "type": "Not completed",
+        "status": "Skipped",
+        "output": "No synthesis",
+        "start": 1798473562311,
+        "end": 1798473562684,
+        "ms": 373,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 163
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 210
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "name": "Verify audio storage",
+        "type": "Not completed",
+        "status": "Skipped",
+        "output": "No audio",
+        "start": 1798473563016,
+        "end": 1798473563179,
+        "ms": 163,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 163
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "name": "Farmer dashboard",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Available in isolated farmer desk",
+        "start": 1798473563179,
+        "end": 1798473563179,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 22,
+        "name": "Acknowledge",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration farmer",
+        "start": 1798473563555,
+        "end": 1798473563946,
+        "ms": 391,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 146
+          },
+          {
+            "action": "acknowledge",
+            "http": 200,
+            "ms": 245
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "name": "Resolve",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration supervisor",
+        "start": 1798473564314,
+        "end": 1798473564919,
+        "ms": 605,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 161
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 196
+          },
+          {
+            "action": "resolve",
+            "http": 200,
+            "ms": 248
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "name": "Database readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Resolved case, version and history read back",
+        "start": 1798473565189,
+        "end": 1798473565346,
+        "ms": 157,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 157
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "name": "Execution report",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Session report ready",
+        "start": 1798473565346,
+        "end": 1798473565346,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      }
+    ],
+    "attempt": 0,
+    "limitations": "Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. English reference translation is not released as advice.",
+    "source": "धान की पत्तियाँ पीली हैं",
+    "evidence": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली हैं",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तियाँ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "धान",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 7,
+        "end": 24,
+        "quote": "पत्तियाँ पीली हैं",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 7,
+        "end": 15,
+        "quote": "पत्तियाँ",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "history": [
+      {
+        "role": "worker",
+        "action": "sample",
+        "at": 1798473557
+      },
+      {
+        "role": "worker",
+        "action": "confirm",
+        "at": 1798473558
+      },
+      {
+        "role": "supervisor",
+        "action": "assign",
+        "at": 1798473559
+      },
+      {
+        "role": "expert",
+        "action": "verify",
+        "at": 1798473560
+      },
+      {
+        "role": "expert",
+        "action": "approve",
+        "at": 1798473561
+      },
+      {
+        "role": "farmer",
+        "action": "acknowledge",
+        "at": 1798473563
+      },
+      {
+        "role": "supervisor",
+        "action": "resolve",
+        "at": 1798473564
+      }
+    ],
+    "caseState": "resolved",
+    "update": "रिपोर्ट मिली।",
+    "estimate": 0
+  },
+  {
+    "id": "35c4ac74-c344-792c-1340-e7224c9be771",
+    "caseId": "35c4ac74-c344-792c-1340-e7224c9be771",
+    "failures": [],
+    "inputSeconds": 2,
+    "state": "Completed",
+    "mode": "live",
+    "kind": "demo",
+    "lang": "hi-IN",
+    "started": 1798473575626,
+    "ended": 1798473590838,
+    "expires": 1798556374584,
+    "duration": 15212,
+    "step": 26,
+    "events": [
+      {
+        "number": 1,
+        "name": "Configuration",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "live · hi-IN",
+        "start": 1798473575804,
+        "end": 1798473575804,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 2,
+        "name": "Consent and input",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Demo consent recorded · demo",
+        "start": 1798473575804,
+        "end": 1798473575804,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 3,
+        "name": "Private workspace",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Isolated Worker session",
+        "start": 1798473575626,
+        "end": 1798473575804,
+        "ms": 178,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 176
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "name": "Observation intake",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "2 s WAV accepted",
+        "start": 1798473575804,
+        "end": 1798473575804,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 5,
+        "name": "Saaras transcription",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Saaras v4 · bundled sync",
+        "start": 1798473576253,
+        "end": 1798473579071,
+        "ms": 2818,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 162
+          },
+          {
+            "action": "sync",
+            "http": 200,
+            "ms": 2656
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "name": "Transcript review",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Source received",
+        "start": 1798473579071,
+        "end": 1798473579071,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 7,
+        "name": "105B extraction",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Sarvam 105B · same sync request",
+        "start": 1798473576253,
+        "end": 1798473579071,
+        "ms": 2818,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 8,
+        "name": "Structured observation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "3 populated fields",
+        "start": 1798473579071,
+        "end": 1798473579071,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 9,
+        "name": "Source validation",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Nonempty values found in source",
+        "start": 1798473579071,
+        "end": 1798473579071,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 10,
+        "name": "Missing information",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Missing time, location",
+        "start": 1798473579071,
+        "end": 1798473579071,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 11,
+        "name": "Worker confirmation",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration worker",
+        "start": 1798473579351,
+        "end": 1798473579777,
+        "ms": 426,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 174
+          },
+          {
+            "action": "confirm",
+            "http": 200,
+            "ms": 252
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "name": "Case readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "35c4ac74-c344-792c-1340-e7224c9be771",
+        "start": 1798473579777,
+        "end": 1798473579930,
+        "ms": 153,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 153
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "name": "Duplicates and priority",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "1 matching ID · priority 0 · due 2026-12-29T15:59:39.000Z · no geographic data",
+        "start": 1798473579930,
+        "end": 1798473579930,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 14,
+        "name": "Assign inspection",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demo agronomist",
+        "start": 1798473580195,
+        "end": 1798473580894,
+        "ms": 699,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 157
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 256
+          },
+          {
+            "action": "assign",
+            "http": 200,
+            "ms": 285
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "name": "Review record",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Record reviewed only",
+        "start": 1798473581142,
+        "end": 1798473581782,
+        "ms": 640,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 167
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 224
+          },
+          {
+            "action": "verify",
+            "http": 200,
+            "ms": 249
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "name": "Draft receipt",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Receipt only for confirmed report 35c4ac74",
+        "start": 1798473581782,
+        "end": 1798473581782,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 17,
+        "name": "Approve source message",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "रिपोर्ट मिली।",
+        "start": 1798473582063,
+        "end": 1798473582469,
+        "ms": 406,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 149
+          },
+          {
+            "action": "approve",
+            "http": 200,
+            "ms": 256
+          }
+        ]
+      },
+      {
+        "number": 18,
+        "name": "Translate receipt",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Mayura v1 · English reference only",
+        "start": 1798473582737,
+        "end": 1798473584328,
+        "ms": 1591,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 158
+          },
+          {
+            "action": "translate",
+            "http": 200,
+            "ms": 1432
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "name": "Generate farmer speech",
+        "type": "Live external API",
+        "status": "Completed",
+        "output": "Bulbul v3 · approved original",
+        "start": 1798473584626,
+        "end": 1798473587263,
+        "ms": 2637,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 173
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 200
+          },
+          {
+            "action": "voice",
+            "http": 200,
+            "ms": 2264
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "name": "Verify audio storage",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Cache digest matched",
+        "start": 1798473587943,
+        "end": 1798473588781,
+        "ms": 838,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 161
+          },
+          {
+            "action": "voice",
+            "http": 200,
+            "ms": 677
+          }
+        ]
+      },
+      {
+        "number": 21,
+        "name": "Farmer dashboard",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Available in isolated farmer desk",
+        "start": 1798473588782,
+        "end": 1798473588782,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      },
+      {
+        "number": 22,
+        "name": "Acknowledge",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration farmer",
+        "start": 1798473589042,
+        "end": 1798473589468,
+        "ms": 426,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 162
+          },
+          {
+            "action": "acknowledge",
+            "http": 200,
+            "ms": 264
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "name": "Resolve",
+        "type": "Simulated human action",
+        "status": "Simulated",
+        "output": "Demonstration supervisor",
+        "start": 1798473589753,
+        "end": 1798473590371,
+        "ms": 618,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 160
+          },
+          {
+            "action": "switch",
+            "http": 200,
+            "ms": 203
+          },
+          {
+            "action": "resolve",
+            "http": 200,
+            "ms": 255
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "name": "Database readback",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Resolved case, version and history read back",
+        "start": 1798473590686,
+        "end": 1798473590838,
+        "ms": 152,
+        "retries": 0,
+        "calls": [
+          {
+            "action": "list",
+            "http": 200,
+            "ms": 152
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "name": "Execution report",
+        "type": "Backend operation",
+        "status": "Completed",
+        "output": "Session report ready",
+        "start": 1798473590838,
+        "end": 1798473590838,
+        "ms": 0,
+        "retries": 0,
+        "calls": []
+      }
+    ],
+    "attempt": 0,
+    "limitations": "Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. English reference translation is not released as advice.",
+    "audioHash": "bcb6430d4799ba68c413d21e149f61f9a3fd877b1f4521eec9f675fef588812d",
+    "source": "धान की पत्तियाँ पीली हैं।",
+    "evidence": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली हैं",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तियाँ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "refs": {
+      "crop": {
+        "start": 0,
+        "end": 3,
+        "quote": "धान",
+        "normalized": "rice",
+        "method": "quoted"
+      },
+      "symptoms": {
+        "start": 7,
+        "end": 24,
+        "quote": "पत्तियाँ पीली हैं",
+        "normalized": "yellowing",
+        "method": "quoted"
+      },
+      "part": {
+        "start": 7,
+        "end": 15,
+        "quote": "पत्तियाँ",
+        "normalized": "leaf",
+        "method": "quoted"
+      }
+    },
+    "flags": [],
+    "history": [
+      {
+        "role": "worker",
+        "action": "sync",
+        "at": 1798473576
+      },
+      {
+        "role": "worker",
+        "action": "confirm",
+        "at": 1798473579
+      },
+      {
+        "role": "supervisor",
+        "action": "assign",
+        "at": 1798473580
+      },
+      {
+        "role": "expert",
+        "action": "verify",
+        "at": 1798473581
+      },
+      {
+        "role": "expert",
+        "action": "approve",
+        "at": 1798473582
+      },
+      {
+        "role": "expert",
+        "action": "translate",
+        "at": 1798473583
+      },
+      {
+        "role": "farmer",
+        "action": "acknowledge",
+        "at": 1798473589
+      },
+      {
+        "role": "supervisor",
+        "action": "resolve",
+        "at": 1798473590
+      }
+    ],
+    "caseState": "resolved",
+    "update": "रिपोर्ट मिली।",
+    "translation": "The report arrived.",
+    "estimate": 0.08133333333333334
+  }
+]

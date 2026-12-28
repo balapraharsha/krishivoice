@@ -146,3 +146,7 @@ Run `node evaluation/vocabulary.mjs`. The eight [authored fixtures](evaluation/d
 | Translation drift | Check crop, symptoms and numbers. Preserve the source. |
 
 The two old unseen scripts were not used as a new test of Day 4 generalization. No human recordings were collected. [Day 4 measurements](DAY_4_VALIDATION_REPORT.md).
+
+## Workflow Lab execution
+
+[Public reports and method](WORKFLOW_RUNNER.md) cover three live API demonstrations with synthetic speech and an independent no-credit run. All four resolved. A direct private browser check also confirmed consent enforcement, typed demo cancellation, reload, reset and legacy desk access. The release passed 150 Node and 14 Python tests, including 14 new runner tests. Provider failures were injected locally. No human speech benchmark was added.

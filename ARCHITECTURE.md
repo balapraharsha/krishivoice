@@ -1,5 +1,7 @@
 # Architecture
 
+The [Workflow Lab](WORKFLOW_RUNNER.md) uses a Vercel coordinator and the original Worker APIs. Each private run uses a dedicated Worker session and one D1 case. The browser holds an encrypted orchestration checkpoint. No database migration or separate Worker was introduced.
+
 ## Live Sandbox candidate
 
 The deployed Vercel proxy relays X-KV-Mode live to the existing Worker. It requires a live capability and workspace hash from GET /api/list. An older upstream returns no such marker and the proxy fails closed. Publish the matching Worker to enable input. The test adapter uses SQLite. Production D1 publication remains open.

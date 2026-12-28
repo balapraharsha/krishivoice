@@ -1,3 +1,7 @@
+# Workflow Lab
+
+Use synthetic observations only. The runner uses the original public judge Worker. It encrypts private session and checkpoint state with a separate Vercel secret. Do not share cookies or reports containing private data. A report URL alone grants no access. Simulated approval and acknowledgement never establish staff identity. Work stops at the first staff boundary in manual mode. Quota competition, replay of older cookies and interruption between a Worker commit and checkpoint receipt remain possible. See [limits and deletion](WORKFLOW_RUNNER.md).
+
 # Live Sandbox security boundary
 
 Live mode is for authorized, non-sensitive evaluation. Role switching is a simulation and cannot authenticate a professional. Contact-pattern checks are incomplete. The provider receives audio and documents before transcript or OCR review. No sensitive personal information, private farm records, exact coordinates or medical data. Use a private browser profile and clear downloads separately.
