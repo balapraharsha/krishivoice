@@ -66,7 +66,7 @@ try{
  await p.waitForSelector('[data-action=confirm]')
  assert.equal(await p.locator('[data-sync]').count(),0)
  assert.equal(server.ctl.calls.filter(x=>x==='speech-to-text').length,2)
- // Chromium virtual input only. No physical microphone or provider credentials.
+ // Chromium virtual input only (test tone on Linux, synthetic Hindi WAV on Windows). No physical microphone or provider credentials.
  const mic=await browser.newPage({viewport:{width:390,height:900}})
  mic.on('pageerror',e=>errors.push(e.message))
  mic.on('dialog',d=>d.accept())
@@ -105,6 +105,20 @@ try{
  assert.deepEqual(server.ctl.calls.slice(before),['speech-to-text','v2/chat/completions'])
  assert.equal(await mic.locator('[data-sync]').count(),0)
  await mic.close()
+ // A stalled worklet must leave normal recording and final save usable.
+ const slow=await browser.newPage()
+ await slow.context().grantPermissions(['microphone'],{origin:server.url})
+ await slow.addInitScript(()=>{
+  Object.defineProperty(AudioWorklet.prototype,'addModule',{value:()=>new Promise(()=>{})})
+ })
+ await slow.goto(server.url+'/desk.html?live',{waitUntil:'networkidle'})
+ await slow.check('#allowLive')
+ await slow.click('#record')
+ await slow.waitForSelector('#record.live',{timeout:3500})
+ await slow.waitForFunction(()=>document.querySelector('#message').textContent.includes('Automatic recovery unavailable'),null,{timeout:9000})
+ await slow.click('#record')
+ await slow.waitForSelector('[data-sync]')
+ await slow.close()
  assert.deepEqual(errors,[])
  console.log('Passed home runs, failed stage, reload and retry, offline reload and one reconnect sync (mock Sarvam)')
 }finally{

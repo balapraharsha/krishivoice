@@ -344,17 +344,21 @@ async function activeRecordings(){
  const locks=await navigator.locks?.query?.().catch(()=>null)
  return new Set((locks?.held||[]).filter(l=>l.name.startsWith('kv-recording-')).map(l=>l.name.slice('kv-recording-'.length)))
 }
-async function checkpoint(mic,draft){
+async function checkpoint(mic,draft,signal){
  const ctx=new AudioContext({sampleRate:16000})
  try{
+  const close=()=>ctx.close().catch(()=>{})
+  signal.addEventListener('abort',close,{once:true})
   await ctx.audioWorklet.addModule('./capture.js')
+  if(signal.aborted)return
   await ctx.resume()
+  if(signal.aborted)return
   const input=ctx.createMediaStreamSource(mic)
   const capture=new AudioWorkletNode(ctx,'capture',{channelCount:1,channelCountMode:'explicit'})
   const samples=new Float32Array(480000)
   let length=0,failed=false
   capture.port.onmessage=({data})=>{
-   if(failed||length+data.length>samples.length)return
+   if(signal.aborted||failed||length+data.length>samples.length)return
    samples.set(data,length)
    length+=data.length
    // One ID for all snapshots. IndexedDB orders read/write transactions,
@@ -366,8 +370,12 @@ async function checkpoint(mic,draft){
   }
   input.connect(capture)
   capture.connect(ctx.destination) // The worklet outputs silence.
-  return ()=>{capture.port.onmessage=null;input.disconnect();capture.disconnect();ctx.close().catch(()=>{})}
- }catch(error){await ctx.close();throw error}
+  signal.addEventListener('abort',()=>{
+   capture.port.onmessage=null
+   input.disconnect()
+   capture.disconnect()
+  },{once:true})
+ }catch(error){ctx.close().catch(()=>{});throw error}
 }
 async function record(){
  if(rec?.state==='recording'){rec.stop();return}
@@ -388,8 +396,6 @@ async function record(){
   release=async()=>{unlock();await held}
  }
  try{
-  try{stopCheckpoint=await checkpoint(mic,draft)}
-  catch{say('Automatic recovery unavailable. Stop and save before leaving.')}
   recorder.ondataavailable=e=>chunks.push(e.data)
   recorder.onstop=async()=>{
    clearTimeout(timer);stopPlot();stopCheckpoint()
@@ -402,7 +408,17 @@ async function record(){
    }catch(e){say('Could not save recording: '+e.message)}
    finally{await release();await outbox()}
   }
+  // Optional recovery must never hold up MediaRecorder or the Stop control.
   recorder.start()
+  const recovery=new AbortController()
+  const unavailable=()=>{
+   if(recovery.signal.aborted)return
+   recovery.abort()
+   if(recorder.state==='recording')say('Automatic recovery unavailable. Stop and save before leaving.')
+  }
+  const startup=setTimeout(unavailable,4000)
+  stopCheckpoint=()=>{clearTimeout(startup);recovery.abort()}
+  checkpoint(mic,draft,recovery.signal).then(()=>clearTimeout(startup),unavailable)
   try{stopPlot=microphonePlot(mic)}catch{}
   $('lang').disabled=true;$('record').classList.add('live');$('record').textContent=chosen().stop+' · Stop & save'
   timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},29500)
