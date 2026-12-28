@@ -21,10 +21,19 @@ jobs:
           image='system-images;android-34;google_apis_playstore;x86_64'
           sdkmanager --list | grep 'google_apis_playstore;x86_64' | tail -12
           sdkmanager "$image" "emulator" "platform-tools" > /tmp/packages.log 2>&1 || { tail -c 1200 /tmp/packages.log; exit 1; }
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | avdmanager create avd --name kv --package "$image" --device pixel_5
+          avdmanager list avd
+          emulator -list-avds
+          if [ ! -f "$ANDROID_AVD_HOME/kv.ini" ]; then
+            export ANDROID_AVD_HOME="$(dirname "$(find "$HOME" -name kv.ini -print -quit)")"
+          fi
+          test -f "$ANDROID_AVD_HOME/kv.ini"
+          adb start-server
           emulator -avd kv -no-window -no-snapshot -gpu swiftshader_indirect -no-audio -no-boot-anim -memory 2048 > /tmp/emu.log 2>&1 &
           trap 'tail -25 /tmp/emu.log' ERR
-          timeout 320 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done'
+          timeout 270 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done'
           adb shell input keyevent 82
           adb shell pm list packages | grep -E 'chrome|webview'
           adb shell am start -a android.intent.action.VIEW -d https://krishivoice-vercel.vercel.app/desk.html?rehearse com.android.chrome

@@ -369,7 +369,57 @@ Crop, affected part and symptom. The first two rows reuse the same ten scripts. 
 Check one incident. In mixed speech, only the two verified quotes will be carried forward.|एक घटना जाँचें। मिली-जुली भाषा में केवल दो जाँचे हुए मूल वाक्यांश आगे जाएँगे।|ఒక సంఘటనను పరిశీలించండి. మిశ్రమ భాషలో నిర్ధారించిన రెండు అసలు వాక్యభాగాలు మాత్రమే ముందుకు వెళ్తాయి.
 Report received.|रिपोर्ट मिली।|నివేదిక అందింది.
 25 stages · expand a stage to inspect its evidence.|25 चरण · प्रमाण देखने के लिए चरण खोलें।|25 దశలు · ఆధారాలు చూడటానికి దశ తెరవండి.
-Live API demonstrations with simulated roles, recorded on 28 December 2026 (UTC). These are historical results.|काल्पनिक भूमिकाओं के साथ 28 दिसंबर 2026 (UTC) के लाइव API डेमो। ये पुराने नतीजे हैं।|అనుకరణ పాత్రలతో 28 డిసెంబర్ 2026 (UTC)న నమోదు చేసిన ప్రత్యక్ష API డెమోలు. ఇవి పాత ఫలితాలు.`
+Live API demonstrations with simulated roles, recorded on 28 December 2026 (UTC). These are historical results.|काल्पनिक भूमिकाओं के साथ 28 दिसंबर 2026 (UTC) के लाइव API डेमो। ये पुराने नतीजे हैं।|అనుకరణ పాత్రలతో 28 డిసెంబర్ 2026 (UTC)న నమోదు చేసిన ప్రత్యక్ష API డెమోలు. ఇవి పాత ఫలితాలు.
+Organization sign in|संगठन में प्रवेश|సంస్థలో ప్రవేశం
+● Record observation|● रिकॉर्ड करें|● రికార్డు చేయండి
+Samvaad simulator · verified case and readback|Samvaad सिमुलेटर · जाँचा मामला और दोबारा पढ़ना|Samvaad అనుకరణ · నిర్ధారించిన కేసు, తిరిగి చదవడం
+KrishiVoice can prepare a synthetic draft for a worker. This form is independent of the Samvaad simulator. Use the recording panel language. Do not enter personal details.|KrishiVoice क्षेत्र कर्मी के लिए काल्पनिक मसौदा बना सकता है। यह फ़ॉर्म Samvaad परीक्षण से अलग है। रिकॉर्डिंग की भाषा चुनें। निजी जानकारी न दें।|KrishiVoice సిబ్బందికి నమూనా ముసాయిదా తయారు చేస్తుంది. ఈ ఫారం Samvaad పరీక్షకు వేరు. రికార్డింగ్ భాష వాడండి. వ్యక్తిగత సమాచారం ఇవ్వకండి.
+Simulator tool access · optional|सिमुलेटर तक पहुँच · वैकल्पिक|అనుకరణ సాధనం ప్రవేశం · ఐచ్ఛికం
+For a synthetic test only. One draft, 20 calls, 30 minutes. Creating a key invalidates the previous one and uses a case slot. Reset revokes it. Store as a private tool secret, never in a prompt.|केवल काल्पनिक परीक्षण। एक मसौदा, 20 कॉल, 30 मिनट। नई कुंजी पुरानी को निष्क्रिय करती है और एक मामले का स्थान लेती है। रीसेट पर कुंजी रद्द होगी। कुंजी गोपनीय रखें और प्रॉम्प्ट में न डालें।|నమూనా పరీక్ష మాత్రమే. ఒక ముసాయిదా, 20 కాల్స్, 30 నిమిషాలు. కొత్త కీ పాతదాన్ని రద్దు చేసి ఒక కేసు అవకాశం వాడుతుంది. రీసెట్ చేస్తే రద్దవుతుంది. కీని రహస్యంగా ఉంచండి. ప్రాంప్ట్‌లో చేర్చకండి.
+Create temporary key|अस्थायी कुंजी बनाएँ|తాత్కాలిక కీ సృష్టించండి
+Temporary bearer token|अस्थायी टोकन|తాత్కాలిక టోకెన్
+Copy temporary key|अस्थायी कुंजी कॉपी करें|తాత్కాలిక కీ కాపీ చేయండి
+Try a synthetic case below. Recording saves a local draft only. Cloud speech and sync are unavailable here.|नीचे काल्पनिक मामला आज़माएँ। रिकॉर्डिंग सिर्फ इसी उपकरण पर सहेजी जाएगी। क्लाउड आवाज़ और सिंक यहाँ उपलब्ध नहीं हैं।|కింద నమూనా కేసు చూడండి. రికార్డింగ్ పరికరంలో మాత్రమే నిల్వ ఉంటుంది. క్లౌడ్ స్వరం, సింక్ ఇక్కడ అందుబాటులో లేవు.
+Offline · drafts stay on this device.|ऑफ़लाइन · मसौदे इसी उपकरण पर रहेंगे।|ఆఫ్‌లైన్ · ముసాయిదాలు ఈ పరికరంలోనే ఉంటాయి.
+Server unavailable · capture locally|सर्वर उपलब्ध नहीं · उपकरण पर रिकॉर्ड करें|సర్వర్ అందుబాటులో లేదు · పరికరంలో రికార్డు చేయండి
+Recovered partial recording · listen before syncing|अधूरी रिकॉर्डिंग मिली · भेजने से पहले सुनें|అసంపూర్ణ రికార్డింగ్ దొరికింది · పంపే ముందు వినండి
+Saved|सहेजा गया|భద్రపరిచాం
+Check connection and outbox|कनेक्शन और मसौदे जाँचें|కనెక్షన్, ముసాయిదాలు చూడండి
+Read and accept the live sandbox terms first.|पहले लाइव परीक्षण की शर्तें पढ़कर स्वीकार करें।|ముందు ప్రత్యక్ష పరీక్ష నిబంధనలు చదివి అంగీకరించండి.
+Cancel queued uploads before manual sync.|खुद भेजने से पहले कतार रद्द करें।|మీరే పంపే ముందు వరుస రద్దు చేయండి.
+Provider unavailable or credits exhausted. You can still review saved cases.|सेवा उपलब्ध नहीं या क्रेडिट खत्म हैं। सहेजे मामले देख सकते हैं।|సేవ అందుబాటులో లేదు లేదా క్రెడిట్లు అయిపోయాయి. నిల్వ చేసిన కేసులు చూడవచ్చు.
+Live processing is unavailable. No input was sent. Use Demo Mode or try again later.|लाइव सेवा उपलब्ध नहीं। कुछ नहीं भेजा गया। डेमो चलाएँ या बाद में प्रयास करें।|ప్రత్యక్ష సేవ అందుబాటులో లేదు. ఏమీ పంపలేదు. డెమో వాడండి లేదా తర్వాత ప్రయత్నించండి.
+01 Capture|01 जानकारी|01 నమోదు
+02 Intelligence|02 विश्लेषण|02 విశ్లేషణ
+03 Operations|03 संचालन|03 కార్యకలాపాలు
+04 Communication|04 संवाद|04 సమాచారం
+Cowork operations review|Cowork संचालन समीक्षा|Cowork కార్యకలాపాల సమీక్ష
+30 language clips across 10 languages. 145 automated checks. Day 4 ·|10 भाषाओं में 30 क्लिप। 145 स्वचालित जाँच। दिन 4 ·|10 భాషల్లో 30 క్లిప్పులు. 145 స్వయంచాలక తనిఖీలు. నాలుగో రోజు ·
+12 sandbox gates passed|12 परीक्षण शर्तें पूरी हुईं|12 పరీక్షలు విజయవంతం
+· no agricultural field trial|· खेत में परीक्षण नहीं हुआ|· క్షేత్రస్థాయి ప్రయోగం జరగలేదు
+Day 2 · 21 of 30|दिन 2 · 30 में 21|రెండో రోజు · 30లో 21
+Day 3 · 28 of 30|दिन 3 · 30 में 28|మూడో రోజు · 30లో 28
+Unseen · 4 of 6|नए उदाहरण · 6 में 4|కొత్త ఉదాహరణలు · 6లో 4
+Day 4 sandbox checks · 145 automated tests · Prism flagged all four probes · Mayura returned 20 translations in ten language pairs · offline restart tested in Edge. The public desk uses isolated judge sessions.|दिन 4 के 145 स्वचालित परीक्षण। Prism ने चारों मामलों को चिह्नित किया। Mayura ने दस भाषा जोड़ियों में 20 अनुवाद दिए। Edge में ऑफ़लाइन पुनरारंभ जाँचा गया। प्रत्येक निर्णायक का अलग सत्र है।|నాలుగో రోజు 145 స్వయంచాలక పరీక్షలు. Prism నాలుగు పరీక్షలనూ గుర్తించింది. Mayura పది భాషా జతల్లో 20 అనువాదాలు అందించింది. Edgeలో ఆఫ్‌లైన్ పునఃప్రారంభం పరీక్షించాం. ప్రతి న్యాయనిర్ణేతకు వేరు సెషన్.
+Document AI / sample page|Document AI / नमूना पृष्ठ|Document AI / నమూనా పేజీ
+One synthetic cotton inspection sheet. A worker reviews the extracted words and attaches corrected fields to the case. The screenshot uses saved OCR.|कपास की काल्पनिक निरीक्षण शीट। कर्मी निकाले शब्द जाँचकर सुधारे विवरण मामले में जोड़ता है। चित्र में सहेजा OCR है।|పత్తి నమూనా తనిఖీ పత్రం. సిబ్బంది సేకరించిన పదాలు చూసి సవరించిన వివరాలు కేసుకు చేరుస్తారు. చిత్రంలో నిల్వ చేసిన OCR ఉంది.
+Inspect live Parse evidence|लाइव पार्स प्रमाण देखें|ప్రత్యక్ష పత్ర విశ్లేషణ ఆధారాలు చూడండి
+Content Studio · Dubbing API · reviewed for public playback. These AI voices ask for the crop name and symptoms. No speaker was cloned.|Content Studio · डबिंग API · सार्वजनिक प्लेबैक की स्वीकृति। कृत्रिम आवाज़ें फसल और लक्षण पूछती हैं। किसी की आवाज़ की नकल नहीं की गई।|Content Studio · డబ్బింగ్ API · బహిరంగ వినికిడికి ఆమోదం. కృత్రిమ స్వరాలు పంట, లక్షణాలు అడుగుతాయి. ఎవరి స్వరాన్నీ కాపీ చేయలేదు.
+Job and export evidence ↗|कार्य और निर्यात के प्रमाण ↗|పని, ఎగుమతి ఆధారాలు ↗
+Four synthetic cases reviewed in Indus Cowork and via Managed Agents. The agent proposed closure review for KV-102 too early. A supervisor must check each recommendation.|Indus Cowork और Managed Agents में चार काल्पनिक मामले जाँचे गए। एजेंट ने KV-102 को समय से पहले बंद करने की समीक्षा सुझाई। पर्यवेक्षक हर सुझाव जाँचे।|Indus Cowork, Managed Agentsలో నాలుగు నమూనా కేసులు సమీక్షించారు. ఏజెంట్ KV-102 ముగింపు సమీక్ష ముందుగానే సూచించింది. పర్యవేక్షకులు ప్రతి సూచన తనిఖీ చేయాలి.
+The fourth Hindi simulation recorded cotton leaf spots after consent and a separate readback confirmation. One case persisted with matching evidence and two audit events. Three earlier calls returned HTTP 422. A worker must review the report. No phone deployment.|चौथे हिन्दी परीक्षण में सहमति और दोबारा पुष्टि के बाद कपास की पत्तियों के धब्बे दर्ज हुए। एक मामला और दो जाँच घटनाएँ सहेजी गईं। तीन पिछले प्रयासों में HTTP 422 मिला। कर्मी की समीक्षा आवश्यक है। फ़ोन सेवा नहीं है।|నాలుగో హిందీ పరీక్షలో సమ్మతి, తిరిగి నిర్ధారణ తర్వాత పత్తి ఆకుల మచ్చలు నమోదయ్యాయి. ఒక కేసు, రెండు తనిఖీ ఘటనలు నిల్వయ్యాయి. ముందు మూడు కాల్స్‌కు HTTP 422 వచ్చింది. సిబ్బంది సమీక్ష అవసరం. ఫోన్ సేవ లేదు.
+Inspect the trace|प्रक्रिया विवरण देखें|ప్రక్రియ వివరాలు చూడండి
+Cowork review|Cowork समीक्षा|Cowork సమీక్ష
+North had two open records and South had one. KV-101 was overdue. KV-101 and KV-104 awaited expert review. The supervisor retains control of all follow-up decisions.|उत्तर में दो और दक्षिण में एक मामला खुला था। KV-101 की समय सीमा बीती थी। KV-101 और KV-104 को विशेषज्ञ की समीक्षा का इंतज़ार था। अगले निर्णय पर्यवेक्षक लेता है।|ఉత్తరంలో రెండు, దక్షిణంలో ఒక కేసు తెరిచి ఉన్నాయి. KV-101 గడువు దాటింది. KV-101, KV-104 నిపుణుల సమీక్షకు వేచి ఉన్నాయి. తదుపరి నిర్ణయాలు పర్యవేక్షకులవే.
+Read the Cowork response|Cowork का जवाब पढ़ें|Cowork సమాధానం చదవండి
+Sarvam integration center|Sarvam एकीकरण केंद्र|Sarvam అనుసంధాన కేంద్రం
+Recorded checks · 27 December 2026 ·|दर्ज जाँच · 27 दिसंबर 2026 ·|నమోదైన పరీక్షలు · 27 డిసెంబర్ 2026 ·
+Code, access and limits|कोड, पहुँच और सीमाएँ|కోడ్, ప్రవేశం, పరిమితులు
+Language lab|भाषा प्रयोगशाला|భాషా కేంద్రం
+Integrations|एकीकरण|అనుసంధానాలు
+Safety|सुरक्षा|భద్రత
+Authorized synthetic speech. Live mode uses shared credits. Human actions are simulated. No real inspection or delivery outside this session.|अनुमत कृत्रिम आवाज़। लाइव सेवा साझा क्रेडिट लेती है। भूमिकाएँ काल्पनिक हैं। सत्र के बाहर निरीक्षण या संदेश नहीं।|అనుమతించిన కృత్రిమ స్వరం. ప్రత్యక్ష సేవ ఉమ్మడి క్రెడిట్లు వాడుతుంది. పాత్రలు అనుకరణ మాత్రమే. సెషన్ బయట తనిఖీ లేదా పంపిణీ లేదు.
+Delete this run and its private case?|इस प्रक्रिया और निजी मामले को मिटाएँ?|ఈ ప్రక్రియ, ప్రైవేట్ కేసు తొలగించాలా?`
 const clean=s=>s.trim().replace(/\s+/g,' ')
 const messages=new Map(catalog.split('\n').map(line=>line.trim().split('|')).map(([en,hi,te])=>[en,{hi,te}]))
 const langs=['en','hi','te']
@@ -383,9 +433,11 @@ function translate(s){
  const key=clean(s)
  const direct=t(key)
  if(direct!==key)return s.replace(s.trim(),direct)
+ const prefix=key.match(/^([A-Za-z]+) sign in$/)
+ if(prefix)return t(prefix[1])+' · '+t('Sign in')
  const stage=key.match(/^(\d\d) (.+)$/)
  if(stage&&messages.has(stage[2]))return stage[1]+' '+t(stage[2])
- if(/^(Worker|Supervisor|Expert|Farmer) sign in$/.test(key))return t(key.split(' ')[0])+' · '+t('Sign in')
+
  const done=key.match(/^Case resolved · ([\d.]+) seconds$/)
  if(done)return t('resolved')+' · '+done[1]+(lang==='hi'?' सेकंड':' సెకన్లు')
  if(/^(Live service connected|Sarvam enabled) · /.test(key))return key.split(' · ').map(x=>t(x).replace('INR shared allowance remaining',t('INR shared allowance remaining'))).join(' · ')
