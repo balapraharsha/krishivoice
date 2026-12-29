@@ -52,5 +52,6 @@ Internal maintainer assessment. No independent panel or official score. The befo
 - [x] Public repository and site, one-click fictional case, evidence and limitations linked.
 - [x] Current screenshots, readable architecture, historical provider evidence and test commands.
 - [x] First screen explains the problem and links to a run. One recorded run resolved in under a minute. The three-minute path is a suggested itinerary.
-- [ ] Confirm the final video, track and participant details with the team.
+- [x] Videos played signed out on YouTube. [Animated Project Demo](https://www.youtube.com/watch?v=fQz3A6SrvB0) · [Official Pitch Deck](https://www.youtube.com/watch?v=tuuCFAgI_Vs)
+- [ ] Confirm track and participant details with the team.
 - [ ] Complete the separate organizer submission and keep the receipt. Leaderboard activity alone does not submit a project.

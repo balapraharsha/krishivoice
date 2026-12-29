@@ -6,6 +6,15 @@
 
 **A field worker can record a crop observation offline. A farmer can hear an approved receipt of their report in their own language.** KrishiVoice keeps the original words, review decisions and acknowledgement together in one case.
 
+## Watch KrishiVoice in Action
+
+| [![Play the animated KrishiVoice demo](https://i.ytimg.com/vi/fQz3A6SrvB0/mqdefault.jpg)](https://www.youtube.com/watch?v=fQz3A6SrvB0) | [![Watch Team Codorithm present KrishiVoice](https://i.ytimg.com/vi/tuuCFAgI_Vs/mqdefault.jpg)](https://www.youtube.com/watch?v=tuuCFAgI_Vs) |
+| --- | --- |
+| **[Animated Project Demo](https://www.youtube.com/watch?v=fQz3A6SrvB0)** · 2 min 11 sec | **[Official Pitch Deck](https://www.youtube.com/watch?v=tuuCFAgI_Vs)** · 3 min 31 sec |
+| Follow a field observation through review and acknowledgement in an animated illustration. | Hear Team Codorithm explain the agricultural reporting problem and the approach behind KrishiVoice. |
+
+Both videos are presentations. To see the application execute a workflow, start a case below.
+
 **[Run a case without credits](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1)** · [Three-minute review](hackathon/README.md)
 
 The demo uses fictional reports and simulated decisions. The [live sandbox](https://krishivoice-vercel.vercel.app/desk.html?live) sends consented inputs to Sarvam under shared limits. Use invented observations without personal details.

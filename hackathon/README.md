@@ -1,5 +1,9 @@
 # KrishiVoice · three-minute review
 
+[Animated Project Demo](https://www.youtube.com/watch?v=fQz3A6SrvB0) · [Official Pitch Deck](https://www.youtube.com/watch?v=tuuCFAgI_Vs)
+
+These videos introduce the project. The timed review below runs in the deployed application. [Submission materials](submission/README.md)
+
 **0:00–0:45** Open the [home page](https://krishivoice-vercel.vercel.app/) and [run the no-credit case](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). Inspect the case state and provider count. Expect fictional evidence, simulated reviewers and a real persisted checkpoint. No sign-in is needed.
 
 **0:45–1:45** Open the [guided journey](https://krishivoice-vercel.vercel.app/simulation). Run the current step. Compare the original words and highlighted facts, then inspect the [saved cases](https://krishivoice-vercel.vercel.app/showcase). An archived response is evidence from its recorded run.

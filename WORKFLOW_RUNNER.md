@@ -10,6 +10,10 @@ Use **Run no-credit demo** for a synthetic case. The six phase groups retain the
 
 ## Reviewer guide
 
+[Animated Project Demo](https://www.youtube.com/watch?v=fQz3A6SrvB0) · [Official Pitch Deck](https://www.youtube.com/watch?v=tuuCFAgI_Vs)
+
+The animation illustrates the workflow. Use the runner to inspect an actual case and its execution receipts.
+
 - Keep the tab open during execution. Expand the timeline to inspect Worker HTTP requests. A single sync operation bundles transcription and extraction. Its elapsed time overlaps both rows.
 - In Live API Demonstration, listen to the original clip and generated regional-language receipt. Mayura produces an English review reference or Hindi for English input. The original Worker speaks the approved source text, so translated speech in a third language is unavailable.
 - Record your own voice or upload authorized audio after reading the consent statement. Choose Mixed speech for code switching or language detection for English input. The deployed desk supports ten Indian languages and English. Verify the transcription before relying on it. Choose 0.1–30 seconds, at most 4 MB before conversion to 16 kHz mono PCM. A mixed or incomplete report pauses for exact crop and symptom quotes. Reset and correct the observation if either is missing from the source.

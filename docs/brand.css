@@ -84,3 +84,8 @@ article{padding-block:28px;margin:0}
 @media(max-width:1050px){.listening{margin-top:28px}.hero{padding-block:32px}.hero h1{margin-bottom:16px}}
 .explore summary{cursor:pointer;display:list-item;width:fit-content;padding:14px 0;font-weight:600;font-size:16px}
 .explore nav{padding:12px 0 22px}.explore a{padding:6px 0}
+.hero .presentations{margin-top:12px;gap:10px}
+.hero .presentations .pill{background:transparent;color:#153e2f;border:1px solid #53725c;padding:10px 15px;min-height:44px;gap:9px}
+.hero .presentations .pill::before{content:"";border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.hero .presentations .pill:hover{background:#e9eddb}
+@media(max-width:380px){.hero .presentations .pill{padding:10px;font-size:13px;gap:6px}}
