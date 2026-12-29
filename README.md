@@ -289,7 +289,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 247 Node and 14 Python | Phase 9 reliability candidate |
+| Automated tests | 247 Node and 14 Python | [Phase 9 public verification](evaluation/phase9-public.json) |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |
