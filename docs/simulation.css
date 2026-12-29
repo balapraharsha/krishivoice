@@ -65,3 +65,27 @@ footer{padding-top:24px}
  .settings select:disabled{color:#3c5646;opacity:1;background:#f0f2ea}
  .title h1{font-size:32px}
 }
+
+.settings{grid-template-columns:repeat(5,minmax(0,1fr))}
+#chapters{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0 10px}
+#chapters button{flex:auto;background:transparent;border:0;border-radius:0;border-bottom:3px solid #c4d3c4;font-size:15px;padding:7px;color:#365945;opacity:1}
+#chapters button[aria-current]{border-color:#c7682e;color:#153a27;font-weight:700}
+#lesson{background:#143d2b;color:#fffff5;display:grid;grid-template-columns:1.25fr 1fr;padding:clamp(18px,3vw,32px);gap:24px;border-radius:20px}
+#lesson h2{font:normal clamp(26px,3vw,38px)/1.1 Georgia;margin:8px 0}
+#lesson a,#lesson small{color:#dcf2a9}
+#lesson p{margin:6px 0 12px}
+#lesson>div+div{border-left:1px solid #66806b;padding-left:24px}
+#amend{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:16px;background:#e8efdb}
+#amend input{display:block;width:100%;border:1px solid #879789;font:inherit;color:#14382a;padding:10px;border-radius:9px}
+#amend label{min-width:0;flex:1 1 180px}
+#step{background:#174b34;color:white}
+#play{background:#e1ebd4;color:#153a27}
+#play:enabled:hover{background:#cee3b5}
+#feed summary{font-size:16px;cursor:pointer;font-weight:600;min-height:32px}
+#feed details{margin:0;padding:0;border:none}
+#feed pre,#inspector{overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%}
+#inspector:not(:empty),#recap{background:#f2f4e7;border-radius:12px;padding:16px;margin:12px 0}
+#inspector p,#recap p{margin:4px 0 12px}
+#clipLength,#soundLength{font-size:14px}
+@media(max-width:930px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}#lesson{grid-template-columns:1fr;gap:12px}#lesson>div+div{border-left:0;padding-left:0}#chapters button{font-size:14px}#amend label{width:100%}}
+@media(max-width:480px){.settings label:nth-child(4){grid-column:1/-1;grid-row:3}#lesson h2{font-size:27px}#lesson{font-size:15px}#chapters{margin-top:8px}}

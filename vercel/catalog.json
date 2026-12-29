@@ -54,7 +54,7 @@
     "implementation": "Application code",
     "verification": "Recorded on ffc77d7 · synthetic Hindi input",
     "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
-    "docs": ""
+    "docs": "api-reference/chat/chat-completions-v2"
   },
   {
     "id": "saaras",
@@ -92,7 +92,7 @@
     "implementation": "Application code",
     "verification": "Recorded on ffc77d7 · synthetic Hindi input",
     "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
-    "docs": ""
+    "docs": "api-reference/speech-to-text/transcribe"
   },
   {
     "id": "mayura",
@@ -132,7 +132,7 @@
     "implementation": "Application code",
     "verification": "Recorded on ffc77d7 · synthetic Hindi input",
     "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
-    "docs": ""
+    "docs": "api-reference/text/translate-text"
   },
   {
     "id": "bulbul",
@@ -174,7 +174,7 @@
     "implementation": "Application code",
     "verification": "Recorded on ffc77d7 · synthetic Hindi input",
     "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
-    "docs": ""
+    "docs": "api-reference/text-to-speech/convert"
   },
   {
     "id": "prism",
@@ -265,13 +265,13 @@
     "request": "WAV clip and case ID",
     "response": "original, transcript, editable draft",
     "input": "Hindi inspection recording · historical screenshot",
-    "output": "See the original note in the linked capture. No raw response retained here.",
+    "output": "कपास के पत्तों पर धब्बे हैं।",
     "limitations": "Reject degraded or blank notes. Current availability untested.",
     "evidence": "evidence/dictation.png",
     "implementation": "Application code",
     "verification": "Historical evidence only",
     "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
-    "docs": ""
+    "docs": "api-reference/dictate/clip"
   },
   {
     "id": "token-factory",
@@ -302,7 +302,7 @@
     "implementation": "Separate operator workflow",
     "verification": "Historical evidence only",
     "access": "Operator access only. No public invocation.",
-    "docs": ""
+    "docs": "api-reference/chat/chat-completions-v2"
   },
   {
     "id": "voice-agents",

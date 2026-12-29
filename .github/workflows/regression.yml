@@ -25,6 +25,7 @@ jobs:
           "$RUNNER_TEMP/kv-browser/node_modules/.bin/playwright-core" install chromium
           KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/stack-browser.mjs
           KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/guided-browser.mjs
+          KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/explorer-browser.mjs
           KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/typed-browser.mjs
           KV_BROWSER_DIR="$RUNNER_TEMP/kv-browser" node evaluation/language-browser.mjs
       - run: node build.mjs

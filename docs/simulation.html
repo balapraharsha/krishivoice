@@ -12,16 +12,22 @@
 <label>Mode<select id="mode"><option value="synthetic">No-credit demo</option><option value="live">Live API demo</option><option value="history">Historical evidence</option><option value="manual">Manual live</option></select></label>
 <label>Scenario<select id="scenario"><option value="rice">Rice leaf yellowing</option><option value="cotton">Cotton · insects on leaves</option><option value="tomato">Tomato leaf damage</option><option value="water">Standing water</option><option value="missing">Missing crop</option><option value="nearby">Nearby reports</option><option value="soil">Soil report review</option><option value="offline">Offline capture</option></select></label>
 <label>Report language<select id="lang"></select></label>
-<label>Pace<select id="pace"><option value="2400">Slow</option><option selected value="1200">Normal</option><option value="500">Fast</option><option value="0">No delay</option></select></label>
+<label>Presentation<select id="presentation"><option value="learn">Learn step by step</option><option value="auto">Guided auto play</option><option value="quick">Quick technical run</option></select></label>
+<label>Reading time<select id="pace"><option value="2400">2.4 seconds</option><option selected value="10000">10 seconds</option><option value="8000">8 seconds</option><option value="12000">12 seconds</option><option value="1200">1.2 seconds</option><option value="500">Fast</option><option value="0">No delay</option></select></label>
 </section>
 <div id="notice"></div>
 <label hidden id="terms"><input type="checkbox" id="consent" autocomplete="off"> I agree to process this fictional example with Sarvam using shared credits. All decisions are simulated.</label>
 <div id="manual" hidden><h2>Manual live</h2><p>Record or upload an observation in the private live sandbox. You confirm the evidence and switch roles yourself. The staff workspace requires separate assigned credentials.</p><a href="./desk.html?live">Live Sandbox</a> · <a href="./desk.html?staff=worker">Staff sign-in</a></div>
 <div id="journey">
+<div id="chapters" role="group" aria-label="Journey chapters"></div>
+<section id="lesson" aria-label="Current operation">
+<div><small id="chapter"></small><h2 id="operation"></h2><p id="why"></p><a id="serviceLink" href="/architecture">Architecture</a></div>
+<div><small>Selected input</small><p data-original id="actual"></p><small>Expected result</small><p id="expected"></p><strong id="reviewGate"></strong></div></section>
+<div id="amend" hidden><label>Crop quote<input maxlength="80" id="cropQuote"></label><label>Symptom quote<input maxlength="80" id="signQuote"></label><button id="applyQuote">Apply source quotes</button><p id="quoteStatus" role="status"></p></div>
 <div class="controls">
-<button id="play" disabled>Play full journey</button><button id="pause" disabled>Pause</button>
-<button id="previous" disabled>Previous</button><button id="step" disabled>Step forward</button>
-<button id="stop" disabled>Stop</button><button id="reset">Reset</button>
+<button id="step" disabled>Run current step</button><button id="play" disabled>Play full journey</button><button id="pause" disabled>Pause</button>
+<button id="previous" disabled>Previous</button><button id="skip" hidden>Skip explanation</button><a href="/">Exit demo</a>
+<button id="stop" disabled>Stop</button><button id="reset">Restart</button>
 <button id="retry" hidden>Retry stage</button><button id="repeat" hidden>Replay saved steps</button>
 </div>
 <p role="alert" id="error"></p>
@@ -33,24 +39,24 @@
 <h2 id="title">Record a field report</h2>
 <p id="note"></p>
 <blockquote data-original id="source"></blockquote>
-<audio id="preview" controls preload="none" aria-label="Synthetic sample recording"></audio>
+<p id="clipLength"></p><audio id="preview" controls preload="metadata" aria-label="Synthetic sample recording"></audio>
 <div id="fields"></div><div id="roleView"></div>
 <div id="decision" hidden><p id="question"></p><article id="soilCard" hidden data-original><strong>Sample sheet KV-S1 · Fictional</strong><p>Crop · Wheat<br>Visible sign · Uneven growth<br>Sampling date · Missing<br>Lab results · None supplied</p></article>
 <label id="answerBox" hidden>Choose the supported entry<select id="answer"></select></label>
 <button id="continue">Continue</button></div>
 <section id="farmer" hidden><small>Farmer update · simulated delivery</small>
 <p id="update" data-original></p>
-<audio id="speech" hidden controls aria-label="Generated farmer message"></audio><p id="audioNote"></p>
+<audio id="speech" hidden controls aria-label="Generated farmer message"></audio><p id="soundLength"></p><p id="audioNote"></p>
 <details id="reference"><summary>Reference translation</summary><p id="translation" data-original></p><p id="warnings"></p></details></section>
-<div id="summary"></div>
+<div id="summary"></div><div id="recap" hidden></div><button id="exportRun" hidden>Download execution report</button> <a href="/workflow-runner">Inspect in Workflow Lab</a>
 </div>
 </section>
 <aside><div class="line"><h3>Evidence trail</h3><b id="count">0 / 25</b></div>
 <progress id="progress" max="25" value="0" aria-label="Journey progress"></progress>
-<p id="runId"></p><div id="intro"><strong>Follow one observation from the field to the farmer.</strong><p>Step through each checkpoint or let the journey play. You can pause to inspect the evidence.</p></div><ol id="feed"></ol>
-<details><summary>Execution details</summary><pre id="receipts"></pre></details>
+<p id="runId"></p><div id="intro"><strong>Follow one observation from the field to the farmer.</strong><p>Step through each checkpoint or let the journey play. You can pause to inspect the evidence.</p></div><div id="inspector"></div><ol id="feed"></ol>
+<details><summary>Execution details</summary><pre tabindex="0" id="receipts"></pre></details>
 </aside></div>
 </div>
 <footer>Fictional scenarios · No medical or agricultural advice · No external delivery</footer></main>
-<script src="locales.js"></script><script src="policy.js"></script><script src="ops.js"></script><script src="runner-client.js"></script><script src="case-view.js"></script><script src="simulation.js"></script>
+<script src="locales.js"></script><script src="policy.js"></script><script src="ops.js"></script><script src="runner-client.js"></script><script src="case-view.js"></script><script src="lesson.js"></script><script src="simulation.js"></script>
 </body></html>

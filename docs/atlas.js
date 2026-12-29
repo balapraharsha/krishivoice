@@ -28,7 +28,7 @@ const maps=[
  node('Acknowledge','Human','The farmer reads or hears the current approved version.','Approved → acknowledged','Stale versions cannot be acknowledged.',route,farmer),
  release,node('Farmer desk','Server','Show only the released message in the case.','Approved version → in-app delivery','Unapproved content remains hidden.',route,farmer),
  node('Resolve','Human','Close the case after acknowledgement.','Acknowledged → resolved','Early resolution is denied.',route,supervisor)
- ],['01','12','03','25','54','47','76','69','9a','a8','8b'],[2,4,5],5],
+ ],['01','12','03','25','54','47','76','69','9a','a8','8b','57'],[2,4,5],5],
  ['Offline sync',[capture,draft,node('Browser closed','Device','Only a completed local save can survive closure.','Saved draft → retained site data','A recording interrupted before stop is not guaranteed.',app,'Local only'),gate,sync,node('Reconnect','Device','Reopen the desk or let supported background sync wake the service worker.','Network available → consent check','Expired consent requires review.','docs/sw.js'),ai,validate,db],['01','12','25','54','43','36','67','78'],[],4],
  ['Sarvam flow',[],['01','12','03','14','25','36','47','58'],[0,1,2,3,4,5,6,7,8],4]
 ]
@@ -44,7 +44,7 @@ function draw(index){
  const links=edges.map(pair=>[...pair].map(k=>parseInt(k,16)))
  const boxes=nodes.map((n,i)=>{
   const [x,y]=points[i],color=n.type==='Server'?'white':'#163d2c'
-  return '<g role="button" tabindex="0" aria-label="'+n.label+'" transform="translate('+x+' '+y+')" fill="'+color+'"><title>'+n.purpose+'</title><rect x="-88" y="-37" width="176" height="74" rx="14" fill="'+palette[n.type]+'"/><path transform="translate(-78 -26) scale(.78)" stroke="'+color+'" fill="none" stroke-width="2" d="'+icons[n.type]+'"/><text font-size="13" x="6" y="-11">'+n.type+'</text><text font-size="17" y="17">'+n.label.replace('&','&amp;')+'</text></g>'
+  return '<g role="button" tabindex="0" aria-label="'+n.type+' '+n.label+'" transform="translate('+x+' '+y+')" fill="'+color+'"><rect x="-88" y="-37" width="176" height="74" rx="14" fill="'+palette[n.type]+'"/><path transform="translate(-78 -26) scale(.78)" stroke="'+color+'" fill="none" stroke-width="2" d="'+icons[n.type]+'"/><text font-size="13" x="6" y="-11">'+n.type+' </text> <text font-size="17" y="17">'+n.label.replace('&','&amp;')+'</text></g>'
  })
  const paths=links.map(([a,b],i)=>{
   const [x,y]=points[a],[u,v]=points[b],sign=Math.sign(v-y),dx=Math.sign(u-x)
@@ -53,11 +53,14 @@ function draw(index){
    const mid=y+56*sign
    path='M'+x+' '+(y+38*sign)+'V'+mid+'H'+u+'V'+(v-42*sign)
   }
+  if(!compact&&dx&&sign&&index===1&&a===5&&b===7){
+   path='M'+x+' '+(y+38)+'V'+(y+62)+'H'+(u+44)+'V'+(v-42)
+  }
   if(compact&&Math.abs(a-b)>1){
    const side=i%2?1:-1
    path='M'+(x+89*side)+' '+y+'H'+(x+(102+i*2)*side)+'V'+v+'H'+(x+94*side)
   }
-  return '<path d="'+path+'" fill="none" stroke="#668070" stroke-width="2" marker-end="url(#arrow)" '+(both.includes(i)?'marker-start="url(#arrow)"':'')+'/>'
+  return '<path '+(index===1&&[2,4,5].includes(i)?'stroke-dasharray="5 3" ':'')+'d="'+path+'" fill="none" stroke="#668070" stroke-width="2" marker-end="url(#arrow)" '+(both.includes(i)?'marker-start="url(#arrow)"':'')+'/>'
  })
  at('canvas').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+name+'" font-family="system-ui" text-anchor="middle" viewBox="0 0 '+w+' '+h+'"><defs><marker id="arrow" orient="auto-start-reverse" refX="4" refY="3" markerWidth="6" markerHeight="6"><path fill="#345d41" d="M0 0L5 3L0 6Z"/></marker></defs>'+paths.join('')+boxes.join('')+'</svg>'
  const groups=[...at('canvas').querySelectorAll('g')]
@@ -83,6 +86,7 @@ function draw(index){
   add('p',n.failure)
   add('small',n.type==='Human'?'Simulated in public demos':n.type==='External'?'External · online only':'Implemented · public baseline')
   add('p',n.endpoint)
+  if(index===1)add('p','Dashed paths indicate recovery or a clarification loop.')
   add('a',n.source).href='https://github.com/balapraharsha/krishivoice/blob/main/'+n.source
   if(n.id)add('a','Inspect service').href='/sarvam#'+n.id
  }

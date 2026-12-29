@@ -59,7 +59,7 @@ export default async function workflow(req,res){
   if(s?.expiry<=now())s=null
   const b=req.body||{}
   ensure(read||Buffer.byteLength(JSON.stringify(b))<1300000,'Request too large',413)
-  let row,role,audio,operations=[]
+  let row,role,audio,beforeState,operations=[]
   const request=async(path,body)=>{
    ensure(origin?.startsWith('https://')&&process.env.KV_PROXY_SECRET,'Worker connection unavailable',503)
    const start=now()
@@ -180,7 +180,7 @@ export default async function workflow(req,res){
   const fixture=s.mode==='synthetic'
   const mark=(n,output,status='Completed',ms=now(),calls=[])=>{
    const end=now()
-   s.events[n-1]={number:n,status,output,start:ms,end,ms:end-ms,retries:s.attempt,calls:[...calls]}
+   s.events[n-1]={number:n,status,output,...(s.guided&&[5,11,14,15,17,22,23].includes(n)?{before:beforeState??null,after:row?.state??null}:{}),start:ms,end,ms:end-ms,retries:s.attempt,calls:[...calls]}
    s.step=n+1;s.attempt=0
   }
   if(start&&s.step===1){
@@ -199,7 +199,7 @@ export default async function workflow(req,res){
    s.events[s.step-1]=null;delete s.offlineFailure;delete s.ended;delete s.retryAt;s.attempt++;s.state='Running';delete s.error
   }
   if(op==='input'){
-   ensure(s.state==='Awaiting input','No clarification requested',409)
+   ensure(s.state==='Awaiting input'||(s.guided&&s.step===11&&s.state==='Running'),'No clarification requested',409)
    await list()
    ensure([b.crop,b.symptoms].every(v=>typeof v==='string'&&v.trim()&&v.length<=80&&row.source.includes(v)),'Use exact source quotes')
    s.clarified={crop:b.crop,symptoms:b.symptoms};s.state=s.mode==='manual'?'Awaiting human approval':'Running'
@@ -212,6 +212,7 @@ export default async function workflow(req,res){
    const n=s.step,t=now()
    try{
     const info=await list()
+    beforeState=row?.state
     if(n===5||n===7||n===8){
      ensure(s.kind!=='text'||fixture||!b.audio,'Unexpected audio for text')
      ensure(hash(b.audio||b.text||'')===s.input,'Supply the original input again')
@@ -375,9 +376,10 @@ export default async function workflow(req,res){
    return {number,name:s.offlineFailure&&number===s.step?'Workspace checkpoint':name,type,status,...event}
   })
   const tokens=row?.receipts?.find(x=>x.endpoint==='v2/chat/completions')?.tokens
-  const report={remainingMilli,messageKind:row?.update?(row.update===receiptFor(row.lang)?'receipt':'observation'):undefined,scenario:s.scenario,guided:!!s.guided,owner:row?.owner,due:row?.due,review:row?.finding,tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,benchmark:!!s.benchmark,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
+  const previewMessage=s.guided&&s.step===17&&row?.state==='verified'?(s.native?observationReceipt(row,receiptFor(row.lang)):receiptFor(row.lang)):undefined
+  const report={previewMessage,correction:s.guided&&row?.source?s.clarified:undefined,remainingMilli,messageKind:row?.update?(row.update===receiptFor(row.lang)?'receipt':'observation'):undefined,scenario:s.scenario,guided:!!s.guided,owner:row?.owner,due:row?.due,review:row?.finding,tokenEstimate:tokens?(tokens.input*10+tokens.output*25)/1000000:null,storage:s.native?'D1 checkpoint':'Encrypted browser checkpoint',providerReceipts:row?.receipts||[],detected:row?.detected,outputLanguage:row?.lang,referenceLanguage:row?.translation?.target,benchmark:!!s.benchmark,mixed:s.mixed,english:s.english,id:s.id,caseId:row?.id||null,failures:s.failures||[],inputSeconds:s.seconds,state:s.state,mode:s.mode,kind:s.kind,lang:s.lang,started:s.started,ended:s.ended,expires:s.expiry,duration:(s.ended||now())-s.started,step:s.step,events,error:s.error,retryAt:s.retryAt,attempt:s.attempt,
    limitations:'Simulated roles only. No field intervention. HTTP codes and timings refer to Worker operations. Reference translation is not released as advice.',
-   audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,translationWarnings:row?.translation?.warnings,
+   audioHash:s.audioHash,source:row?.source,evidence:row?.evidence,refs:row?.refs,riskSignals:row?.riskSignals,flags:row?.flags,history:row?.history?.map(({role,action,at})=>({role,action,at})),caseState:row?.state,update:row?.update,translation:row?.translation?.text,translationWarnings:row?.translation?.warnings,
    estimate:fixture?0:(s.step>7?s.seconds*.49/60:0)+(s.step>18?s.events[16].output.length*.002:0)+(s.step>19?s.events[16].output.length*.003:0)}
   if(read)return res.status(200).json(report)
   return await reply({...report,audio})

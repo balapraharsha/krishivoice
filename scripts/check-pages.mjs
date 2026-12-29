@@ -19,6 +19,7 @@ try{
   if(!results.version){results.version=health.version; results.before=health.remainingMilli}
   assert.equal(health.version,results.version)
   await p.goto(site)
+  if(await p.locator('.explore:not([open])').count())await p.click('.explore summary')
   for(const name of ['architecture','showcase','known-limits','evaluation']){
    const start=Date.now()
    const [response]=await Promise.all([p.waitForResponse(r=>r.url()===site+'/'+name),p.locator('a[href$="/'+name+'"]').first().click()])

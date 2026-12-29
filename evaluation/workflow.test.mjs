@@ -419,3 +419,21 @@ test('preflight 429 preserves the server deadline',async()=>{
  }
  finally{fail=''}
 })
+
+test('guided corrections must quote the original before confirmation and preview stays gated',async()=>{
+ const v=visitor(),b={...input(),mode:'synthetic',guided:true,scenario:'cotton',kind:'text',audio:undefined,text:'Cotton | Small insects on leaves',lang:'en-IN'}
+ await v('config')
+ let d=await v('run',b)
+ d=await v('step',{...b,step:d.step})
+ assert.equal(d.step,11)
+ await v('input',{crop:'Rice',symptoms:'insects'},422)
+ d=await v('input',{crop:'Cotton',symptoms:'insects'})
+ assert.equal(d.correction.symptoms,'insects')
+ while(d.step<17&&d.state==='Running')d=await v('step',{...b,step:d.step})
+ assert.equal(d.step,17)
+ assert.ok(d.previewMessage)
+ assert.equal(d.update,undefined)
+ await v('input',{crop:'Cotton',symptoms:'insects'},409)
+ const approved=await v('step',{...b,step:d.step})
+ assert.equal(approved.update,d.previewMessage)
+})

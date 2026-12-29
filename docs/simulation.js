@@ -63,6 +63,7 @@ function setup(){
  else el('preview').removeAttribute('src')
  text('quota',Number.isFinite(config.remainingMilli)?'Shared allowance · ₹'+(config.remainingMilli/1000).toFixed(3):'')
  show('decision',false)
+ lesson()
  controls()
 }
 function controls(){
@@ -71,8 +72,13 @@ function controls(){
  for(const id of ['mode','scenario','lang'])el(id).disabled=busy||active||existing||
    id==='scenario'&&value('mode')!=='synthetic'||id==='lang'&&fixed()
  const blocked=busy||gate||existing||locked||atEnd&&terminal()
- el('play').disabled=!!(blocked||playing)
- el('step').disabled=!!(blocked||playing)
+ el('play').disabled=!!(blocked||playing||run?.state==='Awaiting input')
+ el('presentation').disabled=busy||playing
+ el('applyQuote').disabled=busy||playing
+ show('skip',playing&&!busy)
+ el('skip').disabled=busy
+ el('chapters').querySelectorAll('button').forEach(b=>b.disabled=busy||b.dataset.frame==='-1')
+ el('step').disabled=!!(blocked||playing||run?.state==='Awaiting input'&&atEnd)
  el('previous').disabled=busy||cursor<0||playing
  el('pause').disabled=!playing
  el('stop').disabled=(!active&&!playing)||terminal()&&atEnd||stopping
@@ -80,7 +86,8 @@ function controls(){
  el('consent').disabled=active||busy
  show('play',!(terminal()&&atEnd))
  show('stop',!!active&&!(terminal()&&atEnd))
- text('play',active?'Resume':'Play full journey')
+ text('play',active?'Resume':value('presentation')==='quick'?'Run quickly':'Play full journey')
+ text('step',cursor<frames.length-1?'Continue':run?.step===22?'Acknowledge in demo':run?.step===11?'Confirm report':run?.step===17?'Approve in demo':run?.step===14?'Assign in demo':'Run current step')
  show('repeat',complete()&&!playing&&atEnd)
  show('retry',run?.state==='Failed'&&Number.isFinite(run.retryAt)&&run.attempt<2)
  el('retry').disabled=busy||Date.now()<run?.retryAt
@@ -125,6 +132,7 @@ function render(){
    append(view,'p',d.flags?.join(' · ')||'Check the quoted fields against the source.')
   }else if(role===3)append(view,'strong',d.caseState)
  }
+ show('clipLength',!archived&&!fixed()&&role===0&&l.id!=='en-IN')
  show('preview',!archived&&!fixed()&&role===0&&l.id!=='en-IN')
  if(el('preview').hidden)el('preview').pause()
  show('farmer',!!d?.update)
@@ -135,9 +143,10 @@ function render(){
  text('translation',d?.translation)
  text('warnings',(d?.translationWarnings||[]).join(' · '))
  show('speech',!!d?.audioHash&&!!el('speech').getAttribute('src')&&!archived)
+ show('soundLength',!el('speech').hidden)
  if(el('speech').hidden)el('speech').pause()
  text('audioNote',archived?'Archived text only.':d?.mode==='synthetic'?'No audio generated in this mode.':d?.messageKind==='receipt'?'Receipt only · no crop or symptom readback.':'Approved original · reference translation is for review only.')
- text('summary',state==='Completed'?'Case '+d.caseState+' · '+(d.duration/1000).toFixed(1)+' s · '+d.providerReceipts.length+' provider receipts':'')
+ text('summary',state==='Completed'?'Case '+d.caseState+' · '+d.providerReceipts.length+' provider receipts':'')
  const total=archived?4:25
  text('count',events.length+' / '+total)
  el('progress').max=total
@@ -146,13 +155,15 @@ function render(){
  const feed=el('feed')
  feed.replaceChildren()
  for(const e of events.reverse()){
-  const li=append(feed,'li',e.name)
+  const li=append(feed,'li','')
+  stageInspector(li,e,d)
   append(li,'small',new Date(e.end).toLocaleTimeString()+' · '+e.type+' · '+e.status)
   if(e.output){
    const line=append(li,'span',e.output)
    if(![11,21,22,23,24,25].includes(e.number))line.dataset.original=''
   }
  }
+ lesson()
  text('receipts',d?JSON.stringify({id:d.id,started:d.started,history:d.history,receipts:d.providerReceipts,failures:d.failures,events:d.events?.filter(e=>e.end!=null)},null,2):'')
  controls()
 }
@@ -165,7 +176,7 @@ function save(data){
   delete data.audio
  }
  const merged={...data}
- for(const k of ['source','evidence','review','flags','owner','due','translation','translationWarnings','history','update','messageKind']){
+ for(const k of ['source','evidence','refs','riskSignals','review','flags','owner','due','translation','translationWarnings','history','update','messageKind']){
   if(merged[k]==null)merged[k]=frames.at(-1)?.data[k]
  }
  if(!data.providerReceipts?.length)merged.providerReceipts=frames.at(-1)?.data.providerReceipts||[]
@@ -199,7 +210,7 @@ async function perform(fn){
 }
 function schedule(){
  if(terminal()&&cursor===frames.length-1||gate||locked){pause();return}
- if(playing)timer=setTimeout(()=>perform(next),Number(value('pace')))
+ if(playing){clearTimeout(timer);timer=setTimeout(()=>perform(next),value('presentation')==='quick'?0:Number(value('pace')));controls()}
 }
 async function prepare(){
  const key=value('scenario'),mode=value('mode'),lang=value('lang')
@@ -259,8 +270,9 @@ async function next(){
  }
  if(cursor<frames.length-1){cursor++;render();schedule();return}
  if(!run){
+  const autoplay=playing
   if(!pending&&!await prepare())return
-  if(stopping)return
+  if(stopping||autoplay&&!playing)return
   save(await api('run',pending))
   if(value('scenario')==='offline')clearDraft()
  }else if(run.state==='Running'){
@@ -272,7 +284,7 @@ async function next(){
   save(await api('step',body))
  }
  if(run.state==='Awaiting input'){
-  text('error','Clarification required. Open Workflow Lab to select exact source quotes.')
+  text('error','Clarification required. Select exact source quotes above.')
   pause()
   return
  }
@@ -291,13 +303,21 @@ async function stopJourney(){
  if(run&&!historyMode()&&!terminal())await perform(async()=>save(await api('cancel',{})))
  else if(!run||historyMode()){clearDraft();gate=false;pending=null;show('decision',false);text('state','Cancelled');controls()}
 }
-el('play').onclick=()=>{playing=true;perform(next)}
+el('play').onclick=()=>{
+ if(busy||playing)return
+ if(value('presentation')==='learn')el('presentation').value=value('pace')==='0'?'quick':'auto'
+ playing=true;schedule()
+}
+el('skip').onclick=()=>{if(!busy&&playing){clearTimeout(timer);perform(next)}}
+el('presentation').onchange=()=>{if(value('presentation')==='auto'&&value('pace')==='0')el('pace').value='10000';controls()}
+el('pace').onchange=()=>{if(value('pace')==='0')el('presentation').value='quick';if(playing&&!busy)schedule();controls()}
 el('pause').onclick=pause
 el('previous').onclick=()=>{pause();cursor--;render()}
-el('step').onclick=()=>perform(next)
+el('step').onclick=e=>{if(e.detail<=1&&!playing)perform(next)}
 el('stop').onclick=stopJourney
 el('repeat').onclick=()=>{cursor=-1;playing=true;perform(next)}
 el('continue').onclick=()=>{
+ if(!gate||busy)return
  const choices=decisions[value('scenario')]
  if(choices&&value('answer')!==choices[0]){
   text('error','Check the source again. Only confirmed details can continue.')
@@ -305,12 +325,12 @@ el('continue').onclick=()=>{
  }
  gate=false
  show('decision',false)
- playing=true
+ playing=value('presentation')!=='learn'
  perform(next)
 }
 el('retry').onclick=()=>perform(async()=>{
  save(await api('retry',{}))
- playing=true
+ playing=value('presentation')!=='learn'
  schedule()
 })
 el('reset').onclick=()=>perform(async()=>{
@@ -330,6 +350,7 @@ function clearDraft(){
 function savedDraft(){
  try{return localStorage.getItem('kv-guide-draft')}catch{return null}
 }
+bindLessons()
 setup()
 perform(async()=>{
  const hint=setTimeout(()=>text('error','Still connecting. Reload to check the saved journey. No run starts automatically.'),8000)

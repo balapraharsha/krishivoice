@@ -2,6 +2,7 @@ const repo='https://github.com/balapraharsha/krishivoice/blob/main/'
 const menu=document.querySelector('#picker'),panel=document.querySelector('#product'),flow=document.querySelector('#pathway')
 function add(parent,tag,text){
  const el=document.createElement(tag)
+ if(tag==='pre')el.tabIndex=0
  el.textContent=text??''
  parent.append(el)
  return el
@@ -51,10 +52,14 @@ function view(item){
  const api=add(panel,'article')
  add(api,'small','API inspector / read only')
  add(api,'h3',endpoint?'POST '+endpoint:'Operator workflow')
+ add(api,'p',item.implementation+' · '+item.purpose)
  fields(api,{'Sarvam':service,'Access':item.access,'Input schema':item.request,'Output schema':item.response,'Implementation':source})
  if(endpoint){
   add(api,'small','Illustrative application envelope · values omitted')
   add(api,'pre',JSON.stringify({action:item.action,id:'<case UUID>',...({sync:{lang:'hi-IN',audio:'<base64 WAV>'},translate:{target:'en-IN'},parsePage:{image:'<base64 PNG>'},dictate:{audio:'<base64 WAV>'}}[item.action]||{})},null,2))
+  add(api,'small','Response excerpt · saved evidence')
+  const pre=add(api,'pre',JSON.stringify(item.output,null,2))
+  pre.setAttribute('aria-label','Saved response excerpt')
   add(api,'p','Application responses · 200 success, 403 role denied, 422 invalid input, 429 allowance or rate limit, 502 provider failure. Inspect the case before retrying. Provider status is separate.')
  }else add(api,'p','No browser execution endpoint. Check the linked operator record for available results and errors.')
  link(api,'GET product JSON','/api/integrations/'+id)
