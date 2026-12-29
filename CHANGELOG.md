@@ -1,5 +1,8 @@
 # Release history
 
+- **29 December 2026** — [59b7f86](https://github.com/balapraharsha/krishivoice/commit/59b7f86) introduced a fifth architecture view, product filters, stronger evidence checks and an optional staff roster. [Public retest](hackathon/public-checks.json).
+- **28 December 2026** — Live sandbox, 25-stage coordinator, recovery controls and the owned Worker deployment. [Build journal](hackathon/build-journal/day-04.md).
+
 - **27 December 2026** — Ten-language replay and language lab, document import, spatial inspection leads, reviewable assignments, export and a separate public homepage. [Validation](docs-archive/DAY_3_VALIDATION_REPORT.md).
 - **26 December** — Thirteen-field evidence, Prism and Mayura, ten synthetic languages. [Day 2](docs-archive/DAY_2_SUBMISSION.md) preserved at `day2-19be59a`.
 - **Day 1** — Offline draft, hosted sandbox and speech-to-acknowledgement flow. [Day 1](docs-archive/DAY_1_SUBMISSION.md).

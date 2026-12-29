@@ -1,3 +1,7 @@
+## Current boundaries
+
+[Current audit](hackathon/audit.md) supersedes pending deployment references for 59b7f86. Real human speech, physical Android behavior and field outcomes remain unverified. Pilot migration availability does not imply account activation.
+
 # Limitations
 
 Public baseline `fdc2c74`. Template and receipt checks below are local candidate results pending deployment.

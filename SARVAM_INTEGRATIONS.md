@@ -1,3 +1,7 @@
+## Verification dates
+
+[Current integration matrix](README.md#sarvam-ai) links seven native paths and four assisted workflows to execution artifacts. [Optional desk retest](evaluation/closure/SARVAM_INTEGRATION_VERIFICATION.md) used build 78520c5. The 59b7f86 public retest consumed no model calls.
+
 # Sarvam integration paths
 
 [Interactive directory](https://krishivoice-vercel.vercel.app/sarvam) · [Read-only API](API.md#integration-directory) · [Catalog](vercel/catalog.json)

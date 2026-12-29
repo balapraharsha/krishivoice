@@ -1,0 +1,495 @@
+Baseline path,Bytes,SHA256 (checkout),Disposition,Reason
+.env.example,1037,efa3bf09c903365c55fa49fbd54e756d511eb7634640c49a7ccace0534103b5f,Keep,"Runtime, configuration or maintenance source"
+.gitattributes,14,fdfa7b607b52326cb536a984c43634aaa9afd5fb2c3df583c525f68615a80fad,Keep,"Runtime, configuration or maintenance source"
+.github/workflows/android.yml,2625,4b6458b1962c92e4ee3816dee51428b688375d213f15910a9f50b6a979639ba8,Keep,"Runtime, configuration or maintenance source"
+.github/workflows/regression.yml,3619,2c8665a145be892ea968a91f844c761bbf1642f328cd459e4301ad8496288289,Keep,"Runtime, configuration or maintenance source"
+.gitignore,207,917bfb93fd0d1ffa6688a979f5033aae6aa9186adee92a2dedabd160f7153252,Keep,"Runtime, configuration or maintenance source"
+.prettierrc.json,52,fdf0961371c4eb62f97519899c3a713e3d678129054fde7bbd62ca3f609ee512,Keep,"Runtime, configuration or maintenance source"
+API.md,5429,64012520add648dd1016629f166d598403f3c51c977adc820d7578a12539cddb,Keep,Contributor or reviewer reference
+ARCHITECTURE.md,23050,1b07d4fac16b056fca8b115aee7c22d8ef79cc304016d6c48ae04331edd03a03,Keep,Contributor or reviewer reference
+CHANGELOG.md,1879,019be75f90a1cd207644144e9db25342ac9f8fdcb48a73987d84e42c4b33e2d9,Consolidate,Link journal and current results in place
+CONTRIBUTING.md,1181,46606b5d2c420fc50f53757c3c83f8f4ee43fa58f23a820c95c5158de293f3f1,Keep,Contributor or reviewer reference
+DEMO_SCRIPT.md,4596,0c0beb267857100ed7fc91e6d10f19405fd75ea86b4a0d3aa8c600c43ac96e9c,Keep,Contributor or reviewer reference
+DEPLOYMENT.md,7017,859bfb9d09f49e0112867fdc07b15e41b22d168de202e59527fed8e222e2ea78,Keep,Contributor or reviewer reference
+EVALUATION.md,19392,5467dc7e47894df6bd207b5b5b5aa5af2f7436b0402d89c68b19e264cde7a479,Keep,Contributor or reviewer reference
+LICENSE,1082,7f1f70c847f11c510fd88e90cbfe1fcfe1fd1a20dc378181ce465328e0a7c617,Keep,"Runtime, configuration or maintenance source"
+LIMITATIONS.md,3111,4c6778082ff4820fa55f4b0ed74a8800d0d01ef2730f31a1c98d2866a623ba44,Keep,Contributor or reviewer reference
+README.md,14294,c0695e3795611357dea3de9ec9a41a10f672f4e77f4f531a863da26add633c06,Consolidate,Link journal and current results in place
+ROADMAP.md,1356,c391fd266a29daed4c91ad22e3e879986519915dd0491e492ae44308b752cd56,Keep,Contributor or reviewer reference
+SARVAM_INTEGRATIONS.md,12871,fc5bf7b78aeb04c2d95b7c2e188c24f1b02c2f424f9be73afec89d0d7491c523,Keep,Contributor or reviewer reference
+SECURITY.md,9300,6bd73dd7d1cab30cb26381649ec004294d973e88966b57dc93c206416fea40a3,Keep,Contributor or reviewer reference
+WORKFLOW_RUNNER.md,18349,aa039a6c971f0e005afcf4eaf2b5a7888c49fa9ff6810ac515d713ed45680dd6,Keep,Contributor or reviewer reference
+audit/ADVERSARIAL_TEST_MATRIX.csv,22500,de2092529a7ab5c415a44735a812ddcc1be579c4b5b55715ad75b91c7d476b2c,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/PERFORMANCE_BENCHMARK.md,2295,a621fdff6d4a3f18453e85ec8687597bfb02296e9c19262b6da7b299343e4c0e,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/audio4.log,10,288003a6dc4cc0cc3e9127311a59753e0de06373380cd76f2a3c89689e192223,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/baseline.csv,22477,50bfc40f538bdc2fd409f11ff1c4ea64a03616e39c2fa084773601dc4b7732b8,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/cta.log,112,c469b9ae18b808042173bf55d9d954306e01a353892b6dfcfeb6cf0f8a412ce2,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/d4.log,789,f01c16dfcb5d91d3d46c4790b1bf76ae1cd10a3dd79fdbc6f0d203c68c3b2bc8,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/delivery.json,1735,b58712cb849cf4e62f0b7c9233167d2cb1fdc1f59e5bd879906743a135710961,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/delivery.mjs,2282,8b28e2b3cb4504995d30c9654151cca1a88ffaa82031b2540091809b96959060,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/extra.json,10431,6e2e465b946048c1a7b7945f0c324ac3df0a8f0ac6636f851cdea388c9be6fb7,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/extra.mjs,4586,7cbc83c6ba725576905680db7d0059cf376d0849b2dbcf49137c84fc15716c7f,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/flow4.log,237,d60d7626054b7cd49259f291ef8250cc154114b91b148d613b45d4a3063bdf94,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/helper.mjs,1423,0d42f39a5645b2c9cea53f3691f50c8fa8aecf2b01e6f20a8c5ef9d1fcd65f7d,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/journey.log,288,99c6fa0dfc5c886009a73671ec61b144561108a6090add5fb19b10bb7c0c34d9,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/journey.mjs,4739,7d5ee5a57022af710d80294b379dc11174836389a977a99452b274f7cf9b5824,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/keyboard.log,1466,bc719994bb7948467ef51e358b7371d4b8d104d9c8dc9f64b3d0c9cc867d0cc9,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/lifecycle.json,4761,62ab9f02127877919f77cf5017af05c7bf56cdb68abc51b26381609abaef7519,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/lifecycle.mjs,5328,9dbb6728bd7da23b5fa8699446452aeaf4aaf73e3f57d8bd8039f72e23aeadb1,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/load.json,3371,9e855176579f774cef62d11c861d2d3d214f0c5451bfec44b630d73a647934bc,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/load.mjs,2003,5a15bb5d0fdb2b532648c440b13cb712c36a0e42bf4710927e19a97b03ef0c0d,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/localedge.log,184,4c5b644a26968e0417679f56a970c9b0639a5ff0caeb2176eb210e4db31aab9e,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/node.txt,11697,e28ed08edfaecae5cd8a47ea034b8e09ecae6606406171dd08b5f81d710b8f62,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/offline4.log,163,c5eb852cddd76ed7036c37a09c323d134ad2de05b0d0aa37f365765ce98ea541,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/p1-baseline.csv,22485,61c2bf69ea47b42d787a865dadb668d9626d79b4c306191612a362401cf6cdbc,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/probes.json,11917,172d54719bc2ff9157bc44e9732a5e70dae7d8e9355e41f21789a8fae204a833,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/probes.mjs,5698,1fbe44798fd2bcd1d0b6d22b5173d2bf7bb085e3e0182e1165a5a1378475f53e,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/python.txt,352,e94dba7e06e237a4e611cc19b988edcf456480d35063b98f6c5791c883043ef7,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/reconcile.py,6539,4fd3579fe6a6075e1510c9c2739e624919ebc45a30f8331f3c0df09fc6f6987e,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/recovery.cjs,5225,a98b4a61183c8449c014c9298cdc54be7a7e394c78fa7e6963422ca531e16581,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/recovery.log,229,19000fe5a5a79f83a50adae452f1c68353dbfdfdf31545502a261983288c236a,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/replay.txt,260,8306bbd1d4af1bca29765c7d0576fc7c8147f3346c1ad59cf2b988383cc41585,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/requirements.csv,49154,1aa9085754f4bb4c8b9e0299eab7fa637312a11765e9bce31e5c43fe679f0e02,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/runner.mjs,2678,58125e1019a7cfa2cbef112ddf23536fad53d32ea7794c9c1aa0ed11fc0235ff,Archive,Historical baseline in place to preserve citations and frozen assertions
+audit/verifyBrand.log,46,222b6cb117b14cfab69a5f4733997c8ed110fada745d1d515073a2a76f310049,Archive,Historical baseline in place to preserve citations and frozen assertions
+backend/contracts.d.ts,775,a4a285c0c981c143fec4b7bfa3571364c4dcef769a0591fe41eae48e0e07b6dd,Keep,"Runtime, configuration or maintenance source"
+backend/database.mjs,1990,efa92faeecdafb8efb48a34f617f9a617ac3e0f90c218b8d15a57c55c23278f0,Keep,"Runtime, configuration or maintenance source"
+backend/intake.mjs,5786,ef1a4aa0abf362d5e352909d880ba75222c727b79444173c64b5881623cf92fd,Keep,"Runtime, configuration or maintenance source"
+backend/providers.mjs,4018,8a68b2d8c9c1f3fbce1b998f50c2c518023864ed8ca9c9b4185dab0dfed0261b,Keep,"Runtime, configuration or maintenance source"
+backend/routes.mjs,68404,4cfbd66f27b48e6bd9d98dda9b162e52208c55d553c81cd57127632d8ee143f2,Keep,"Runtime, configuration or maintenance source"
+build.mjs,306,64c29efc57c586bfacc8ef9e5a3d4b12faba105efcd7433450f801a54d411c26,Keep,"Runtime, configuration or maintenance source"
+clusters.py,1447,8f9c18efee8f40d1d90b24231dc01125dbf62fc389b3b6b5ab8267a9c9b28618,Keep,"Runtime, configuration or maintenance source"
+docs-archive/AGENT_WORKFLOWS.md,5877,0ffa319283f13f53693dd6aa94f402fad110b7b84dc7f6c54c0ec87cd5acb723,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/AUDIT_VERIFICATION.md,5703,d2e76dd7513c40128d88241247208afcf2cdead4518ccd276ea80f7ee8efe325,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/BASELINE.md,1781,03e3f623594386918f9cd66e46a2143f14c22eb5a4f7bc06e87a03d7cf48e90c,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/BRAND_GUIDELINES.md,1281,e205784eb5441f175478eaaed27e996db3ab5b3e8267c138df8c8efd4ccd9c4e,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/CLOSURE.md,5957,2d0d276022f85821909e17c026e99696d113ceea0fb2aa13567e770a0b28c223,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_1_SUBMISSION.md,2281,c9d042b4f2d8905b2f632cfad4f97d0fe63d3d5ccee495ebe2e1870aacb2e4f7,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_2_PLAN.md,1930,7bf848503cc589a5fbe45485c952ad3316140757051b080e4bddf0457d5ee1d6,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_2_SUBMISSION.md,4466,4fdb1f81bdb6bd50bfc111d2ec7555be1f57d2759ba95845991c67daaa80685f,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_2_VALIDATION_REPORT.md,3256,62d7c40a095decf9e21d364cdfebffd0b94557194e322891bd11fd85b45b8a08,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_3_SUBMISSION.md,3504,f7d68ed2dc9d701637cebd1e4065e94a54875750c2fdecc6e98d3a18d188d41a,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_3_VALIDATION_REPORT.md,11152,1ca1ecdc1bbc8827e7b19c13ce3f2728b5bb72a0fb850adee0a396ed795a940b,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_4_BASELINE_AUDIT.md,3401,9540afd44f0e96eb3e0e4f84d848943b0212ef259a2712d4604ecdc29f842b49,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_4_SUBMISSION.md,4821,c1b86507b75a35cea870c14d23c31dc12bc45fa8091cbda9266a83341cd44169,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DAY_4_VALIDATION_REPORT.md,6877,d40a75257e9e34ea95e9514fab424134ab028166226c447a2d999e9897baf889,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DESIGN_RELEASE.md,3005,aea62362cebbfa6bc00deecf9d7f66b5fedd10a2174c23e15c5e913bd492196e,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/DOCUMENT_AI_EVALUATION.md,2912,4f96b31b300def8d90bde5ad258d65e8e50ab62b0d853c31163fca658e4acd4e,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/FEATURES.md,3352,c296c02768d752d3d950f4fc0fad65838afb62de5501d660b87c3db3e3371ab3,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/FEATURE_COMPLETION_REPORT.md,23615,f1fa987f7cf111f5878f1fc201c95ff9758754350b561b2a49e68a1477346bf9,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/FEATURE_TRACEABILITY_MATRIX.md,179479,8ad0f1116a3c1ae223ce93c79e548b96a6e063ee32dac568d0f6c4dc7f6cdf77,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/FINAL_SUBMISSION_READINESS.md,3872,59ef320ee2bb77e30706bd9a2fc37c5e6a7fccf30df9a9e3cfc7358894fa9994,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/GEOSPATIAL_INTELLIGENCE.md,1502,4cc6a316a21173ce0cf7a264b903fb173f70d9db497aacec14ef1c19d88265a1,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/HACKATHON_PROGRESS.md,1223,51a7ddc7a77cf3b0bea083526aa07517bde478aa2abfe274795835b4ef94169b,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/LIVE_SANDBOX.md,9544,523371eba9be523e30a1af0bdc1607bc45e2b3914140c2ad9f8ff7aee2a4f3cb,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/MULTILINGUAL_CAPABILITY_MATRIX.md,3374,b6bb9de1b3cba9b8da636bcd7781f83ec5a2fc64e6ab75aa01657bff5320a0dd,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/MULTILINGUAL_EVALUATION.md,6063,2642bf0ef6852bd54e117e26e0e540d22232776cd35c48a8a6820b75ad5d12da,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/P1_VERIFICATION.md,6415,409509cca7da6b3734c5822c341c030f9772ddd5830932ece5f095aa762a1d7e,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/README.md,17450,c87cc631594b0898b67dcd41b960bb53747998be864b75671582b2d40b8a80ec,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/REMAINING_WORK.md,17675,ea3dc63d0124d31c31818066a622702d2d9c00905512f78cd9b890783021d682,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/REQUIREMENTS_GAP_ANALYSIS.md,74620,ef39709267375c914d0b15f594fc8b9964ebef952edfa0c63be86e10221a645a,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/SARVAM_FUNCTIONAL_VERIFICATION.md,4788,f96bc353265a256efa16850e93844f13b266f291d64a65e5b824791efa8f96f2,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/SECURITY_VALIDATION.md,3473,633cbbae40a3a44ef302ac7fb5969ac1a3b4b4cf035ab155f053dfb1a0cd7743,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/SPRINT_VERIFICATION.md,6320,3d2b174908abe38f2234fc6b5eb4b9cd2b78c4c76ca634714675b6a340820c40,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/VALIDATION.md,2784,9d125fec9f1000c66692e6bd5003a42f3da2abdde44dc8b80ecb28c698357f72,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/feature-audit.csv,179600,55489e1846f5a1c04cd7a3b3ab4e33894ddf289e923b6150037fc2387fb1b104,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_1_SUBMISSION.md,76,6a368408b0cfd154e64f6a0372a7441d2e701763c76b6b6cfabfcc2b3d07cd9e,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_2_PLAN.md,92,f43c8d0488145a0098bcb22f0d254edc255d65ecb3992c512079926e16dbb9a8,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_2_SUBMISSION.md,89,d5c4ed1f4d2e63e48dd16d008ca32976d8fd36bbfe5c33b56e8c5a03860a5392,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_2_VALIDATION_REPORT.md,96,fe60ecc085893f85824d119d11d1464800f50840529bb61dec93ba0efb1fe43c,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_3_SUBMISSION.md,99,558cc237778585aef8629a2e983153b87f01f1f898309c33096b4d51c7fdd6a1,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_3_VALIDATION_REPORT.md,76,2eca594cc7d41c3834de6088740b5d2dcea2de511aaa5c0968fc22479dabcfd6,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_4_BASELINE_AUDIT.md,96,621357d408b362e7097ba91e769f7e8b80f69c5de946fbb27b60e5019ac44fac,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_4_SUBMISSION.md,89,5acc4ad061a396098d8828bba681bc3fc5e0e1f82816639ce5cba6c24de6db6e,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs-archive/redirects/DAY_4_VALIDATION_REPORT.md,101,7f57c97a58b5fff8b038435a28d8c544061df50dbee25f396c7d2a944fe24f2b,Archive,Historical baseline in place to preserve citations and frozen assertions
+docs/.nojekyll,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,Keep,Static site or deployment input
+docs/app.js,46929,c84282df057a800ec6504878f2ce742c57a09d9ae6ac89a611a8868c0517a441,Keep,Static site or deployment input
+docs/architecture.html,3707,f72a2a4ed4036c6f348f88392aed75fe4f1b67a29449dca469e1f24372411c91,Keep,Static site or deployment input
+docs/atlas.js,12368,ae7ace71d2426718268982c9c0ef63f0436a11a27855c2df9360fe2eff344d25,Keep,Static site or deployment input
+docs/bengali-OFL.txt,4383,754f0e221aa7d5a915489f3bf1f20fe53ddc35ab2834a4d91656d78f9622de70,Keep,Static site or deployment input
+docs/bengali.woff2,106448,200b6a00be9889cae786ea0c2514aa26ce53e240fd258baa241aed2b88330716,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/brand.css,6056,ab62944747557a98c376fc59e0dac34cb3449922c011f0d99bbc57afd7b35c00,Keep,Static site or deployment input
+docs/capture.js,504,e71b091d2dc09a461b98726ec4a53b4fe4c9bc8dc0df2a15669dd71e2b06f060,Keep,Static site or deployment input
+docs/case-view.js,339,04c0bccd0143a624f46aabfe440b0de77ca51e0f45f2864ba90241b7188dd48e,Keep,Static site or deployment input
+docs/cover.png,644594,2691729d38a2811f76fae51b3bde501a3cf156c2635b07b32e4dfd9a087169b3,Keep,Static site or deployment input
+docs/delivery.js,5431,7e203f4aeebd5c971113f2166867b45933b92d6f38d7db2967f9e2e039b52975,Keep,Static site or deployment input
+docs/desk.html,12735,22282d97bf40f509e53766fc6dea38071659dce60e856d0a1d84c3366dbaf4bb,Keep,Static site or deployment input
+docs/desk.png,53634,21801097f267957ed1efde5939135b66b8825f605de3f71dd5b50500ad3ade40,Keep,Static site or deployment input
+docs/devanagari-OFL.txt,4386,a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331,Keep,Static site or deployment input
+docs/devanagari.woff2,116888,8021eedd4ce3c5e285871651842e0bced255681d89efb492abab8a751f1276c3,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/directory.js,5283,c7d039c0acbb091c8e8f0019aeaf5ea328795c5d670345c2d2535272796c0935,Keep,Static site or deployment input
+docs/document.png,60711,b48de43bc76446b854337e6e3e9dbd5a6c3b2d91f4f733f9bd53ad7190ea4d71,Keep,Static site or deployment input
+docs/evaluation.html,2843,61d60de2dd0c0588462fe65922f8b21a5695e3f1fb5f2c4e9fc7bd2e223b0502,Keep,Static site or deployment input
+docs/evidence.css,1822,022375050f6c4d9f4c9b7fd24529a499b7a3f970f0bcaa09a0e6bfcb2eb6d6f1,Keep,Static site or deployment input
+docs/explore.css,2739,e72b2b20a69d3724bd28d277bc8ca7a623d35aeda8b014ae7d7a6dff72536ea2,Keep,Static site or deployment input
+docs/field.webp,321744,f2095e2c508e253b80ab2acf5a1b5c370aa277a3fe825e0623f62007e40e0b4c,Keep,Static site or deployment input
+docs/geography.png,42176,ebf73b122892516866215718b038fa9e42ca939cbac5ddcdecda8cef1cd6de2a,Keep,Static site or deployment input
+docs/gujarati-OFL.txt,4384,c0b88977aa18b5e4fd05d646d560da89fde61b6581fa4507cb00dd90bd1bf7d4,Keep,Static site or deployment input
+docs/gujarati.woff2,109552,5f62a9f048d147012ad3dbbf57df0e43a1995615237e009db886d67df9399c81,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/gurmukhi-OFL.txt,4384,3f7451b7e2c8381be0c5712f7b0dd5c2d75fe787ae16a99f18b7fa45627a0fde,Keep,Static site or deployment input
+docs/gurmukhi.woff2,32780,f9c83b5d10322cc9e83de49bb8998f41b755e938b433ae6ead7078b26d567242,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/icon-192.png,3576,afad0b15691adad4b6bc45069811c6f7fa7bb505dd14433cbe9f10960b9a5dd3,Keep,Static site or deployment input
+docs/icon-512.png,13510,add87d69d0c2ce8c18bfacdbd07449a8fd36a42a88b80a5fed74140fbd0cb4a2,Keep,Static site or deployment input
+docs/icon.svg,323,472e5a0d5868d894b46e6b8283c578aad4297a63fc47924eb7a07b9eee0911e1,Keep,Static site or deployment input
+docs/index.html,6593,c966ca9659f7dada8f12116c5ed760428422dadfc32d80c0ddc8bb2b70632126,Keep,Static site or deployment input
+docs/inspection.json,295,d260bee1c96a2ac5e867ea3d9c6b12d5f6dba9a2d31919585bbed094b4fc52a8,Keep,Static site or deployment input
+docs/inspection.png,40720,ac2e07f19c3da4528fb186ea333d08887d74b8d4f1b91a1cfab60020aac8afa2,Keep,Static site or deployment input
+docs/kannada-OFL.txt,4383,9d49a4e56df9b36403b139f48bf07fd87cc5e716cb3203c54b04b674adb16238,Keep,Static site or deployment input
+docs/kannada.woff2,89064,573e038bf6fa4ccca0ba09f0f0da588040b6196582abafc03ecbe4ca6beb8c6c,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/known-limits.html,2502,197c4a372d8c72959258f30d79934ce6b89118189c7c5e34309ab650edc10696,Keep,Static site or deployment input
+docs/lab.html,6591,526e23109053e29af4647bd0496fa0582e84fd27513166a06f67a9927dd8d2d5,Keep,Static site or deployment input
+docs/latin-OFL.txt,4387,58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b,Keep,Static site or deployment input
+docs/latin.woff2,23588,8f0d4877beac82c6ff9ebc3ea7192e5e711aec7dd6dce36fb82f1461544c4a46,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/lesson.js,10590,fcb58e6f43037f8c8c0508d6e14c5bf02c5e8c63ffc99682200070b7ffd0d5bf,Keep,Static site or deployment input
+docs/locales.js,12496,53421c7f940821934fa50a6f9f9c4ae0facd2bc9555b7e4a738162c790e3c628,Keep,Static site or deployment input
+docs/malayalam-OFL.txt,4385,1df18163a0bf60f02131401ba1609df90051f40c4047684dda1c8a2e9586f7f2,Keep,Static site or deployment input
+docs/malayalam.woff2,88036,9028bc1b66fd5a2ac558ccea07681fde7d5a6801d7c278b075039b91bb5c5ec2,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/manifest.webmanifest,906,cab28a38d5340463bc39870329c5db8d97bf7263f7df9f7d983d0b8e8f166c21,Keep,Static site or deployment input
+docs/messages.js,6133,0f61ddbd1d284f89a04d9fe568810998cd750b2244b8981b955cee39ac887d37,Keep,Static site or deployment input
+docs/mobile.png,53941,eca082f1e25e40e6421b9e0228f20748f586500d1b32838a3d060e319e2c6e5d,Keep,Static site or deployment input
+docs/ops.js,22525,c62c6d0d59837e97773c9dea311267b4ea50da951a9cafdbca7618593e46078c,Keep,Static site or deployment input
+docs/oriya-OFL.txt,4381,c90ff15ade263a49148e35af34e9c177c6d56881e81260b29f10123e9e227eca,Keep,Static site or deployment input
+docs/oriya.woff2,95864,455e1818c26daf96afc6f2712433c187428c21b52464af91fdfa15f5c6370cb3,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/policy.js,4213,cd61e5728f55e901720a27fe96387617119694e4ea4f5b218ad0ded0fbe62cae,Keep,Static site or deployment input
+docs/proof.js,17991,e9c0c34bf605b46ad289f90cdca9edba8576a1c04d90dfa26c64bf2380642d86,Keep,Static site or deployment input
+docs/proof/bn-IN-farmer.wav,30150,aad688a56810c65ee51e67de941ee7b260c7c0966951a0f4644ee2c58d9eee62,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/bn-IN-worker.wav,90360,a16163030bb2f7402f339177eb7dbf51e1a13d5ae9279db72c6cef4ce46879c0,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/bn-IN.wav,41004,19e385fac4184ee23caaeb3da37f3f0271761bf541ca37fd68878c89ea030dc5,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/case-audio.json,26912,ce95e86fcc35477591b25758ce3c0fb5f5ab0bc88c11b7a6683604c912d51699,Keep,Static site or deployment input
+docs/proof/gu-IN-farmer.wav,30150,4fa8789ffe15a5b677bc259810f2d3f685b75c9a253b40d0efe91f99de8c87dd,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/gu-IN-worker.wav,82834,f55b909021f8b3bc1c8ebe1dc4899f03c670e9b9a97d47ee14322db795818cd9,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/gu-IN.wav,57388,ccd98a1b7cb84f73f5c4ed6f69aec0889fcfdd1c7d940e17c65c27be06d03003,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/held-hi-IN.wav,51926,4055eda3ee9ee5d34f0a58d7e0da9d08c257a20b9c00731d6e962c13510ee920,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/held-te-IN.wav,81964,e43667eafef7394b665ddefc2536adbdb0197bcd15f8ee7fcccccbec7f35ebfa,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/hi-IN-farmer.wav,45202,7dedc408cd0063990c940078457a2e40bffd3ebfafb6a5dd1f9b9d80e84ff8a6,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/hi-IN-worker.wav,86598,3965dc50aa4ce9b4e0cf0b09e7bc479c6efc1cfb4cbf2db55c26dafd07e3e5e9,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/hi-IN.wav,51926,3d208865e05f3eebb4cd6e8cb7ad6103b01115ce7867ab8fe12c62fe695830fb,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/instruction-dub.wav,493200,cdcb1d2ca03712eeb4e0133b0829b9c16a29e49254248d0203de619c174b7011,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/instruction-source.wav,51926,df1acaa649bc7c5067e217c9cf32c339dd2399f8483e9c317220015e98bd03cd,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/kn-IN-farmer.wav,41440,e4f434e00ccdf654ad1f0339797f4c7d5af3e57f79fd900a5c7c501604f5049f,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/kn-IN-worker.wav,75308,e068239a1d4fbdcceb77b8f123c67ec4ec2bf02de2e83c0a023c7abdaf09d4cf,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/kn-IN.wav,54658,7e0bcd4161cad8ce86fd158babd0d54f432178ff2856228b460b302b04075b71,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/ml-IN-farmer.wav,33912,dea31f1ba1095e4e805209a43486c832e1cdaab105f5a034b6ddce14f564f398,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/ml-IN-worker.wav,75308,baa5fc8a315daf026539e79595266004a40a6bd9d7b30828bb6960e25b3795f7,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/ml-IN.wav,54658,b30fdb554c3bc01664b791cd1bb4cbe161d889e72c3a8cc4febd19582ba979f1,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/mr-IN-farmer.wav,41440,4838bc4280839480a03d805267e8d226d2da535268737eedb93e4719c5cdf073,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/mr-IN-worker.wav,82834,45b8c9c5ac0fa69aa623ba5f828edbf39a8f45905e418aad13ccd7aa9a13546f,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/mr-IN.wav,51926,4fa497ef3449691baeeca1a00688bebaab205adc8189eb0f31fe56c5d29b6d4b,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/od-IN-farmer.wav,37676,ae57dd9878f89a05fafb0a65a2fe749985e626ceec9ffa5611948e0a2ee34f05,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/od-IN-worker.wav,90360,fb04fda11d5f098f0981c2241633a7d101a72e3cd4f16c9efcab175a8e366fa3,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/od-IN.wav,46466,3031a5e9dd0d4a89957cf9db78abff2edb3e0a4133d540882267c8838c2bebaf,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/pa-IN-farmer.wav,48966,4874f43b6bd9ab0dd9582c2915a54151f1b8c85c532816a818707544361027a9,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/pa-IN-worker.wav,60256,74e1ee66422f60c46c36f69d8e44b96dda8c990877bed728d3b481dff6c0f48b,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/pa-IN.wav,43734,42cef3fce74b6353671217a190d68f9aa48d348216e988f3336fe64d1619f7d9,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/phase8-1440.jpg,87396,c09134aaa13de3dc4394ca9296ba58e616ac3b04261eacaaea21502e59cfdd7c,Keep,Static site or deployment input
+docs/proof/phase8-390.jpg,45792,83d12f1c4c2a8c0f48d2e53ce401bed91be03b78203d21e8b4a3a794ee6fd6f7,Keep,Static site or deployment input
+docs/proof/ta-IN-farmer.wav,41440,b4875c3dddc15d9386d8f8c4f3dac8a7a2e46699248b4c8175ac2868a9c748f8,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/ta-IN-worker.wav,82834,adf6e7a524488f1e8abe1ef202ebba65a21c82f00bb0b5b2cd978ae543c62146,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/ta-IN.wav,68310,bcc210991c215272540bab2b64c8521ab0d0ec97a2d39d1021575c4bae524612,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/te-IN-farmer.wav,52728,7362c10cbe4c0146836575a65aa3f823ba75faf5a9c292a2bf7adb49397bbe74,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/te-IN-worker.wav,75308,eed88d30c6bc3779227471e93a8e3a7518ef17483d41139c47146ebb845205a6,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/proof/te-IN.wav,46466,f40d5beb92a9b18e82fa4b24bd36533413e1aaecb7faf40ae132a11d09fc7bf7,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/queue.png,53634,21801097f267957ed1efde5939135b66b8825f605de3f71dd5b50500ad3ade40,Keep,Static site or deployment input
+docs/receipts.js,1916,accf04e1f8ed28504240df049289166e369d814731731481bc40e24326d7a73f,Keep,Static site or deployment input
+docs/results.js,2453,0446acc45eb3d85fb644f01ba789326461bc1fada61fa43372b234e3a089a87b,Keep,Static site or deployment input
+docs/runner-client.js,1712,4b7a74a2a50674526360f97bff159fb5e4286079d28b5ce0b8b2730df19c0dab,Keep,Static site or deployment input
+docs/sandbox.js,2877,e720b8fc8f68e0c22d475eb12958eeda7f15ce511e3641613c24c5e107061a03,Keep,Static site or deployment input
+docs/sarvam.html,1524,75ab86508098811ed51f88e6ede61ea7a6d3890c590426911f2216229a60afea,Keep,Static site or deployment input
+docs/showcase.html,2105,6dab3f8079d4ef20a574a6628104d9f67bd534d397e5027cb81599f96749690a,Keep,Static site or deployment input
+docs/showcase.js,1300,0520fd3c5e02d1f31303fab386d7a50da1ee8e0876d7aa56f76685bfcfeca1eb,Keep,Static site or deployment input
+docs/simulation.css,6209,03c090aa74ecf894642b87e580e418c4330f7de10a5b9a2d00f6a77c3d59d897,Keep,Static site or deployment input
+docs/simulation.html,6111,90abd539caf164247367ef78d3461da6690d101075c558ee058bc962a424ad7b,Keep,Static site or deployment input
+docs/simulation.js,16922,dcb33330601103e18d0274bf8b8e10f9b83832559e39be04b0df32db575a9589,Keep,Static site or deployment input
+docs/sw.js,2228,4b70fc0d7e6338822bf8d52cd5bbe8d3bceb7052838a17734bcbcc721d1d852c,Keep,Static site or deployment input
+docs/tamil-OFL.txt,4381,f8ff8ce7d0a81bf8d5e121c635ef027250c531f2fd37d5988b8dd6e45f19d7f1,Keep,Static site or deployment input
+docs/tamil.woff2,49564,69ade8eefc729fb96064b9972cd93e83bcfc088b526ba45f92138c9cddf1c724,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/telugu-OFL.txt,4382,481c72a8f1b4f645a7e6b10326be41b2da2c15cb470ff48a07fab773eed00102,Keep,Static site or deployment input
+docs/telugu.woff2,121312,a89d8aeb8be9dc8e9f98e1bbc98741571da00d59a6257ed14ff7a0ebcd47d6f3,Requires manual review,Retained demonstration or font asset. Check provenance before reuse
+docs/terraces.svg,13292,6dc66e76959f70c8e0eabf19bdc27c46eb9a0189b034e6566e3178c6901d812d,Keep,Static site or deployment input
+docs/theme.css,2358,bcc90e438b1a04a8382c292fe18131b2a9a2a60b4958b2dcbfd3497e2b208319,Keep,Static site or deployment input
+docs/timeline.png,96841,6ec52f8f0e9281041361d0b36641a90ce9b8192cfd4f70d023fa75c4363c95c0,Keep,Static site or deployment input
+docs/ui.js,141976,14cbbf2bb07bd197e39eeed8693933a9f736054afda5809d3500e42299362ab2,Keep,Static site or deployment input
+docs/wordmark-dark.svg,391,22031cc77b106ae85f1f039a53c422b830ae7d72959219871e6d2bec1895a198,Keep,Static site or deployment input
+docs/wordmark-light.svg,394,40f1bb84edbcfc300623f5b65259d0bd89e6028a7b916535827b73ae5bcb5433,Keep,Static site or deployment input
+docs/workflow.html,11978,366a8f81a86d771827295d05b080885b834b48b77bf630890e18647b2f4eb38d,Keep,Static site or deployment input
+docs/workflow.js,16512,b54518dbbabaac4ebca76b35d9be3b25f203b0775d52e2988c59ffd70a2853c9,Keep,Static site or deployment input
+docs/workspace.css,4973,34dcb68997f609764edc7fb870977b1ac720ac653d1e14c747fded8d8d42292a,Keep,Static site or deployment input
+docs/workspace.html,2565,d02764f05a7a3ded857ca016d3331949caf0114d056f9da444a252b41d30f147,Keep,Static site or deployment input
+domain.mjs,25359,7630d2369dd66773fd3c5e5ce0a59723b9825681b957211c87b4a2143fc20649,Keep,"Runtime, configuration or maintenance source"
+eslint.config.mjs,224,f78dd3713a33a6288b464a424b6bbbe85e7dc3ff4afbc8c0e336c07805b2ddfd,Keep,"Runtime, configuration or maintenance source"
+evaluation/EXPLORERS.md,3332,d3a0b9bb8b74198a9616ecc233dd716eb00a3d8edb6aa368d19db1805021ef39,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/HUMAN_SPEECH.md,2739,a1625317b641e845922e9d27b95a55cbd125cc177b086509e72424cb82d2f795,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/OWNED_WORKER.md,1521,55b616d8c418f68b5f2dec9f1f6d6c55fbb54c3103e4b6bfecfa535c90b68750,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE11.md,1275,fc84efd67c7d0a57b978a922aa3d2646cccdfca164f196f629daaccb802ddd84,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE12.md,4729,802e0a2c819834c15cbdc2046c52162124d037337189e1892d4be6191b17413c,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE13.md,7347,e51872e6f99ca996716b0e9bb8aa8a26a4643196279a75ea585a0f2a7ab5fc4b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE14.md,4098,4887bd99e51ea431e839e59cffe8a2c6c96ee2c213f552e1b0e9788ace428ace,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE2.md,3733,a39101c1a47de2cc6215b585f3d0aef9212638426fedd2b34bf581d305c5bda6,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE7.md,3674,bc2157f2d8c2c62b236ddbbc18cfab1b43f3bb8b11c51cf10054392deb2ec034,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/PHASE8.md,2122,b3b8d25e807ed8df6e6bcec8b4397cf920aa2ffe75fa733389e2669f61396fc2,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/audit-messages.json,3461,bf68c270fabd4949b6bccbd628d6b8372012e8bea1c089e03361cb9ce6f49999,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/background-public.json,430,55edc4936cf8023ee6dc77e2bc61c406054a2d81292271a603e4233d32d1ec08,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/before-boundaries.json,27989,bcf86fac95477ae67ab8350d8a0620b1c210f5f6c1941e6c688bfaf556190a63,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/blind-approval-results.json,7462,cf70f6eebe25979e4643c1f037df6cde2645081a85671df77b7a89b04f18b1a2,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/blind-approval.mjs,1631,bee98e4447d3c96d54ef14c7c7e68b84262071288057f5779f3f4dabdb7d4ad0,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/browser.mjs,6186,04686c26e9181a1d50bb4307730796ca1543d3429789774bce79be2364838d62,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/case-audio.json,26912,ce95e86fcc35477591b25758ce3c0fb5f5ab0bc88c11b7a6683604c912d51699,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/challenge.json,1643,e7aa565988e390b37059d67527c110d4cbc03ec8a8a861ca2b5ae1848779fccc,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure-input.json,6015,54dba7a3860b2d678f53b8bc9738d70fc2a0d4b5ed96fb4b8cb33e42a065e086,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure-live.json,11692,d65488c476136e357a45589f37e6d2952472488ecb37e7bcad6c9263759d5cf7,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure-live.mjs,4098,30a6c0e8e713bfa13b97de2f72c2fcb7bce77389cfccf2792faae6dc17588bc2,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure.test.mjs,3755,5d6a02059f6dddcc0d471fe13c9c8b76aed9a444299dd8027102b1ba27820323,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/API_EXPLORER_REPORT.md,542,2e39e2994b997b60e9a137844f33392e28532f4a2711a7edf31e939deba12da3,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/ARCHITECTURE_EXPLORER_REPORT.md,569,abe80ee349b02471fd4e1537b52154c152bebbd8d5da8666ea06e641d5953053,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/BEFORE_AFTER_SCORECARD.md,1094,f74ec8585531711523b4d6b2df79e745fa022ed514d7f808816086ba52949859,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/EXTERNALLY_BLOCKED_REQUIREMENTS.md,2495,490a20dd9b51eb241590d7a8b0f46d9e64779e8655ea305e84d26c6b65af3b80,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/EXTERNAL_PROTOCOL.md,1544,50cd8ec492e488f8efad49f19e29d8bf3714efe51166e96e2fcbb59031c52284,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/FINAL_CLOSURE_REPORT.pdf,384946,4b751a6b4ba1290c3355837492658d676bf467e61fef72d0fcd256b56c499b7e,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/FINAL_FEATURE_TRUTH_MATRIX.csv,3975,c8ff0f8e04ab67af86e27078fe92c25fd000eeb8ab09a490ffc486386a1b8b0b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/FINAL_GAP_CLOSURE_MATRIX.csv,6978,a772c9cb3ce32fdb014d9db607ca1785c574986d71b19ffc34a2a40f9b8de2c5,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/FINAL_REGRESSION_REPORT.md,2077,b307c0cca55ca7f2eff1a6f058ca62ce7eb3895778b04e63b011586c8a6bc288,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/HISTORICAL_CROSSWALK.csv,51120,a3a470fed6c23e648ac0e8d549304370a33275ec35850e27040bef354fe836b6,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/HUMAN_SPEECH_EVALUATION.md,1019,c75ada6174cb669d5f4f055c1ee0ccb02099935ae6d512051b2acae60d62118c,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/INTERACTIVE_GUIDED_DEMO_REPORT.md,915,12a52453b9678983b20915c1b681cef94c04f478e6e9a711b91a185a314bfb3e,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/LANGUAGE_VERIFICATION_MATRIX.csv,8123,52c0977e6829ddf934997e70dd0bf1865dc17a3f006e5dbaf8bdff8a8d12cf32,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/REMAINING_GAPS.csv,10074,4480abd3c926b6ac4eaaba467794ac7115f21202eb6b8b269e922b544dba591c,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/RESOLVED_AUDIT_ISSUES.md,2443,65f2dddf03c392377c219946dca3eeba6a23cc64d6036a3f8e23795741ff8a27,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/SARVAM_INTEGRATION_VERIFICATION.md,2653,8555cf72ecae18692ec73b5bca62d014201dfe8ca3cd24cb5b2a8f3dab6e6d6b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/SECURITY_AND_SAFETY_REPORT.md,2210,c357c31a53e2390420127ef6965622632cce80fecfc47f87a23d1d53d418a7dd,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/SOURCE_TRIAGE.csv,247125,01c190ca631a3da646da93416446fb60e05cdf9bcb93a0cd853402b70df1fb0e,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/SUBMISSION.md,1411,1e0426735bc3985dacc40bf61dd8ae0bf0ef4619404ea2016c995b1bf9118a4d,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/directory1440.png,131784,c1fc7465ab84ce05c9abb21611b3f8e92fb4a89a2b84b2da22c9a3dece4b9f32,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/english-extra.json,530,860460e578868ca6a5725a3509285072f40a7df0a46bf6bf927e5483598e4523,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/gap-bulbul.json,2449,b947e097ba7ee8651d375085fed661f597a21f7f4615092231b6ee353060e95b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/gap-dictate.json,745,91cefd240526aabe336fe9f16e4ceae9bb5aa3d3b132054682175e35658cae53,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/gap-soil.json,1642,7a820fe3e1ab7552ca462b7a81cdf1fc2189f61b2f83776f4d13bff4ba71104e,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/learn1440.png,146224,8ce02e097928a481478739650470b086dcfcc98565cc7658fa76f6348d83209f,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/learn390.png,78385,ad2d5d71166e1645c5ec41d09e6b0e46d3ce11f88f2729aac2e5ec85dfeb3054,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/legacy.csv,22270,54b0a68e057aab1fe5ec9e6eec121e9accb9b096f21ab868898469a5fe29c5f2,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/mutations.json,1014,3c5e9ec7130dbce90eec5fe3f930e95e7e51b104417672c1476f91907b698422,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/node-results.txt,23424,8262d04643d85088894b5c021e2c8428845add4dd228a746980b8fbfac960810,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/public.json,459,a8179aac1ea222347ba0168e5dffd57c6cf57b1bc7d01ff4a98653ef85414992,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/recovery.log,228,afe89fa9bc9377a8b53889259fa6c84b8f4df1fc9d435a55afd27e801fa52fd0,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/security1440.png,139470,9c596c231f9304cfc41ac0f49b020a042c0e01b567b5fea218d2044c0bb8e876,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/closure/simulation.log,477,db6d782f188a5faa00612ee453fda1a74ae3c6fb0428d2f8d38f93cf251c14ef,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/compare.json,1035,500a2e9874f21c5b001dae3fb0e9276b4335c8787fc300c75d33d5cd9ae5d39d,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/compare.mjs,1419,5a7af5afa8c2b599f75e77b1358aa27dc16fbdbe1dadf7ef06096d13ef45eafe,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/contrast-browser.mjs,1708,c113900516ba062dccd0cb2cb3d5877ff8fa0efa843bbbd53987b367afb9906c,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/cowork.md,1325,65656b3f49ef06756c920cadb9576ecc681374a2325fc29752b828188f745130,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/day3-score.json,3250,164eb8c955be050711da2e91c3f63347e886f60b375715729249b62535c08fef,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/day3.json,27478,7b68bbf8eebff97f6202b470effef4073ba6e53e6257a8964f0483c88b0c0488,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/day3.mjs,5297,51637425c2fc90a9e551b5146d26bb66d6a41ac909dcaf46964f3e8b65f6b2cb,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/day4-checks.json,1962,3ef50719b4e9987ed6369c90eaa9f04d4fcc4be7b3a9ca0d58c02ad6f0abeb85,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/deployment.test.mjs,7312,a0a7b7b4cd8c97742a94603928df3e568d4f39dce01564444b2d59fd7f26fb33,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/desk-retest.json,2100,aad9c19af515808ef0f60882975c7d91eaa430dacdf9b05bdb15104ef7425017,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/docs.test.mjs,1832,616717946a844cbdd8dc8d6e85de143e104df687e8160d1520c2d8122e464506,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/domain.test.mjs,8541,89bd306aae81fdcdca403bd6187c19836c9883b7025cd7d90f1efe62f6fd0256,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/dub.py,4002,679b36f2ad9a7cd183a7e535f5187434ea8980c2b9f026042cf215b066bd0742,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/dubbing.json,1961,b1aba02718e71f0aa49cfd9627a1d5912a82676433fa5e88339cfd7b26bc1da2,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/entry.test.mjs,3224,1b3a268549ecf513c5fadad2309d31e070ff7bd728d6c649233b038c984b620f,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/explorer-browser.mjs,6504,aa3f1517e285f86eed3411806b6adbb7b049e9b2af903d2f4b3885f1eade1524,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/explorer.test.mjs,1000,2c384b4b750676953344a7e17235933cc859e9d464b792c839598ff96aaa812e,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-first-pass.json,4852,54cf67e651375624993e8480ed53bb5ab264d7327d2c4d6f5a33fd4cf0bb71fe,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-live.json,17868,2725f8d10a935819e41ded7db80830b1ab3c07f5925afc8b2a9d46b67e6c3ac9,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-live.mjs,1913,b6cd3d5e1569dda00b32b48e5d5006f5d45f6378274c5b3d40b65832e8e5d803,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-rerun-score.json,4720,e6b0077b439100a6a2ac6858fa4bd9ee3f53eec94b6fc442e84e5a9a4b0396cb,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-rerun.json,17934,265f8ee4065e43d654026157d58cd9f79c18551c5caf8f310104f7445e358f60,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-score.json,5004,a9e27c479921277d8b369ab3a3082eb4855833ea44fb52d45ca92fa448d8826d,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-score.mjs,2188,fdc8b1737d04931613172df916a5e6aa460fd73d2e59a0b070c8b790c538d2be,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-worker-score.json,22791,790a3ddf35f1514b4720bcec040def17401ade176aee19a2e9d15ab0d4003c8b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/extract-worker.mjs,2799,d1a07594a4c5bc07ff6f16c7e12020f8e982e5e8adae3c637ec6fcda6d6fd874,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/faults-phase2.json,14721,69536d0611aabc2ef8f75ca616473914a6cf9a8e1e5f76fe2bc11b8405cebbe5,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/field-policy.test.mjs,5771,548339734590bbafd442371a7616178991486cf42ab6a3df72852a0ee75c5cc8,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/first.json,2923,824c9ac60e7578a392972f8ab0c8323e30be3d646f7e41eb4723ea98c499243a,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/grade.mjs,3536,f36631814c4c9a574f5830fc55b2be0ca51cf8cee3ac0ed2a33d40e507f3593c,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/guard-evaluation.json,17675,3a9cbdee1d3c61404656454d8f75764a8260a28029f437842f275424e67acb6d,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/guided-browser.mjs,5950,fcbdfcb0b7345d8020680d6b96eda19dabb84020f4a0862942f3c376d93b5600,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/held.json,621,1adcd8c43b7db9b5b2ff2ff11968bcf05286222208c90e2b58afbd41f2712077,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/kv01-hi.json,1603,8d7862cadced617d21dfb68f371a0378b0b81a6e4704ada931576f7f3d9cea7b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/language-browser.mjs,5333,b8c8de284146d1e69073e9c82326aded5a8707c370e3be9c96948230ac0a3557,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/live-sandbox.json,16589,b901664cc9e67fb761030919e008fa9cc0715f35884e44afd3a160033a1f2027,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/live-sandbox.test.mjs,11887,b5bf994551ef630a0105cb9b439bb4a4c4ac02532fd14ddfffe6738a0decc2b3,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/live.json,18134,6440322d9b2f42b396e877fc2ff242e48e60a49055a17b64b5975a514918fc51,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/live.mjs,4871,1c313c6e60930321a3d0e050be4a6341f292ebba5fc261a3ce5b43b29bf191da,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/manifest.json,1065,601c806ab25ff974e99c45e80d7cb30d2fdecb09282d2cd3593817777c2b6184,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/messages.test.mjs,6416,8ac7cd961b8ed04d9a8cae1e9e4bf55ca07a7b370868eb3329db7ffe8140ae78,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/metrics.json,3713,541589841db19ec5cf65ae2d315b021d36a6e491ee6c5207de62f7d4fd750215,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/mutations.json,1014,6d9a4d06360f17600e1c773b0c4953a42c3a2a3abd55f82c1bd84f1e8a181871,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/offline.cjs,5075,dd1690761219b6e7d9d2ca7cfaf201fc9831466354a271058e724fc6aa1193b6,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/operations-report.md,819,4444ad2c96b1717e9db84748a420b8c5636885c7df991bf2ee55402ed678b839,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/operations.json,436,39731d2569ad245373d7b8e3f034576771be938a9ecb95a49fa3ed4a57cf0617,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/operations.py,3514,2ebf97b31076328ceeda79c312f6d1434ca2c0e04e19beabcabcba14b1c57012,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/ops.test.mjs,3635,69fbddcfc800dc32e8f232ac814885ddfc065516934458d1c1bbbc92e77ba19a,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/owned-worker.json,10304,c9832a880003619fb9361c078743bdd0d37c814ea3edb28c40172d926b141031,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/parse.py,2879,ebf3ddf5b073d509a1a068f951e78e29c4935fb7916f54aa0b536acfd2e0fa89,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase0-quota.json,472,beccdd103a551d06cdc41bea2653cad3f92a4a227cf0aef5f9954226c900dacb,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase0.json,8663,5899a0165619f46bb480f11c78c41611089a0735b3220c319a44990c1ba9504f,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase1.json,7261,fa5b8bdb321df53f4a8093a6a02a1aded7c1b6747328f78924bbfa409b9e8e26,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase10-public.json,1536,f6987c4659195a3d42596ecbb1886941b7a5bb62f85f8e34fb28f87eb3121293,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase12-layout.json,13638,ee2d1f603ff52fedf222426297981faf62069b898fb372bf974c4ae4af384972,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase12-public.json,18744,4c161c09dc7b9913b2dc67cb7ba10f57389757ac28fe239c3b844e74e497d3b9,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase14-public.json,775,eb0f0e5b85aa08c3458649f79531ccf7c86fda5cdf8acc2724789a3880005ee1,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase3-public.json,3230,bb5dcfe1a143963ffb24adf2e98ef795a5a0122c3b48652533d4f183d5de725e,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase3.test.mjs,4764,04472463aeb103ab1331797759e97fbcd7ca19ad4541af5d528e77fdd448db74,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase4-public.json,2312,16244211b2bae0ebf4863f6db4be3b7755a219a2af7c31377ee850cdd276aa24,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase5-public.json,5785,f4c31fda2a7626b1ee301ea6ee728199bfc870264072fa0ae70c46af5bfe928d,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase6-public.json,5887,8d7b0bfb325a9ddb1d927d8de26be8e7ca07b38c7ffac4fbc0c780c3272303af,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase7-public.json,12205,4746b9d13a252ae1c2cfd29445db7f4991d33dd7f1fb20d5c2b047bdf5df2c07,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase8-1440.jpg,87396,c09134aaa13de3dc4394ca9296ba58e616ac3b04261eacaaea21502e59cfdd7c,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase8-390.jpg,45792,83d12f1c4c2a8c0f48d2e53ce401bed91be03b78203d21e8b4a3a794ee6fd6f7,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase8-public.json,3379,98db7320a0cb9128ebe03d9ce192846f6111977c22432455be0c0b2c9f282a54,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/phase9-public.json,547,efc34d80aa3c304d5dc24aa118e27101cccf6870ff295eedcd6f8b15327dfd5b,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/pilot.test.mjs,3682,92adab78e1946b4e8a26a24a12b1271d0f83ac9f41e5df1eb770b3b69afe9c48,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/prism-review-inputs.json,27674,b5c5f099a3da58e8b10882974cf0ced36a2d420f5e4c3acbc31716da6b4b1da4,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/public-languages.json,19957,940648c7936a97d5c1b4c47fc5834ac940385a8884a91d803c4fae64798f78a6,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/quotes.test.mjs,1661,0460a902923078ba087fb994269549451b22d8d2e2dcfc5472205426805bbc7a,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/release-browser.mjs,3193,8fdf6a2917874a55c9761daa75e9730a463cc893a4e5a1ee0fafe559c888d800,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/replacement-18.json,1294,ad5d84fd46a7b635ac54aba032f024d05c79e12c81272c89c04c99ed5b84ab0a,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/retry.json,4142,0a8d475a4f5af17951b1945284184f6c98e7a899776b753262773f4ada7c16a5,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/samvaad-persistence.json,443,4320c8a8c118f003aff166a5e9742926caf31c06e22f43ea20fcaf2461218da1,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/samvaad-result.json,145,fd9d8be38661a0729098b914f2a47f5fa92a49e79dc9357c9b514edce25fbeef,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/samvaad-v1.json,145,0dd25c131b8e5c0b8ac76662fd15ef1f4bf24512e596e265830735921e561f94,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/samvaad-v4.json,145,7935c689985bd2f4cce1684464f0055c8b695b59729c32b55f14cdb2fd4c7f50,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/samvaad-v4.md,5055,ace8e45a493e360722298c9177a48f06f82cd5fcba1b0f617a8b685492df680a,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/samvaad.py,3850,85e4b810d2697e9afe671f763b1b77ac0f54a181c3884ea9cfce8a23c123f2f8,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/sarvam-comparison.json,23195,4b9769039901c801960892ed29be563fbfb631a8a535c2cc07d198f05ce2f206,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/score.mjs,3076,2742a213b857953c76a81eb97504c7bece49aceef7873c6b4fc10df8279f4e9f,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/speech-score.test.mjs,1200,01b83de528b0f634f65de757f2daedc1fb5e47dff2a99023ad615033f0fb8273,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/stack-browser.mjs,6604,b8a3bb0b24ae6f76e7372abb6bbe3ead80d61ae441046a06b4418df4411474cf,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/token-replay.json,2591,c08346b1a1ac43786e36db411e69585ab85efd0750b13c9b780686f27715fe61,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/token-replay.mjs,1546,ab30622adec12d3fab83e68dda4592c77dc0a46ceadbad9c995c48b39d4189f4,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/typed-browser.mjs,6908,09c64662295b9fe63be58890d1bfd8adf2d5f8fd6f6fedcd296e4e4431de6ae7,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/unseen-score.json,1336,ec0f9d6deaf9cf9067737f2255746fe860eeaeda302efbd52ed8bcd1cb3d429a,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/unseen.json,3773,c6a7f413f0147b55bf8c2f2e3a4cb921dd2473c207d19e4fb7838f4a09673e26,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/vocabulary.mjs,922,f1d00148efc4ee63b1b0e33ae23c6ae7fb9f262b04dd226df1a09280507b10bf,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/voice-review.json,1246,f6886967d3c3f76e0c863c7be6712fabd318735c464afd42c29d44e8abe6effa,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/workflow-freeze.json,77593,d927f435a47c727f3945c3030390335483ecf6dd60c9c6d4fab541a3700628ff,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/workflow-native-local.json,45706,c7944410602bd89ddb7d10e83fa4da210b785ec4579113d1dc6336b35da1d1aa,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/workflow-public.json,55361,896e04337d06dd7120ce74e8123e797ce88cbda3ad6871fc6c189342801e78b8,Keep,"Reproducibility, tests or benchmark evidence"
+evaluation/workflow.test.mjs,18289,a78cdeec09d01cdf310d98cc9f36ede44ab439d1d8cfe8ba1e4d7ab9182421ee,Keep,"Reproducibility, tests or benchmark evidence"
+evidence/approve.png,51734,26d789c57e03ead679f5b540dd95894cb3d2403bbe4b64fa8881e49b878e03b0,Keep,"Runtime, configuration or maintenance source"
+evidence/assigned.png,43983,2d648923b0c8e3e7dcace32bada22c3e90254b164063fa5b0ad34c8a1ca5c5d8,Keep,"Runtime, configuration or maintenance source"
+evidence/capture.png,62157,97d445a36ae5c2e6bd79c3888239b2d80b0c80e94ade83bb46487d9490f0641d,Keep,"Runtime, configuration or maintenance source"
+evidence/confirm.png,29280,b352449a1e865cbf788d4cbf8811dcc6e3cc96a336b9cf3d487a4531b731c117,Keep,"Runtime, configuration or maintenance source"
+evidence/d2-evidence.png,106337,757b056e86fdbe920581103dc47d8059d79bb81b69ef8073fad330d5f354ab51,Keep,"Runtime, configuration or maintenance source"
+evidence/d2-farmer.png,50215,b3ec2387fcb4412723a03e075d5c57abe49edecef81fd9f59da43b12dd77a4f4,Keep,"Runtime, configuration or maintenance source"
+evidence/d2-live-mobile.png,64705,9f419c4715eeaf43839b313a3ee4117a9877fd52ea7f6e805874130a7450ff60,Keep,"Runtime, configuration or maintenance source"
+evidence/d2-live-resolved.png,119854,9ba5b3fef1184f4a5099927384351adab10a620e5b3b69f632c5f5b15ed38455,Keep,"Runtime, configuration or maintenance source"
+evidence/d2-supervisor.png,72777,0449b965032ecade2fa92bd795b367a29f5d25d94eb49477187059398b082c4e,Keep,"Runtime, configuration or maintenance source"
+evidence/d3-evidence.png,120973,9838d008e8481220e362615b3640adbec10f57e7fc9ae600066b9ab8f3848cee,Keep,"Runtime, configuration or maintenance source"
+evidence/d3-farmer.png,52653,638a2ec33337596f616d16c5b98f8efe8e74f00e9f63ac2ade54f151b0e21fec,Keep,"Runtime, configuration or maintenance source"
+evidence/d3-live-mobile.png,70159,456af1ea58a26fbd33278a3e338618bc89fbf3d225cbc0e85d0031924bd03c7f,Keep,"Runtime, configuration or maintenance source"
+evidence/d3-live-resolved.png,140089,97f90da983eec9a2c058b62f4b857054311b139fe64602b7e6150c06e344965f,Keep,"Runtime, configuration or maintenance source"
+evidence/d3-supervisor.png,97824,33460758398bf3ddb8dd1a338a3d3c657fb7d0f5db5f8a4907e1c6ec354d1ed4,Keep,"Runtime, configuration or maintenance source"
+evidence/d4-1440-desk.png,95323,4ed8940599958014052b2d875ce26c60d6aff3c530373e9ce580d369d32b842a,Keep,"Runtime, configuration or maintenance source"
+evidence/d4-1440-home.png,620015,754ad42a1705c3ad94bda927f03ba8daad82830b7f281b6a5a3717c37ae40052,Keep,"Runtime, configuration or maintenance source"
+evidence/d4-1440-lab.png,67252,3e1ce2116c446d6a079ecbf25c6850e6ec287b0666ccdf15e6ee67ec2200eb79,Keep,"Runtime, configuration or maintenance source"
+evidence/d4-360-desk.png,52602,cea541f9a50dcaef287121354f73f0d8268fa05246a25fa1c6e1a31377071778,Keep,"Runtime, configuration or maintenance source"
+evidence/d4-360-home.png,204780,c2cce4bd43b1d39c784b4a997416e5cdfcac7039f307c50007c8d43f266e6d1d,Keep,"Runtime, configuration or maintenance source"
+evidence/d4-360-lab.png,48058,fc359777a1f56719d8916fb6fcfc9521f9b50ed28b624076dfcdd62024b42850,Keep,"Runtime, configuration or maintenance source"
+evidence/daily-nine.png,65622,a331e5789073139ff258d56540be9c3b6c475b0856da20885a7cd85ea80fdc5d,Keep,"Runtime, configuration or maintenance source"
+evidence/dictation.png,166000,5bc99a9bf0fb1d64324cad9e8e578f5b8beb94f1cc326344f7f7cadd78c45c15,Keep,"Runtime, configuration or maintenance source"
+evidence/direct-ocr.png,198579,e2bcc0ce71709a32937c38710220f3b9a1382086a87999763d5ec8fbd3309d4b,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/directory1440.png,128183,6cd6041296966cb017684e509c1ef230f47698b13ba42e7dd4b70140f079adf1,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/directory390.png,72227,efd3bb85192f428121e2289743390dcfa70bda4a213b85b3ff22dd46715fd055,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/extraction1440.png,108907,952883969a0d9056cf9daaca3a537b56f349c97bd516a6661ed4fe0a1fdf2b79,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/inspector1440.png,97712,80b3230382bc23463af2aae1817a164432f62db0109ed3bfbc2f5d3d1800b218,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/inspector390.png,57569,7164b4c5fc3e76094d6d51e2db189f08abb26be2c5ba7b2f78d65fdbf76c1439,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/learn1440.png,146224,8ce02e097928a481478739650470b086dcfcc98565cc7658fa76f6348d83209f,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/learn390.png,78385,ad2d5d71166e1645c5ec41d09e6b0e46d3ce11f88f2729aac2e5ec85dfeb3054,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/lifecycle1440.png,149645,db2d7713db9afd1ca0285d54e915eef909c27b7ce6bf2cba1e3d9f8c4816dbf5,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/offline1440.png,134064,d57e9ed544ae778b10214b0e89c9cb0750c772ad924d678e0eab72826b09ec4b,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/prism1440.png,114765,5a5785536e1d4d988db24afa6394596fd60e46bf1b89ac0753ce4f8acf4b84ab,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/providers1440.png,137370,af40550f43df558c90c63a94437417eb7cdac035dd2ed238afafe6899b1d98db,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/system1440.png,138486,904ad0bb96b2d72665ae0acbffa3f10445e87d54ace73395ac2050941e6117ef,Keep,"Runtime, configuration or maintenance source"
+evidence/explorers/system390.png,59370,7b28c488899eb39393f6ca6157df8911ce116caa28f18e4172f1b0f15033caf6,Keep,"Runtime, configuration or maintenance source"
+evidence/farmer.png,44517,4911ea7c5f0a2fcfe58d72696d30b35494e66d9d8ede732a140051ddc810eabe,Keep,"Runtime, configuration or maintenance source"
+evidence/inspection.png,193204,4c7d9adb47f96bd72238846c859ee62adcee662ff48e5d81fb72a3851e9b08a8,Keep,"Runtime, configuration or maintenance source"
+evidence/intake-nine.png,56409,432aceef5285639be6a2896532e065082ad951e610e61d92d61d9ccad7fe8b2f,Keep,"Runtime, configuration or maintenance source"
+evidence/language-local-1440.jpg,90158,19719ef7a41f3ccda93510bf161a1bb245d764628f710faa49f045d884d07001,Keep,"Runtime, configuration or maintenance source"
+evidence/language-local-390.jpg,48442,43f304f6955c41bed1df43eb1e54e0126bbbeb6c7bbc081ab6d1e11bd9846ca1,Keep,"Runtime, configuration or maintenance source"
+evidence/live-mobile.png,61808,633787d6353dc11f9bfa98049ea6975eb15f924f724d8a60ef0fe33457a223cf,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/architecture-1440.jpg,136988,937ea418a93831647d221926573729194d0ee246ed6cfecc35902a6140662c2a,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/architecture-390.jpg,69899,3470ecab59ddf53cb72941833f90a10f3dbc1cb78044a71095973263119cf2d7,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/evaluation-1440.jpg,129319,db369aa72a9d0924ccf56b541760eec0911d52eedb929b99a29b331f02071372,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/evaluation-390.jpg,66151,b91a62ab58648dadb0c6e79317b9675acd57c73290f68e3d69109a549ed0831f,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/known-limits-1440.jpg,119276,57fc8339355d2e0191ebf048d33909f032e28df0e537a1be5c712a7adb76c2ef,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/known-limits-390.jpg,66835,53c917868f99ed6119dec4582ce55f1c91dae04da90d8b9f6e9e1cb4dd3fc1f6,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/showcase-1440.jpg,117918,8e66a0f6ae6e08769cb5bd4373a6ab6959e43ff2056e63c120af7714dfe23a81,Keep,"Runtime, configuration or maintenance source"
+evidence/phase10/showcase-390.jpg,62782,e7d161a5541f18bff5e3302d7cc267243c973151984ea1f349ec9916356496f8,Keep,"Runtime, configuration or maintenance source"
+evidence/phase12/github.jpg,128144,568c6a353604f7048d03611cf4b6ce5892d56d2ebb9b4521aa00dc82d86f4e7b,Keep,"Runtime, configuration or maintenance source"
+evidence/phase12/grid1440.jpg,151099,570d81604bdafb8b3009b9459a3fb0e01f12dfbd810fcdb7deccdcc30633d2cf,Keep,"Runtime, configuration or maintenance source"
+evidence/phase12/grid390.jpg,218742,1179055cbfa5295eb638da283272cb8f4e73ef6b85facd19d46b537fce5791c7,Keep,"Runtime, configuration or maintenance source"
+evidence/phase12/grid768.jpg,184120,4830a7fd17fcb6f5edc967ed47c26a3986062162c00773f79dcf63c01dde2bb8,Keep,"Runtime, configuration or maintenance source"
+evidence/phase12/local-intro.png,76513,f6d138e215d40277af220af10c47ad53b6f0cd6e219ec68abc266128b7f86d40,Keep,"Runtime, configuration or maintenance source"
+evidence/phase13/intro-1440.png,83643,3db6c63ef3ba68a08495cf39cc3f3a78750a9694d2ce26002736bbf86fb60ff9,Keep,"Runtime, configuration or maintenance source"
+evidence/phase13/intro-390.png,71139,fca35123fc839c52b03658f6da227e7b6a08184a7e6faa84a5b7676ceaa73f19,Keep,"Runtime, configuration or maintenance source"
+evidence/phase13/intro-768.png,125994,e1d19ebbb777d695632f7296dc6f0560ef4b58c11cea1291cfe20c320390b9d2,Keep,"Runtime, configuration or maintenance source"
+evidence/phase14/KrishiVoice-judge-brief.pdf,215107,28e7adb04984eba70d342de3e01afb4a524bfe762364f5e2b39a1bc1a5b5fcec,Keep,"Runtime, configuration or maintenance source"
+evidence/phase14/home-1440.jpg,114213,a0baddc0a86877dab5513a7524189876cecd1eb57d3c6685a0d0fa68977fda8a,Keep,"Runtime, configuration or maintenance source"
+evidence/phase14/resolved-390.jpg,50701,57fbfd055eb9be900e5d2add02563516df3fed06065163b4f8eada9f6bab78dc,Keep,"Runtime, configuration or maintenance source"
+evidence/readme/case-desk.jpg,40928,1cadf52f7ccec8a1973e05f1cccaa19d9e8ef07559baa64cabca541f5d53860d,Keep,"Runtime, configuration or maintenance source"
+evidence/readme/landing.jpg,131911,2a1dd9e28ab28ea7eee7063e69c389284cc5b45c256bb2b65d9c15fae50deb91,Keep,"Runtime, configuration or maintenance source"
+evidence/readme/mobile-farmer-audio.jpg,71129,653efe79b457cd5765651b729166c6670f3b8cd78f122656f612f0026329d9b5,Keep,"Runtime, configuration or maintenance source"
+evidence/readme/workflow-completed.jpg,110000,10c3758fef55b480f6ca69f90a1fcf0302d0d04aa1f59e4a689afe2a373c5c06,Keep,"Runtime, configuration or maintenance source"
+evidence/region.png,171977,0e3f107c2b17c16509c40d21a57462f1c94219eb3c724b44b114a4880f4f98ec,Keep,"Runtime, configuration or maintenance source"
+evidence/release-1200-desk.png,81292,857d3333db7ac23924d4bbf170dcd258d813057c7f56511ef5444c3eaffbe6ce,Keep,"Runtime, configuration or maintenance source"
+evidence/release-1200-home.png,389282,22c8450c8155477704b99478691d578b7dba0337dcb68696a6df110daff591c8,Keep,"Runtime, configuration or maintenance source"
+evidence/release-1200-lab.png,46339,941f2359548ae2ea2c0bc73c1239b72878b14761331ae341050681aa5cb98e3b,Keep,"Runtime, configuration or maintenance source"
+evidence/release-375-desk.png,55321,83cc031ffeb9eb041ed879037008e6d5cd39a5f595b25048ac23b81628194a13,Keep,"Runtime, configuration or maintenance source"
+evidence/release-375-home.png,198106,928f333cb17a05332b9c7898523dfbe617e0cbcf97274d95e69764b66052fd20,Keep,"Runtime, configuration or maintenance source"
+evidence/release-375-lab.png,42375,d6a3f4e1b38cf31e5364a4a125d923cbf790a491f2642bc7e52cc012e73c7516,Keep,"Runtime, configuration or maintenance source"
+evidence/script-review.png,74660,3f359b3a3d31a8832f6b3a182eefec1abee2cd41c9b3a4a7be37126334f2a398,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/README.md,2103,9eaf8d39173ddabf84eef322576f892954e19ef3002b3c7596a21ed3789d5839,Keep,Contributor or reviewer reference
+evidence/showcase/agent.png,78871,39d26d8480383dae5334539d12a3f96dafb6e3b3a17ff201ff8bf8e64a62746a,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/banner.svg,14495,2a0ad5c4e03bc7b53134613fcca8582325d3aea6b5d4aede65fad88908b55683,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/capture.png,63651,071ce21cd4a921cd7a6f547fdf464eb63fccc221ce3a50681bc9870643ec9d36,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/desk-1440.png,76013,01f019cfc027ca01a6fb0eea0089cbc1ae4ffcff546af9618924bd0a63f7fa15,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/desk-360.png,56262,726ba4309f047608f9b660bc7249f60d33d2cabf125acc638847e72726c9cdf2,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/desk.png,53634,21801097f267957ed1efde5939135b66b8825f605de3f71dd5b50500ad3ade40,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/document.png,60711,b48de43bc76446b854337e6e3e9dbd5a6c3b2d91f4f733f9bd53ad7190ea4d71,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/geography.png,42176,ebf73b122892516866215718b038fa9e42ca939cbac5ddcdecda8cef1cd6de2a,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/home-1440.png,954850,5e154a2d3703e5442c36db4d880aa761f2c53a8c8ebc71e8c088a6d370f105b1,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/home-360.png,200806,327f70e7200cadb871ece8bc3a64aefc84bcc6fa2874a7001279208292a06add,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/home.png,611323,d6522b61bcbb296eecace81e5b803afa45e5a7e27992082ddb54d829553a9a57,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/lab-1440.png,74092,7a5be82299afcb6b9523819a967074bc2b1c843694cbb72767a295c001133590,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/lab-360.png,52148,53ecbb0c441bee77765fa68a4fbce90a02f97e44aa2f82623e4d36a74393ec3f,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/languages.png,55824,629a4dc343058894e1d865a8396625bc3293829e5a017f3394e44649f94f8835,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/mobile.png,53941,eca082f1e25e40e6421b9e0228f20748f586500d1b32838a3d060e319e2c6e5d,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/review.png,48371,d4fcc9ab2b744409c2ed62429212600dddc06ae6efeccec8928afd4c6a8eb38e,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/social.png,644594,2691729d38a2811f76fae51b3bde501a3cf156c2635b07b32e4dfd9a087169b3,Keep,"Runtime, configuration or maintenance source"
+evidence/showcase/timeline.png,96841,6ec52f8f0e9281041361d0b36641a90ce9b8192cfd4f70d023fa75c4363c95c0,Keep,"Runtime, configuration or maintenance source"
+evidence/studio-nine.png,37771,34147e41f86bde3e1e0e35db78d29dacce6d91fd7fca5151ac296a26da87319c,Keep,"Runtime, configuration or maintenance source"
+evidence/supervisor.png,52063,d3f67a9dd61b431d725fa643c32c3df3994f9b04cda547340d3773147444fad4,Keep,"Runtime, configuration or maintenance source"
+evidence/timeline.png,74669,945509d7774d93bf1caff4fa8f387de2f8e07e1f232f6e6f99495c091a4d1213,Keep,"Runtime, configuration or maintenance source"
+evidence/workspace-public-1440.jpg,63106,c0430c1687bd3c3dd1c609c8e7b2963ca8ae24e46ed844c73394424199fc44ff,Keep,"Runtime, configuration or maintenance source"
+evidence/workspace-public-390.jpg,58430,0ebd18fd99b4c080414fb0bb746d4ce7a5a02213a646b43849fca774948d89cf,Keep,"Runtime, configuration or maintenance source"
+field.py,11297,275b0dfce4ea589938c9ec0c9afa7088550c704c35d9a5340848e0540dfaa98e,Keep,"Runtime, configuration or maintenance source"
+migrations/0001_initial.sql,942,6221a48b6af19e8d1d28fee911850cd26025316c71ae7872266fec38bc29fbde,Keep,"Runtime, configuration or maintenance source"
+migrations/0002_limits.sql,403,e6aa475ff3f724b153966a4dc3c2da48395a8d73b0f1c42b02df4799cae04dcf,Keep,"Runtime, configuration or maintenance source"
+migrations/0003_audio.sql,815,9587e504b8ea2c133a8d5b14fba62fa300236bdb22c77e6f3174fdabc52004a4,Keep,"Runtime, configuration or maintenance source"
+migrations/0004_pilot.sql,2177,6d36f7a49b472902ed5c3da005fde5721d9a0a49fd1220dc00bce9699c2c0223,Keep,"Runtime, configuration or maintenance source"
+requirements.txt,109,e6bb6cac320906c3454e1d7928902a2cbb8c275fbd417549d7b583755c25cd7e,Keep,"Runtime, configuration or maintenance source"
+scripts/android-check.mjs,3309,7bb6ab0aff25f86743e232015cb4b95d95bf6fb3362bfda01b831623dfc60767,Keep,"Runtime, configuration or maintenance source"
+scripts/browser-check.mjs,3221,24df88ab92cbba62d04c5eff87145d280afd7e7e7e9c4f824b81c85697b91f2d,Keep,"Runtime, configuration or maintenance source"
+scripts/check-assets.mjs,1545,a6f7d34a86ec1bf6f336cc882c75a7f4c4f1002b7464947b7b3ba79dee490564,Keep,"Runtime, configuration or maintenance source"
+scripts/check-pages.mjs,3145,01dcac1854feb2222b0408ecfc8b18bf8a50c3a7ff4abd84d490c28da82f9bf5,Keep,"Runtime, configuration or maintenance source"
+scripts/deploy.mjs,5816,f07ad1a431b26947771b6ac679906521dbaae3d07692e90d13a2b988517d20ba,Keep,"Runtime, configuration or maintenance source"
+scripts/local-stack.mjs,6195,13e9349c90ef842fa95e72be48afd27448ca9540d37abcae91624593c9245dc9,Keep,"Runtime, configuration or maintenance source"
+scripts/mutate.py,2802,efecfe11680a8aaf45a8dbda6bea3662d3df09c9c447e1431999d460cdba107a,Keep,"Runtime, configuration or maintenance source"
+scripts/pilot.mjs,2485,65cd0f02da2b7cb8f4ac7a92aab25411a9d0c862cf0705ec50f7223cefde5b60,Keep,"Runtime, configuration or maintenance source"
+scripts/replay-audit.py,3017,7e280a7453fc5a2963141a7b1845a1020b76ec1ca1d384c3f8677326b0c56db5,Keep,"Runtime, configuration or maintenance source"
+scripts/replay-layout.mjs,1728,fdd5a782cbaf56b1a12bbbcf68b92be7226e5dce6c0175d545dea5ae26822c8c,Keep,"Runtime, configuration or maintenance source"
+scripts/speech-score.mjs,3607,9547855a6e4af01325ee96015f99a521aa389445a2a71c57c8325165261dc440,Keep,"Runtime, configuration or maintenance source"
+scripts/stage.mjs,1747,445a0fa2a53e0f1144129c1022bb58313b9073fece3b5fc3edd81e4649dd0368,Keep,"Runtime, configuration or maintenance source"
+test_field.py,4876,a4e96bb54189dd6b3afd5def8cd491cdbe0442316fa93c5c753380bf6edce8cf,Keep,"Runtime, configuration or maintenance source"
+vercel/api/[endpoint].mjs,4701,2ca0d1d0815b30085f3de530ac079435346bbb47dd5d1cbb830df1a542d71845,Keep,Static site or deployment input
+vercel/api/integrations.mjs,460,d89ce2cefd56699d8af000c2a3cb8aa68cc9284ec9b896d9ccb4a5dd123e7b34,Keep,Static site or deployment input
+vercel/api/workflow.mjs,25702,1ccb99bee6e2add8ea61b3a268f4d4b9f42865f4490c3bb7c865b2cd03a916f8,Keep,Static site or deployment input
+vercel/catalog.json,14443,824f20ebbec476094ab625a343f9f780990177960ec9ea7bace8bf5e9aeabc8e,Keep,Static site or deployment input
+vercel/receipts.mjs,254,b7635c208a21848faa000116c3982737ba14da0c9637712ae3e1874eef2b4609,Keep,Static site or deployment input
+vercel/vercel.json,950,4e2976bc28e61789a1eb4f4c1a9b83706d804af2e3ef754536b7fb674cd936e0,Keep,Static site or deployment input
+verify_live.py,3658,975898ba1ed344ce2c5fc95a0276f48fd87db7b385bd62994302d2c63c6c18a4,Keep,"Runtime, configuration or maintenance source"
+worker.mjs,797,c9861bef2f57ba86e48f1a6fcc89503af71a4ff38952ae1e1a720d7b8f61fdeb,Keep,"Runtime, configuration or maintenance source"
+worker.test.mjs,48599,184572edc86bb9eb228f10e83e01fb6ce5c83b1fb3db3e55d900744bf59d4660,Keep,"Runtime, configuration or maintenance source"
+wrangler.toml,392,dbf09e892986080879ee365e439854b4f3040710dae9a7f49abf2e7ee18f2386,Keep,"Runtime, configuration or maintenance source"

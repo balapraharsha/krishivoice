@@ -1,3 +1,7 @@
+## Private reporting
+
+Use private vulnerability reporting in the repository Security tab if enabled. Otherwise ask a maintainer for a private channel without posting exploit details or credentials. Include the affected revision, redacted reproduction and impact. Rotate suspected exposed credentials immediately.
+
 # Workflow Lab
 
 Use built-in examples or your own authorized recordings about invented observations. Exclude personal information, precise locations and sensitive farm data. Audio passes through Vercel to the Worker and Sarvam. The runner uses the original public judge Worker. It encrypts private session and checkpoint state with a separate Vercel secret. Do not share cookies or reports containing private data. A report URL alone grants no access. Simulated approval and acknowledgement never establish staff identity. Work stops at the first staff boundary in manual mode. Quota competition, replay of older cookies and interruption between a Worker commit and checkpoint receipt remain possible. See [limits and deletion](WORKFLOW_RUNNER.md).

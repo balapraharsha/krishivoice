@@ -4,12 +4,27 @@ permissions:
   contents: read
 jobs:
   regression:
+    outputs:
+      publish: ${{ steps.scope.outputs.publish }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Identify documentation-only pushes
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          publish=true
+          if [[ "$GITHUB_EVENT_NAME" == push && -n "$BEFORE" ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            if git diff --quiet "$BEFORE" HEAD -- . ':(exclude)hackathon/**' ':(exclude,top,glob)*.md' ':(exclude).gitignore' ':(exclude).github/workflows/regression.yml'; then
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -43,7 +58,7 @@ jobs:
       - run: npx --yes --package typescript@5.8.2 tsc --strict --allowJs --noEmit --target es2022 --module esnext --moduleResolution bundler worker.mjs backend/contracts.d.ts
   release:
     needs: regression
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.regression.outputs.publish == 'true'
     concurrency: krishivoice-production
     runs-on: ubuntu-latest
     timeout-minutes: 15

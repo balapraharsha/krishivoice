@@ -1,3 +1,7 @@
+## Public release evidence
+
+[Public 59b7f86 results](hackathon/public-checks.json) include desktop and mobile synthetic sessions. The [legacy replay](evaluation/closure/FINAL_REGRESSION_REPORT.md) keeps two obsolete free-text mismatches visible. Earlier numbers below describe their own snapshots.
+
 # Current verification
 
 [Phase 13 assessment](evaluation/PHASE13.md) compares the Phase 0 baseline with the deployed Phase 12 release. It separates the public leaderboard from independent scoring.

@@ -1,0 +1,378 @@
+{
+  "at": "2026-12-29T06:54:43.872Z",
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "mode": "synthetic",
+      "lang": "hi-IN",
+      "state": "Completed",
+      "caseState": "resolved",
+      "storage": "D1 checkpoint",
+      "providerReceipts": [],
+      "recordedStageMs": 3448,
+      "duration": 25746,
+      "stages": 25,
+      "reload": true,
+      "sourcePlayback": true
+    },
+    {
+      "width": 390,
+      "mode": "synthetic",
+      "lang": "te-IN",
+      "state": "Completed",
+      "caseState": "resolved",
+      "storage": "D1 checkpoint",
+      "providerReceipts": [],
+      "recordedStageMs": 3399,
+      "duration": 15810,
+      "stages": 25,
+      "reload": true,
+      "sourcePlayback": true
+    }
+  ],
+  "shots": [
+    [
+      1440,
+      "home",
+      0
+    ],
+    [
+      1440,
+      "workspace",
+      0
+    ],
+    [
+      1440,
+      "runner",
+      0
+    ],
+    [
+      1440,
+      "desk",
+      0
+    ],
+    [
+      1440,
+      "directory",
+      0
+    ],
+    [
+      1440,
+      "prism",
+      0
+    ],
+    [
+      1440,
+      "inspector",
+      0
+    ],
+    [
+      1440,
+      "system",
+      0
+    ],
+    [
+      1440,
+      "lifecycle",
+      0
+    ],
+    [
+      1440,
+      "offline",
+      0
+    ],
+    [
+      1440,
+      "providers",
+      0
+    ],
+    [
+      1440,
+      "security",
+      0
+    ],
+    [
+      1440,
+      "learn",
+      0
+    ],
+    [
+      1440,
+      "extraction",
+      0
+    ],
+    [
+      1440,
+      "resolution",
+      0
+    ],
+    [
+      390,
+      "home",
+      0
+    ],
+    [
+      390,
+      "workspace",
+      0
+    ],
+    [
+      390,
+      "runner",
+      0
+    ],
+    [
+      390,
+      "desk",
+      0
+    ],
+    [
+      390,
+      "directory",
+      0
+    ],
+    [
+      390,
+      "prism",
+      0
+    ],
+    [
+      390,
+      "inspector",
+      0
+    ],
+    [
+      390,
+      "system",
+      0
+    ],
+    [
+      390,
+      "lifecycle",
+      0
+    ],
+    [
+      390,
+      "offline",
+      0
+    ],
+    [
+      390,
+      "providers",
+      0
+    ],
+    [
+      390,
+      "security",
+      0
+    ],
+    [
+      390,
+      "learn",
+      0
+    ],
+    [
+      390,
+      "extraction",
+      0
+    ],
+    [
+      390,
+      "resolution",
+      0
+    ]
+  ],
+  "products": [
+    [
+      1440,
+      "105b"
+    ],
+    [
+      1440,
+      "saaras"
+    ],
+    [
+      1440,
+      "mayura"
+    ],
+    [
+      1440,
+      "bulbul"
+    ],
+    [
+      1440,
+      "prism"
+    ],
+    [
+      1440,
+      "document-ai"
+    ],
+    [
+      1440,
+      "dictate"
+    ],
+    [
+      1440,
+      "token-factory"
+    ],
+    [
+      1440,
+      "voice-agents"
+    ],
+    [
+      1440,
+      "content-studio"
+    ],
+    [
+      1440,
+      "cowork"
+    ],
+    [
+      390,
+      "105b"
+    ],
+    [
+      390,
+      "saaras"
+    ],
+    [
+      390,
+      "mayura"
+    ],
+    [
+      390,
+      "bulbul"
+    ],
+    [
+      390,
+      "prism"
+    ],
+    [
+      390,
+      "document-ai"
+    ],
+    [
+      390,
+      "dictate"
+    ],
+    [
+      390,
+      "token-factory"
+    ],
+    [
+      390,
+      "voice-agents"
+    ],
+    [
+      390,
+      "content-studio"
+    ],
+    [
+      390,
+      "cowork"
+    ]
+  ],
+  "maps": [
+    [
+      1440,
+      "system",
+      7472
+    ],
+    [
+      1440,
+      "lifecycle",
+      7362
+    ],
+    [
+      1440,
+      "offline",
+      5391
+    ],
+    [
+      1440,
+      "providers",
+      5614
+    ],
+    [
+      1440,
+      "security",
+      5599
+    ],
+    [
+      390,
+      "system",
+      7524
+    ],
+    [
+      390,
+      "lifecycle",
+      7409
+    ],
+    [
+      390,
+      "offline",
+      5425
+    ],
+    [
+      390,
+      "providers",
+      5633
+    ],
+    [
+      390,
+      "security",
+      5627
+    ]
+  ],
+  "before": {
+    "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+    "database": "ok",
+    "remainingMilli": 18331
+  },
+  "receipts1440": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "receipts390": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "after": {
+    "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+    "database": "ok",
+    "remainingMilli": 18331
+  }
+}

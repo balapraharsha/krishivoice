@@ -2,9 +2,17 @@
 
 # Architecture
 
-The [Workflow Lab](WORKFLOW_RUNNER.md) uses a Vercel coordinator and the original Worker APIs. Each private run uses a dedicated Worker session and one D1 case. The browser holds an encrypted orchestration checkpoint. No database migration or separate Worker was introduced.
+The [Workflow Lab](WORKFLOW_RUNNER.md) uses a Vercel coordinator and the original Worker APIs. Each private run uses a dedicated Worker session and one D1 case. The coordinator authenticates the session and restores durable checkpoints from D1.
 
-## Live Sandbox candidate
+## Current data model
+
+The browser queues an observation in IndexedDB. The Worker checks session ownership, role, version and spend limits. D1 links the original source to confirmed fields and subsequent review events. A separate revisioned orchestration checkpoint restores a run after reload. The browser stores access state, so losing that browser session can prevent recovery. A reservation may survive an upstream failure to avoid double spending.
+
+The [migrations](migrations) are authoritative. The optional pilot roster binds an organization and actor to a credential digest. A farmer additionally needs a case grant. Operator procedures and rollback are in the [pilot guide](evaluation/closure/SECURITY_AND_SAFETY_REPORT.md). D1 migrations do not automatically switch on that roster.
+
+[Five interactive diagrams](https://krishivoice-vercel.vercel.app/architecture) · [Trust boundaries](SECURITY.md) · [Current walkthrough](hackathon/README.md)
+
+## Historical Live Sandbox candidate
 
 The deployed Vercel proxy relays X-KV-Mode live to the existing Worker. It requires a live capability and workspace hash from GET /api/list. An older upstream returns no such marker and the proxy fails closed. Publish the matching Worker to enable input. The test adapter uses SQLite. Production D1 publication remains open.
 

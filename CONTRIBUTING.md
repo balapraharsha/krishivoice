@@ -1,3 +1,7 @@
+## Documentation changes
+
+Keep historical results dated. Add reviewer assets under hackathon, never in the runtime bundle. Run the documentation tests and check the gallery from a clean checkout. Never publish a browser profile or private session.
+
 # Contributing to KrishiVoice
 
 Follow the [local setup](README.md#run-locally). Open a focused change with a reproducible example, expected outcome and tests. For visible changes, include a narrow and desktop capture using synthetic records.

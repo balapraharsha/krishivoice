@@ -1,3 +1,7 @@
+## Documentation-only pushes
+
+Regression still runs on documentation pushes. A known diff limited to root Markdown, hackathon material, .gitignore and the regression workflow skips release. Missing comparison history defaults to release on main. Manual dispatch still deploys. Compare health to the last deployed application commit, not necessarily the documentation tip.
+
 # Worker cutover and verification
 
 The release workflow in .github/workflows/regression.yml checks Python, Node, saved evaluation scores, the Worker bundle, the tracked frontend assets and a Wrangler dry run. A successful regression job alone says nothing about the public release. Check the separate release job and the application version at https://krishivoice-vercel.vercel.app/api/health.

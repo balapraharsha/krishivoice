@@ -1,3 +1,7 @@
+## Public verification
+
+GET /api/health returns version, database, providerConfigured and remainingMilli. Remaining allowance is in thousandths of a rupee. Configuration is not a billing statement. GET /api/integrations returns the catalog and GET /api/integrations/prism returns one example without calling a model.
+
 # API
 
 The public origin is `https://krishivoice-vercel.vercel.app`. Vercel proxies desk operations to the Worker. The integration directory is served directly by Vercel.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="KrishiVoice. From Field Voice to Field Action.">
+<rect width="1280" height="640" fill="#103d31"/>
+<circle cx="1010" cy="235" r="145" fill="#ffd287"/>
+<path fill="#28705a" d="M540 640Q930 205 1280 275V640"/>
+<path fill="#8fbc76" d="M720 640Q993 310 1280 362V640"/>
+<path fill="#dceab6" d="M900 640Q1060 426 1280 453V640"/>
+<g stroke="#123e31" fill="none" stroke-width="7"><path d="M650 650Q810 300 1300 340"/><path d="M740 650Q900 342 1300 382"/><path d="M830 650Q990 387 1300 427"/><path d="M925 650Q1085 430 1300 470"/><path d="M1020 650Q1180 475 1300 515"/><path d="M1110 650Q1270 513 1300 553"/></g>
+<g stroke="#103d31" stroke-width="13" stroke-linecap="round"><path d="M904 211v16"/><path d="M930 192v54"/><path d="M956 168v102"/><path d="M982 188v62"/><path d="M1008 138v162"/><path d="M1034 169v100"/><path d="M1060 201v36"/><path d="M1086 183v72"/><path d="M1112 210v18"/></g><svg x="75" y="165" width="620" height="127" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 36"><g fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round"><path d="M3 16v6m6-12v17m6-23v28m6-20v17m6-12v6"/><circle cx="27" cy="8" r="3" stroke="none" fill="#ff4000"/></g><text x="39" y="27" font-family="Arial,sans-serif" font-size="27" font-weight="600" letter-spacing="-1.35" fill="white">KrishiVoice</text></svg>
+
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="83" y="115" fill="#cae4a8" font-size="20" letter-spacing="4">FIELD OPERATIONS   /   INDIA</text>
+<text x="82" y="357" fill="#fffbee" font-size="39">From Field Voice to Field Action.</text>
+<text x="84" y="525" fill="#cae4a8" font-size="22">Team Codorithm   ·   Sarvam AI Year-End Hackathon</text></g></svg>

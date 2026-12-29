@@ -1,185 +1,129 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
-    <img src="docs/wordmark-light.svg" alt="KrishiVoice" width="310">
-  </picture>
-</p>
-<p align="center"><strong>From Field Voice to Field Action.</strong></p>
-Team Codorithm’s entry for the **Sarvam AI Year-End Hackathon 2026**.
+![KrishiVoice · From Field Voice to Field Action.](hackathon/cover.svg)
 
-<p align="center"><a href="https://krishivoice-vercel.vercel.app/">Open KrishiVoice</a> · <a href="https://krishivoice-vercel.vercel.app/workflow-runner?demo=1">Run no-credit demo</a> · <a href="https://krishivoice-vercel.vercel.app/simulation">Guided Journey</a> · <a href="https://krishivoice-vercel.vercel.app/workspace">Workspace</a> · <a href="https://krishivoice-vercel.vercel.app/showcase">Case archive</a></p>
+# KrishiVoice
 
-A field worker notices yellow leaves on rice and records a Telugu voice note without a signal. Once connected, the worker can check the transcript, confirm the observation and hand it to a supervisor. The farmer hears the approved response and can acknowledge it or ask for another review.
+[![Regression](https://github.com/balapraharsha/krishivoice/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/balapraharsha/krishivoice/actions/workflows/regression.yml) [![License MIT](https://img.shields.io/badge/license-MIT-18523e)](LICENSE)
 
-KrishiVoice is an agricultural reporting prototype. **The public demo simulates the people involved.** A completed case shows that the software moved the report through its stages. It provides no evidence of a field inspection or diagnosis.
+**A field worker can record a crop observation offline. A farmer can hear what happened next in their own language.** KrishiVoice keeps the original words, review decisions and acknowledgement together in one case.
 
-## Review snapshot
+**[Run a case without credits](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1)** · [Learn step by step](https://krishivoice-vercel.vercel.app/simulation) · [Open the app](https://krishivoice-vercel.vercel.app/) · [Three-minute review](hackathon/README.md)
 
-[Guided simulation](https://krishivoice-vercel.vercel.app/simulation) · [Architecture](https://krishivoice-vercel.vercel.app/architecture) · [Sarvam directory](https://krishivoice-vercel.vercel.app/sarvam) · [Release audit](evaluation/closure/FINAL_CLOSURE_REPORT.pdf)
+The demo uses fictional reports and simulated decisions. The [live sandbox](https://krishivoice-vercel.vercel.app/desk.html?live) sends consented inputs to Sarvam under shared limits. Use invented observations without personal details.
 
-| Learn a case | Inspect trust boundaries | Find a product |
+## From a voice note to a closed case
+
+A field worker hears that rice leaves are turning yellow. Connectivity drops, the supervisor reads a different language, and the inspection team needs the exact observation. A chat reply alone leaves nobody responsible for following up. KrishiVoice records who needs to act, what they reviewed and whether the farmer acknowledged the result.
+
+| Person | Action | Evidence retained |
 |---|---|---|
-| ![Step-by-step fictional case](evaluation/closure/learn1440.png) | ![Security and authorization map](evaluation/closure/security1440.png) | ![Product directory](evaluation/closure/directory1440.png) |
+| Field worker | Record or type, sync, inspect the transcript and confirm quoted fields | Original transcript, proposed extraction, corrections and uncertainty |
+| Supervisor | Ask for missing details or assign an inspection | Assignment, due date and case history |
+| Expert | Review the evidence and approve a bounded update | Finding, approval and message version |
+| Farmer | Listen, acknowledge or request follow-up | Receipt and outcome for supervisor resolution |
 
-Local review build shown above. The security map, filters and optional D1 roster await release approval. Public baseline 78520c5. Candidate checks passed 283 Node and 14 Python tests. [Historical replay](evaluation/closure/FINAL_REGRESSION_REPORT.md) passed 238/240 checks. Two obsolete free-text expectations conflict with restricted approval. [Provider receipts](evaluation/closure/SARVAM_INTEGRATION_VERIFICATION.md) separate real requests from simulated decisions. [Submission checklist](evaluation/closure/SUBMISSION.md) lists outstanding owner confirmations.
+[Inspect all 25 stages](https://krishivoice-vercel.vercel.app/workflow-runner). Translation is a review step. Audio can use the approved original. A proposed translation has no independent authority.
 
-## Explore the implementation
-
-Start at [Guided Journey](https://krishivoice-vercel.vercel.app/simulation) in Learn step by step mode. Choose a fictional case and use **Run current step**. Compare the transcript with the source quotes. Select a completed chapter to revisit evidence. Auto play gives ten seconds of reading time per checkpoint by default. Quick technical run removes that delay. No-credit mode skips provider calls. Only live mode with consent spends shared credits.
-
-[Architecture maps](https://krishivoice-vercel.vercel.app/architecture) show the system, case lifecycle, offline queue and provider flow. [Sarvam AI Integration Explorer](https://krishivoice-vercel.vercel.app/sarvam) displays saved examples from eleven paths without running inference. See the [walkthrough, screenshots and local evidence](evaluation/EXPLORERS.md) and [directory API](API.md#integration-directory).
-
-## Try a case
-
-1. Select [Run no-credit demo](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). Stay online. No sign-in, key or provider credits are required.
-2. Compare the original observation with the confirmed report. Follow the simulated decisions through acknowledgement and closure.
-3. Download the report before resetting. A fresh demo preserves earlier cases in up to four private slots. After that, explicitly reset a saved run or wait for expiry.
-
-| Goal | Where to start | What runs |
-|---|---|---|
-| Inspect a previous case | [Showcase](https://krishivoice-vercel.vercel.app/showcase) | Eleven saved transcripts, messages and provider receipts. No new processing. |
-| Generate fresh farmer audio | [Workflow Lab](https://krishivoice-vercel.vercel.app/workflow-runner) → Live API demonstration | Real provider calls against the shared allowance. Simulated decisions. |
-| Try a new observation | [Live Sandbox](https://krishivoice-vercel.vercel.app/desk.html?live) | Consented input and manual role switching within an isolated session. Use fictional, non-sensitive observations. |
-| Practise offline | [Desk rehearsal](https://krishivoice-vercel.vercel.app/desk.html?rehearse) | Load once online. The synthetic rehearsal and saved drafts can work offline. |
-| Work as provisioned staff | [Workspace](https://krishivoice-vercel.vercel.app/workspace) | Server-authorized pilot roles. Selecting a role grants no access. |
-
-| Hindi · desktop | Telugu · mobile |
+| Guided case | Completed no-credit run |
 |---|---|
-| ![Resolved Hindi synthetic case with the 25-stage timeline](evaluation/phase8-1440.jpg) | <img src="evaluation/phase8-390.jpg" width="215" alt="Telugu simulator controls and stakeholder timeline"> |
+| ![Guided journey with input and four roles](hackathon/gallery/guided.jpg) | ![Completed runner with stage counters and zero live requests](hackathon/gallery/runner.jpg) |
+| **Offline capture** | **Expert review** |
+| ![Device outbox after an offline reload](hackathon/gallery/offline-draft.jpg) | ![Expert options on a fictional Hindi case](hackathon/gallery/expert.jpg) |
 
-[Public browser captures](evaluation/PHASE8.md) from release `a79d5fe`. The interface supports English, हिन्दी and తెలుగు. Choose the report language separately. Technical evidence may remain in English.
-
-## How a case moves
-
-**Field worker** confirms the original evidence → **supervisor** assigns an inspection → **expert** reviews and approves a specific message → **farmer** acknowledges or requests follow-up → **supervisor** resolves the case.
-
-The original transcript stays separate from corrections. Extraction must quote the source. Missing information can trigger clarification. The farmer hears an approved message or a bounded receipt. Reference translations remain available for review. The system must never diagnose disease or prescribe pesticides.
+[Full product gallery](hackathon/gallery/README.md) · [Operational workspace](https://krishivoice-vercel.vercel.app/workspace) · [Offline rehearsal](https://krishivoice-vercel.vercel.app/desk.html?rehearse)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  B[Browser] <--> I[(IndexedDB drafts)]
-  B -->|Manual desk| P[Vercel proxy]
-  B -->|Guided and 25-stage runs| C[Vercel coordinator]
-  P --> W[Cloudflare Worker]
-  C --> W
-  W <--> D[(D1 cases, events, quotas and checkpoints)]
-  W -->|Authorized requests| S[Sarvam APIs]
+  F[Worker, supervisor, expert, farmer] --> B[Browser PWA]
+  B <--> Q[(IndexedDB outbox)]
+  Q -->|Consented retry| B
+  B --> V[Vercel proxy and coordinator]
+  V --> W[Cloudflare Worker]
+  W --> G{Session, role and approval checks}
+  G --> D[(D1 cases, events and checkpoints)]
+  G --> L[Rate limits and spend reservation]
+  L --> S[Sarvam APIs]
   S -->|Results and receipts| W
 ```
 
-On a trusted device, enable automatic delivery for a saved draft. Consent lasts one hour. The service worker checks the workspace and case ID before upload. If Android defers delivery, reopen the desk. If a receipt is missing, check the case list before retrying. [Background delivery test](evaluation/background-public.json)
+[Explore five interactive maps](https://krishivoice-vercel.vercel.app/architecture) · [Data model and trade-offs](ARCHITECTURE.md) · [API reference](API.md)
 
-The Worker checks access and reserves estimated spend before provider calls. The coordinator restores revisioned checkpoints. A stale reset must fail without deleting the active case. [Architecture page](https://krishivoice-vercel.vercel.app/architecture) · [Design notes](ARCHITECTURE.md) · [Recovery evidence](evaluation/phase9-public.json)
+The PWA caches the desk after an online visit. Drafts stay on the device until delivery. Automatic sync needs explicit consent and browser support. Reopen the desk if background work is deferred. Shared role switching is a simulation. Provisioned staff use server-side authorization.
 
-## Sarvam AI integrations
+## Sarvam AI
 
-| Product | Function | Execution evidence |
+**Seven native request paths and four operator workflows.** The [product explorer](https://krishivoice-vercel.vercel.app/sarvam) serves saved examples without running inference. The links below are historical execution records. The latest public walkthrough used no paid inference.
+
+| Product and path | Input → output | Evidence and boundary |
 |---|---|---|
-| Saaras v4 | Transcribe audio | [Live synthetic recording](evaluation/phase8-public.json) |
-| Sarvam 105B | Propose source-quoted fields | [Raw extraction results](evaluation/extract-rerun.json) |
-| Mayura v1 | Translate for review | [Reference and uncertainty warning](evaluation/phase8-public.json) |
-| Bulbul v3 | Speak the approved original | [Eleven saved runs](evaluation/case-audio.json) |
-| Prism | Optional desk triage | [Advisory review](evaluation/PHASE7.md) |
-| Dictate | Optional inspection notes | [Draft review](evidence/dictation.png) |
-| Document AI | Optional inspection page reading | [Recorded parse](docs-archive/DOCUMENT_AI_EVALUATION.md) |
-| Token Factory | Operator comparison | [Two saved calls](evaluation/compare.json) |
-| Voice Agents | Samvaad simulator | [Hindi intake and persisted draft](evaluation/samvaad-v4.md) |
-| Content Studio | Operator dubbing job | [Approved exports](evaluation/dubbing.json) |
-| Cowork | Manual export and review | [Historical digest](evaluation/cowork.md) |
+| [Saaras v4](backend/routes.mjs) · native intake | Recording → transcript | [Synthetic speech](evaluation/public-languages.json) · human accuracy pending |
+| [Sarvam 105B](domain.mjs) · native extraction | Transcript → quoted observations | [Raw responses](evaluation/extract-rerun.json) · worker confirms |
+| [Mayura / Translate](backend/routes.mjs) · native translation | Approved text → review copy | [Translation run](evaluation/phase8-public.json) · native review pending |
+| [Bulbul v3](backend/routes.mjs) · native delivery | Approved message → audio | [Playback](evaluation/case-audio.json) · pronunciation ungraded |
+| [Document AI](backend/routes.mjs) · optional desk | Page → OCR and soil fields | [Fictional sheet](evaluation/closure/gap-soil.json) · check values |
+| [Prism](backend/routes.mjs) · optional triage | Evidence → route scores | [Routing](evaluation/closure/gap-soil.json) · advisory |
+| [Dictate](backend/routes.mjs) · optional inspection | Audio → editable note | [Hindi draft](evaluation/closure/gap-dictate.json) · reviewer attaches |
+| [Token Factory](evaluation/token-replay.mjs) · operator comparison | Report → alternate fields | [Saved comparison](evaluation/compare.json) · outside case decisions |
+| [Voice Agents](backend/intake.mjs) · Samvaad simulator | Confirmed dialogue → received case | [Persistence](evaluation/samvaad-persistence.json) · no phone service |
+| [Content Studio](evaluation/dubbing.json) · operator job | Instructional media → dub | [Export](evaluation/dubbing.json) · separate approval |
+| [Cowork](evaluation/operations.json) · external workspace | Case export → daily brief | [Signed-in run](evaluation/cowork.md) · manual supervisor review |
 
-The last four require separate tooling or operator access. [Integration details](SARVAM_INTEGRATIONS.md)
-
-## Listen to the evidence
-
-[Telugu recording](https://krishivoice-vercel.vercel.app/lab.html#te-IN) · [Hindi update](https://krishivoice-vercel.vercel.app/lab.html#hi-IN) · [Intelligence Lab](https://krishivoice-vercel.vercel.app/lab.html)
+[Integration details](SARVAM_INTEGRATIONS.md) · [Provider timings and cost boundaries](evaluation/closure/SARVAM_INTEGRATION_VERIFICATION.md)
 
 ## Evaluation
 
-| Measurement | Result | Interpretation |
+| What was measured | Result | Scope |
 |---|---|---|
-| [105B extraction](EVALUATION.md) | 33/38 raw matches, 38/38 after correction | The parser was tuned on these examples. Five raw responses missed expectations. |
-| [Synthetic speech](evaluation/case-audio.json) | 11 resolved cases, 44 HTTP 200 responses | Audio hashes matched after reload. Playback checks do not measure pronunciation. |
-| [Telugu case](evaluation/phase8-public.json) | 20.013 s total, 8.53 s audio, ₹0.737 reserved | One run with simulated approvals. Reservations can differ from billed costs. |
-| [Recovery](evaluation/phase9-public.json) | 390 and 1440 px | Invalid reset returned 409. Both cases survived reload and cleared after valid resets. |
-| [Public baseline](https://github.com/balapraharsha/krishivoice/tree/fdc2c74) | 248 Node and 14 Python tests passed locally | Browser regression suites use mock providers. |
+| [Release checks](https://github.com/balapraharsha/krishivoice/actions/runs/52467860765) | 283 Node + 14 Python | Includes mock providers, retry and authorization checks. Earlier baseline was 248 Node tests. |
+| [Public build 59b7f86](hackathon/public-checks.json) | Hindi desktop 25.746 s, Telugu mobile 15.810 s | 25 stages each, D1 reload, zero provider receipts. No sampled axe violations or overflow in 30 captures. |
+| [Eleven report languages](evaluation/public-languages.json) | 11 resolved cases | Earlier live API calls using synthetic voices. UI localization is narrower. |
+| [Extraction](EVALUATION.md) | 33/38 raw matches, 38/38 with corrections | Tuned on this set. Five raw misses. |
+| [Safety gate](evaluation/blind-approval-results.json) | 20/20 unsafe free texts denied | All free text denied, including safe examples. Legacy language screen caught only 2/20 unsafe examples. |
+| [Historical audit](evaluation/closure/FINAL_REGRESSION_REPORT.md) | 238/240 | Two old expectations require now-restricted arbitrary messages. |
+| [Reconnect](evaluation/background-public.json) | Earlier public evidence | Latest [offline check](hackathon/gallery/README.md) stopped before provider upload. |
 
-[Evaluation page](https://krishivoice-vercel.vercel.app/evaluation) · [Human speech protocol](evaluation/HUMAN_SPEECH.md) · [Known limits](https://krishivoice-vercel.vercel.app/known-limits)
+[Evaluation page](https://krishivoice-vercel.vercel.app/evaluation) · [Explore saved cases](https://krishivoice-vercel.vercel.app/showcase) · [Test methodology](EVALUATION.md)
 
 ## Run locally
 
-Use Git and Node 24. The local server runs the Vercel handlers and Worker with in-memory SQLite and mocked Sarvam responses. No account, provider key or package installation is needed for this path.
+Install Git and Node.js 24. The built-in local stack starts the frontend, Vercel handlers and Worker together. It applies the migrations to disposable SQLite and mocks Sarvam. No key or npm install is needed for this path.
 
 ```sh
-git clone https://github.com/balapraharsha/krishivoice
+git clone https://github.com/balapraharsha/krishivoice.git
 cd krishivoice
 node scripts/local-stack.mjs
 ```
 
-Open the printed loopback URL. Check for the yellow local-test banner, then choose Run no-credit demo. Stop with Ctrl+C. The disposable database disappears when the process stops. Browser drafts can remain on the device.
+Open the printed loopback address and select **Run no-credit demo**. Stop with Ctrl+C. Browser drafts may persist after SQLite exits.
 
 ### Tests
 
-Run from the repository root. Python 3.11 runs the reference tests. Use the activation command for your shell.
+Use Python 3.11 for the separate FastAPI reference. Run from a clean checkout.
 
 ```sh
-node --test worker.test.mjs evaluation/*.test.mjs
 python -m venv .venv
-# PowerShell
+# Windows PowerShell
 .venv\Scripts\Activate.ps1
-# Alternatively, on Linux or macOS
+# Linux or macOS instead
 # . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -B -m unittest -q
+node --test worker.test.mjs "evaluation/*.test.mjs"
+node build.mjs
+node scripts/stage.mjs
 ```
 
-For Edge on Windows, use PowerShell. The first two scripts run locally. The last reads the public transparency pages without starting provider jobs.
+Staging expects a fresh output directory. [Deployment](DEPLOYMENT.md) documents Vercel, Cloudflare D1 and server-side secrets. [.env.example](.env.example) lists names and safe defaults. Local mocks stay mocked even if a key is present. Live processing needs a configured Worker, authorized free balance and nonzero daily and total caps. Never publish credentials or private recordings.
 
-```powershell
-npm.cmd install --prefix ../kv-browser --no-save playwright-core@1.55.0
-$env:KV_BROWSER_DIR = (Resolve-Path ../kv-browser).Path
-node evaluation/stack-browser.mjs
-node evaluation/language-browser.mjs
-node scripts/check-pages.mjs
-```
+## Responsible use
 
-See [CI](.github/workflows/regression.yml) for Linux Chromium installation and the guided and typed browser suites. [Clean setup verification](evaluation/PHASE11.md) · [Public page checks](evaluation/phase10-public.json) · [Mobile and desktop captures](evidence/phase10)
-
-## Repository map
-
-| Path | Responsibility |
-|---|---|
-| `docs/` | Static interface, service worker, language resources and archive |
-| `vercel/api/` | Same-origin desk proxy and workflow coordinator |
-| `worker.mjs`, `backend/`, `domain.mjs` | Access checks, provider clients, persistence and evidence rules |
-| `migrations/` | Ordered D1 schema changes |
-| `scripts/` | Local server, staging, release and smoke checks |
-| `evaluation/`, `audit/`, `evidence/` | Regression suites, scoring, execution records and screenshots |
-| `field.py` | Earlier FastAPI reference retained for comparison |
-
-## API and deployment
-
-Start with [health](https://krishivoice-vercel.vercel.app/api/health) for the version, database readiness, provider configuration flag and remaining allowance in thousandths of a rupee. `GET /api/list` opens a desk session. `POST /api/{role}` submits a case action. The runner uses `/api/workflow?op=config` for availability and `op=status` with the run ID for recovery. See [API contracts](API.md) and [Workflow Lab](WORKFLOW_RUNNER.md) for session, consent and request requirements.
-
-The production release targets the configured KrishiVoice projects. Forks must change project targets and smoke-test URLs before deploying.
-
-1. Configure GitHub Actions secrets for Cloudflare (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`), Vercel (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) and server access (`SARVAM_API_KEY`, `KV_STAFF`, `KV_PROXY_SECRET`, `KV_RUNNER_SECRET`). Keep secrets out of the frontend and Git history.
-2. Set repository variables `KV_DAILY_MILLI` and `KV_HARD_MILLI` to authorized limits in thousandths of a rupee. Missing values default to zero. Keep paid billing disabled.
-3. Follow the [deployment guide](DEPLOYMENT.md). A push or manual workflow dispatch on `main` releases after regression succeeds. Verify the separate release job, public health SHA and frontend checks. A Worker update can precede the frontend rollout.
-
-## Responsible use and limitations
-
-Do not submit names, phone numbers or precise farm locations. Use consented recordings only. Public sessions and generated audio have a 24-hour expiry policy. Reset the session and remove local drafts separately. Provider retention is outside the application's control.
-
-There is no agronomist validation, native-speaker accuracy study or verified field outcome. Synthetic voice tests cannot establish real-world performance. Pilot farmer access requires manual case allowlisting. Farmer delivery currently stays in the application. [Security and reporting](SECURITY.md) · [Limitations](LIMITATIONS.md)
-
-## Safety evidence
-
-The desk accepts eight fixed templates in eleven languages. Every translation awaits native review. The [single blind run](evaluation/blind-approval-results.json) exposed missed hazards in the legacy word screen. It caught 2/20 unsafe messages and rejected 5/20 safe ones. The server refused all 40 free-text attempts by design. This measures access control, not language comprehension. No consenting human clips were available for the [speech study](evaluation/HUMAN_SPEECH.md).
+This is a reporting prototype. It cannot diagnose disease, recommend pesticides or establish that an inspection occurred. Farmer-facing guidance requires human approval. Synthetic tests cannot establish performance with human speech, regional pronunciation, low-end physical devices or real farms. Independent speaker, native-language and agricultural validation remain open. [Limitations](LIMITATIONS.md) · [Security and deletion](SECURITY.md)
 
 ## Team Codorithm
 
-Bala Praharsha Mannepalli and Rakesh Sankar Pydi.
+**Bala Praharsha Mannepalli and Rakesh Sankar Pydi** · Sarvam AI Year-End Hackathon 2026
 
-[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Release history](CHANGELOG.md)
+[Five-day build journal](hackathon/README.md) · [Pre-existing work](docs-archive/BASELINE.md) · [Repository audit](hackathon/audit.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+The journal attributes changes to recorded Git authors. A separate division of team responsibilities has not been confirmed. Thanks to Sarvam AI, Cloudflare, Vercel, the Node.js and SQLite communities, Playwright, axe-core and the [Python dependencies](requirements.txt). The cover uses the project wordmark and an original field illustration. Public screenshots show synthetic data.
