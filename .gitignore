@@ -18,3 +18,5 @@ dist/
 .wrangler/
 wrangler.release.toml
 .dev.vars*
+*.private
+pilot-*.sql

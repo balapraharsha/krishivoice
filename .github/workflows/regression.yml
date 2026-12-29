@@ -18,7 +18,7 @@ jobs:
           node-version: '24'
       - run: python -m pip install -r requirements.txt
       - run: python -B -m unittest -q
-      - run: node --test evaluation/explorer.test.mjs evaluation/quotes.test.mjs evaluation/speech-score.test.mjs evaluation/docs.test.mjs evaluation/entry.test.mjs evaluation/messages.test.mjs evaluation/phase3.test.mjs worker.test.mjs evaluation/deployment.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs evaluation/field-policy.test.mjs evaluation/live-sandbox.test.mjs evaluation/workflow.test.mjs
+      - run: node --test evaluation/pilot.test.mjs evaluation/explorer.test.mjs evaluation/quotes.test.mjs evaluation/speech-score.test.mjs evaluation/docs.test.mjs evaluation/entry.test.mjs evaluation/messages.test.mjs evaluation/phase3.test.mjs worker.test.mjs evaluation/deployment.test.mjs evaluation/domain.test.mjs evaluation/ops.test.mjs evaluation/field-policy.test.mjs evaluation/live-sandbox.test.mjs evaluation/workflow.test.mjs
       - name: Check local browser journeys with mock Sarvam
         run: |
           npm install --prefix "$RUNNER_TEMP/kv-browser" --no-save playwright-core@1.55.0

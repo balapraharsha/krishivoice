@@ -213,7 +213,25 @@ export async function handle(req, env) {
     principal,
     accounts = []
   if (managed) {
-    accounts = JSON.parse((staff ? env.KV_STAFF : env.KV_ACCOUNTS) || '[]')
+    const roster = staff && env.KV_STAFF === 'd1-v1'
+    if (!roster) accounts = JSON.parse((staff ? env.KV_STAFF : env.KV_ACCOUNTS) || '[]')
+    const lookup = async (digest) => {
+      if (!roster) return find(digest)
+      const account = await stmt(
+        'SELECT org,actor,role,digest FROM kv_pilot WHERE digest=? AND active=1',
+        digest,
+      ).first()
+      if (!account) return null
+      if (account.role === 'farmer') {
+        const rows = await stmt(
+          'SELECT id FROM kv_recipient WHERE org=? AND actor=? AND enabled=1',
+          account.org,
+          account.actor,
+        ).all()
+        account.records = rows.results.map((row) => row.id)
+      }
+      return account
+    }
     const find = (digest) =>
       accounts.find(
         (x) =>
@@ -252,7 +270,7 @@ export async function handle(req, env) {
       ).first()
       check(tries.n <= 20, 'Wait before signing in again', 429)
       const digest = await tokenHash(input.credential),
-        account = find(digest)
+        account = await lookup(digest)
       check(account, 'Invalid access key', 403)
       const fresh = crypto.randomUUID()
       await db.batch([
@@ -270,8 +288,15 @@ export async function handle(req, env) {
     const identity =
       sid &&
       (await stmt('SELECT digest FROM kv_identity WHERE sid=? AND expiry>?', sid, now).first())
-    principal = identity && find(identity.digest)
+    principal = identity && (await lookup(identity.digest))
     check(principal, 'Sign in with your organization access key', 401)
+    if (roster) {
+      const workers = await stmt(
+        "SELECT actor,org,role,digest FROM kv_pilot WHERE org=? AND active=1 AND role='worker'",
+        principal.org,
+      ).all()
+      accounts = workers.results.map((entry) => ({ ...entry, available: true, zones: ['*'] }))
+    }
     sid = 'org:' + principal.org
   }
   const session =
