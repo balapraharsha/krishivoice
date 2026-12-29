@@ -1,5 +1,7 @@
 # Current verification
 
+[Phase 12 public and isolated checks](evaluation/PHASE12.md) cover release a1cf74a and separate live provider results from simulated decisions.
+
 See [the eleven public case-specific audio runs](evaluation/case-audio.json), [the mutation suite](evaluation/mutations.json), and [the consent and scoring protocol](evaluation/HUMAN_SPEECH.md). Older entries below refer to their own release dates. Archived measurements do not establish human accuracy.
 
 # 105B multilingual rerun

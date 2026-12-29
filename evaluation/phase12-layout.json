@@ -1,0 +1,600 @@
+{
+  "at": "2026-12-29T04:07:56.429Z",
+  "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+  "pages": [
+    {
+      "width": 390,
+      "path": "/",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · From Field Voice to Field Action.",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/workspace",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [
+        [
+          "color-contrast",
+          [
+            "a[href=\"./desk.html?staff=worker\"] > b",
+            "a[href=\"./desk.html?staff=supervisor\"] > b",
+            "a[href=\"./desk.html?staff=expert\"] > b",
+            "a[href=\"./desk.html?staff=farmer\"] > b"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/simulation",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Guided Journey",
+      "overflow": 0,
+      "manual": [
+        [
+          "aria-prohibited-attr",
+          [
+            "#roles"
+          ]
+        ],
+        [
+          "color-contrast",
+          [
+            "#intro > strong",
+            "#intro > p"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/workflow-runner",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workflow Lab",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/lab.html",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Intelligence Lab",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/architecture",
+      "status": 200,
+      "errors": [],
+      "title": "Architecture · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/showcase",
+      "status": 200,
+      "errors": [],
+      "title": "Showcase · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/known-limits",
+      "status": 200,
+      "errors": [],
+      "title": "Known limits · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/evaluation",
+      "status": 200,
+      "errors": [],
+      "title": "Evaluation · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html?live",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [
+        [
+          "color-contrast",
+          [
+            "#privacy",
+            "#privacy > h2",
+            "#availability",
+            "#liveTerms > p:nth-child(1)",
+            "#liveTerms > label",
+            "#liveTerms > p:nth-child(3)",
+            "a[href$=\"desk.html\"]",
+            "a[href=\"desk.html?rehearse\"]"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html?rehearse",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html?staff=worker",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html?staff=supervisor",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html?staff=expert",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "path": "/desk.html?staff=farmer",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · From Field Voice to Field Action.",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/workspace",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [
+        [
+          "color-contrast",
+          [
+            "a[href=\"./desk.html?staff=worker\"] > b",
+            "a[href=\"./desk.html?staff=supervisor\"] > b",
+            "a[href=\"./desk.html?staff=expert\"] > b",
+            "a[href=\"./desk.html?staff=farmer\"] > b"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/simulation",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Guided Journey",
+      "overflow": 0,
+      "manual": [
+        [
+          "aria-prohibited-attr",
+          [
+            "#roles"
+          ]
+        ],
+        [
+          "color-contrast",
+          [
+            "#intro > strong",
+            "#intro > p"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/workflow-runner",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workflow Lab",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/lab.html",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Intelligence Lab",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/architecture",
+      "status": 200,
+      "errors": [],
+      "title": "Architecture · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/showcase",
+      "status": 200,
+      "errors": [],
+      "title": "Showcase · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/known-limits",
+      "status": 200,
+      "errors": [],
+      "title": "Known limits · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/evaluation",
+      "status": 200,
+      "errors": [],
+      "title": "Evaluation · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html?live",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [
+        [
+          "color-contrast",
+          [
+            "#privacy",
+            "#privacy > h2",
+            "#availability",
+            "#liveTerms > p:nth-child(1)",
+            "#liveTerms > label",
+            "#liveTerms > p:nth-child(3)",
+            "a[href$=\"desk.html\"]",
+            "a[href=\"desk.html?rehearse\"]"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html?rehearse",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html?staff=worker",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html?staff=supervisor",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html?staff=expert",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 768,
+      "path": "/desk.html?staff=farmer",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · From Field Voice to Field Action.",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/workspace",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [
+        [
+          "color-contrast",
+          [
+            "a[href=\"./desk.html?staff=worker\"] > b",
+            "a[href=\"./desk.html?staff=supervisor\"] > b",
+            "a[href=\"./desk.html?staff=expert\"] > b",
+            "a[href=\"./desk.html?staff=farmer\"] > b"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/simulation",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Guided Journey",
+      "overflow": 0,
+      "manual": [
+        [
+          "aria-prohibited-attr",
+          [
+            "#roles"
+          ]
+        ],
+        [
+          "color-contrast",
+          [
+            "#intro > strong",
+            "#intro > p"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/workflow-runner",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workflow Lab",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/lab.html",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Intelligence Lab",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/architecture",
+      "status": 200,
+      "errors": [],
+      "title": "Architecture · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/showcase",
+      "status": 200,
+      "errors": [],
+      "title": "Showcase · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/known-limits",
+      "status": 200,
+      "errors": [],
+      "title": "Known limits · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/evaluation",
+      "status": 200,
+      "errors": [],
+      "title": "Evaluation · KrishiVoice",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html?live",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [
+        [
+          "color-contrast",
+          [
+            "#privacy",
+            "#privacy > h2",
+            "#availability",
+            "#liveTerms > p:nth-child(1)",
+            "#liveTerms > label",
+            "#liveTerms > p:nth-child(3)",
+            "a[href$=\"desk.html\"]",
+            "a[href=\"desk.html?rehearse\"]"
+          ]
+        ]
+      ],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html?rehearse",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html?staff=worker",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html?staff=supervisor",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html?staff=expert",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "path": "/desk.html?staff=farmer",
+      "status": 200,
+      "errors": [],
+      "title": "KrishiVoice · Workspace",
+      "overflow": 0,
+      "manual": [],
+      "issues": []
+    }
+  ]
+}

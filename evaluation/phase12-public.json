@@ -1,0 +1,685 @@
+{
+  "scope": "Public Edge. Synthetic audio and fictional data. Real provider calls. Simulated approvals. Pilot logins tested independently.",
+  "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+  "speech": [
+    {
+      "lang": "hi-IN",
+      "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+      "at": "2026-12-29T04:01:16.986Z",
+      "pre": 6467,
+      "errors": [],
+      "id": "7c830477-7a24-c1f1-87a2-891e4b5fdcec",
+      "state": "Completed",
+      "step": 26,
+      "duration": 18862,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1169,
+          "reservedMilli": 32,
+          "at": 1798516881
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 669,
+          "reservedMilli": 100,
+          "at": 1798516881,
+          "tokens": {
+            "input": 241,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1643,
+          "reservedMilli": 245,
+          "at": 1798516889
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1882,
+          "reservedMilli": 353,
+          "at": 1798516892
+        }
+      ],
+      "source": "धान की पत्तियाँ पीली हैं।",
+      "evidence": {
+        "crop": "धान",
+        "symptoms": "पत्तियाँ पीली हैं",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्तियाँ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "फसल: धान. लक्षण: पत्तियाँ पीली हैं. रिपोर्ट दर्ज है। अगला कदम समीक्षा है। कारण की पुष्टि नहीं हुई।",
+      "translation": "Crop: Paddy. Symptoms: Yellowing of the leaves. Report No. The next step is a review. The cause was not determined.",
+      "translationWarnings": [
+        "Check report identifier",
+        "Uncertainty changed"
+      ],
+      "audioHash": "24fae9c5e23c19bd518a01779ebba2c6c86d78fddc95152e40134d0296639576",
+      "messageKind": "observation",
+      "outputLanguage": "hi-IN",
+      "specific": true,
+      "audio": {
+        "duration": 7.167982,
+        "ended": true,
+        "digest": "24fae9c5e23c19bd518a01779ebba2c6c86d78fddc95152e40134d0296639576",
+        "rms": 0.1779268483964171
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 5737
+    },
+    {
+      "lang": "te-IN",
+      "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+      "at": "2026-12-29T04:01:52.757Z",
+      "pre": 5737,
+      "errors": [],
+      "id": "6ea52889-ffb3-ec66-2bef-8812e189f12c",
+      "state": "Completed",
+      "step": 26,
+      "duration": 20419,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1377,
+          "reservedMilli": 32,
+          "at": 1798516917
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1138,
+          "reservedMilli": 100,
+          "at": 1798516917,
+          "tokens": {
+            "input": 242,
+            "output": 75
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 919,
+          "reservedMilli": 248,
+          "at": 1798516925
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 3306,
+          "reservedMilli": 357,
+          "at": 1798516927
+        }
+      ],
+      "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+      "evidence": {
+        "crop": "వరి",
+        "symptoms": "పసుపుగా ఉన్నాయి",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ఆకులు",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "పంట: వరి. లక్షణం: ఆకులు పసుపుగా ఉన్నాయి. నివేదిక నమోదైంది. తదుపరి దశ సమీక్ష. కారణం నిర్ధారణ కాలేదు.",
+      "translation": "Crop: Paddy. Symptoms: Leaves are yellow. The report has been filed. Next Step - Review. The cause was not determined.",
+      "translationWarnings": [
+        "Uncertainty changed"
+      ],
+      "audioHash": "c64136fc925f8d46933cad25cdeb0c00de76ecaeca69a71cd06350000c48ca0c",
+      "messageKind": "observation",
+      "outputLanguage": "te-IN",
+      "specific": true,
+      "audio": {
+        "duration": 9.898685,
+        "ended": true,
+        "digest": "c64136fc925f8d46933cad25cdeb0c00de76ecaeca69a71cd06350000c48ca0c",
+        "rms": 0.18288398157835276
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 5000
+    },
+    {
+      "lang": "en-IN",
+      "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+      "at": "2026-12-29T04:02:33.531Z",
+      "pre": 5000,
+      "errors": [],
+      "id": "6e8ef89b-e11f-d5e1-2985-fc31a3e2a70f",
+      "state": "Completed",
+      "step": 26,
+      "duration": 19402,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1491,
+          "reservedMilli": 62,
+          "at": 1798516958
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1376,
+          "reservedMilli": 100,
+          "at": 1798516958,
+          "tokens": {
+            "input": 245,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1507,
+          "reservedMilli": 198,
+          "at": 1798516967
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1487,
+          "reservedMilli": 285,
+          "at": 1798516970
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": "field",
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "Crop: millet. Sign: curled leaves. Report logged for review. Cause unconfirmed.",
+      "translation": "फसल: बाजरा। चिन्ह: घुंघराले पत्ते। समीक्षा के लिए लॉग किया गया विवरण। कारण अज्ञात है।",
+      "translationWarnings": [],
+      "audioHash": "a8856d3e8d4ee50b759fc2343b75e534945436fa2fcef6706b823c46972d3e43",
+      "messageKind": "observation",
+      "outputLanguage": "en-IN",
+      "specific": true,
+      "audio": {
+        "duration": 5.802676,
+        "ended": true,
+        "digest": "a8856d3e8d4ee50b759fc2343b75e534945436fa2fcef6706b823c46972d3e43",
+        "rms": 0.17285850459699997
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 4355
+    }
+  ],
+  "document": {
+    "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+    "at": "2026-12-29T04:03:10.622Z",
+    "input": "Authored fictional English soil sampling sheet, synthetic review",
+    "pre": 4355,
+    "operations": [
+      [
+        "text",
+        200
+      ],
+      [
+        "parsePage",
+        200
+      ],
+      [
+        "attach",
+        200
+      ]
+    ],
+    "status": "Live Document AI result · verify the fields",
+    "post": 3655,
+    "ocr": "Soil sample sheet - fictional test\nCrop: cotton\nSymptoms: yellow leaves\nLocation: west fence\nSample date: 2026-12-15\nSoil pH: 6.4",
+    "receipts": [
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1494,
+        "reservedMilli": 100,
+        "at": 1798516993
+      },
+      {
+        "endpoint": "doc-ai/v1/job/parse",
+        "status": 201,
+        "elapsedMs": 374,
+        "reservedMilli": 600,
+        "at": 1798516997
+      }
+    ],
+    "attached": true,
+    "id": "e9da42cd-4b3c-4ae4-b65e-efe06113729e",
+    "soil": {
+      "ph": {
+        "quote": "Soil pH: 6.4",
+        "value": "6.4"
+      },
+      "date": {
+        "quote": "Sample date: 2026-12-15",
+        "value": "2026-12-15"
+      }
+    }
+  },
+  "typed": {
+    "at": "2026-12-29T04:03:37.375Z",
+    "mode": "public sandbox",
+    "text": "Yesterday I saw curled leaves on millet in the western field.",
+    "message": "Millet report received. A field inspection is pending.",
+    "actors": "simulated",
+    "actions": [
+      {
+        "action": "text",
+        "status": 200,
+        "state": "received"
+      },
+      {
+        "action": "confirm",
+        "status": 200,
+        "state": "confirmed"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "assign",
+        "status": 200,
+        "state": "assigned"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "verify",
+        "status": 200,
+        "state": "verified"
+      },
+      {
+        "action": "approve",
+        "status": 200,
+        "state": "approved"
+      },
+      {
+        "action": "translate",
+        "status": 200,
+        "state": "approved"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "voice",
+        "status": 200
+      },
+      {
+        "action": "acknowledge",
+        "status": 200,
+        "state": "acknowledged"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "resolve",
+        "status": 200,
+        "state": "resolved"
+      }
+    ],
+    "errors": [],
+    "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+    "pre": 3655,
+    "receipts": [
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 655,
+        "reservedMilli": 100,
+        "at": 1798517020
+      },
+      {
+        "endpoint": "translate",
+        "status": 200,
+        "elapsedMs": 895,
+        "reservedMilli": 135,
+        "at": 1798517029
+      },
+      {
+        "endpoint": "text-to-speech",
+        "status": 200,
+        "elapsedMs": 1030,
+        "reservedMilli": 195,
+        "at": 1798517032
+      }
+    ],
+    "id": "1444c893-3ae9-44e0-a348-738d606478ed",
+    "evidence": {
+      "crop": "millet",
+      "symptoms": "curled leaves",
+      "time": "Yesterday",
+      "location": "western field",
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "leaves",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": "I saw",
+      "uncertain": null
+    },
+    "translationWarnings": [],
+    "played": 2.730658,
+    "persisted": "resolved",
+    "post": 3225
+  },
+  "offline": {
+    "version": "a1cf74ad8b6f9bc1d2e9b9a25ded14a60d8c09e7",
+    "at": "2026-12-29T04:04:06.175Z",
+    "pre": 3225,
+    "input": "Previously generated synthetic English millet recording, virtual mic in Edge, offline MediaRecorder. No physical microphone.",
+    "errors": [],
+    "draftRestored": true,
+    "id": "28c3d424-1f26-41ba-89ab-5d29928a66d3",
+    "posts": 1,
+    "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+    "evidence": {
+      "crop": "millet",
+      "symptoms": "curled leaves",
+      "time": "Yesterday",
+      "location": "the northern field",
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "leaves",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "receipts": [
+      {
+        "endpoint": "speech-to-text",
+        "status": 200,
+        "elapsedMs": 1025,
+        "reservedMilli": 82,
+        "at": 1798517057
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 620,
+        "reservedMilli": 100,
+        "at": 1798517057
+      }
+    ],
+    "state": "received",
+    "drafts": 0,
+    "post": 3043
+  },
+  "roles": [
+    {
+      "role": "worker",
+      "hiddenSwitch": true,
+      "roleMatches": true,
+      "switchStatus": 403,
+      "stillAssigned": true,
+      "afterLogout": 401
+    },
+    {
+      "role": "supervisor",
+      "hiddenSwitch": true,
+      "roleMatches": true,
+      "switchStatus": 403,
+      "stillAssigned": true,
+      "afterLogout": 401
+    },
+    {
+      "role": "expert",
+      "hiddenSwitch": true,
+      "roleMatches": true,
+      "switchStatus": 403,
+      "stillAssigned": true,
+      "afterLogout": 401
+    },
+    {
+      "role": "farmer",
+      "hiddenSwitch": true,
+      "roleMatches": true,
+      "switchStatus": 403,
+      "stillAssigned": true,
+      "afterLogout": 401
+    }
+  ],
+  "synthetic": {
+    "results": [
+      {
+        "key": "cotton",
+        "at": "2026-12-29T04:04:28.718Z",
+        "id": "da67b518-db58-6837-97f6-5a06597fb712",
+        "steps": 25
+      },
+      {
+        "key": "tomato",
+        "at": "2026-12-29T04:04:44.701Z",
+        "id": "14255265-398e-aa89-e558-4d7481baf3d4",
+        "steps": 25
+      },
+      {
+        "key": "water",
+        "at": "2026-12-29T04:05:01.134Z",
+        "id": "d60df001-42ce-096b-2b8c-fd45622e3894",
+        "steps": 25
+      },
+      {
+        "key": "missing",
+        "at": "2026-12-29T04:05:17.300Z",
+        "id": "2347ca61-667b-b9cc-8267-608dabdfba8d",
+        "steps": 25
+      },
+      {
+        "key": "nearby",
+        "at": "2026-12-29T04:05:32.467Z",
+        "id": "b9f72947-fb71-4125-8eb6-9ec2991c16ad",
+        "steps": 25
+      },
+      {
+        "key": "soil",
+        "at": "2026-12-29T04:05:48.749Z",
+        "id": "25201f46-6564-6b28-4878-be204bea9e13",
+        "steps": 25
+      },
+      {
+        "key": "offline",
+        "at": "2026-12-29T04:06:06.205Z",
+        "id": "a2054dc2-ac35-7ac6-1606-86018a0f7b12",
+        "steps": 25
+      }
+    ],
+    "errors": []
+  },
+  "controls": {
+    "errors": [],
+    "clips": [
+      {
+        "lang": "hi-IN",
+        "at": 0.308006,
+        "paused": true,
+        "ended": true,
+        "controls": true
+      },
+      {
+        "lang": "te-IN",
+        "at": 0.306101,
+        "paused": true,
+        "ended": true,
+        "controls": true
+      }
+    ],
+    "otherStatus": 404,
+    "cancelledAfterReload": true,
+    "id": "24d03781-5a32-e68c-e147-391a0d174115"
+  },
+  "navigation": [
+    {
+      "path": "workspace",
+      "manual": [
+        [
+          "color-contrast",
+          "a[href=\"./desk.html?staff=worker\"] > b"
+        ]
+      ],
+      "tabs": [
+        "A",
+        "SELECT",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "path": "simulation",
+      "manual": [
+        [
+          "aria-prohibited-attr",
+          "#roles"
+        ],
+        [
+          "color-contrast",
+          "#intro > strong"
+        ]
+      ],
+      "tabs": [
+        "A",
+        "A",
+        "A",
+        "SELECT",
+        "SELECT"
+      ]
+    },
+    {
+      "path": "desk.html?live",
+      "manual": [
+        [
+          "color-contrast",
+          "#privacy"
+        ]
+      ],
+      "tabs": [
+        "A",
+        "A",
+        "SELECT",
+        "INPUT",
+        "A"
+      ]
+    },
+    {
+      "path": "desk.html?rehearse",
+      "manual": [],
+      "tabs": [
+        "A",
+        "A",
+        "SELECT",
+        "BUTTON",
+        "BUTTON"
+      ],
+      "actions": [
+        "assign",
+        "verify",
+        "approve",
+        "acknowledge",
+        "resolve"
+      ],
+      "reload": true
+    }
+  ],
+  "github": {
+    "headings": [
+      "Try a case",
+      "How a case moves",
+      "Architecture",
+      "Sarvam AI integrations",
+      "Listen to the evidence",
+      "Evaluation",
+      "Run locally",
+      "Repository map",
+      "API and deployment",
+      "Responsible use and limitations",
+      "Team Codorithm"
+    ],
+    "images": [
+      [
+        "KrishiVoice",
+        300
+      ],
+      [
+        "Resolved Hindi synthetic case with the 25-stage timeline",
+        1440
+      ],
+      [
+        "Telugu simulator controls and stakeholder timeline",
+        390
+      ]
+    ],
+    "links": [
+      "https://krishivoice-vercel.vercel.app/",
+      "https://krishivoice-vercel.vercel.app/simulation",
+      "https://krishivoice-vercel.vercel.app/workspace",
+      "https://krishivoice-vercel.vercel.app/showcase",
+      "https://krishivoice-vercel.vercel.app/simulation",
+      "https://krishivoice-vercel.vercel.app/workflow-runner",
+      "https://krishivoice-vercel.vercel.app/showcase",
+      "https://krishivoice-vercel.vercel.app/workflow-runner",
+      "https://krishivoice-vercel.vercel.app/desk.html?live",
+      "https://krishivoice-vercel.vercel.app/desk.html?rehearse",
+      "https://krishivoice-vercel.vercel.app/workspace",
+      "https://krishivoice-vercel.vercel.app/architecture",
+      "https://krishivoice-vercel.vercel.app/lab.html#te-IN",
+      "https://krishivoice-vercel.vercel.app/lab.html#hi-IN",
+      "https://krishivoice-vercel.vercel.app/lab.html",
+      "https://krishivoice-vercel.vercel.app/evaluation",
+      "https://krishivoice-vercel.vercel.app/known-limits",
+      "https://krishivoice-vercel.vercel.app/api/health"
+    ],
+    "diagram": 1
+  }
+}
