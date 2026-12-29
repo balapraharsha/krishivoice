@@ -13,6 +13,12 @@ A field worker notices yellow leaves on rice and records a Telugu voice note wit
 
 KrishiVoice is an agricultural reporting prototype. **The public demo simulates the people involved.** A completed case shows that the software moved the report through its stages. It provides no evidence of a field inspection or diagnosis.
 
+## Explore the implementation
+
+Start at [Guided Journey](https://krishivoice-vercel.vercel.app/simulation) in Learn step by step mode. Choose a fictional case and use **Run current step**. Compare the transcript with the source quotes. Select a completed chapter to revisit evidence. Auto play gives ten seconds of reading time per checkpoint by default. Quick technical run removes that delay. No-credit mode skips provider calls. Only live mode with consent spends shared credits.
+
+[Architecture maps](https://krishivoice-vercel.vercel.app/architecture) show the system, case lifecycle, offline queue and provider flow. [Sarvam AI Integration Explorer](https://krishivoice-vercel.vercel.app/sarvam) displays saved examples from eleven paths without running inference. See the [walkthrough, screenshots and local evidence](evaluation/EXPLORERS.md) and [directory API](API.md#integration-directory).
+
 ## Try a case
 
 1. Select [Run no-credit demo](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). Stay online. No sign-in, key or provider credits are required.

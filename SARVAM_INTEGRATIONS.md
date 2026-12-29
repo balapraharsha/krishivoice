@@ -1,4 +1,10 @@
-# Phase 7 integration audit
+# Sarvam integration paths
+
+[Interactive directory](https://krishivoice-vercel.vercel.app/sarvam) · [Read-only API](API.md#integration-directory) · [Catalog](vercel/catalog.json)
+
+The directory and both JSON routes use one catalog. Its four core examples come from the [saved Hindi run](evaluation/kv01-hi.json) on ffc77d7. The original was synthetic speech with simulated roles and real provider calls. The optional routes use separate inspection or review actions. The displayed Prism decision comes from the clarification example in [saved public results](evaluation/phase7-public.json). Its probabilities refer to routing choices. The archived routine example below is a different case. Neither automates assignment.
+
+## Earlier integration audit
 
 [Deployment verification at f1d2e0d](evaluation/PHASE7.md) supersedes the local-only status of the soil, Prism and agent endpoint checks below. The external Samvaad simulator was not rerun.
 

@@ -1,6 +1,15 @@
 # API
 
-All routes are served from `https://krishivoice-vercel.vercel.app`. Vercel forwards them to the Worker, which refuses direct requests.
+The public origin is `https://krishivoice-vercel.vercel.app`. Vercel proxies desk operations to the Worker. The integration directory is served directly by Vercel.
+
+## Integration directory
+
+- `GET /api/integrations` returns an array of eleven public records. `GET /api/integrations/prism` returns one record by exact ID. The Vercel rewrite maps the latter to `/api/integrations?product=prism`.
+- HTTP 200 returns JSON. Unknown IDs return 404. Unsupported methods return 405. No login, cookies, provider credentials, inference or D1 read is needed. Responses can be cached for 120 seconds.
+- Each record provides id, name, category, model, purpose, stages, implementation, verification, evidence and limitations. Additional fields describe roles, operation flow, endpoint, action, service, access, source, request, response, input and output. Only documented receipts appear. Operator paths use null method and endpoint.
+- Examples are archived excerpts or labeled illustrative envelopes. HTTP 200 from the directory means the documentation loaded. The separate receipt status describes a previous provider request.
+
+For a guided run awaiting confirmation, the existing workflow input operation accepts crop and symptom quotes up to 80 characters from the current source. It stages corrections for confirmation without changing original evidence. Invalid quotes return 422 and late changes return 409. No new case mutation endpoint was added.
 
 ## Session and headers
 

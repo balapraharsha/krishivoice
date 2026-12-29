@@ -259,3 +259,11 @@ The Vercel proxy forwards scoped traffic to the Sites Worker with D1. The deploy
 ## Runner checkpoint upgrade
 
 The hosted runner still uses the encrypted session checkpoint plus the existing D1 case. The original Worker source now creates kv_checkpoint keyed by session with revision, sealed payload and expiry. POST /api/checkpoint uses the same origin and session checks plus conditional insert or revision-matched update. Vercel authenticates the encrypted snapshot and checks session, expiry and revision before restoring it. A lost response can recover from the next list call. The case mutation and checkpoint remain separate commits. Reset, logout and expiration cleanup include checkpoints. The new storage path is gated by runnerVersion 1 and remains locally tested only. See [release audit](WORKFLOW_RUNNER.md#release-freeze).
+
+## Interactive maps and guided checkpoints
+
+[Architecture](https://krishivoice-vercel.vercel.app/architecture) renders four SVG views from [atlas.js](docs/atlas.js). Select a node or use Tab and Enter to inspect dependencies. Orange paths touch the selected node. Arrows show flow, paired arrowheads show exchange and dashed lifecycle paths show recovery. Download the current SVG or print the overview. The Sarvam view reads the [public catalog](vercel/catalog.json) through the documentation endpoint. No Worker or external inference runs when browsing it.
+
+The simulator uses the same Vercel coordinator, session binding and D1 checkpoint as Workflow Lab. Seven teaching chapters group 25 events. Stages 1–4 start intake, and stages 5–10 share the existing sync operation. Reading delays are browser timers between operations. Pause stops scheduling. A submitted request may finish and checkpoint. Review and replay use saved frames and cannot create a provider call. Refresh restores the current checkpoint and cumulative events, without reconstructing every transient screen. Inspect the originals before confirming staged quote corrections.
+
+Summed event milliseconds measure recorded stage intervals. Wall-clock time includes network activity and pauses between requests. Neither figure is a bill or a provider-only latency. The approved original, reference translation and cached farmer audio have separate roles.
