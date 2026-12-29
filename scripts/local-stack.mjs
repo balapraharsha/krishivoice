@@ -49,7 +49,7 @@ export async function stack(root,{daily='100000',hard='100000'}={}){
    const res={setHeader:(k,v)=>s.setHeader(k,v),status(n){s.statusCode=n;return this},json(x){s.setHeader('content-type','application/json');s.end(JSON.stringify(x))}}
    const name=u.pathname.slice(5),query=Object.fromEntries(u.searchParams)
    return name==='workflow'?wf({method:q.method,headers,body,query},res):ep({method:q.method,headers,body,query:{...query,endpoint:name}},res)}
-  let f=u.pathname==='/'?'/index.html':u.pathname==='/workspace'?'/workspace.html':u.pathname==='/simulation'?'/simulation.html':u.pathname==='/workflow-runner'?'/workflow.html':u.pathname
+  let f=['/architecture','/showcase','/known-limits','/evaluation'].includes(u.pathname)?u.pathname+'.html':u.pathname==='/'?'/index.html':u.pathname==='/workspace'?'/workspace.html':u.pathname==='/simulation'?'/simulation.html':u.pathname==='/workflow-runner'?'/workflow.html':u.pathname
   f=path.join(root,'docs',path.normalize(f));if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){s.statusCode=404;return s.end()}
   for(const h of csp)s.setHeader(h.key,h.value)
   s.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');if(f.endsWith('.html')){

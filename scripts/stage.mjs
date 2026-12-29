@@ -10,5 +10,5 @@ for(const file of files){
  mkdirSync(dirname(target),{recursive:true})
  copyFileSync(file,target)
 }
-for(const file of ['api/workflow.mjs','api/[endpoint].mjs','vercel.json','public/workflow.html','public/workspace.html','public/simulation.html','public/runner-client.js','public/simulation.js','public/proof/hi-IN.wav','public/proof/te-IN.wav'])
+for(const file of ['api/workflow.mjs','api/[endpoint].mjs','vercel.json','public/workflow.html','public/architecture.html','public/showcase.html','public/known-limits.html','public/evaluation.html','public/showcase.js','public/evidence.css','public/workspace.html','public/simulation.html','public/runner-client.js','public/simulation.js','public/proof/hi-IN.wav','public/proof/te-IN.wav'])
  if(!existsSync(dest+'/'+file))throw Error('Missing asset '+file)

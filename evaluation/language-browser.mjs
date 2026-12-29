@@ -76,6 +76,26 @@ try{
   await p.goto(server.url+'/workflow-runner')
   await p.waitForSelector('#outcome')
   await check('workflow','#intro h1')
+  for(const path of ['architecture','known-limits','evaluation','showcase']){
+   assert.equal((await p.goto(server.url+'/'+path)).status(),200)
+   assert.equal(await p.getAttribute('[aria-current=page]','href'),'/'+path)
+   assert.equal(await p.locator('a[href="/lab.html"]').count(),1)
+   await p.evaluate(()=>document.fonts.ready)
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,path)
+   if(path==='showcase'){
+    await p.waitForSelector('#language:enabled')
+    const archive=await (await p.request.get(server.url+'/proof/case-audio.json')).json()
+    assert.equal(archive.runs.length,11)
+    for(const item of archive.runs){
+     await p.selectOption('#language',item.lang)
+     const output=await p.textContent('#case')
+     for(const value of [item.id,item.at,item.source,item.update])assert.ok(output.includes(value))
+     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,item.lang)
+    }
+    assert.ok(await p.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)))
+    if(process.env.KV_SHOTS)await p.screenshot({path:resolve(process.env.KV_SHOTS,'proof-'+width+'.png')})
+   }
+  }
   await c.close()
  }
  assert.deepEqual(errors,[])
