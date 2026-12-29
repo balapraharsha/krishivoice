@@ -1,4 +1,4 @@
-# KrishiVoice independent assessment · 29 December 2026
+# KrishiVoice historical self-assessment · 29 December 2026
 
 [Official rules and live leaderboard](https://www.sarvam.ai/year-end-hackathon) · [Phase 12 deployment](https://github.com/balapraharsha/krishivoice/actions/runs/52447030454) · [Public tests](PHASE12.md)
 

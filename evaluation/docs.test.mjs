@@ -29,3 +29,11 @@ test('KV-12 current pages avoid historical totals and stale access claims',()=>{
  for(const file of ['docs/lab.html','docs/index.html','WORKFLOW_RUNNER.md'])
   assert.doesNotMatch(readFileSync(file,'utf8'),/145 automated|needs the unpublished Worker upgrade/)
 })
+
+test('KV-10 entry identifies the competition, baseline and blind evidence',()=>{
+ const text=readFileSync('README.md','utf8')
+ assert.match(text,/Sarvam AI Year-End Hackathon 2026/)
+ assert.match(text,/248 Node/)
+ assert.match(text,/blind-approval-results.json/)
+ assert.doesNotMatch(text,/commit attributions|Phase [0-9]/)
+})

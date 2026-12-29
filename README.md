@@ -5,7 +5,9 @@
   </picture>
 </p>
 <p align="center"><strong>From Field Voice to Field Action.</strong></p>
-<p align="center"><a href="https://krishivoice-vercel.vercel.app/">Open KrishiVoice</a> · <a href="https://krishivoice-vercel.vercel.app/simulation">Guided Journey</a> · <a href="https://krishivoice-vercel.vercel.app/workspace">Workspace</a> · <a href="https://krishivoice-vercel.vercel.app/showcase">Case archive</a></p>
+Team Codorithm’s entry for the **Sarvam AI Year-End Hackathon 2026**.
+
+<p align="center"><a href="https://krishivoice-vercel.vercel.app/">Open KrishiVoice</a> · <a href="https://krishivoice-vercel.vercel.app/workflow-runner?demo=1">Run no-credit demo</a> · <a href="https://krishivoice-vercel.vercel.app/simulation">Guided Journey</a> · <a href="https://krishivoice-vercel.vercel.app/workspace">Workspace</a> · <a href="https://krishivoice-vercel.vercel.app/showcase">Case archive</a></p>
 
 A field worker notices yellow leaves on rice and records a Telugu voice note without a signal. Once connected, the worker can check the transcript, confirm the observation and hand it to a supervisor. The farmer hears the approved response and can acknowledge it or ask for another review.
 
@@ -13,9 +15,9 @@ KrishiVoice is an agricultural reporting prototype. **The public demo simulates 
 
 ## Try a case
 
-1. Open [Guided Journey](https://krishivoice-vercel.vercel.app/simulation) and keep the synthetic mode selected. No sign-in, API key or provider credit is required. Stay connected for the guided run.
-2. Step through the handoffs. Compare the quoted symptom with the original report, then follow assignment, approval and acknowledgement.
-3. Open [Workflow Lab](https://krishivoice-vercel.vercel.app/workflow-runner) to inspect individual stages and download the report. Reset deletes the current private run. Save your report first.
+1. Select [Run no-credit demo](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1). Stay online. No sign-in, key or provider credits are required.
+2. Compare the original observation with the confirmed report. Follow the simulated decisions through acknowledgement and closure.
+3. Download the report before resetting. A fresh demo preserves earlier cases in up to four private slots. After that, explicitly reset a saved run or wait for expiry.
 
 | Goal | Where to start | What runs |
 |---|---|---|
@@ -85,7 +87,7 @@ The last four require separate tooling or operator access. [Integration details]
 | [Synthetic speech](evaluation/case-audio.json) | 11 resolved cases, 44 HTTP 200 responses | Audio hashes matched after reload. Playback checks do not measure pronunciation. |
 | [Telugu case](evaluation/phase8-public.json) | 20.013 s total, 8.53 s audio, ₹0.737 reserved | One run with simulated approvals. Reservations can differ from billed costs. |
 | [Recovery](evaluation/phase9-public.json) | 390 and 1440 px | Invalid reset returned 409. Both cases survived reload and cleared after valid resets. |
-| [Phase 10 release](https://github.com/balapraharsha/krishivoice/actions/runs/52444185127) | 247 Node and 14 Python tests passed locally | Browser regression suites use mock providers. |
+| [Public baseline](https://github.com/balapraharsha/krishivoice/tree/fdc2c74) | 248 Node and 14 Python tests passed locally | Browser regression suites use mock providers. |
 
 [Evaluation page](https://krishivoice-vercel.vercel.app/evaluation) · [Human speech protocol](evaluation/HUMAN_SPEECH.md) · [Known limits](https://krishivoice-vercel.vercel.app/known-limits)
 
@@ -99,7 +101,7 @@ cd krishivoice
 node scripts/local-stack.mjs
 ```
 
-Open the printed loopback URL. Check for the yellow local-test banner, then choose Guided Journey. Stop with Ctrl+C. The disposable database disappears when the process stops. Browser drafts can remain on the device.
+Open the printed loopback URL. Check for the yellow local-test banner, then choose Run no-credit demo. Stop with Ctrl+C. The disposable database disappears when the process stops. Browser drafts can remain on the device.
 
 ### Tests
 
@@ -156,8 +158,12 @@ Do not submit names, phone numbers or precise farm locations. Use consented reco
 
 There is no agronomist validation, native-speaker accuracy study or verified field outcome. Synthetic voice tests cannot establish real-world performance. Pilot farmer access requires manual case allowlisting. Farmer delivery currently stays in the application. [Security and reporting](SECURITY.md) · [Limitations](LIMITATIONS.md)
 
+## Safety evidence
+
+The desk accepts eight fixed templates in eleven languages. Every translation awaits native review. The [single blind run](evaluation/blind-approval-results.json) exposed missed hazards in the legacy word screen. It caught 2/20 unsafe messages and rejected 5/20 safe ones. The server refused all 40 free-text attempts by design. This measures access control, not language comprehension. No consenting human clips were available for the [speech study](evaluation/HUMAN_SPEECH.md).
+
 ## Team Codorithm
 
-Repository history credits [balapraharsha](https://github.com/balapraharsha) with [evidence review controls](https://github.com/balapraharsha/krishivoice/commit/889a083) and [the public case archive](https://github.com/balapraharsha/krishivoice/commit/dc20f84). [Bala Praharsha Mannepalli](https://github.com/balapraharsha/krishivoice/commit/91f6fdb) revised the project description. These are commit attributions. Other proposed team roles still need confirmation.
+Bala Praharsha Mannepalli and Rakesh Sankar Pydi.
 
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Release history](CHANGELOG.md)

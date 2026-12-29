@@ -1,6 +1,6 @@
 # Limitations
 
-Phase 2 is deployed at `3c8d96b`. Phase 3 changes require a separate approved release.
+Public baseline `fdc2c74`. Template and receipt checks below are local candidate results pending deployment.
 
 ## Evidence
 - All recorded provider runs used synthetic speech or typed text. No consented human recording has been tested.
@@ -9,18 +9,18 @@ Phase 2 is deployed at `3c8d96b`. Phase 3 changes require a separate approved re
 - There has been no farmer interview, pilot or field trial.
 
 ## Simulation
-- Public modes simulate every person. The deployed Phase 1 lab used generic receipts. Phase 2 adds bounded observation templates with a generic fallback. Native review is pending.
+- Public modes simulate every person. The lab uses bounded observation receipts with a generic fallback. Native review is pending.
 - "Case uniqueness and priority" in the lab confirms the case ID is unique in that session. It does not compare reports.
 - Territory is a split at latitude 20° N. Geographic scenarios are synthetic.
 - Nothing is sent to a farmer's phone. "Delivery" means the message is visible in the desk.
 
 ## Safety
 - The release checks support expert review. They do not replace it. Unknown terms and obfuscations can still get through.
-- Eight audit prompts were flagged. Other languages and paraphrases need independent checks.
+- The legacy screen caught 2 of 20 unsafe blind messages and incorrectly flagged 5 of 20 safe ones. The [server gate](evaluation/blind-approval-results.json) refused all 40 raw submissions. Eight earlier audit prompts were flagged. Other languages and paraphrases need independent checks.
 - Regional units are retained verbatim. No acreage conversion is inferred.
 
 ## Availability
-- Live runs share one spend allowance. Reservations are higher than real cost, so the allowance runs out early and can stop a run after the case is approved.
+- Live runs share one spend allowance. The coordinator checks the entire run estimate before starting. Concurrent requests can compete for the remaining allowance.
 - The isolated lab limit is 1,200 Worker requests per IP per minute. Sessions still share the provider allowance.
 - Offline use covers recording, drafts and the rehearsal. The Workflow Lab does not load offline.
 
