@@ -22,7 +22,7 @@ Physical Android behavior and field outcomes remain unverified. The optional sta
 - Regional units are retained verbatim. No acreage conversion is inferred.
 
 ## Availability
-- The shared live allowance has no guaranteed judge reserve. The coordinator checks the entire run estimate before starting. Concurrent requests can compete for the remaining allowance.
+- The hosted desk and Workflow Lab limit new live case attempts to 12 per network (IP address) per UTC day. No-credit demos do not count toward this cap. The shared live allowance has no guaranteed judge reserve. The coordinator checks the entire run estimate before starting. Concurrent requests can compete for the remaining allowance.
 - The isolated lab limit is 1,200 Worker requests per IP per minute. Sessions still share the provider allowance.
 - Offline use covers recording, drafts and the rehearsal. The Workflow Lab does not load offline.
 

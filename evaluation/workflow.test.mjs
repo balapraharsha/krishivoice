@@ -437,3 +437,67 @@ test('guided corrections must quote the original before confirmation and preview
  const approved=await v('step',{...b,step:d.step})
  assert.equal(approved.update,d.previewMessage)
 })
+for(const stage of [14,22])test('Recover a committed batch with lost checkpoint at stage '+stage,async()=>{
+ const v=visitor(),b=input(),start=calls.length
+ await v('config')
+ let r=await v('run',b)
+ while(r.state==='Running'&&r.step<stage)r=await v('step',{...b,step:r.step})
+ assert.equal(r.step,stage,r.error)
+ const cookie=await v('snapshot')
+ const saved=sql.prepare('SELECT * FROM kv_checkpoint WHERE sid=(SELECT sid FROM kv_case WHERE id=?)').get(r.id)
+ assert.ok(saved)
+ const committed=await v('step',{...b,step:stage})
+ assert.equal(committed.state,stage===14?'Running':'Completed',committed.error)
+ const state=()=>JSON.parse(sql.prepare('SELECT body FROM kv_case WHERE id=?').get(r.id).body)
+ assert.equal(state().state,stage===14?'approved':'resolved')
+ const history=state().history
+ assert.equal(sql.prepare('UPDATE kv_checkpoint SET revision=?,sealed=? WHERE sid=? AND revision=?')
+  .run(saved.revision,saved.sealed,saved.sid,saved.revision+1).changes,1)
+ await v('restore',cookie)
+ const stale=await v('status')
+ assert.equal(stale.step,stage)
+ const count=calls.length
+ const recovered=await v('step',{...b,step:stage})
+ assert.equal(recovered.step,committed.step,recovered.error)
+ assert.deepEqual(state().history,history)
+ assert.equal(calls.length,count)
+ const final=await drive(v,b,recovered)
+ assert.equal(final.state,'Completed',final.error)
+ assert.equal(final.caseState,'resolved')
+ assert.deepEqual(calls.slice(start),['speech-to-text','completions','translate','text-to-speech'])
+ await v('reset')
+})
+
+test('Hosted network admits twelve live cases across sessions and leaves no-credit runs available',async()=>{
+ const old={...env}
+ Object.assign(env,{KV_DAILY_MILLI:'50000',KV_HARD_MILLI:'50000'})
+ loadMode=true
+ try{
+  for(let i=1;i<=13;i++){
+   const v=visitor(),b=input()
+   await v('config')
+   const run=await v('run',b)
+   const before=calls.length
+   const r=await v('step',{...b,step:run.step})
+   if(i<=12){
+    assert.equal(r.state,'Running',r.error)
+    assert.deepEqual(calls.slice(before),['speech-to-text','completions'])
+   }else{
+    assert.equal(r.state,'Failed')
+    assert.match(r.error,/daily network/)
+    assert.equal(r.events[4].status,'Rate limited')
+    assert.ok(r.events[4].calls.some(call=>call.action==='sync'&&call.http===429))
+    assert.equal(calls.length,before)
+   }
+  }
+  const v=visitor(),b={...input(),mode:'synthetic'},before=calls.length
+  await v('config')
+  assert.equal((await drive(v,b,await v('run',b))).state,'Completed')
+  assert.equal(calls.length,before)
+ }finally{
+  loadMode=false
+  delete env.KV_DAILY_MILLI
+  delete env.KV_HARD_MILLI
+  Object.assign(env,old)
+ }
+})

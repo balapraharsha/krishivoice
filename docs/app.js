@@ -644,6 +644,28 @@ navigator.serviceWorker?.addEventListener('message',async event=>{
  finally{if(db)await outbox().catch(()=>{})}
 })
 let activeSpace,restoredOffline=false
+// Copy first and delete only after the new workspace has committed every draft.
+function draftDB(name){
+ return new Promise((ok,bad)=>{
+  const open=indexedDB.open(name,1)
+  open.onupgradeneeded=()=>open.result.createObjectStore('drafts',{keyPath:'id'})
+  open.onsuccess=()=>ok(open.result)
+  open.onerror=()=>bad(open.error)
+ })
+}
+async function moveDrafts(from,to){
+ const source=await draftDB(from),target=await draftDB(to)
+ try{
+  const items=await new Promise((ok,bad)=>{const r=source.transaction('drafts').objectStore('drafts').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)})
+  await new Promise((ok,bad)=>{
+   const tx=target.transaction('drafts','readwrite')
+   // Sync consent belonged to the old session. Require it again.
+   for(const {delivery,...draft} of items)tx.objectStore('drafts').put(draft)
+   tx.oncomplete=ok;tx.onabort=()=>bad(tx.error)
+  })
+ }finally{source.close();target.close()}
+ indexedDB.deleteDatabase(from)
+}
 async function boot(){
  if(staffMode){
   $('signin').hidden=false
@@ -677,8 +699,8 @@ async function boot(){
    activeSpace=r.workspace
    const old=localStorage.getItem('kv-last-live')
    if(old&&old!==activeSpace&&/^[a-f0-9]{24}$/.test(old)){
-    if(!confirm('The previous session expired or changed. Opening a new private workspace removes old unsent drafts from this browser. Continue?'))throw Error('Previous drafts retained. New workspace closed.')
-    indexedDB.deleteDatabase('kv-live-'+old)
+    if(!confirm('The previous session expired or changed. Move unsent drafts from this browser into the new private workspace?'))throw Error('Previous drafts retained. New workspace closed.')
+    await moveDrafts('kv-live-'+old,'kv-live-'+activeSpace)
    }
    localStorage.setItem('kv-last-live',activeSpace)
   }else activeSpace=localStorage.getItem('kv-last-live')

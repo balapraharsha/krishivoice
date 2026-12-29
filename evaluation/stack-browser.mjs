@@ -134,3 +134,49 @@ try{
  server.srv.close()
  server.sql.close()
 }
+
+// Separate browser context and database for the expired-session handoff.
+{
+ const expired=await stack(process.cwd())
+ const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
+ try{
+  const context=await browser.newContext()
+  const p=await context.newPage()
+  p.setDefaultTimeout(12000)
+  await p.goto(expired.url+'/desk.html?live',{waitUntil:'networkidle'})
+  await p.waitForFunction(()=>!!db&&!busy)
+  const old=await p.evaluate(()=>activeSpace)
+  await p.context().setOffline(true)
+  const draft=await p.evaluate(async()=>{
+   const item={id:crypto.randomUUID(),lang:'hi-IN',action:'sync',
+    audio:encodeWav(new Float32Array(16000)),delivery:KVDelivery.grant(Date.now())}
+   if(!validDraft(item)||!item.delivery)throw Error('Invalid queued recording')
+   await store('put',item)
+   return item
+  })
+  await p.close()
+  assert.equal(expired.sql.prepare('UPDATE kv_session SET expiry=expiry-86401').run().changes,1)
+  await context.setOffline(false)
+  const next=await context.newPage()
+  next.setDefaultTimeout(12000)
+  let moved=false
+  next.on('dialog',async d=>{
+   moved=d.message().includes('Move unsent drafts')
+   if(moved)await d.accept()
+   else await d.dismiss()
+  })
+  await next.goto(expired.url+'/desk.html?live',{waitUntil:'networkidle'})
+  await next.waitForSelector('[data-sync]')
+  assert.ok(moved)
+  assert.notEqual(await next.evaluate(()=>activeSpace),old)
+  const {delivery,...expected}=draft
+  assert.deepEqual(await next.evaluate(()=>store('getAll')),[expected])
+  assert.equal(await next.isChecked('#allowLive'),false)
+  assert.equal(expired.ctl.calls.length,0)
+  console.log('Expired live session moved an unsent recording without sync consent')
+ }finally{
+  await browser.close()
+  expired.srv.close()
+  expired.sql.close()
+ }
+}

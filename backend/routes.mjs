@@ -792,6 +792,18 @@ export async function handle(req, env) {
           ).first())
         if (!staged) await budget(quotaSession + ':cases', 1, 10)
         const sample = a === 'sample'
+        // Fresh sessions are free, so also bound live cases per network each day.
+        // Checked before the first paid call, never midway through a run.
+        if (hosted && !sample && !staged)
+          await budget(
+            'net:' +
+              (await tokenHash(env.KV_PROXY_SECRET + ':net:' + req.headers.get('x-kv-ip'))) +
+              ':' +
+              day +
+              ':daily network',
+            1,
+            12,
+          )
         c = {
           id,
           lang,

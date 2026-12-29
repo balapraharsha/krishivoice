@@ -5,6 +5,9 @@ import {deflateRawSync,inflateRawSync} from 'node:zlib'
 const origin=process.env.KV_WORKER_URL
 const stages=['Configuration','Consent and input','Private workspace','Observation intake','Saaras transcription','Transcript received','105B extraction','Structured observation','Source validation','Missing information','Worker confirmation','Case readback','Case uniqueness and priority','Assign inspection','Review record','Draft receipt','Approve source message','Translate receipt','Generate farmer speech','Verify audio storage','Farmer dashboard','Acknowledge','Resolve','Database readback','Execution report']
 const simulated=[11,14,15,17,22,23]
+// A lost checkpoint can follow a committed batch. Later case states satisfy earlier stages.
+const order=['received','confirmed','assigned','verified','approved','acknowledged','resolved']
+const reached=(row,state)=>order.indexOf(row.state)>=order.indexOf(state)
 const hash=s=>createHash('sha256').update(s).digest('hex')
 function ensure(ok,message,status=422){if(!ok)throw Object.assign(new Error(message),{status})}
 function seal(data,key){
@@ -130,7 +133,9 @@ export default async function workflow(req,res){
    return info
   }
   const as=async who=>{
-   if(role!==who){await request('switch',{role:who});role=who}
+   if(role!==who){await request('switch',{role:who});role=who
+   // A farmer projection omits the evidence needed by staff stages.
+   if(row&&!row.source&&who!=='farmer')await list()}
   }
   const post=async(action,extra={})=>request(role,{action,id:s.id||crypto.randomUUID(),...extra})
   if(op==='reset'){
@@ -263,19 +268,19 @@ export default async function workflow(req,res){
      }else if(n===14){
       await as('supervisor')
       if(row.state==='confirmed')row=await post('assign')
-      ensure(row.state==='assigned','Assignment missing',409)
+      ensure(reached(row,'assigned'),'Assignment missing',409)
       mark(14,row.owner,'Simulated',t,operations)
      }else if(n===15){
       await as('expert')
       if(row.state==='assigned')row=await post('verify',{note:'Simulation only. Observation record reviewed. No field inspection.',sign:'record-reviewed'})
-      ensure(row.state==='verified','Review missing',409)
+      ensure(reached(row,'verified'),'Review missing',409)
       mark(15,'Record reviewed only','Simulated',t,operations)
       mark(16,'Receipt only for confirmed report '+s.id.slice(0,8))
      }else if(n===17){
       await as('expert')
       const receipt=s.native?observationReceipt(row,receiptFor(row.lang)):receiptFor(row.lang)
       if(row.state==='verified')row=await post('approve',{template:s.native?'observation':'received',cycle:row.cycle,version:0})
-      ensure(row.state==='approved'&&row.update===receipt,'Approval missing',409)
+      ensure(reached(row,'approved')&&row.update===receipt,'Approval missing',409)
       mark(17,receipt,'Simulated',t,operations)
      }else if(n===18){
       if(!fixture){
@@ -305,7 +310,7 @@ export default async function workflow(req,res){
      }else if(n===22){
       await as('farmer')
       if(row.state==='approved')row=await post('acknowledge',{version:row.version})
-      ensure(row.state==='acknowledged','Acknowledgement missing',409)
+      ensure(reached(row,'acknowledged'),'Acknowledgement missing',409)
       mark(22,'Demonstration farmer','Simulated',t,operations)
      }else if(n===23){
       await as('supervisor')
