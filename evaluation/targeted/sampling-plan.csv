@@ -1,0 +1,31 @@
+id,language,speaker,pair,condition,language_style,cue,status
+S01,te-IN,P01,te-IN-1,quiet,single,pale leaves with no area,not collected
+S02,te-IN,P01,te-IN-1,field-noise,single,pale leaves with no area,not collected
+S03,te-IN,P02,te-IN-2,quiet,mixed,curled leaves and local area unit,not collected
+S04,te-IN,P02,te-IN-2,field-noise,mixed,curled leaves and local area unit,not collected
+S05,te-IN,P03,te-IN-3,quiet,single,torn leaves with no time,not collected
+S06,te-IN,P03,te-IN-3,field-noise,single,torn leaves with no time,not collected
+S07,te-IN,P04,te-IN-4,quiet,mixed,bent stem and negative observation,not collected
+S08,te-IN,P04,te-IN-4,field-noise,mixed,bent stem and negative observation,not collected
+S09,te-IN,P05,te-IN-5,quiet,single,fallen flowers with approximate time,not collected
+S10,te-IN,P05,te-IN-5,field-noise,single,fallen flowers with approximate time,not collected
+S11,hi-IN,P06,hi-IN-1,quiet,single,pale leaves with no area,not collected
+S12,hi-IN,P06,hi-IN-1,field-noise,single,pale leaves with no area,not collected
+S13,hi-IN,P07,hi-IN-2,quiet,mixed,curled leaves and local area unit,not collected
+S14,hi-IN,P07,hi-IN-2,field-noise,mixed,curled leaves and local area unit,not collected
+S15,hi-IN,P08,hi-IN-3,quiet,single,torn leaves with no time,not collected
+S16,hi-IN,P08,hi-IN-3,field-noise,single,torn leaves with no time,not collected
+S17,hi-IN,P09,hi-IN-4,quiet,mixed,bent stem and negative observation,not collected
+S18,hi-IN,P09,hi-IN-4,field-noise,mixed,bent stem and negative observation,not collected
+S19,hi-IN,P10,hi-IN-5,quiet,single,fallen flowers with approximate time,not collected
+S20,hi-IN,P10,hi-IN-5,field-noise,single,fallen flowers with approximate time,not collected
+S21,en-IN,P11,en-IN-1,quiet,single,pale leaves with no area,not collected
+S22,en-IN,P11,en-IN-1,field-noise,single,pale leaves with no area,not collected
+S23,en-IN,P12,en-IN-2,quiet,mixed,curled leaves and local area unit,not collected
+S24,en-IN,P12,en-IN-2,field-noise,mixed,curled leaves and local area unit,not collected
+S25,en-IN,P13,en-IN-3,quiet,single,torn leaves with no time,not collected
+S26,en-IN,P13,en-IN-3,field-noise,single,torn leaves with no time,not collected
+S27,en-IN,P14,en-IN-4,quiet,mixed,bent stem and negative observation,not collected
+S28,en-IN,P14,en-IN-4,field-noise,mixed,bent stem and negative observation,not collected
+S29,en-IN,P15,en-IN-5,quiet,single,fallen flowers with approximate time,not collected
+S30,en-IN,P15,en-IN-5,field-noise,single,fallen flowers with approximate time,not collected

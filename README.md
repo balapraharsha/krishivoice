@@ -53,7 +53,7 @@ The PWA caches the desk after an online visit. Drafts stay on the device until d
 
 ## Sarvam AI
 
-**Seven native request paths and four operator workflows.** The [product explorer](https://krishivoice-vercel.vercel.app/sarvam) serves saved examples without running inference. The links below are historical execution records. The latest public walkthrough used no paid inference.
+**Seven native request paths and four operator workflows.** The [product explorer](https://krishivoice-vercel.vercel.app/sarvam) serves saved examples without running inference. The links below are historical execution records. The guided walkthrough used no inference. A [separate live audit](evaluation/targeted/README.md) exercised four endpoints in three languages with synthetic audio.
 
 | Product and path | Input → output | Evidence and boundary |
 |---|---|---|
@@ -83,7 +83,7 @@ The PWA caches the desk after an online visit. Drafts stay on the device until d
 | [Historical audit](evaluation/closure/FINAL_REGRESSION_REPORT.md) | 238/240 | Two old expectations require now-restricted arbitrary messages. |
 | [Reconnect](evaluation/background-public.json) | Earlier public evidence | Latest [offline check](hackathon/gallery/README.md) stopped before provider upload. |
 
-[Evaluation page](https://krishivoice-vercel.vercel.app/evaluation) · [Explore saved cases](https://krishivoice-vercel.vercel.app/showcase) · [Test methodology](EVALUATION.md)
+[Targeted live audit](evaluation/targeted/README.md) · [Evaluation page](https://krishivoice-vercel.vercel.app/evaluation) · [Explore saved cases](https://krishivoice-vercel.vercel.app/showcase) · [Test methodology](EVALUATION.md)
 
 ## Run locally
 
@@ -109,7 +109,7 @@ python -m venv .venv
 # . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -B -m unittest -q
-node --test worker.test.mjs "evaluation/*.test.mjs"
+node --test worker.test.mjs "evaluation/*.test.mjs" evaluation/targeted/validate.test.mjs
 node build.mjs
 node scripts/stage.mjs
 ```

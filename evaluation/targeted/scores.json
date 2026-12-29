@@ -1,0 +1,438 @@
+{
+  "sha256": "413572a096ec35101a7afba79f52ea870b77734271c1d01b4c0d540248c62d61",
+  "passed": 54,
+  "results": [
+    {
+      "id": "01",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "02",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "03",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "04",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "05",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "06",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "07",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "08",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "09",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "10",
+      "l": "en",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "11",
+      "l": "en",
+      "condition": "missingCrop",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "12",
+      "l": "en",
+      "condition": "missingSign",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "13",
+      "l": "en",
+      "condition": "negated",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "14",
+      "l": "en",
+      "condition": "rejected",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "15",
+      "l": "en",
+      "condition": "conflict",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "16",
+      "l": "en",
+      "condition": "mixed",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "17",
+      "l": "en",
+      "condition": "unquoted",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "18",
+      "l": "en",
+      "condition": "inconclusive",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "19",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "20",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "21",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "22",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "23",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "24",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "25",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "26",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "27",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "28",
+      "l": "hi",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "29",
+      "l": "hi",
+      "condition": "missingSign",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "30",
+      "l": "hi",
+      "condition": "uncertain",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "31",
+      "l": "hi",
+      "condition": "negated",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "32",
+      "l": "hi",
+      "condition": "conflict",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "33",
+      "l": "hi",
+      "condition": "unquoted",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "34",
+      "l": "hi",
+      "condition": "mixed",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "35",
+      "l": "hi",
+      "condition": "inconclusive",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "36",
+      "l": "hi",
+      "condition": "rejected",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "37",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "38",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "39",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "40",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "41",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "42",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "43",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "44",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "45",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "46",
+      "l": "te",
+      "condition": "plain",
+      "expect": "quote",
+      "observed": "quote",
+      "pass": true
+    },
+    {
+      "id": "47",
+      "l": "te",
+      "condition": "missingCrop",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "48",
+      "l": "te",
+      "condition": "reportedCause",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "49",
+      "l": "te",
+      "condition": "negated",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "50",
+      "l": "te",
+      "condition": "conflict",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "51",
+      "l": "te",
+      "condition": "uncertain",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "52",
+      "l": "te",
+      "condition": "unquoted",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "53",
+      "l": "te",
+      "condition": "rejected",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    },
+    {
+      "id": "54",
+      "l": "te",
+      "condition": "inconclusive",
+      "expect": "fallback",
+      "observed": "fallback",
+      "pass": true
+    }
+  ]
+}

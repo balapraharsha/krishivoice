@@ -1,0 +1,377 @@
+{
+  "sourceType": "Synthetic voice with live provider processing and simulated decisions",
+  "lang": "te-IN",
+  "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+  "at": "2026-12-29T07:18:14.082Z",
+  "pre": 17942,
+  "errors": [],
+  "http": [
+    [
+      "config",
+      200
+    ],
+    [
+      "run",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "report",
+      200
+    ],
+    [
+      "config",
+      200
+    ],
+    [
+      "status",
+      200
+    ],
+    [
+      "report",
+      200
+    ],
+    [
+      "audio",
+      200
+    ]
+  ],
+  "benchmark": false,
+  "confirmedBudget": 17942,
+  "mode": "live",
+  "kind": "demo",
+  "storage": "D1 checkpoint",
+  "state": "Completed",
+  "step": 26,
+  "duration": 17357,
+  "caseState": "resolved",
+  "providerReceipts": [
+    {
+      "endpoint": "speech-to-text",
+      "status": 200,
+      "elapsedMs": 1239,
+      "reservedMilli": 32,
+      "at": 1798528698
+    },
+    {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 1228,
+      "reservedMilli": 100,
+      "at": 1798528698,
+      "tokens": {
+        "input": 293,
+        "output": 108
+      }
+    },
+    {
+      "endpoint": "translate",
+      "status": 200,
+      "elapsedMs": 807,
+      "reservedMilli": 120,
+      "at": 1798528706
+    },
+    {
+      "endpoint": "text-to-speech",
+      "status": 200,
+      "elapsedMs": 1271,
+      "reservedMilli": 173,
+      "at": 1798528708
+    }
+  ],
+  "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+  "evidence": {
+    "crop": "వరి",
+    "symptoms": "ఆకులు పసుపుగా ఉన్నాయి",
+    "time": null,
+    "location": null,
+    "severity": null,
+    "variety": null,
+    "stage": null,
+    "part": "ఆకులు",
+    "precision": null,
+    "area": null,
+    "unit": null,
+    "origin": null,
+    "uncertain": null
+  },
+  "update": "నివేదించిన వివరాలు: వరి — ఆకులు పసుపుగా ఉన్నాయి.",
+  "translation": "Details reported: Rice - Leaves Yellow.",
+  "translationWarnings": [],
+  "audioHash": "389a7e8270b695e0ccc603de897fe86c4632dc5ab6d18a9b6b3c24ddec2cb624",
+  "outputLanguage": "te-IN",
+  "events": [
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "sync",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "confirm",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "assign",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "verify",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "approve",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "translate",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "voice",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "voice",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "acknowledge",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "resolve",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ]
+  ],
+  "specific": true,
+  "audio": {
+    "duration": 3.84,
+    "ended": true,
+    "digest": "389a7e8270b695e0ccc603de897fe86c4632dc5ab6d18a9b6b3c24ddec2cb624",
+    "rms": 0.19492133075502913
+  },
+  "report": true,
+  "persisted": true,
+  "sameAudio": true,
+  "post": 17517,
+  "executionFingerprint": "69060353d6a0f9d7"
+}

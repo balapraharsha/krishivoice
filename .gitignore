@@ -29,3 +29,6 @@ test-results/
 Thumbs.db
 .vercel/
 *.tsbuildinfo
+*.private.json
+*.private.csv
+private-cohort/

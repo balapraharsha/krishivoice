@@ -1,0 +1,55 @@
+id,lang,crop,symptoms,condition,expect
+01,en,Chickpea,lower leaves curled,plain,quote
+02,en,Sorghum,stems leaning,plain,quote
+03,en,Turmeric,leaf edges brown,plain,quote
+04,en,Banana,new leaves torn,plain,quote
+05,en,Onion,tips drying,plain,quote
+06,en,Pearl millet,heads bent,plain,quote
+07,en,Cabbage,small holes in leaves,plain,quote
+08,en,Sesame,flowers fallen,plain,quote
+09,en,Mustard,pale patches,plain,quote
+10,en,Coconut,fronds drooping,plain,quote
+11,en,Potato,roots soft,missingCrop,fallback
+12,en,Tomato,fruit cracked,missingSign,fallback
+13,en,Sunflower,no spots visible,negated,fallback
+14,en,Cotton,bolls discoloured,rejected,fallback
+15,en,Wheat,stems yellow,conflict,fallback
+16,en,Rice,leaves dry,mixed,fallback
+17,en,Pepper,small fruit,unquoted,fallback
+18,en,Pea,flowers wilted,inconclusive,fallback
+19,hi,गेहूँ,बालियाँ झुकी हैं,plain,quote
+20,hi,सरसों,पत्तों पर छेद हैं,plain,quote
+21,hi,अरहर,फूल झड़ गए,plain,quote
+22,hi,मक्का,तना मुड़ा है,plain,quote
+23,hi,गन्ना,ऊपरी पत्तियाँ सूख गईं,plain,quote
+24,hi,मूंगफली,पत्तियाँ मुड़ी हैं,plain,quote
+25,hi,भिंडी,फल छोटे हैं,plain,quote
+26,hi,बैंगन,पत्ते हल्के हरे हैं,plain,quote
+27,hi,आम,फल गिर रहे हैं,plain,quote
+28,hi,बाजरा,बालियाँ छोटी हैं,plain,quote
+29,hi,धान,जड़ें काली हैं,missingSign,fallback
+30,hi,कपास,पत्तियाँ पतली हैं,uncertain,fallback
+31,hi,चना,फूल नहीं हैं,negated,fallback
+32,hi,खीरा,फल टेढ़े हैं,conflict,fallback
+33,hi,अदरक,पत्ते मुरझाए हैं,unquoted,fallback
+34,hi,सूरजमुखी,तने झुके हैं,mixed,fallback
+35,hi,पालक,पत्तियाँ पीली हैं,inconclusive,fallback
+36,hi,मूली,पत्ते टूटे हैं,rejected,fallback
+37,te,శనగ,ఆకులు ముడుచుకున్నాయి,plain,quote
+38,te,మొక్కజొన్న,కాండం వంగింది,plain,quote
+39,te,మిరప,కాయలు చిన్నగా ఉన్నాయి,plain,quote
+40,te,వేరుశనగ,ఆకులపై రంధ్రాలు ఉన్నాయి,plain,quote
+41,te,కంది,పూలు రాలుతున్నాయి,plain,quote
+42,te,చెరకు,ఆకుల అంచులు ఎండాయి,plain,quote
+43,te,జొన్న,కంకులు వంగాయి,plain,quote
+44,te,పెసర,ఆకులు తెల్లగా ఉన్నాయి,plain,quote
+45,te,వంకాయ,ఆకులు వాలిపోయాయి,plain,quote
+46,te,బొప్పాయి,కాయలు రాలాయి,plain,quote
+47,te,వరి,గింజలు తక్కువగా ఉన్నాయి,missingCrop,fallback
+48,te,పత్తి,మొగ్గలు రాలాయి,reportedCause,fallback
+49,te,అరటి,మచ్చలు లేవు,negated,fallback
+50,te,మామిడి,కాయలు పగిలాయి,conflict,fallback
+51,te,పసుపు,ఆకులు వాడాయి,uncertain,fallback
+52,te,నువ్వులు,పూత తగ్గింది,unquoted,fallback
+53,te,ఉల్లి,ఆకులు వంగాయి,rejected,fallback
+54,te,బెండ,కాయలపై మచ్చలు ఉన్నాయి,inconclusive,fallback

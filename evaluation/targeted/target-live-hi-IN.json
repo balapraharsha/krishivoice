@@ -1,0 +1,379 @@
+{
+  "sourceType": "Synthetic voice with live provider processing and simulated decisions",
+  "lang": "hi-IN",
+  "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+  "at": "2026-12-29T07:17:41.067Z",
+  "pre": 18331,
+  "errors": [],
+  "http": [
+    [
+      "config",
+      200
+    ],
+    [
+      "run",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "report",
+      200
+    ],
+    [
+      "config",
+      200
+    ],
+    [
+      "status",
+      200
+    ],
+    [
+      "report",
+      200
+    ],
+    [
+      "audio",
+      200
+    ]
+  ],
+  "benchmark": false,
+  "confirmedBudget": 18331,
+  "mode": "live",
+  "kind": "demo",
+  "storage": "D1 checkpoint",
+  "state": "Completed",
+  "step": 26,
+  "duration": 18034,
+  "caseState": "resolved",
+  "providerReceipts": [
+    {
+      "endpoint": "speech-to-text",
+      "status": 200,
+      "elapsedMs": 1223,
+      "reservedMilli": 32,
+      "at": 1798528666
+    },
+    {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 1360,
+      "reservedMilli": 100,
+      "at": 1798528666,
+      "tokens": {
+        "input": 292,
+        "output": 108
+      }
+    },
+    {
+      "endpoint": "translate",
+      "status": 200,
+      "elapsedMs": 1821,
+      "reservedMilli": 105,
+      "at": 1798528674
+    },
+    {
+      "endpoint": "text-to-speech",
+      "status": 200,
+      "elapsedMs": 1146,
+      "reservedMilli": 152,
+      "at": 1798528677
+    }
+  ],
+  "source": "धान की पत्तियाँ पीली हैं।",
+  "evidence": {
+    "crop": "धान",
+    "symptoms": "पत्तियाँ पीली हैं",
+    "time": null,
+    "location": null,
+    "severity": null,
+    "variety": null,
+    "stage": null,
+    "part": "पत्तियाँ",
+    "precision": null,
+    "area": null,
+    "unit": null,
+    "origin": null,
+    "uncertain": null
+  },
+  "update": "रिपोर्ट में दर्ज: धान — पत्तियाँ पीली हैं.",
+  "translation": "Report cited: Paddy leaves yellowed.",
+  "translationWarnings": [
+    "Symptom meaning may have changed"
+  ],
+  "audioHash": "206afc2a1b433e4cbdd2e52f2370fba7b64c19999a60dedb8c1daba4d2c11620",
+  "outputLanguage": "hi-IN",
+  "events": [
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "sync",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "confirm",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "assign",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "verify",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "approve",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "translate",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "voice",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "voice",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "acknowledge",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "resolve",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ]
+  ],
+  "specific": true,
+  "audio": {
+    "duration": 3.072018,
+    "ended": true,
+    "digest": "206afc2a1b433e4cbdd2e52f2370fba7b64c19999a60dedb8c1daba4d2c11620",
+    "rms": 0.1823772043880293
+  },
+  "report": true,
+  "persisted": true,
+  "sameAudio": true,
+  "post": 17942,
+  "executionFingerprint": "69d98ec1c2f385fd"
+}

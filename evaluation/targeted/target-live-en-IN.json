@@ -1,0 +1,377 @@
+{
+  "sourceType": "Synthetic voice with live provider processing and simulated decisions",
+  "lang": "en-IN",
+  "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+  "at": "2026-12-29T07:18:46.249Z",
+  "pre": 17517,
+  "errors": [],
+  "http": [
+    [
+      "config",
+      200
+    ],
+    [
+      "run",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "step",
+      200
+    ],
+    [
+      "report",
+      200
+    ],
+    [
+      "config",
+      200
+    ],
+    [
+      "status",
+      200
+    ],
+    [
+      "report",
+      200
+    ],
+    [
+      "audio",
+      200
+    ]
+  ],
+  "benchmark": false,
+  "confirmedBudget": 17517,
+  "mode": "live",
+  "kind": "upload",
+  "storage": "D1 checkpoint",
+  "state": "Completed",
+  "step": 26,
+  "duration": 18338,
+  "caseState": "resolved",
+  "providerReceipts": [
+    {
+      "endpoint": "speech-to-text",
+      "status": 200,
+      "elapsedMs": 626,
+      "reservedMilli": 62,
+      "at": 1798528732
+    },
+    {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 751,
+      "reservedMilli": 100,
+      "at": 1798528732,
+      "tokens": {
+        "input": 296,
+        "output": 146
+      }
+    },
+    {
+      "endpoint": "translate",
+      "status": 200,
+      "elapsedMs": 817,
+      "reservedMilli": 83,
+      "at": 1798528738
+    },
+    {
+      "endpoint": "text-to-speech",
+      "status": 200,
+      "elapsedMs": 2045,
+      "reservedMilli": 119,
+      "at": 1798528741
+    }
+  ],
+  "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+  "evidence": {
+    "crop": "millet",
+    "symptoms": "curled leaves",
+    "time": "Yesterday",
+    "location": "northern field",
+    "severity": null,
+    "variety": null,
+    "stage": null,
+    "part": "leaves",
+    "precision": "field",
+    "area": null,
+    "unit": null,
+    "origin": null,
+    "uncertain": null
+  },
+  "update": "Reported: millet — curled leaves.",
+  "translation": "रिपोर्टेड: बाजरा - घुंघराले पत्ते।",
+  "translationWarnings": [],
+  "audioHash": "10b3e818d485dd2a871f4eaa649ce4739ceea4c65865c3b5ded99488010253ad",
+  "outputLanguage": "en-IN",
+  "events": [
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "sync",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "confirm",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "assign",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "verify",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "approve",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "translate",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "voice",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "voice",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "list",
+          200,
+          null
+        ],
+        [
+          "acknowledge",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Simulated",
+      [
+        [
+          "switch",
+          200,
+          null
+        ],
+        [
+          "resolve",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      [
+        [
+          "list",
+          200,
+          null
+        ]
+      ]
+    ],
+    [
+      "Completed",
+      []
+    ]
+  ],
+  "specific": true,
+  "audio": {
+    "duration": 1.962676,
+    "ended": true,
+    "digest": "10b3e818d485dd2a871f4eaa649ce4739ceea4c65865c3b5ded99488010253ad",
+    "rms": 0.17231095494407975
+  },
+  "report": true,
+  "persisted": true,
+  "sameAudio": true,
+  "post": 17153,
+  "executionFingerprint": "fd5b7c76e2a821d9"
+}

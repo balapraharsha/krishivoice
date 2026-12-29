@@ -1,3 +1,7 @@
+## Targeted follow-up
+
+[Three live synthetic-speech workflows, roster checks and remaining evidence gaps](evaluation/targeted/README.md) · [Private human evaluation protocol](evaluation/targeted/protocol.md) · [Android field checklist](evaluation/targeted/android.md). These are separate from the previous no-credit walkthroughs. No human speech accuracy or agricultural validation is claimed.
+
 ## Public release evidence
 
 [Public 59b7f86 results](hackathon/public-checks.json) include desktop and mobile synthetic sessions. The [legacy replay](evaluation/closure/FINAL_REGRESSION_REPORT.md) keeps two obsolete free-text mismatches visible. Earlier numbers below describe their own snapshots.

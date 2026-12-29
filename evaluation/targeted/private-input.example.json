@@ -1,0 +1,30 @@
+[
+  {
+    "id": "S01",
+    "lang": "te-IN",
+    "speaker": "P01",
+    "accent": "A",
+    "adult": false,
+    "human": false,
+    "consent": false,
+    "withdrawn": false,
+    "mixed": false,
+    "noise": false,
+    "reference": "",
+    "transcript": "",
+    "terms": [],
+    "expected": {
+      "crop": null,
+      "symptoms": null,
+      "area": null,
+      "unit": null,
+      "part": null,
+      "location": null,
+      "severity": null,
+      "time": null
+    },
+    "actual": {},
+    "fidelity": null,
+    "comprehension": null
+  }
+]

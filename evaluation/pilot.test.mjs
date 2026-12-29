@@ -18,6 +18,7 @@ test('KV-20 staff roles share one case while farmer grant, tenant and revocation
   }
   const change = (action, actor, data = {}, org = 'east') =>
     sql.exec(pilotStatement({ action, org, actor, operator: 'qa', ...data }))
+  const sessions = {}
   const login = async (role, org = 'east') => {
     const credential = randomBytes(32).toString('hex'),
       digest = createHash('sha256').update(credential).digest('hex')
@@ -47,7 +48,9 @@ test('KV-20 staff roles share one case while farmer grant, tenant and revocation
       if (path === 'switch' && r.ok) cookie = r.headers.get('set-cookie').split(';')[0]
       return out
     }
+    if(role==='worker') await call('switch', {credential:'f'.repeat(64)},403)
     assert.equal((await call('switch', { credential })).role, role)
+    sessions[org+role]={call,credential,cookie}
     workspace = (await call('list')).workspace
     return (body, status) => call(body ? role : 'list', body, status)
   }
@@ -74,8 +77,13 @@ test('KV-20 staff roles share one case while farmer grant, tenant and revocation
     }),
   )
   await w({ id, lang: 'en-IN', action: 'text', text: 'Rice curled leaves' })
+  assert.equal(new Set(Object.values(sessions).map(x=>x.cookie)).size,5)
+  await sessions.eastworker.call('supervisor',{id,action:'assign',worker:'worker'},403)
+  await s({id,action:'grant'},403)
   await w({ id, action: 'confirm', facts })
   await s({ id, action: 'assign', worker: 'worker' })
+  await s({id,action:'approve',cycle:1,version:0,template:'received'},403)
+  await e({id,action:'approve',cycle:1,version:0,template:'received'},409)
   await e({ id, action: 'verify', note: 'Record reviewed', sign: 'record-reviewed' })
   await e({ id, action: 'approve', cycle: 1, version: 0, template: 'received' })
   assert.equal((await f()).cases.length, 0)
@@ -89,5 +97,12 @@ test('KV-20 staff roles share one case while farmer grant, tenant and revocation
   assert.equal((await f()).cases.length, 0)
   change('disable', 'farmer')
   await f(undefined, 401)
+  await sessions.eastfarmer.call('switch',{credential:sessions.eastfarmer.credential},403)
   assert.equal(sql.prepare('SELECT count(*) n FROM kv_pilot_log').get().n, 8)
+  change('rotate','expert',{digest:createHash('sha256').update(randomBytes(32)).digest('hex')})
+  await e(undefined,401)
+  assert.equal((await s()).cases[0].state,'resolved')
+  const trail=sql.prepare('SELECT operator,org,actor,action,case_id FROM kv_pilot_log ORDER BY seq').all()
+  assert.deepEqual(trail.slice(5).map(r=>r.action),['grant','revoke','disable','rotate'])
+  assert.ok(trail.slice(5,7).every(r=>r.org==='east'&&r.actor==='farmer'&&r.operator==='qa'&&r.case_id===id))
 })
