@@ -120,10 +120,47 @@ Staging expects a fresh output directory. [Deployment](DEPLOYMENT.md) documents 
 
 This is a reporting prototype. It cannot diagnose disease, recommend pesticides or establish that an inspection occurred. Farmer-facing guidance requires human approval. Synthetic tests cannot establish performance with human speech, regional pronunciation, low-end physical devices or real farms. Independent speaker, native-language and agricultural validation remain open. [Limitations](LIMITATIONS.md) · [Security and deletion](SECURITY.md)
 
-## Team Codorithm
-
-**Bala Praharsha Mannepalli and Rakesh Sankar Pydi** · Sarvam AI Year-End Hackathon 2026
+## Project resources
 
 [Five-day build journal](hackathon/README.md) · [Pre-existing work](docs-archive/BASELINE.md) · [Repository audit](hackathon/audit.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-The journal attributes changes to recorded Git authors. A separate division of team responsibilities has not been confirmed. Thanks to Sarvam AI, Cloudflare, Vercel, the Node.js and SQLite communities, Playwright, axe-core and the [Python dependencies](requirements.txt). The cover uses the project wordmark and an original field illustration. Public screenshots show synthetic data.
+Thanks to Sarvam AI, Cloudflare, Vercel, the Node.js and SQLite communities, Playwright, axe-core and the [Python dependencies](requirements.txt). The cover uses the project wordmark and an original field illustration. Public screenshots show synthetic data.
+
+<h2 align="center">Meet Team Codorithm</h2>
+
+<p align="center">Team Codorithm brings together AI engineering and product development to build meaningful, accessible technology for India's agricultural ecosystem. KrishiVoice reflects our commitment to multilingual intelligence, responsible AI and practical innovation.</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <br>
+      <a href="https://github.com/balapraharsha"><img src="https://avatars.githubusercontent.com/u/172935978?s=192&amp;v=4" width="96" height="96" alt="Mannepalli Bala Praharsha on GitHub"></a>
+      <h3>Mannepalli Bala Praharsha</h3>
+      <p><strong>Team Lead</strong></p>
+      <a href="https://github.com/balapraharsha"><img src="hackathon/team/github.svg" width="98" alt="GitHub · Mannepalli Bala Praharsha"></a>
+      <a href="https://linkedin.com/in/mannepalli-bala-praharsha"><img src="hackathon/team/linkedin.svg" width="98" alt="LinkedIn · Mannepalli Bala Praharsha"></a>
+      <a href="mailto:balapraharsha.m@gmail.com"><img src="hackathon/team/email.svg" width="98" alt="Email · Mannepalli Bala Praharsha"></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <br>
+      <a href="https://github.com/rakeshpydi"><img src="https://avatars.githubusercontent.com/u/234621906?s=192&amp;v=4" width="96" height="96" alt="Rakesh Sankar Pydi on GitHub"></a>
+      <h3>Rakesh Sankar Pydi</h3>
+      <p><strong>Team Member</strong></p>
+      <a href="https://github.com/rakeshpydi"><img src="hackathon/team/github.svg" width="98" alt="GitHub · Rakesh Sankar Pydi"></a>
+      <a href="https://linkedin.com/in/rakeshpydi"><img src="hackathon/team/linkedin.svg" width="98" alt="LinkedIn · Rakesh Sankar Pydi"></a>
+      <a href="mailto:pydirakesh2006@gmail.com"><img src="hackathon/team/email.svg" width="98" alt="Email · Rakesh Sankar Pydi"></a>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><strong>Built by Team Codorithm for the Sarvam AI Year-End Hackathon 2026.</strong><br>
+<em>From field voices to verified agricultural action.</em></p>
+
+<p align="center">
+  <a href="https://krishivoice-vercel.vercel.app/">Live application</a> ·
+  <a href="https://krishivoice-vercel.vercel.app/simulation">Guided demonstration</a> ·
+  <a href="https://github.com/balapraharsha/krishivoice">GitHub repository</a> ·
+  <a href="ARCHITECTURE.md">Technical architecture</a>
+</p>
+
+![Voice waveform over sunlit fields](hackathon/team/fields.svg)

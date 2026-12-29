@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="112" viewBox="0 0 1200 112" role="img" aria-label="A voice waveform over sunlit fields">
+  <rect width="1200" height="112" rx="15" fill="#103d31"/>
+  <clipPath id="land"><rect width="1200" height="112" rx="15"/></clipPath>
+  <g clip-path="url(#land)">
+    <circle cx="600" cy="74" r="54" fill="#f3c669"/>
+    <path d="M0 44Q310 15 650 95T1200 35V112H0" fill="#397352"/>
+    <path d="M0 86Q235 129 610 80T1200 68V112H0" fill="#78a763"/>
+    <path d="M0 70Q330 16 740 130M0 84Q320 31 645 122M1200 82Q990 44 700 110M1200 101Q950 68 820 114" fill="none" stroke="#c5dc91" stroke-width="3"/>
+    <path d="M572 52v8m9-16v20m10-15v12m9-29v40m10-30v22m10-17v14m9-10v6" fill="none" stroke="#103d31" stroke-linecap="round" stroke-width="5"/>
+  </g>
+</svg>
