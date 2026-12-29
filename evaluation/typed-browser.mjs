@@ -10,7 +10,7 @@ const server=output?null:await stack(process.cwd())
 const base=server?.url||'https://krishivoice-vercel.vercel.app'
 const b=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
 const text='Yesterday I saw curled leaves on millet in the western field.'
-const message='Millet report received. A field inspection is pending.'
+const message='Report received.'
 const log={at:new Date().toISOString(),mode:output?'public sandbox':'local mocked Sarvam',text,message,actors:'simulated',actions:[],errors:[]}
 const save=()=>{if(output)writeFileSync(output,JSON.stringify(log,null,2)+'\n')}
 let p
@@ -103,7 +103,8 @@ try{
  const note='#cases textarea:not(.note)'
  await p.fill(note,'Record reviewed only. No field inspection.')
  await doAction('verify')
- await p.fill(note,message)
+ assert.equal(await p.locator(note).count(),0)
+ await p.selectOption('[data-template]','received')
  await doAction('approve')
  await p.locator('details:has([data-reference]) > summary').click()
  await p.selectOption('[data-reference]','hi-IN')

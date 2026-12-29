@@ -14,11 +14,11 @@ globalThis.fetch=async(url,init)=>{
  if(url.endsWith('/parse'))return Response.json({job_id:'page-1'})
  if(url.endsWith('/status'))return Response.json({status:'completed'})
  if(url.endsWith('/results'))return Response.json({documents:[{pages:[{blocks:[{text:ocrText}]}]}]})
- if(url.endsWith('/translate'))return Response.json({translated_text:'कल निरीक्षण होगा'})
+ if(url.endsWith('/translate'))return Response.json({translated_text:'रिपोर्ट मिली।'})
  if(url.endsWith('/text-to-speech')){
   const data=JSON.parse(init.body)
   assert.equal(data.target_language_code,'hi-IN')
-  assert.equal(data.text,'कल निरीक्षण होगा')
+  assert.equal(data.text,'रिपोर्ट मिली।')
   return Response.json({audios:[fixture().audio]})
  }
  if(url.endsWith('/speech-to-text'))return Response.json({transcript:source})
@@ -79,7 +79,7 @@ test('Live retry, OCR integrity, role gates, translation approval, localized spe
  await send('supervisor','assign')
  await switchTo('expert')
  await send('expert','verify',{note:'Reviewed the visible signs'})
- await send('expert','approve',{note:'Inspection tomorrow',cycle:report.cycle,version:0})
+ await send('expert','approve',{template:'received',cycle:report.cycle,version:0})
  const t=(await send('expert','translate',{target:'hi-IN'})).translation
  await switchTo('farmer')
  await send('farmer','voice',{localized:true},409)
@@ -166,7 +166,7 @@ test('separate pilot identities enforce consent, incident confirmation and versi
  await s.post('assign',{worker:'worker'})
  const e=await signIn('expert')
  await e.post('verify',{note:'Observation record reviewed'})
- await e.post('approve',{note:'Inspection tomorrow',cycle:c.cycle,version:0})
+ await e.post('approve',{template:'received',cycle:c.cycle,version:0})
  const t=(await e.post('translate',{target:'hi-IN'})).translation
  const f=await signIn('farmer')
  const other=await signIn('other')

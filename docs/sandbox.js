@@ -33,14 +33,17 @@ function sandbox(b,actor){
  }else{
   const rule=steps[action]
   if(!rule||actor!==rule[0]||!c||!rule[1].split(' ').includes(c.state))throw Error('Refresh the rehearsal before continuing')
-  if(['verify','reject','uncertain','approve','clarify'].includes(action)&&!b.note.trim())throw Error('Add a review note first')
+  if(['verify','reject','uncertain','clarify'].includes(action)&&!b.note.trim())throw Error('Add a review note first')
   if(action==='confirm'){
    if(!b.facts.crop.trim()||!b.facts.symptoms.trim())throw Error('Enter crop and symptoms')
    c.facts=b.facts
   }
   if(['verify','reject','uncertain'].includes(action)){c.finding=action;c.assessment={kind:'observation-review',outcome:action}}
   if(action==='approve'){
-   if(!c.assessment)throw Error('Review required')
+   if(!c.assessment||Object.hasOwn(b,'note'))throw Error('Review required')
+   const message=KVMessages.render(c.lang,b)
+   if(!message)throw Error('Choose a template and valid date')
+   b={...b,note:message}
    ;(c.versions??=[]).push({text:b.note,authority:'expert'})
    c.update=b.note
   }

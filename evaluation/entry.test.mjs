@@ -27,11 +27,11 @@ test('KV-15 present report values ahead of raw JSON and name stages accurately',
 })
 test('KV-25 rehearsal retains the finding through resolution and clears it on reopen',()=>{
  let items='[]'
- const sandbox=runInNewContext(readFileSync('docs/sandbox.js','utf8')+';sandbox',{
-  location:{hostname:'localhost'},KV:{en:{source:'Rice leaves yellow',crop:'Rice',part:'leaves'}},
+ const sandbox=runInNewContext(readFileSync('docs/messages.js','utf8')+';'+readFileSync('docs/sandbox.js','utf8')+';sandbox',{
+  location:{hostname:'localhost'},KV:{'en-IN':{source:'Rice leaves yellow',crop:'Rice',part:'leaves'}},
   localStorage:{getItem:()=>items,setItem:(k,v)=>items=v}
  })
- const act=(action,role)=>sandbox({action,id:'1',lang:'en',facts:{crop:'Rice',symptoms:'yellow'},note:'Reviewed'},role)
+ const act=(action,role)=>sandbox({action,id:'1',lang:'en-IN',facts:{crop:'Rice',symptoms:'yellow'},...(action==='approve'?{template:'received'}:{note:'Reviewed'})},role)
  act('sample','worker');act('confirm','worker');act('assign','supervisor');act('verify','expert')
  act('approve','expert');act('acknowledge','farmer')
  assert.equal(act('resolve','supervisor').finding,'verify')

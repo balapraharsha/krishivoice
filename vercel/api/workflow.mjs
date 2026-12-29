@@ -267,8 +267,8 @@ export default async function workflow(req,res){
       mark(16,'Receipt only for confirmed report '+s.id.slice(0,8))
      }else if(n===17){
       await as('expert')
-      const receipt=observationReceipt(row,receiptFor(row.lang))
-      if(row.state==='verified')row=await post('approve',{note:receipt,cycle:row.cycle,version:0})
+      const receipt=s.native?observationReceipt(row,receiptFor(row.lang)):receiptFor(row.lang)
+      if(row.state==='verified')row=await post('approve',{template:s.native?'observation':'received',cycle:row.cycle,version:0})
       ensure(row.state==='approved'&&row.update===receipt,'Approval missing',409)
       mark(17,receipt,'Simulated',t,operations)
      }else if(n===18){

@@ -247,13 +247,13 @@ function render(){
  ${consentMode&&role==='farmer'&&c.localized?'<button data-action="voice" data-localized-audio>Listen to reviewed translation</button>':''}
  ${c.update?`<blockquote>${esc(c.update)}</blockquote>`:''}
  ${role!=='farmer'&&s==='clarify'?esc(c.history.at(-1).note):''}
- ${actions.some(x=>['verify','approve','clarify'].includes(x))?`<textarea aria-label="Review notes or update" maxlength="400" placeholder="${actions.includes('approve')?'Farmer update in '+c.lang+' · no chemical advice'+(consentMode?' · 120 characters max':''):'Review notes or clarification request'}"></textarea>`:''}
+ ${actions.includes('approve')?`<label>Farmer message · Awaiting native review<select data-template>${KVMessages.ids.map(template=>'<option value="'+template+'">'+esc(KVMessages.render(c.lang,{template,date:template==='visit'?'2027-01-01':undefined}).replace('2027-01-01','[date]'))+'</option>').join('')}</select></label><label hidden>Inspection date<input type="date" data-visit></label>`:actions.some(x=>['verify','clarify'].includes(x))?'<textarea aria-label="Review notes or update" maxlength="400" placeholder="Review notes or clarification request"></textarea>':''}
  ${showTools&&c.review?`<p>Prism suggestion · ${esc(c.review.providerRoute||'Unknown')} · Review route · ${esc(c.review.route)}${c.review.probabilities?' · P(clarify) '+Math.round(100*c.review.probabilities.clarify)+'%':''} · advisory only · ${esc(c.review.reasons?.join(' / '))}</p>`:''}
- ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Check numbers, crop and instructions before using the text.</small>${trans.id&&trans.purpose==='reference'&&role==='expert'&&s==='approved'&&c.localized?.id!==trans.id?'<label>Enter reviewed translation<textarea class="note" data-localized></textarea></label><button data-action="approveTranslation">Approve reviewed translation</button>':''}</details>`:''}
+ ${showTools&&trans?`<details open><summary>Mayura · review only · ${esc(trans.target)}</summary>${esc(trans.original)}<blockquote>${esc(trans.text)}</blockquote>${trans.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}<small>Awaiting native review · reference only</small>${trans.id&&trans.purpose==='reference'&&role==='expert'&&s==='approved'&&c.localized?.id!==trans.id&&KVMessages.render(trans.target,c.versions.at(-1))?'<p data-localized>'+esc(KVMessages.render(trans.target,c.versions.at(-1)))+'</p><button data-action="approveTranslation">Approve fixed translation for simulation</button>':''}</details>`:''}
  <div class="row">${actions.filter(x=>!(localDemo&&x==="voice")).filter(x=>x!=='confirm'||edit).map(a=>`<button data-action="${a}">${({voice:l.play+' · Play voice',assign:enhanced?'Assign selected worker':'Assign to demo agronomist',acknowledge:l.ack+' · Acknowledge',confirm:l.confirm+' · Confirm report',approve:'Approve message',uncertain:'Inconclusive'})[a]||a}</button>`).join('')}</div>
  ${showTools&&((role==='supervisor'&&s==='confirmed')||(role==='expert'&&['assigned','verified','rejected','inconclusive','approved'].includes(s)))?`<details><summary>Language and evidence tools</summary>
  ${['assigned','confirmed'].includes(s)?'<button class="secondary" data-action="review">Prism · check gaps</button>':''}
- ${s!=='assigned'?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'Choose a reference language. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p>${s==='approved'&&enhanced?'<label>Reference language<select data-reference>'+(liveMode?'':'<option value="en-IN">English</option>')+options+'</select></label>':''}<button class="secondary" data-action="translate">Mayura · translate</button>`:''}
+ ${['approved','confirmed'].includes(s)?`<p>${s==='confirmed'?'Leave notes blank for an English report or enter an English clarification to translate into the report language.':s==='approved'?'Choose a reference language. The approved original stays unchanged.':'Enter an English update above. Review the translated draft, edit it and approve separately.'}</p>${s==='approved'&&enhanced?'<label>Reference language<select data-reference>'+(liveMode?'':'<option value="en-IN">English</option>')+options+'</select></label>':''}<button class="secondary" data-action="translate">Mayura · translate</button>`:''}
  </details>`:''}</article>`
  }).join('')||'<article>No cases here yet.</article>'
  for(const gap of $('cases').querySelectorAll('[data-gap]'))checkObservation(gap.closest('article'))
@@ -529,11 +529,11 @@ document.onclick=async e=>{
    const current=rows.find(c=>c.id===box.id)
    const extra=enhanced?{oneIncident:box.querySelector('[data-one-incident]')?.checked,localized:b.hasAttribute('data-localized-audio'),worker:box.querySelector('[data-owner]')?.value,cycle:current.cycle,version:role==='farmer'?current.version:(current.versions?.length??0),target:box.querySelector('[data-reference]')?.value,
     sign:box.querySelector('[data-sign]')?.value,cause:box.querySelector('[data-cause]')?.value,
-    translationId:current.translation?.id,reviewedText:box.querySelector('[data-localized]')?.value,
+    translationId:current.translation?.id,reviewedText:box.querySelector('[data-localized]')?.textContent,
     checkedFields:[...box.querySelectorAll('[data-checked]:checked')].map(el=>el.dataset.checked)}:{}
    if(action==='clusterDecision')Object.assign(extra,{members:KVPolicy.cohort(rows,current).map(c=>c.id),decision:box.querySelector('[data-decision]').value,reason:box.querySelector('[data-reason]').value})
    if(action==='voiceAck')Object.assign(extra,{audio:box._receipt,consent:true,confirmed:true})
-   const result=await api({id:box.id,action,...extra,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),note:box.querySelector('textarea:not(.note)')?.value||'',facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
+   const result=await api({id:box.id,action,...extra,...(advanced?{answer:box.querySelector('[data-answer]')?.value||''}:{}),...(action==='approve'?{template:box.querySelector('[data-template]').value,date:box.querySelector('[data-template]').value==='visit'?box.querySelector('[data-visit]').value:undefined}:{note:box.querySelector('textarea:not(.note)')?.value||''}),facts:Object.fromEntries([...box.querySelectorAll('input[name]:not(form input)')].map(i=>[i.name,i.value]))})
    if(action!=='voice'){
     clearFilters()
     if(result.state)say('Case '+box.id.slice(0,8)+' · '+result.state.replaceAll('_',' '))
@@ -571,6 +571,7 @@ $('upload').onchange=async e=>{
  e.target.value=''
 }
 document.addEventListener('change',async e=>{
+ if(e.target.matches('[data-template]')){e.target.closest('label').nextElementSibling.hidden=e.target.value!=='visit';return}
  if(!e.target.matches('.import'))return
  const f=e.target.files[0]
  try{

@@ -101,13 +101,14 @@ test('Translation error preserves source and a changed quantity cannot be approv
  assert.equal(c.translation.original,'2 visits')
  assert.equal(c.state,'inconclusive')
  assert.equal((await call('expert','approve',{cycle:1,version:0,note:'3 visits'})).status,422)
- assert.equal((await call('expert','approve',{cycle:1,version:0,note:'2 visits'})).status,200)
+ assert.equal((await call('expert','approve',{cycle:1,version:0,note:'2 visits'})).status,422)
+ assert.equal((await call('expert','approve',{cycle:1,version:0,template:'received'})).status,200)
 })
 test('Farmer receives only approved text, repeated playback uses one provider request',async t=>{
  const {call,sw}=await confirmed()
  await sw('supervisor');await call('supervisor','assign')
  await sw('expert');await call('expert','verify',{note:'Synthetic'})
- await call('expert','approve',{cycle:1,version:0,note:'Follow up'})
+ await call('expert','approve',{cycle:1,version:0,template:'received'})
  await sw('farmer')
  const f=t.mock.method(globalThis,'fetch',async()=>Response.json({audios:[fixture().audio]}))
  for(const cached of [false,true])assert.equal((await (await call('farmer','voice')).json()).cached,cached)
@@ -159,10 +160,10 @@ test('All ten synthetic cases can reach resolution even with zero speech allowan
   await act('supervisor','assign')
   await act('switch','switch',{role:'expert'})
   await act('expert','uncertain',{note:'Synthetic'})
-  await act('expert','approve',{cycle:1,version:0,note:KV[lang].update})
+  await act('expert','approve',{cycle:1,version:0,template:'received'})
   await act('switch','switch',{role:'farmer'})
   assert.equal((await send('farmer',{action:'voice',id})).status,429)
-  assert.equal((await act('farmer','acknowledge',{version:1})).update,KV[lang].update)
+  assert.equal((await act('farmer','acknowledge',{version:1})).update,KVMessages.render(lang,{template:'received'}))
   await act('switch','switch',{role:'supervisor'})
   assert.equal((await act('supervisor','resolve')).state,'resolved')
  }
@@ -314,11 +315,11 @@ test('External intake limits access to a single synthetic draft and never approv
  await send('switch',{role:'expert'})
  await act('expert','verify',{note:'Reviewed record'})
  assert.equal((await (await tool({action:'status',reference})).json()).updateAvailable,false)
- await act('expert','approve',{cycle:c.cycle,version:0,note:'Inspection pending'})
+ await act('expert','approve',{cycle:c.cycle,version:0,template:'received'})
  const current=await (await tool({action:'status',reference})).json()
  assert.equal(current.updateAvailable,true)
  assert.equal(current.version,1)
- assert.doesNotMatch(JSON.stringify(current),/Inspection pending|cotton|spots/)
+ assert.doesNotMatch(JSON.stringify(current),/Inspection pending|cotton|spots|Report received|रिपोर्ट मिली|నివేదిక అందింది/)
  await send('switch',{role:'farmer'})
  await act('farmer','acknowledge',{version:1})
  await act('farmer','reopen',{note:'More changes observed'})
@@ -451,7 +452,7 @@ test('Expert rejection requires an assignment and a reason, then permits reviewe
  assert.equal(r.state,'rejected')
  assert.equal(r.history.at(-1).action,'reject')
  assert.equal((await call('expert','verify',{note:'Overwrite'})).status,409)
- assert.equal((await (await call('expert','approve',{cycle:1,version:0,note:'Please check the earlier report'})).json()).state,'approved')
+ assert.equal((await (await call('expert','approve',{cycle:1,version:0,template:'received'})).json()).state,'approved')
 })
 test('Device capture provenance survives retry and never supplies observation time',async t=>{
  const send=await visitor(),b={...fixture(),capturedAt:1700000000000}
@@ -525,7 +526,7 @@ test('Versioned farmer events, no silent acknowledgement, reopened status and fi
  await sw('supervisor');await call('supervisor','assign')
  await sw('expert')
  assert.equal((await call('expert','verify',{note:'Evidence checked',checkedFields:['crop']})).status,200)
- const approved=await (await call('expert','approve',{cycle:1,version:0,note:'Please confirm receipt'})).json()
+ const approved=await (await call('expert','approve',{cycle:1,version:0,template:'received'})).json()
  assert.equal(approved.lineage.crop[0].caseReview.fieldChecked,true)
  assert.equal(approved.lineage.part[0].caseReview.fieldChecked,false)
  await sw('farmer')
@@ -592,12 +593,12 @@ test('Advisory route preserves missing evidence and approval translation history
  const drafted=await (await call('expert','translate',{note:'Check field'})).json()
  assert.equal(drafted.update,undefined)
  assert.equal((await call('expert','approve',{cycle:1,version:0,note:'confirmed infection'})).status,422)
- await call('expert','approve',{cycle:1,version:0,note:'పరిశీలించండి'})
+ await call('expert','approve',{cycle:1,version:0,template:'received'})
  const translated=await (await call('expert','translate',{target:'hi-IN'})).json()
  assert.equal(translated.translation.version,1)
  assert.equal(translated.translation.target,'hi-IN')
  assert.equal(translated.versions[0].translation.original,'Check field')
- assert.equal(translated.update,'పరిశీలించండి')
+ assert.equal(translated.update,'నివేదిక అందింది.')
 })
 for(const [name,response] of [
  ['non-JSON upstream',()=>new Response('<html>offline</html>')],
@@ -651,7 +652,7 @@ test('A twelve-request burst, lost client response and a parallel distinct recor
 test('Stale approved audio must not be returned after concurrent reopening',async t=>{
  const {call,sw}=await confirmed()
  await sw('supervisor');await call('supervisor','assign')
- await sw('expert');await call('expert','verify',{note:'Checked'});await call('expert','approve',{cycle:1,version:0,note:'Update'})
+ await sw('expert');await call('expert','verify',{note:'Checked'});await call('expert','approve',{cycle:1,version:0,template:'received'})
  await sw('farmer');await call('farmer','acknowledge',{version:1})
  t.mock.method(globalThis,'fetch',async()=>{
   assert.equal((await call('farmer','reopen')).status,200)
@@ -685,10 +686,10 @@ test('19-08 quoted assertions cannot populate an assessment or farmer message',a
   assert.equal(reviewed.assessment.sign,'spots')
   assert(!JSON.stringify(reviewed.assessment).includes(claim))
   assert(!reviewed.update)
-  await act('expert','approve',{cycle:1,version:0,note:'Review pending'})
+  await act('expert','approve',{cycle:1,version:0,template:'received'})
   await send('switch',{role:'farmer'})
   const receipt=await (await act('farmer','opened',{version:1})).json()
-  assert.equal(receipt.update,'Review pending');assert(!JSON.stringify(receipt).includes(claim))
+  assert.equal(receipt.update,'रिपोर्ट मिली।');assert(!JSON.stringify(receipt).includes(claim))
  }
 })
 test('19-08 stale authority, language, text and version fail closed',()=>{
@@ -702,11 +703,11 @@ test('Localization is explicitly reviewed, source bound, replay safe and invalid
  const {call,sw}=await confirmed()
  await sw('supervisor');await call('supervisor','assign')
  await sw('expert');await call('expert','uncertain',{note:'Check'})
- await call('expert','approve',{cycle:1,version:0,note:'లేదు 2'})
+ await call('expert','approve',{cycle:1,version:0,template:'visit',date:'2027-01-02'})
  t.mock.method(globalThis,'fetch',async()=>Response.json({translated_text:'3'}))
  const {translation}=await (await call('expert','translate')).json()
  assert(checkTranslation('नहीं','yes').length)
- const b={translationId:translation.id,reviewedText:'not 2'}
+ const b={translationId:translation.id,reviewedText:'Inspection planned for 2027-01-02.'}
  const approve=extra=>call('expert','approveTranslation',{...b,...extra})
  assert.equal((await approve({translationId:'old'})).status,409)
  assert.equal((await approve({reviewedText:'2'})).status,422)
@@ -714,7 +715,8 @@ test('Localization is explicitly reviewed, source bound, replay safe and invalid
  await sw('expert');assert.equal((await approve()).status,200);assert.equal((await approve()).status,409)
  await sw('farmer')
  const c=await (await call('farmer','acknowledge',{version:1})).json()
- assert.equal(c.localized.text,'not 2');assert.equal(c.update,'లేదు 2')
+ assert.equal(c.localized.text,'Inspection planned for 2027-01-02.');assert.equal(c.update,'పరిశీలన తేదీ 2027-01-02.')
+ assert.ok(checkTranslation('లేదు 2','2').length)
  assert.equal((await (await call('farmer','reopen')).json()).localized,undefined)
 })
 
@@ -723,7 +725,7 @@ async function reviewedCase(){
  await sw('supervisor');assert.equal((await call('supervisor','assign')).status,200)
  await sw('expert')
  const review=await (await call('expert','verify',{note:'Observed only'})).json()
- const form={cycle:review.cycle,version:review.versions?.length??0,note:'Visit planned'}
+ const form={cycle:review.cycle,version:review.versions?.length??0,template:'received'}
  const approved=await call('expert','approve',form)
  assert.equal(approved.status,200)
  await sw('farmer')
@@ -737,10 +739,10 @@ test('KV01 approval requires the exact current expert review cycle and previous 
  const {cycle}=await (await call('expert','uncertain',{note:'New observations'})).json()
  for(const stale of [form,{...form,cycle},{...form,version:1},{note:'No version'}])
   assert.equal((await call('expert','approve',stale)).status,409)
- const response=await (await call('expert','approve',{cycle,version:1,note:'Updated'})).json()
+ const response=await (await call('expert','approve',{cycle,version:1,template:'photo'})).json()
  assert.equal(response.versions.length,2)
  assert.equal(response.versions.at(-1).cycle,cycle)
- assert.equal(response.update,'Updated')
+ assert.equal(response.update,'దయచేసి స్పష్టమైన ఫోటో పంపండి.')
 })
 test('KV02 text acknowledgement rejects omitted, stale and incorrectly typed versions',async()=>{
  const {call}=await reviewedCase()
@@ -751,7 +753,7 @@ test('KV02 text acknowledgement rejects omitted, stale and incorrectly typed ver
 test('KV03 evict malformed cached speech, reject invalid provider audio and recover on retry',async t=>{
  const {id,call}=await reviewedCase()
  const {sid}=sql.prepare('SELECT sid FROM kv_case WHERE id=?').get(id)
- sql.prepare('INSERT INTO kv_voice VALUES(?,?,?,?)').run(sid,id,'Visit planned','bad cache')
+ sql.prepare('INSERT INTO kv_voice VALUES(?,?,?,?)').run(sid,id,'నివేదిక అందింది.','bad cache')
  const wave=fixture().audio
  const samples=['not audio',Buffer.from('x'.repeat(80)).toString('base64'),wave.slice(0,-4),wave]
  const f=t.mock.method(globalThis,'fetch',async()=>Response.json({audios:[samples.shift()]}))
@@ -785,4 +787,50 @@ test('KV05 outbox distinguishes intact recordings from corrupted or unknown draf
  assert(KVPolicy.validDraft(b))
  for(const patch of [{audio:'corrupted!'},{audio:'AAAA'},{audio:b.audio.slice(0,-8)},{id:'bad'},{lang:'constructor'},{action:'approve'}])
   assert.equal(KVPolicy.validDraft({...b,...patch}),false)
+})
+
+test('KV-02 raw messages, unexpected values and forged translations fail at the Worker',async()=>{
+ const {call,sw}=await confirmed()
+ await sw('supervisor');await call('supervisor','assign');await sw('expert');await call('expert','verify',{note:'Reviewed'})
+ const approve=extra=>call('expert','approve',{cycle:1,version:0,...extra})
+ for(const bad of [{note:'Hello'},{template:'constructor'},{template:'received',note:'Hello'},{template:'visit',date:'2027-02-30'},{template:'visit',date:'tomorrow'},{template:'received',date:'2027-02-12'}])
+  assert.equal((await approve(bad)).status,422)
+ const r=await approve({template:'received'})
+ assert.equal(r.status,200)
+ assert.equal((await r.json()).update,'నివేదిక అందింది.')
+})
+test('KV-02 every language has eight bounded server-rendered messages',async()=>{
+ await import('./docs/messages.js')
+ const {languages,ids,render}=globalThis.KVMessages
+ assert.equal(languages.length,11)
+ assert.equal(ids.length,8)
+ for(const lang of languages)for(const template of ids){
+  const date=template==='visit'?'2027-03-01':undefined
+  const text=render(lang,{template,date})
+  assert.ok(text&&text.length<=120,lang+template)
+  if(date)assert.ok(text.includes(date))
+ }
+})
+
+test('KV-02 approval gate sends the exact selected text in 88 language and template combinations',async()=>{
+ for(const lang of KVMessages.languages)for(const template of KVMessages.ids){
+  const send=await visitor(),id=crypto.randomUUID()
+  async function act(role,action,extra={}){
+   const r=await send(role,{action,id,...extra})
+   assert.equal(r.status,200,lang+' '+template+' '+action+' '+await r.clone().text().then(s=>s.slice(0,70)))
+   return r.json()
+  }
+  const report=await act('worker','sample',{lang})
+  const facts=Object.fromEntries(Object.entries(report.evidence).map(([k,v])=>[k,v??'']))
+  const c=await act('worker','confirm',{facts})
+  await act('switch','switch',{role:'supervisor'})
+  await act('supervisor','assign')
+  await act('switch','switch',{role:'expert'})
+  await act('expert','verify',{note:'Reviewed'})
+  const date=template==='visit'?'2027-03-01':undefined
+  await act('expert','approve',{template,date,cycle:c.cycle,version:0})
+  await act('switch','switch',{role:'farmer'})
+  const receipt=await act('farmer','acknowledge',{version:1})
+  assert.equal(receipt.update,KVMessages.render(lang,{template,date}))
+ }
 })

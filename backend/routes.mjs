@@ -2,6 +2,8 @@ import { providerClient, keyterms, probabilities } from './providers.mjs'
 import { initialize } from './database.mjs'
 import { intake } from './intake.mjs'
 import '../docs/policy.js'
+import '../docs/messages.js'
+import { observationReceipt } from '../vercel/receipts.mjs'
 import {
   decisionFor,
   approvedMessage,
@@ -1514,7 +1516,10 @@ export async function handle(req, env) {
         validText(text, 400) && !checkTranslation(v.text, text).length,
         'Correct the translation before approval',
       )
+      const translatedTemplate = globalThis.KVMessages.render(t.target, v)
+      check(translatedTemplate && text === translatedTemplate, 'Use the matching fixed translation')
       c.localized = {
+        nativeReview: globalThis.KVMessages.review,
         id: t.id,
         version: v.number,
         original: v.text,
@@ -1583,6 +1588,7 @@ export async function handle(req, env) {
         from,
         target,
         warnings: checkTranslation(original, text),
+        nativeReview: globalThis.KVMessages.review,
         purpose: draft ? 'draft' : approved ? 'reference' : b.note?.trim() ? 'question' : 'report',
       }
       c.translations = [...(c.translations || []), c.translation]
@@ -1673,7 +1679,7 @@ export async function handle(req, env) {
       'Unsupported authority field',
     )
     check(!note || validText(note, 400), 'Shorten note')
-    if (['approve', 'verify', 'uncertain', 'reject', 'clarify'].includes(a))
+    if (['verify', 'uncertain', 'reject', 'clarify'].includes(a))
       check(note, 'Enter review details')
     if (a === 'confirm') {
       if ((live || runner || staff) && c.mixed) {
@@ -1763,8 +1769,6 @@ export async function handle(req, env) {
       delete c.plan
     }
     if (a === 'approve') {
-      if (live || staff)
-        check(note.length <= 120, 'Keep the update within 120 characters for playback')
       check(
         b.cycle === c.cycle && b.version === (c.versions?.length || 0),
         'Review changed. Refresh before approving.',
@@ -1777,6 +1781,16 @@ export async function handle(req, env) {
         'Current expert review required',
         409,
       )
+      check(
+        !Object.hasOwn(b, 'note') && !Object.hasOwn(b, 'values') && !Object.hasOwn(b, 'text'),
+        'Select an approved template',
+      )
+      const catalog = globalThis.KVMessages
+      note =
+        runner && b.template === 'observation' && b.date === undefined
+          ? observationReceipt(c, catalog.render(c.lang, { template: 'received' }))
+          : catalog.render(c.lang, b)
+      check(note && note.length <= 120, 'Choose a template and valid date')
       check(
         !issues({}, note).some((x) => x.includes('instructions')),
         'Remove diagnostic or chemical instructions',
@@ -1795,6 +1809,9 @@ export async function handle(req, env) {
         ...(c.versions || []),
         {
           authority: 'expert',
+          template: b.template,
+          date: b.date,
+          nativeReview: catalog.review,
           cycle: c.cycle,
           number: (c.versions?.length || 0) + 1,
           actor,
