@@ -5,6 +5,12 @@ globalThis.KVDelivery = (() => {
     const match = /^kv-send-v1:(live|staff):([0-9a-f]{24})$/.exec(value)
     return match && {mode:match[1], workspace:match[2]}
   }
+  function retryDelay(value,now=Date.now()){
+    if(!value)return null
+    if(/^\d+$/.test(value))return Number(value)*1000
+    const date=Date.parse(value)
+    return Number.isFinite(date)&&new Date(date).toUTCString()===value?Math.max(0,date-now):null
+  }
   const grant = now => ({until:now+3600000, attempts:0, next:now, state:'queued'})
   // Recheck consent and recording identity inside the write transaction.
   // A concurrent cancellation or replacement must win over a stale network callback.
@@ -43,10 +49,10 @@ globalThis.KVDelivery = (() => {
     if(!['queued','sending'].includes(job.state)||!Number.isInteger(job.attempts)||job.attempts<0||job.attempts>4||!Number.isFinite(job.next)||!Number.isSafeInteger(job.until)||job.until<=now||job.until>now+3600000)return save('paused')
     if(job.next>now)return 'queued'
     function retry(response){
-      const seconds=response?.headers.get('retry-after')
-      if(response && (!seconds || !/^\d+$/.test(seconds)))return save('paused')
+      const delay=retryDelay(response?.headers.get('retry-after'),now)
+      if(response && delay===null)return save('paused')
       job.attempts++
-      const next=now+Math.max(Number(seconds||0)*1000,2000*2**job.attempts)
+      const next=now+Math.max(delay||0,2000*2**job.attempts)
       return job.attempts>4||next>=job.until?save('paused'):save('queued',next)
     }
     const headers={'x-kv-mode':mode}
@@ -55,7 +61,7 @@ globalThis.KVDelivery = (() => {
       const r=await request('/api/list',{headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)})
       if(job.state==='sending'&&!r.ok)return save('paused')
       if(r.status===429)return retry(r)
-      if(r.status>=500)return retry()
+      if(r.status>=500)return retry(r.headers.has('retry-after')?r:undefined)
       if(!r.ok)return save('paused')
       info=await r.json()
     } catch {return job.state==='sending'?save('paused'):retry()}
@@ -96,5 +102,5 @@ globalThis.KVDelivery = (() => {
     }
     return navigator.locks?navigator.locks.request(tag(mode,workspace),run):run()
   }
-  return {tag,parse,grant,deliver,process,change}
+  return {retryDelay,tag,parse,grant,deliver,process,change}
 })()

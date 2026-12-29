@@ -115,3 +115,16 @@ test('KV-18 a forwarded IP does not replace a valid proxy secret',async()=>{
   assert.equal((await res.json()).detail,'Proxy required')
  }
 })
+
+import {checkAssets} from '../scripts/check-assets.mjs'
+test('release gate retries only stale assets and rejects persistent version skew',async()=>{
+ let hits=0,total=0
+ await checkAssets('https://site.test','docs',async url=>{
+  total++
+  const path=new URL(url).pathname
+  if(path==='/ui.js'&&!hits++)return new Response('old')
+  return new Response(readFileSync('docs'+path))
+ },async()=>{})
+ assert.equal(total,8)
+ await assert.rejects(checkAssets('https://site.test','docs',async()=>new Response('old'),async()=>{}),/ui.js/)
+})

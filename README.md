@@ -33,7 +33,7 @@ It is not a chatbot and does not diagnose disease. Every extracted value must be
 
 ## Interface and report languages
 
-Choose English, हिन्दी or తెలుగు in the header. The multilingual candidate keeps menus in sync across tabs. Report language is independent. The interface switch preserves what was recorded, confirmed and approved. Additional report languages have historical synthetic examples only. Technical evidence can include English. Native-speaker validation remains incomplete.
+Choose English, हिन्दी or తెలుగు in the header. [Phase 8](evaluation/PHASE8.md) keeps menus in sync across tabs. Report language is independent. The interface switch preserves what was recorded, confirmed and approved. Additional report languages have historical synthetic examples only. Technical evidence can include English. Native-speaker validation remains incomplete.
 
 ## Public verification
 
@@ -289,7 +289,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 243 Node and 14 Python | Multilingual candidate |
+| Automated tests | 247 Node and 14 Python | Phase 9 reliability candidate |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |

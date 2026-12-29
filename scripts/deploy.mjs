@@ -77,6 +77,8 @@ for(const [key,value] of Object.entries({KV_WORKER_URL:url,KV_PROXY_SECRET:e.KV_
 vercel(['deploy','--prod','--yes'])
 const site='https://krishivoice-vercel.vercel.app'
 await health(site)
+const {checkAssets}=await import('./check-assets.mjs')
+await checkAssets(site)
 for(const path of ['/','/desk.html','/lab.html','/workspace','/simulation','/workflow-runner','/api/workflow?op=config','/api/list']){
  let r
  for(let attempt=0;attempt<3;attempt++){

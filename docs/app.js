@@ -150,10 +150,10 @@ async function api(body){
   rows=[];serverReady=false;$('cases').replaceChildren();$('daily').replaceChildren();$('map').replaceChildren();$('casebar').hidden=true
   for(const id of ['capture','outbox','cases','roles','regional','guided','logout','reset'])$(id).hidden=true
  }
- if(liveMode&&!body&&(!r.ok||!data.live))throw Error('Live processing is unavailable. No input was sent. Use Demo Mode or try again later.')
+ if(r.status!==429&&liveMode&&!body&&(!r.ok||!data.live))throw Error('Live processing is unavailable. No input was sent. Use Demo Mode or try again later.')
  if(r.status===429){
   const header=r.headers.get('retry-after')
-  const delay=header&&/^\d+$/.test(header)?Number(header)*1000:null
+  const delay=KVDelivery.retryDelay(header)
   throw Object.assign(Error((data.detail||'Rate limited')+(delay?' · retry in '+delay/1000+' s':' · use no-credit demo')),{delay})
  }
  if(!r.ok&&data.receipts?.length)throw Error(data.detail+' '+data.receipts.map(x=>x.endpoint+' HTTP '+(x.status||'unreachable')+' · '+x.elapsedMs+' ms').join(', '))

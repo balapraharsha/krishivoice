@@ -2,7 +2,11 @@ async function workflowRequest(op,data,id){
  const url='/api/workflow?op='+op+(id?'&id='+encodeURIComponent(id):'')
  const response=await fetch(url,data?{method:'POST',headers:{'content-type':'application/json','x-field':'1'},body:JSON.stringify(data),signal:AbortSignal.timeout(58000)}:{cache:'no-store'})
  const result=await response.json()
- if(!response.ok)throw Error(result.detail||'Service unavailable')
+ if(!response.ok){
+  const retryAt=response.status===429&&Number.isFinite(result.retryAt)?result.retryAt:null
+  const hint=retryAt?' Retry after '+new Date(retryAt).toLocaleString()+'.':''
+  throw Object.assign(Error((result.detail||'Service unavailable')+hint),{status:response.status,retryAt})
+ }
  return result
 }
 async function wav(file){

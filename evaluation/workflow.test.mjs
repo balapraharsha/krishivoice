@@ -11,6 +11,8 @@ globalThis.fetch=async(url,init)=>{
   workerRequests++
   if(legacy)delete init.headers['x-kv-runner']
   if(init.body)init.headers['content-length']=String(Buffer.byteLength(init.body))
+  if(fail==='edge429')return new Response('Rate limit',{status:429,headers:{'retry-after':'1.5'}})
+  if(fail==='preflight')return Response.json({limit:'Daily quota'},{status:429,headers:{'retry-after':'60'}})
   if(fail==='DB')throw Error('offline')
   if(loadMode)init.headers['x-kv-ip']='192.0.2.1'
   const response=await worker.fetch(new Request(url,init),loadMode?{...env,KV_DEPLOYED:'1',KV_PROXY_SECRET:'test-only'}:env)
@@ -396,4 +398,24 @@ test('guided scenario survives early reload and advances one checkpoint per requ
  assert.equal(d.caseState,'resolved')
  assert.equal(d.state,'Completed')
  assert.equal(calls.length,n)
+})
+
+test('stale reset cannot delete another run in this browser',async()=>{
+ const v=visitor()
+ await v('config')
+ const run=await v('run',input())
+ await v('reset',{},409,crypto.randomUUID())
+ await v('reset',{},409,'')
+ assert.equal((await v('status')).id,run.id)
+ await v('reset')
+})
+test('preflight 429 preserves the server deadline',async()=>{
+ const before=Date.now()
+ fail='preflight'
+ try{
+  assert.ok((await visitor()('config',{},429)).retryAt>=before+60000)
+  fail='edge429'
+  assert.equal((await visitor()('config',{},429)).retryAt,null)
+ }
+ finally{fail=''}
 })

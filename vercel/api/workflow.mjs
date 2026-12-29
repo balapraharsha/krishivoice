@@ -60,14 +60,19 @@ export default async function workflow(req,res){
    ensure(origin?.startsWith('https://')&&process.env.KV_PROXY_SECRET,'Worker connection unavailable',503)
    const start=now()
    const response=await fetch(origin+'/api/'+path,{method:body?'POST':'GET',headers:{'x-kv-proxy':process.env.KV_PROXY_SECRET,'x-kv-ip':req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'','x-kv-runner':'1',...(s?.sid?{cookie:'__Host-kv='+s.sid}:{}),...(body?{'x-field':'1',origin,'content-type':'application/json'}:{})},body:body?JSON.stringify({...body,liveConsent:'review-v1'}):undefined,signal:AbortSignal.timeout(48000),redirect:'error'})
-   const result=await response.json()
+   const result=await response.json().catch(error=>{
+    if(response.status===429)return {}
+    throw error
+   })
    operations.push({action:body?.action||path,http:response.status,ms:now()-start,...(!response.ok&&result.receipts?{provider:result.receipts}:{})})
    if(!response.ok&&result.storageFailure)throw Object.assign(new Error('D1 case write failed. Retry to reconcile the saved transcript. Extraction may be billed again.'),{status:503,storage:true})
    if(response.status===429){
     const delay=response.headers.get('retry-after')
-    const until=delay&&(/^\d+$/.test(delay)?now()+Number(delay)*1000:Date.parse(delay))
-    const retryAt=Number.isFinite(until)&&until<8640000000000000?until:null
-    if(delay)res.setHeader('Retry-After',delay)
+    const numeric=/^\d+$/.test(delay)
+    const until=numeric?now()+Number(delay)*1000:Date.parse(delay)
+    const valid=Number.isFinite(until)&&until<8640000000000000&&(numeric||new Date(until).toUTCString()===delay)
+    const retryAt=valid?until:null
+    if(valid)res.setHeader('Retry-After',delay)
     throw Object.assign(new Error(result.limit||'Worker quota or rate limit reached'),{status:429,retryAt})
    }
    if(!s){
@@ -124,7 +129,10 @@ export default async function workflow(req,res){
   }
   const post=async(action,extra={})=>request(role,{action,id:s.id||crypto.randomUUID(),...extra})
   if(op==='reset'){
-   await list();await post('logout')
+   const current=await list()
+   if(current.checkpoint)restore(current)
+   ensure((id||null)===(s.id||null),'Run changed. Refresh before deleting.',409)
+   await post('logout')
    res.setHeader('Set-Cookie','__Host-kvr=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
    return res.status(200).json({deleted:true})
   }
@@ -368,6 +376,6 @@ export default async function workflow(req,res){
    estimate:fixture?0:(s.step>7?s.seconds*.49/60:0)+(s.step>18?s.events[16].output.length*.002:0)+(s.step>19?s.events[16].output.length*.003:0)}
   if(read)return res.status(200).json(report)
   return await reply({...report,audio})
- }catch(e){return res.status(e.status||502).json({detail:e.status?e.message:'Worker unavailable. Refresh before retrying.'})}
+ }catch(e){return res.status(e.status||502).json({detail:e.status?e.message:'Worker unavailable. Refresh before retrying.',...(e.status===429?{retryAt:e.retryAt??null}:{})})}
  finally{if(locked)locks.delete(locked)}
 }

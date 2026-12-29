@@ -26,7 +26,7 @@ const prompts={
 }
 let run=null,frames=[],cursor=-1,playing=false,busy=false,gate=false,timer,locked=false,existing=false
 let archive=[],config={},pending=null,stopping=false
-const api=(op,body)=>workflowRequest(op,body,run?.id)
+const api=(op,body)=>workflowRequest(op,body,run?.id||(op==='reset'&&existing||undefined))
 const historyMode=()=>value('mode')==='history'
 const fixed=()=>value('scenario')!=='rice'
 const complete=()=>run?.state==='Completed'
@@ -346,7 +346,7 @@ perform(async()=>{
   clearDraft()
   const data=await workflowRequest('status',undefined,config.active)
   if(!data.guided){
-   existing=true
+   existing=config.active
    text('error','A Workflow Lab case already exists. Open Workflow Lab to continue it or reset this session.')
    return
   }

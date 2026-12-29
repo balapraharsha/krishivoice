@@ -93,3 +93,13 @@ test('all 25 stage labels have Hindi and Telugu translations',()=>{
   assert.match(row.split('|')[2],/[\u0c00-\u0c7f]/)
  }
 })
+
+test('offline preflight respects HTTP dates and refuses malformed deadlines',async()=>{
+ const s=scenario()
+ const denied=value=>async()=>new Response(null,{status:429,headers:{'retry-after':value}})
+ assert.equal(await s.run({request:denied(new Date(80000).toUTCString())}),'queued')
+ assert.equal(s.read().delivery.next,80000)
+ assert.equal(await s.run({now:79999}),'queued')
+ assert.deepEqual(s.sent,[])
+ assert.equal(await s.run({now:80000,request:denied('1.5')}),'paused')
+})
