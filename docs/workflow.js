@@ -211,7 +211,7 @@ controls();products()
 execute(async()=>{
  let c=await api('config')
  const fresh=location.search==='?demo=1'
- while(fresh&&c.active&&slot<3){
+ while(fresh&&c.active&&slot<2){
   slot++
   c=await api('config')
  }
@@ -221,7 +221,7 @@ execute(async()=>{
   previous.textContent='Open previous run'
   $('availability').after(previous)
  }
- if(fresh&&c.active)message('Four runs are saved. Open a run and reset it explicitly to free space.')
+ if(fresh&&c.active)message('Three runs are saved. Open a run and reset it explicitly to free space.')
  online=c.online;native=!!c.native;controls()
  $('availability').textContent=online?'Live service connected · '+(Number.isFinite(c.remainingMilli)?(c.remainingMilli/1000).toFixed(3)+' INR shared allowance remaining':'shared allowance unknown'):'Live quota unavailable. Run the no-credit demo.'
  const link=new URLSearchParams(location.search).get('run')

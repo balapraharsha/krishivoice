@@ -44,7 +44,7 @@ if(score){
  $('results').innerHTML=`<p>One synthetic observation per language · ${score.firstPass} first-pass completions · ${score.completed} after retries. These are recorded tests, not current service health.</p>
  <div class="grid"><div class="metric"><strong>${score.tp}/${score.expected}</strong>Exact field matches · F1 ${score.f1}</div><div class="metric"><strong>${score.grounded}/${score.predicted}</strong>Quotes in transcript</div><div class="metric"><strong>${score.http200}/${score.requests}</strong>HTTP 200 responses</div></div>
  <p>Exact crop, plant part and symptom matches per recording</p><div class="grid">${score.languages.map(r=>`<div>${KV[r.lang].name} · ${r.matched}/3 · ${r.attempts} attempt(s)</div>`).join('')}</div>
- <p>Before reviewer edits. No human field recordings. <a href="https://github.com/balapraharsha/krishivoice/blob/main/MULTILINGUAL_EVALUATION.md">Method and errors</a></p>`
+ <p>Before reviewer edits. No human field recordings. <a href="https://github.com/balapraharsha/krishivoice/blob/main/docs-archive/MULTILINGUAL_EVALUATION.md">Method and errors</a></p>`
 }
 let hosted=false, managed=false, serverReady=false
 let role='worker', rows=[], rec, timer, db, stream, busy=false

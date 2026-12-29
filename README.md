@@ -4,7 +4,7 @@
 
 [![Regression](https://github.com/balapraharsha/krishivoice/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/balapraharsha/krishivoice/actions/workflows/regression.yml) [![License MIT](https://img.shields.io/badge/license-MIT-18523e)](LICENSE) [![Live App](https://img.shields.io/badge/Live_App-123f32)](https://krishivoice-vercel.vercel.app/) [![Guided Demo](https://img.shields.io/badge/Guided_Demo-386738)](https://krishivoice-vercel.vercel.app/simulation) [![GitHub](https://img.shields.io/badge/GitHub-123f32)](https://github.com/balapraharsha/krishivoice) [![Architecture](https://img.shields.io/badge/Architecture-386738)](ARCHITECTURE.md) [![Team Codorithm](https://img.shields.io/badge/Team_Codorithm-f3c669)](#meet-team-codorithm)
 
-**A field worker can record a crop observation offline. A farmer can hear what happened next in their own language.** KrishiVoice keeps the original words, review decisions and acknowledgement together in one case.
+**A field worker can record a crop observation offline. A farmer can hear an approved receipt of their report in their own language.** KrishiVoice keeps the original words, review decisions and acknowledgement together in one case.
 
 **[Run a case without credits](https://krishivoice-vercel.vercel.app/workflow-runner?demo=1)** · [Three-minute review](hackathon/README.md)
 

@@ -26,7 +26,8 @@ const prompts={
 }
 let run=null,frames=[],cursor=-1,playing=false,busy=false,gate=false,timer,locked=false,existing=false
 let archive=[],config={},pending=null,stopping=false
-const api=(op,body)=>workflowRequest(op,body,run?.id||(op==='reset'&&existing||undefined))
+let slot=0
+const api=(op,body)=>workflowRequest(op,body,run?.id||(op==='reset'&&existing||undefined),slot)
 const historyMode=()=>value('mode')==='history'
 const fixed=()=>value('scenario')!=='rice'
 const complete=()=>run?.state==='Completed'
@@ -354,7 +355,15 @@ bindLessons()
 setup()
 perform(async()=>{
  const hint=setTimeout(()=>text('error','Still connecting. Reload to check the saved journey. No run starts automatically.'),8000)
- try{config=await api('config')}finally{clearTimeout(hint)}
+ try{
+  config=await api('config')
+  // A Workflow Lab run must not block this page. Use the reserved workspace.
+  if(config.active&&!(await workflowRequest('status',undefined,config.active)).guided){
+   slot=3
+   document.querySelector('main a[href="/workflow-runner"]').href='/workflow-runner?slot=3'
+   config=await api('config')
+  }
+ }finally{clearTimeout(hint)}
  text('error','')
  setup()
  if(!config.active&&savedDraft()===JSON.stringify({scenario:'offline',text:samples.offline.join(' | ')})){
@@ -365,7 +374,7 @@ perform(async()=>{
  }
  if(config.active){
   clearDraft()
-  const data=await workflowRequest('status',undefined,config.active)
+  const data=await workflowRequest('status',undefined,config.active,slot)
   if(!data.guided){
    existing=config.active
    text('error','A Workflow Lab case already exists. Open Workflow Lab to continue it or reset this session.')
