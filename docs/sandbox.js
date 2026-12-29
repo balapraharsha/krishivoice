@@ -43,7 +43,9 @@ function sandbox(b,actor){
    if(!c.assessment||Object.hasOwn(b,'note'))throw Error('Review required')
    const message=KVMessages.render(c.lang,b)
    if(!message)throw Error('Choose a template and valid date')
-   b={...b,note:message}
+   const original=KV[c.lang].source
+   const safe=b.template==='received'&&c.source===original&&c.facts.crop===c.evidence.crop&&c.facts.symptoms===c.evidence.symptoms
+   b={...b,note:safe?KVReceipt(c,message):message}
    ;(c.versions??=[]).push({text:b.note,authority:'expert'})
    c.update=b.note
   }

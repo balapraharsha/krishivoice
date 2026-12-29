@@ -102,7 +102,7 @@ export function analyse(source,raw,lang){
  const asks=['part','location','time'].filter(k=>!evidence[k]).map(k=>KV[lang][{part:'question',location:'where',time:'when'}[k]])
  return {evidence,refs,flags:[...flags,...issues(evidence,source)],missing,asks,version:'agri-2',model:'sarvam-105b'}
 }
-const negative=s=>/(?:\b(?:no|not|never|without)\b|नहीं|नही|मत |లేదు|లేవు|కాదు|இல்லை|ಅಲ್ಲ|ಇಲ್ಲ|ഇല്ല|नाही|নেই|નથી|ਨਹੀਂ|ନାହିଁ)/iu.test(normalizedReviewText(s))
+export const negative=s=>/(?:\b(?:no|not|never|without)\b|नहीं|नही|मत |లేదు|లేవు|కాదు|இல்லை|ಅಲ್ಲ|ಇಲ್ಲ|ഇല്ല|नाही|নেই|નથી|ਨਹੀਂ|ନାହିଁ)/iu.test(normalizedReviewText(s))
 export function checkTranslation(source,text){
  const numbers=s=>JSON.stringify((s.match(/\p{Nd}+(?:[.,]\p{Nd}+)?/gu)||[]).sort())
  const warnings=[]

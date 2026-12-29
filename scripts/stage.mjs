@@ -10,5 +10,8 @@ for(const file of files){
  mkdirSync(dirname(target),{recursive:true})
  copyFileSync(file,target)
 }
+// Preserve relative imports of the shared receipt validator in the Vercel bundle.
+mkdirSync(dest+'/docs',{recursive:true})
+for(const file of ['docs/locales.js','docs/receipts.js','domain.mjs'])copyFileSync(file,dest+'/'+file)
 for(const file of ['api/workflow.mjs','api/[endpoint].mjs','vercel.json','public/workflow.html','public/architecture.html','public/showcase.html','public/known-limits.html','public/evaluation.html','public/showcase.js','public/evidence.css','public/workspace.html','public/simulation.html','public/runner-client.js','public/simulation.js','public/proof/hi-IN.wav','public/proof/te-IN.wav'])
  if(!existsSync(dest+'/'+file))throw Error('Missing asset '+file)
