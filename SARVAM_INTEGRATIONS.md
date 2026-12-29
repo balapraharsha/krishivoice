@@ -1,3 +1,34 @@
+# Phase 7 integration audit
+
+[Phase 6 public receipts](evaluation/phase6-public.json) come from Edge against f35f167. The visitor supplied synthetic inputs and simulated the four roles. The [integration lab](https://krishivoice-vercel.vercel.app/lab.html#products) also contains historical examples. A prior successful call does not prove current entitlement. None of the eleven rows has organizer-confirmed eligibility in this audit. The Open Initiative 05 submission should distinguish the six freshly exercised products, historical native Dictate use, operator tools and the simulator.
+
+| Product and implementation | Public use and evidence | Local coverage and failure boundary |
+|---|---|---|
+| Saaras v4 · speech-to-text | Offline English virtual microphone, draft restored, one upload, HTTP 200. No physical device test. | Virtual microphone, stalled recovery, rejected inputs and reconnect. Retain draft on failure. |
+| Sarvam 105B · v2/chat/completions | Typed, voice and document-linked observations extracted. All three HTTP 200. | Quoted fields, invalid structures, consent and missing-field prompts. Worker confirms. |
+| Mayura v1 · translate | Hindi reference from the approved English message, HTTP 200. | Source and version bound. Unapproved translations never become audio. |
+| Bulbul v3 · text-to-speech | Approved English original played for 2.389 seconds in a muted browser, HTTP 200. | Playback callback, cache integrity and version checks. Text stays accessible. No pronunciation assessment. |
+| [Prism](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism) · v2/systemone | HTTP 200. Public routine choice 59.43%, clarification 40.57%. Case stayed confirmed until manual assignment. | Candidate replays scores and requests human review when close, absent or inconsistent. No automatic transition. |
+| [Document AI](https://docs.sarvam.ai/doc-ai/parse/response-format) · Parse job | Fictional English soil sheet submitted with HTTP 201. The app resumed, reviewed, attached and reloaded matching OCR. Worker action statuses are separate from provider codes. | Candidate checks source lines and invalidates stale routing. One English PNG ≤220,000 bytes and ≤2400 pixels per side. No PDF, agronomic interpretation or soil recommendations. |
+| Dictate · v2/dictate | Native inspection note editing. [Prior Hindi run](evidence/dictation.png). Availability not retested. | Reject degraded notes, keep original and require review. |
+| Token Factory · gemma4 via v2/chat/completions | Operator evaluation only. [Two saved calls](evaluation/compare.json). No new requests. | [Retrospective field comparison](evaluation/token-replay.json) rejects missing examples. Disagreement cannot overwrite records. |
+| [Voice Agents](https://docs.sarvam.ai/voice-agents/build/tests) · Samvaad | [Previously simulated Hindi intake](evaluation/samvaad-v4.md). No telephone deployment or fresh simulator call. | Scoped synthetic status tool checked through Worker tests. No transcript, message body or caller-selected case exposure. Reopening revokes availability. |
+| Content Studio · [Dubbing](https://docs.sarvam.ai/creative/api/dubbing/overview) | Public playback of [approved Hindi and Telugu exports](evaluation/dubbing.json). Operator job, no new job. | Existing playback and export evidence. Incomplete output withheld. |
+| Cowork · signed-in agent | Prior [operations digest](evaluation/cowork.md) from a manual export. No live synchronization. | Synthetic references and supervisor review. No automatic tasks or delivery. |
+
+The [model directory](https://api.sarvam.ai/v2/models) listed sarvam-105b, sarvam-prism and gemma4 as generally available during the audit. The [model guide](https://docs.sarvam.ai/llms.txt) recommends Bulbul v4 Flash for new integrations. Existing v3 playback was exercised successfully and retained. No model upgrade or quota increase was made.
+
+## What changed on the candidate
+
+- The 60% Prism cutoff is a conservative application choice, not a calibrated accuracy estimate. A routine result below that threshold prompts clarification. The original provider decision and local reasons stay visible separately. The public case was processed before this change.
+- A soil sheet with an English Soil sample, Soil health or Soil test heading can carry literal Soil pH and Sample date lines. Only one unambiguous value in 0–14 and one valid ISO date qualify. Missing, conflicting or invalid values remain unknown. The server derives fields from the saved OCR, requires explicit worker review and keeps them separate from observed facts. A conflicting crop triggers review.
+- The [offline evaluator](evaluation/token-replay.mjs) checks the same two archived transcripts against six retrospective reference fields. Sarvam 105B matched 4/6 and Gemma 4 matched 5/6. Both copied the Telugu transcription error. Their Hindi symptom extractions differed. These manually assigned targets are neither blind nor an estimate of general accuracy.
+- A Samvaad operator with the original synthetic grant can use the existing status action and its bound reference. The response adds updateAvailable, version and a fixed English inbox notice. An expert-approved current version is required for a positive notice. This is locally tested API behavior only. A separate provisioned agent test is needed before claiming spoken status delivery.
+
+## Public test budget
+
+Three sandbox cases used ₹1.295 of free reservations. Typed report ₹0.413, virtual microphone ₹0.182 and document-linked case ₹0.700. The last observed remaining allowance was ₹6.629. Reservations are not an invoice. The typed case reached resolution. The other two stopped at worker review. After the typed assertions and browser close, the external test wrapper attempted to close a missing local server. Its cleanup guard was corrected without repeating the calls.
+
 # [Release closure](docs-archive/CLOSURE.md)
 
 Prism flagged all four inputs, including the complete control. Mayura returned ten update drafts and ten English references. A separate expert action is required for publication inside the case.

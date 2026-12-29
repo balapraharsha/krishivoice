@@ -58,3 +58,17 @@ test('KV-05 warn on lost plant parts and invented report identifiers in saved tr
  assert.ok(check('hi-IN').includes('Check report identifier'))
  assert.ok(check('te-IN').includes('Uncertainty changed'))
 })
+
+test('retrospective Token Factory comparison separates shared transcription error from extraction disagreement',async()=>{
+ const {compareSaved}=await import('./token-replay.mjs')
+ const fields=compareSaved().flatMap(r=>r.fields)
+ assert.equal(fields.length,6)
+ assert.equal(fields.filter(x=>x.primaryExact).length,4)
+ assert.equal(fields.filter(x=>x.independentExact).length,5)
+ assert.equal(fields[0].agree,true)
+ assert.equal(fields[0].review,'check transcription')
+ assert.equal(fields[5].review,'models differ')
+ assert.throws(()=>compareSaved([],[]),/Missing/)
+ const frozen=JSON.parse(readFileSync('evaluation/token-replay.json','utf8'))
+ assert.deepEqual(compareSaved(),frozen)
+})

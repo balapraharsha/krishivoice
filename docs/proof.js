@@ -22,11 +22,11 @@ for(const row of trials){
 const register=[
  ['Saaras','Live-tested','Worker WAV → transcript · 10/10. Failed sync retains the draft.','evaluation/day3.json'],
  ['Sarvam 105B','Live-tested','Quoted facts and inspection focus · 10 extractions. Invalid structure requires review.','domain.mjs'],
- ['Prism','Live-tested','10 advisory routes via SystemOne. A failed review leaves manual assignment available.','evaluation/day3.json'],
+ ['Prism','Live-tested','Public millet case · 59.4% routine and 40.6% clarify. The new desk requests a human check below 60%. This is an advisory rule, not measured accuracy.','evaluation/phase6-public.json'],
  ['Mayura','Live-tested','10 English report translations. Review numbers, wording and warnings before use.','evaluation/day3.json'],
  ['Bulbul','Live-tested','20 WAV outputs. Use approved written text if synthesis fails.','evaluation/day3.json'],
- ['Document AI','Live-tested','Worker → Inspection document. One approved synthetic PNG via Parse, then human correction. Resume a pending job instead of resubmitting.','DOCUMENT_AI_EVALUATION.md'],
- ['Token Factory','Operator-run','Gemma 4 compared two transcripts via a separate evaluation script. Hindi disagreement needs human review.','evaluation/compare.json'],
+ ['Document AI','Live-tested','Worker → Inspection document. A synthetic soil sheet was parsed and attached. Check the original before confirming dates or pH. No fertilizer advice.','evaluation/phase6-public.json'],
+ ['Token Factory','Operator-run','Saved comparison on two synthetic reports. Both models inherited a Telugu crop error. Hindi symptom fields differed. Retrospective labels only.','evaluation/token-replay.json'],
  ['Dictate','Live-tested','Worker → Field inspection. Hindi audio → edited note → reviewer access. Four 30-second clips maximum. Degraded responses cannot become finished notes.','evidence/dictation.png'],
  ['Voice Agents','Simulator verified','Samvaad v4 · one Hindi conversation saved one matching case with draft and confirmation events. Three earlier attempts returned HTTP 422. Worker review pending. No phone deployment.','evaluation/samvaad-v4.md'],
  ['Content Studio','Operator-run','Dubbing REST API · Hindi to Telugu using Ishita. Approved playback above. Incomplete exports stay private.','evaluation/dubbing.json'],
@@ -34,7 +34,7 @@ const register=[
 ]
 const delivery={
  'Token Factory':'Operator script · separate API key allowance · two comparison requests. Keep original extraction on disagreement.',
- 'Voice Agents':'Provisioned simulator · one authorized run at a time · check the saved case before acting. Guided reporting is available separately.',
+ 'Voice Agents':'Hindi intake tested in the simulator. The status tool reports approved inbox availability only. That extension has local tests, no new agent call.',
  'Cowork':'Workspace access · controlled export · supervisor checks each recommendation. Use the desk queue if unavailable.',
  'Content Studio':'Operator job · one approved language pair · no automatic retries or distribution. Retain the original on failure.'
 }

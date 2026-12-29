@@ -1,0 +1,82 @@
+[
+  {
+    "lang": "te-IN",
+    "reference": "మొక్కజొన్న ఆకులపై మచ్చలు ఉన్నాయి",
+    "transcript": "ముక్కజొన్న ఆకులపై మచ్చలు ఉన్నాయి.",
+    "fields": [
+      {
+        "field": "crop",
+        "label": "మొక్కజొన్న",
+        "primary": "ముక్కజొన్న",
+        "independent": "ముక్కజొన్న",
+        "primaryExact": false,
+        "independentExact": false,
+        "bothGrounded": true,
+        "agree": true,
+        "review": "check transcription"
+      },
+      {
+        "field": "part",
+        "label": "ఆకులపై",
+        "primary": "ఆకులపై",
+        "independent": "ఆకులపై",
+        "primaryExact": true,
+        "independentExact": true,
+        "bothGrounded": true,
+        "agree": true,
+        "review": null
+      },
+      {
+        "field": "symptoms",
+        "label": "ఆకులపై మచ్చలు ఉన్నాయి",
+        "primary": "ఆకులపై మచ్చలు ఉన్నాయి",
+        "independent": "ఆకులపై మచ్చలు ఉన్నాయి",
+        "primaryExact": true,
+        "independentExact": true,
+        "bothGrounded": true,
+        "agree": true,
+        "review": null
+      }
+    ]
+  },
+  {
+    "lang": "hi-IN",
+    "reference": "कपास के पत्तों पर धब्बे हैं",
+    "transcript": "कपास के पत्तों पर धब्बे हैं।",
+    "fields": [
+      {
+        "field": "crop",
+        "label": "कपास",
+        "primary": "कपास",
+        "independent": "कपास",
+        "primaryExact": true,
+        "independentExact": true,
+        "bothGrounded": true,
+        "agree": true,
+        "review": null
+      },
+      {
+        "field": "part",
+        "label": "पत्तों",
+        "primary": "पत्तों",
+        "independent": "पत्तों",
+        "primaryExact": true,
+        "independentExact": true,
+        "bothGrounded": true,
+        "agree": true,
+        "review": null
+      },
+      {
+        "field": "symptoms",
+        "label": "पत्तों पर धब्बे हैं",
+        "primary": null,
+        "independent": "पत्तों पर धब्बे हैं",
+        "primaryExact": false,
+        "independentExact": true,
+        "bothGrounded": false,
+        "agree": false,
+        "review": "models differ"
+      }
+    ]
+  }
+]
