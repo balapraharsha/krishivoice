@@ -1,0 +1,30 @@
+[
+  {
+    "area": "D",
+    "name": "en-IN NFC literal crop and sign",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "en-IN NFD equivalent source",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "en-IN quantity drift",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "area": "D",
+    "name": "en-IN part restoration",
+    "expected": "leaves",
+    "actual": "leaves",
+    "status": "PASS"
+  }
+]

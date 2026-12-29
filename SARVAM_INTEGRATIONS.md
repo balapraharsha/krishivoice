@@ -82,3 +82,6 @@ The public [hackathon FAQ](https://www.sarvam.ai/year-end-hackathon/faq) describ
 [Interactive catalog](https://krishivoice-vercel.vercel.app/lab.html#products) · [Implementation table](README.md#sarvam-ai-integrations) · [Agent permissions](docs-archive/AGENT_WORKFLOWS.md)
 
 The [catalog data](docs/proof.js) supplies status, access boundary, example evidence and fallback for each entry. The five core services use the posted Worker allowance. Dictate and Document AI use the same cap. On failure, keep the original, use manual review or resume the known page job. Token Factory comparisons and Dubbing API exports run separately with operator approval. Samvaad requires a saved workspace agent and short grant. Cowork receives a manual synthetic export. Day 4 replayed media and exercised local contracts. Original API receipts retain their earlier dates.
+
+
+[December review branch scope and evidence](evaluation/closure/SARVAM_INTEGRATION_VERIFICATION.md)

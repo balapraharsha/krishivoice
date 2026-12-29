@@ -13,6 +13,16 @@ A field worker notices yellow leaves on rice and records a Telugu voice note wit
 
 KrishiVoice is an agricultural reporting prototype. **The public demo simulates the people involved.** A completed case shows that the software moved the report through its stages. It provides no evidence of a field inspection or diagnosis.
 
+## Review snapshot
+
+[Guided simulation](https://krishivoice-vercel.vercel.app/simulation) · [Architecture](https://krishivoice-vercel.vercel.app/architecture) · [Sarvam directory](https://krishivoice-vercel.vercel.app/sarvam) · [Release audit](evaluation/closure/FINAL_CLOSURE_REPORT.pdf)
+
+| Learn a case | Inspect trust boundaries | Find a product |
+|---|---|---|
+| ![Step-by-step fictional case](evaluation/closure/learn1440.png) | ![Security and authorization map](evaluation/closure/security1440.png) | ![Product directory](evaluation/closure/directory1440.png) |
+
+Local review build shown above. The security map, filters and optional D1 roster await release approval. Public baseline 78520c5. Candidate checks passed 283 Node and 14 Python tests. [Historical replay](evaluation/closure/FINAL_REGRESSION_REPORT.md) passed 238/240 checks. Two obsolete free-text expectations conflict with restricted approval. [Provider receipts](evaluation/closure/SARVAM_INTEGRATION_VERIFICATION.md) separate real requests from simulated decisions. [Submission checklist](evaluation/closure/SUBMISSION.md) lists outstanding owner confirmations.
+
 ## Explore the implementation
 
 Start at [Guided Journey](https://krishivoice-vercel.vercel.app/simulation) in Learn step by step mode. Choose a fictional case and use **Run current step**. Compare the transcript with the source quotes. Select a completed chapter to revisit evidence. Auto play gives ten seconds of reading time per checkpoint by default. Quick technical run removes that delay. No-credit mode skips provider calls. Only live mode with consent spends shared credits.

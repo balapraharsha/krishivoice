@@ -1,0 +1,11 @@
+# Security And Safety Report
+
+29 December 2026 · Production 78520c5 · Candidate dea4531 · Review only
+
+KV-02 keeps public approval restricted to eight reviewed-by-code template choices across eleven languages. No qualified sign-off implied. Domain checks flag some uncertainty, polarity, measurement and dosage drift. They cannot identify all diagnoses or chemical advice. The prior blind screen caught only 2/20 unsafe free texts. The authorization gate rejected all arbitrary public messages. Do not widen it on the basis of these tests.
+
+KV-20 operator procedure after owner approval: back up private KV_STAFF configuration. Apply 0004_pilot.sql via the normal deployment migration step. In a restricted directory outside Git create a JSON command such as {"action":"provision","operator":"owner","org":"east","actor":"field1","role":"worker"}. Run node scripts/pilot.mjs PRIVATE_INPUT PRIVATE_PREFIX. Apply the resulting SQL only through an authorized D1 operator in the intended database. Verify affected rows and kv_pilot_log before distributing the .private credential via a secure channel. Delete transient files securely. Roles are worker, supervisor, expert and farmer. Use a distinct actor per role. Verify organizational mapping before setting KV_STAFF to d1-v1 in Actions and redeploying. Existing JSON configuration remains the default. Rollback requires restoring that configuration.
+
+Use grant or revoke with org, operator, actor and case id in the id field. Use disable or rotate with org, operator and actor. Keep the new credential private. No public roster API. Audit operator names are operator assertions. Restrict D1 access separately. Rehearse on isolated fictional records first. Remote roster activation, rotation under concurrent traffic and disaster recovery remain unverified.
+
+See legacy.csv for local SQLite load, request replay, failure and expiry probes. Worker schedule in wrangler.toml is minute 17 each hour. The 24-hour policy and local expiry handler do not prove remote cron delivery or provider deletion. No privileged production or destructive tests. 12 functional mutants detected, one cosmetic message control survived. Mutation score does not establish security.

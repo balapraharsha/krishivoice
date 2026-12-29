@@ -1,0 +1,85 @@
+{
+  "version": "78520c53e3b6ab553cb5fa5325d9b3104d432688",
+  "at": "2026-12-29T05:38:30.820Z",
+  "input": "Authored fictional English soil sampling sheet, synthetic review",
+  "pre": 19186,
+  "operations": [
+    [
+      "text",
+      200
+    ],
+    [
+      "parsePage",
+      200
+    ],
+    [
+      "resumePage",
+      200
+    ],
+    [
+      "attach",
+      200
+    ],
+    [
+      "confirm",
+      200
+    ],
+    [
+      null,
+      200
+    ],
+    [
+      "review",
+      200
+    ]
+  ],
+  "status": "Live Document AI result · verify the fields",
+  "post": 18466,
+  "ocr": "Soil sample sheet - fictional test\nCrop: cotton\nSymptoms: yellow leaves\nLocation: west fence\nSample date: 2026-12-15\nSoil pH: 6.4",
+  "receipts": [
+    {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 1306,
+      "reservedMilli": 100,
+      "at": 1798522713
+    },
+    {
+      "endpoint": "doc-ai/v1/job/parse",
+      "status": 201,
+      "elapsedMs": 1219,
+      "reservedMilli": 600,
+      "at": 1798522717
+    },
+    {
+      "endpoint": "v2/systemone",
+      "status": 200,
+      "elapsedMs": 244,
+      "reservedMilli": 20,
+      "at": 1798522729
+    }
+  ],
+  "attached": true,
+  "persisted": true,
+  "soil": {
+    "ph": {
+      "quote": "Soil pH: 6.4",
+      "value": "6.4"
+    },
+    "date": {
+      "quote": "Sample date: 2026-12-15",
+      "value": "2026-12-15"
+    }
+  },
+  "prism": {
+    "route": "routine",
+    "providerRoute": "routine",
+    "probabilities": {
+      "clarify": 0.3857271075248718,
+      "routine": 0.6142728924751282
+    },
+    "reasons": [],
+    "model": "sarvam-prism"
+  },
+  "state": "confirmed"
+}

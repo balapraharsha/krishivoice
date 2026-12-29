@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-29T05:39:29.090Z",
+  "input": "Synthetic Hindi hi-IN.wav, rice leaf report",
+  "operations": [
+    [
+      "text",
+      200
+    ],
+    [
+      "dictate",
+      200
+    ],
+    [
+      "inspection",
+      200
+    ]
+  ],
+  "pre": 18466,
+  "version": "78520c53e3b6ab553cb5fa5325d9b3104d432688",
+  "original": "धान की पत्तियाँ पीली हैं।",
+  "receipts": [
+    {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 1423,
+      "reservedMilli": 100,
+      "at": 1798522772
+    },
+    {
+      "endpoint": "v2/dictate",
+      "status": 200,
+      "elapsedMs": 483,
+      "reservedMilli": 35,
+      "at": 1798522776
+    }
+  ],
+  "persisted": true,
+  "post": 18331
+}

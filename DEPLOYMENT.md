@@ -41,3 +41,6 @@ The role links open staff sign-in. A role selection does not grant authorization
 Audio expires after 24 hours with hourly cleanup in batches of 100 due cases. The case record and original transcript are separate. The scheduler is tested against local SQLite. Confirm a scheduled execution before promising a deletion deadline. In the live desk, reset deletes that session's cases and drafts. In the pilot, shared records are retained. Local drafts stay until sync or explicit removal. Each opted-in recording can sync for one hour in its original workspace. Chrome can wake the service worker with the tab closed. Reopen the desk if background delivery is unavailable or deferred by the OS. It backs off during workspace checks and pauses on uncertain submission outcomes.
 
 For future delivery, collect separate opt-in, register a WhatsApp Business sender and approve a utility template. Bind the recipient to a signed approved version and track acknowledgements separately from delivery. [Twilio pricing](https://www.twilio.com/en-us/whatsapp/pricing) lists USD 0.005 per message plus applicable Meta fees. One thousand outbound notifications therefore start at USD 5 before template fees, replies and taxes. No messaging provider is connected.
+
+
+[December review branch scope and evidence](evaluation/closure/SECURITY_AND_SAFETY_REPORT.md)

@@ -1,0 +1,67 @@
+[
+  [
+    "approve without review",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "close before acknowledgement",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "drop role check on transitions",
+    "detected",
+    "\u2139 fail 2"
+  ],
+  [
+    "drop proxy secret",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "control: message only",
+    "SURVIVED",
+    "\u2139 fail 0"
+  ],
+  [
+    "accept unquoted model output",
+    "detected",
+    "\u2139 fail 6"
+  ],
+  [
+    "ignore number changes in translation",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "ignore negation changes in translation",
+    "detected",
+    "\u2139 fail 11"
+  ],
+  [
+    "raise hard spend ceiling",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "unlimited retries",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "drop in-flight lock",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "drop review cycle check",
+    "detected",
+    "\u2139 fail 1"
+  ],
+  [
+    "expire wrong audio",
+    "detected",
+    "\u2139 fail 1"
+  ]
+]

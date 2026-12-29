@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "model": "bulbul:v3",
+      "target_language_code": "hi-IN",
+      "text": "\u0930\u093f\u092a\u094b\u0930\u094d\u091f \u092e\u0947\u0902 \u0926\u0930\u094d\u091c: \u0927\u093e\u0928 \u2014 \u092a\u0924\u094d\u0924\u093f\u092f\u093e\u0901 \u092a\u0940\u0932\u0940 \u0939\u0948\u0902.",
+      "speaker": "shubh"
+    },
+    "at": 1798522831.8507438,
+    "conservativeMilli": 250,
+    "status": 200,
+    "ms": 1281,
+    "sha256": "4859e86311a1d502e5e645294dbb213e8cc02dd6f83148bc698dda1f81aaa182",
+    "seconds": 2.986666666666667,
+    "sampleRate": 22050,
+    "nonSilent": true
+  },
+  {
+    "request": {
+      "model": "bulbul:v4-flash",
+      "target_language_code": "hi-IN",
+      "text": "\u0930\u093f\u092a\u094b\u0930\u094d\u091f \u092e\u0947\u0902 \u0926\u0930\u094d\u091c: \u0927\u093e\u0928 \u2014 \u092a\u0924\u094d\u0924\u093f\u092f\u093e\u0901 \u092a\u0940\u0932\u0940 \u0939\u0948\u0902."
+    },
+    "at": 1798522833.1389956,
+    "conservativeMilli": 250,
+    "status": 200,
+    "ms": 1031,
+    "sha256": "190e9032a6bb1aad3ae07fd69069be866a4f12017b4a3fdacd1a875e1f666cb4",
+    "seconds": 3.6,
+    "sampleRate": 22050,
+    "nonSilent": true
+  },
+  {
+    "request": {
+      "model": "bulbul:v3",
+      "target_language_code": "te-IN",
+      "text": "\u0c28\u0c3f\u0c35\u0c47\u0c26\u0c3f\u0c02\u0c1a\u0c3f\u0c28 \u0c35\u0c3f\u0c35\u0c30\u0c3e\u0c32\u0c41: \u0c35\u0c30\u0c3f \u2014 \u0c06\u0c15\u0c41\u0c32\u0c41 \u0c2a\u0c38\u0c41\u0c2a\u0c41\u0c17\u0c3e \u0c09\u0c28\u0c4d\u0c28\u0c3e\u0c2f\u0c3f.",
+      "speaker": "shubh"
+    },
+    "at": 1798522834.1622267,
+    "conservativeMilli": 250,
+    "status": 200,
+    "ms": 1360,
+    "sha256": "a6b36c96e992e265d7ea42616f4eb0ba81f2bf5f2600b26bc277dd49338f2bf0",
+    "seconds": 3.669342403628118,
+    "sampleRate": 22050,
+    "nonSilent": true
+  },
+  {
+    "request": {
+      "model": "bulbul:v4-flash",
+      "target_language_code": "te-IN",
+      "text": "\u0c28\u0c3f\u0c35\u0c47\u0c26\u0c3f\u0c02\u0c1a\u0c3f\u0c28 \u0c35\u0c3f\u0c35\u0c30\u0c3e\u0c32\u0c41: \u0c35\u0c30\u0c3f \u2014 \u0c06\u0c15\u0c41\u0c32\u0c41 \u0c2a\u0c38\u0c41\u0c2a\u0c41\u0c17\u0c3e \u0c09\u0c28\u0c4d\u0c28\u0c3e\u0c2f\u0c3f."
+    },
+    "at": 1798522835.5363252,
+    "conservativeMilli": 250,
+    "status": 200,
+    "ms": 1250,
+    "sha256": "163676f3680f10428327b27670414afb78f1b4be82ef8ac1c83eb5b54e6f7601",
+    "seconds": 4.32,
+    "sampleRate": 22050,
+    "nonSilent": true
+  }
+]

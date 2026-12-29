@@ -267,3 +267,5 @@ The hosted runner still uses the encrypted session checkpoint plus the existing 
 The simulator uses the same Vercel coordinator, session binding and D1 checkpoint as Workflow Lab. Seven teaching chapters group 25 events. Stages 1–4 start intake, and stages 5–10 share the existing sync operation. Reading delays are browser timers between operations. Pause stops scheduling. A submitted request may finish and checkpoint. Review and replay use saved frames and cannot create a provider call. Refresh restores the current checkpoint and cumulative events, without reconstructing every transient screen. Inspect the originals before confirming staged quote corrections.
 
 Summed event milliseconds measure recorded stage intervals. Wall-clock time includes network activity and pauses between requests. Neither figure is a bill or a provider-only latency. The approved original, reference translation and cached farmer audio have separate roles.
+
+[December review branch scope and evidence](evaluation/closure/ARCHITECTURE_EXPLORER_REPORT.md)

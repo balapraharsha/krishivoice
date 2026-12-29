@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1440,
+    "id": "15a80a87-c019-2734-2662-01ec1e7c2d38",
+    "mode": "synthetic",
+    "lang": "hi-IN",
+    "state": "Completed",
+    "caseState": "resolved",
+    "duration": 27596,
+    "providerReceipts": []
+  },
+  {
+    "width": 390,
+    "id": "110b736d-ee74-cf18-abd4-f0e6b4cb489a",
+    "mode": "synthetic",
+    "lang": "te-IN",
+    "state": "Completed",
+    "caseState": "resolved",
+    "duration": 16733,
+    "providerReceipts": []
+  }
+]
