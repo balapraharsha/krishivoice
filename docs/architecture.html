@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Architecture · KrishiVoice</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="evidence.css"></head>
-<body><header><a href="/"><img src="wordmark-light.svg" width="166" alt="KrishiVoice home"></a><nav aria-label="Evidence"><a href="/architecture" aria-current="page">Architecture</a> <a href="/showcase">Showcase</a> <a href="/known-limits">Known limits</a> <a href="/evaluation">Evaluation</a></nav></header>
+<title>Architecture · KrishiVoice</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="evidence.css"><link rel="stylesheet" href="explore.css"><script defer src="atlas.js"></script></head>
+<body><header><a href="/"><img src="wordmark-light.svg" width="166" alt="KrishiVoice home"></a><nav aria-label="Evidence"><a href="/architecture" aria-current="page">Architecture</a> <a href="/sarvam">Sarvam AI</a><a href="/showcase">Showcase</a> <a href="/known-limits">Known limits</a> <a href="/evaluation">Evaluation</a></nav></header>
 <main><small>KrishiVoice / Architecture</small><h1>From a draft to a decision</h1><p>Follow one recording through the manual desk and see where the guided demonstration takes a different path.</p>
+<div class="tools" id="maps" role="group" aria-label="Choose diagram"></div>
+<div class="atlas"><div><div id="canvas"></div><div class="tools"><button id="svgFile">Download SVG</button><button id="printMap">Print overview</button><a href="https://github.com/balapraharsha/krishivoice/blob/main/ARCHITECTURE.md">Source notes</a></div></div>
+<section id="node" aria-live="polite"></section></div>
 <section><small>Live request path</small><h2>Browser → Vercel → Cloudflare Worker</h2>
 <p>The browser sends same-origin requests. Vercel proxies the desk and coordinates the 25-stage runner. The Worker checks session, role and allowance before sending eligible content to Sarvam. D1 stores cases, events, usage reservations and encrypted runner checkpoints.</p>
 <a href="/workflow-runner">Inspect the stage timeline</a></section>
