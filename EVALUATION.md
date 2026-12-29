@@ -1,5 +1,7 @@
 # Current verification
 
+[Phase 13 assessment](evaluation/PHASE13.md) compares the Phase 0 baseline with the deployed Phase 12 release. It separates the public leaderboard from independent scoring.
+
 [Phase 12 public and isolated checks](evaluation/PHASE12.md) cover release a1cf74a and separate live provider results from simulated decisions.
 
 See [the eleven public case-specific audio runs](evaluation/case-audio.json), [the mutation suite](evaluation/mutations.json), and [the consent and scoring protocol](evaluation/HUMAN_SPEECH.md). Older entries below refer to their own release dates. Archived measurements do not establish human accuracy.
