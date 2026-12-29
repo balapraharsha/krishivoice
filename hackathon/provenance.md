@@ -20,6 +20,10 @@ At 6b07572, 153 reachable public commits contained 1,310 distinct blobs. Compari
 
 Text scans included reachable commits, credential patterns, connection strings, user paths and contact details. Public hits included test values, configuration examples and authorized team contacts. No confirmed live secret surfaced. Binary contents and recordings cannot be cleared by regex. Old deployment handles and a retired origin were removed from current reports. Historical commits remain intact. Revoke any credential later identified in an old revision before addressing copies.
 
+## Verification
+
+The [signed-out baseline](baseline-browser.json) covers Hindi at 1440 pixels and Telugu at 390 pixels. Both no-credit cases resolved in 25 stages with D1 reload and source playback. The [staged evaluation page](gallery/provenance-evaluation.png) shows the revised links. [Earlier CI](https://github.com/balapraharsha/krishivoice/actions/runs/52473374801) is distinct from the clean local run of 286 Node and 14 Python tests. No provider quality retest or real staff access was required.
+
 ## Retention and attribution
 
 A local, user-encrypted copy of the 546-file baseline was preserved outside this repository. The inventory compares Git paths with that snapshot. Object IDs refer to Git blobs, independent of checkout line endings. The inventory omits its own new hash. Removed plans, redirect stubs, screenshot variants, keyword scan and earlier brief remain recoverable. Dated validation logs, executed scenarios, source fixtures, deployment scripts and mirrored public assets remain where they support tests, evidence or runtime URLs. The original licensing and ten font license files remain beside the distributed project and fonts. Third-party tools and provider models are external dependencies.

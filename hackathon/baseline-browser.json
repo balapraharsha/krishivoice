@@ -1,0 +1,200 @@
+{
+  "at": "2026-12-29T12:52:14.052Z",
+  "before": {
+    "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+    "database": "ok",
+    "providerConfigured": true,
+    "remainingMilli": 17153
+  },
+  "after": {
+    "version": "59b7f86e7d2d20283dab6bbcad67c44556f27ade",
+    "database": "ok",
+    "providerConfigured": true,
+    "remainingMilli": 17153
+  },
+  "errors": [],
+  "runs": [
+    {
+      "width": 1440,
+      "id": "4d42a3c7-8182-99c1-ba92-e1a8b8881c9a",
+      "mode": "synthetic",
+      "lang": "hi-IN",
+      "state": "Completed",
+      "caseState": "resolved",
+      "storage": "D1 checkpoint",
+      "providerReceipts": [],
+      "recordedStageMs": 3747,
+      "duration": 27100,
+      "stages": 25,
+      "reload": true,
+      "sourcePlayback": true
+    },
+    {
+      "width": 390,
+      "id": "42172904-95e6-cd55-7edc-ec1a91d7ee33",
+      "mode": "synthetic",
+      "lang": "te-IN",
+      "state": "Completed",
+      "caseState": "resolved",
+      "storage": "D1 checkpoint",
+      "providerReceipts": [],
+      "recordedStageMs": 3888,
+      "duration": 17270,
+      "stages": 25,
+      "reload": true,
+      "sourcePlayback": true
+    }
+  ],
+  "shots": [
+    [
+      1440,
+      "home",
+      0
+    ],
+    [
+      1440,
+      "workspace",
+      0
+    ],
+    [
+      1440,
+      "runner",
+      0
+    ],
+    [
+      1440,
+      "desk",
+      0
+    ],
+    [
+      1440,
+      "directory",
+      0
+    ],
+    [
+      1440,
+      "prism",
+      0
+    ],
+    [
+      1440,
+      "inspector",
+      0
+    ],
+    [
+      1440,
+      "system",
+      0
+    ],
+    [
+      1440,
+      "lifecycle",
+      0
+    ],
+    [
+      1440,
+      "offline",
+      0
+    ],
+    [
+      1440,
+      "providers",
+      0
+    ],
+    [
+      1440,
+      "security",
+      0
+    ],
+    [
+      1440,
+      "learn",
+      0
+    ],
+    [
+      1440,
+      "extraction",
+      0
+    ],
+    [
+      1440,
+      "resolution",
+      0
+    ],
+    [
+      390,
+      "home",
+      0
+    ],
+    [
+      390,
+      "workspace",
+      0
+    ],
+    [
+      390,
+      "runner",
+      0
+    ],
+    [
+      390,
+      "desk",
+      0
+    ],
+    [
+      390,
+      "directory",
+      0
+    ],
+    [
+      390,
+      "prism",
+      0
+    ],
+    [
+      390,
+      "inspector",
+      0
+    ],
+    [
+      390,
+      "system",
+      0
+    ],
+    [
+      390,
+      "lifecycle",
+      0
+    ],
+    [
+      390,
+      "offline",
+      0
+    ],
+    [
+      390,
+      "providers",
+      0
+    ],
+    [
+      390,
+      "security",
+      0
+    ],
+    [
+      390,
+      "learn",
+      0
+    ],
+    [
+      390,
+      "extraction",
+      0
+    ],
+    [
+      390,
+      "resolution",
+      0
+    ]
+  ]
+}

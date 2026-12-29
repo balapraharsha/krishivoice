@@ -85,3 +85,7 @@ Captured on 29 December 2026 in Edge at 1440 × 990 and touch-emulated 390 × 84
 ### Mobile directory
 
 ![Mobile directory](mobile-directory.png)
+
+### December 29 provenance review
+
+The [evaluation footer](provenance-evaluation.png) shows the staged revision at 390 pixels in Edge. This is a local rendering. The [signed-out baseline checks](../baseline-browser.json) separately document the hosted build before the documentation change. The two synthetic runs used simulated stakeholders, generated no provider receipts and restored the same case after reload. Browser emulation does not verify physical Android behavior.
