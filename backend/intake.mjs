@@ -1,4 +1,4 @@
-import { issues, keys, analyse } from '../domain.mjs'
+import { issues, keys, analyse, approvedMessage } from '../domain.mjs'
 export async function intake({ req, managed, stmt, now, send, tokenHash, check }) {
   check(!managed, 'Judge tools disabled', 403)
   const token = req.headers.get('authorization')?.match(/^Bearer ([a-f0-9-]{36})$/)?.[1]
@@ -130,7 +130,21 @@ export async function intake({ req, managed, stmt, now, send, tokenHash, check }
     return receipt()
   }
   check(item && input.reference === ref, 'Unknown reference', 404)
-  if (input.action === 'status') return receipt()
+  if (input.action === 'status') {
+    // One synthetic reference per grant. Never pass report prose to a voice agent.
+    const approved = approvedMessage(item)
+    return send({
+      reference: ref,
+      state: item.state,
+      farmerConfirmed: !!item.farmerConfirmed,
+      helpRequested: !!item.helpRequested,
+      updateAvailable: !!approved,
+      version: approved?.number ?? null,
+      statusMessage: approved
+        ? 'An approved update is available in your case inbox.'
+        : 'No approved update is available yet.',
+    })
+  }
   const flag = input.action === 'confirm' ? 'farmerConfirmed' : 'helpRequested'
   check(input.action === 'escalate' || input.confirmed === true, 'Explicit confirmation required')
   if (item[flag]) return receipt()
