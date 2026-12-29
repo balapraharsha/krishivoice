@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-29T03:53:47.296Z",
+  "pages": [
+    {
+      "name": "architecture",
+      "width": 390,
+      "loadMs": 644,
+      "status": 200,
+      "title": "From a draft to a decision",
+      "archiveChecks": 0
+    },
+    {
+      "name": "showcase",
+      "width": 390,
+      "loadMs": 1344,
+      "status": 200,
+      "title": "Explore a saved case",
+      "archiveChecks": 11
+    },
+    {
+      "name": "known-limits",
+      "width": 390,
+      "loadMs": 401,
+      "status": 200,
+      "title": "What the evidence supports",
+      "archiveChecks": 0
+    },
+    {
+      "name": "evaluation",
+      "width": 390,
+      "loadMs": 482,
+      "status": 200,
+      "title": "How well did it work?",
+      "archiveChecks": 0
+    },
+    {
+      "name": "architecture",
+      "width": 1440,
+      "loadMs": 206,
+      "status": 200,
+      "title": "From a draft to a decision",
+      "archiveChecks": 0
+    },
+    {
+      "name": "showcase",
+      "width": 1440,
+      "loadMs": 162,
+      "status": 200,
+      "title": "Explore a saved case",
+      "archiveChecks": 11
+    },
+    {
+      "name": "known-limits",
+      "width": 1440,
+      "loadMs": 163,
+      "status": 200,
+      "title": "What the evidence supports",
+      "archiveChecks": 0
+    },
+    {
+      "name": "evaluation",
+      "width": 1440,
+      "loadMs": 176,
+      "status": 200,
+      "title": "How well did it work?",
+      "archiveChecks": 0
+    }
+  ],
+  "errors": [],
+  "version": "dc20f84f9c503fcf5ffd685f8f6229b66a2c9d90",
+  "before": 6467,
+  "after": 6467
+}
