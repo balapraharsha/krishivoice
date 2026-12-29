@@ -30,3 +30,6 @@ Phase 2 is deployed at `3c8d96b`. Phase 3 changes require a separate approved re
 
 ## Cost
 - Displayed costs are estimates from list prices or reservations, excluding taxes. They are not invoices.
+
+## Extraction reservation
+[Sarvam list prices](https://www.sarvam.ai/api-pricing) on 29 December 2026 were ₹10 per million uncached input tokens and ₹25 per million output tokens. At 1,000 output tokens, 25 milli-rupees go to output. A 40 milli-rupee reservation would leave room for just 1,500 input tokens. The transcript alone can reach 1,200 UTF-16 units (3,600 UTF-8 bytes of Indic text). The request builder drops optional repeated enums when the schema, prompt, five flags and decoded source exceed 6,500 bytes together. It never clips the source. At one token per byte plus 1,000 framing tokens the estimate is 75 + 25 = 100 milli-rupees. Both reservation and preflight keep 100. This is a conservative planning assumption. Provider-internal serialization and token overhead have no verified absolute bound here.

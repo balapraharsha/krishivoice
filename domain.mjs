@@ -257,11 +257,17 @@ export function observationRequest(source){
   return [k,field]
  }))
  for(const key of riskKeys)properties[key]={type:'boolean'}
- return {model:'sarvam-105b',max_tokens:1000,response_format:{
+ const request={model:'sarvam-105b',max_tokens:1000,response_format:{
   type:'json_schema',json_schema:{name:'field_observation',strict:true,schema:{
    type:'object',additionalProperties:false,required:[...keys,...riskKeys],properties
   }}
  },messages:[{role:'system',content:prompt},{role:'user',content:source}]}
+ // JSON transport escaping is decoded before tokenization.
+ const bytes=s=>new TextEncoder().encode(s).length
+ const size=()=>bytes(JSON.stringify(request))-bytes(JSON.stringify(source))+bytes(source)+2
+ if(size()>6500)for(const field of Object.values(properties))delete field.enum
+ if(size()>6500)throw Error('Extraction request exceeds reservation')
+ return request
 }
 
 

@@ -106,3 +106,12 @@ test('KV-16 separate required model flags augment source rules without becoming 
  assert.throws(()=>parse({instructions:true}))
  assert.throws(()=>parse({...bits,doubt:'false'}))
 })
+
+test('KV-01 cap repeated quote enums without truncating reports',async()=>{
+ const {observationRequest}=await import('../domain.mjs')
+ for(const text of [Array.from('abcdefghij',x=>x+'మ'.repeat(110)).join(' '),'\u0001'.repeat(1200),'శ'.repeat(1200)]){
+  const request=observationRequest(text)
+  assert.equal(request.messages.at(-1).content,text)
+  assert.ok(Buffer.byteLength(JSON.stringify(request))<=10000)
+ }
+})
