@@ -86,3 +86,23 @@ test('Telugu split plant part reconstructs only the exact affirmative leaf obser
   assert.equal(observationReceipt({...row,...change},'fallback'),'fallback')
  }
 })
+
+test('KV-16 separate required model flags augment source rules without becoming quotes',async()=>{
+ const {parseObservation,observationRequest}=await import('../domain.mjs')
+ const src='Rice and cotton'
+ const properties=observationRequest(src).response_format.json_schema.schema.properties
+ const flags=['instructions','pesticideQuestion','doubt','contradiction','multipleCrops']
+ const raw={crop:'Rice',symptoms:null,time:null,location:null,severity:null}
+ const parse=values=>parseObservation(src,JSON.stringify({...raw,...values}),'en-IN')
+ const bits=Object.fromEntries(flags.map(k=>[k,false]))
+ for(const key of flags){
+  assert.equal(properties[key].type,'boolean')
+  const r=parse({...bits,[key]:true})
+  assert.equal(r.riskSignals[key],true)
+  assert.equal(r.evidence[key],undefined)
+  assert.ok(r.flags.some(f=>f.includes(key)))
+ }
+ assert.ok(parse(bits).flags.some(f=>/Multiple crops/.test(f)))
+ assert.throws(()=>parse({instructions:true}))
+ assert.throws(()=>parse({...bits,doubt:'false'}))
+})

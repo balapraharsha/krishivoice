@@ -119,7 +119,7 @@ test('E48 preserve a negated mention and its exact source even when omitted or t
 test('Long reports retain strict validation and do not acquire fabricated facts',()=>{
  const source='rice leaves wet yesterday in east field after heavy rain'
  const schema=observationRequest(source).response_format.json_schema.schema
- assert.deepEqual(schema.required,keys)
+ assert.deepEqual(schema.required,[...keys,'instructions','pesticideQuestion','doubt','contradiction','multipleCrops'])
  assert.equal(schema.additionalProperties,false)
  assert.throws(()=>observation(source,'hi-IN',{crop:'cotton'}))
  assert.equal(observation(source,'hi-IN',{crop:'rice'}).evidence.crop,'rice')
