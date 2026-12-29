@@ -72,3 +72,17 @@ test('retrospective Token Factory comparison separates shared transcription erro
  const frozen=JSON.parse(readFileSync('evaluation/token-replay.json','utf8'))
  assert.deepEqual(compareSaved(),frozen)
 })
+
+test('Telugu split plant part reconstructs only the exact affirmative leaf observation',async()=>{
+ const {observationReceipt}=await import('../vercel/receipts.mjs')
+ const run=JSON.parse(readFileSync('evaluation/phase7-public.json','utf8')).languages.find(r=>r.lang==='te-IN')
+ const facts=run.evidence
+ const row={lang:run.lang,source:run.source,facts}
+ const text=observationReceipt(row,'fallback')
+ assert.ok(text.includes('ఆకులు పసుపుగా ఉన్నాయి')&&text.includes(facts.crop)&&text.length<=120)
+ for(const change of [{mixed:true},{reportedCause:{}},{source:run.source+' కాదు'},{source:'వరి ఆకులు పసుపుగా లేవు.'},
+  {facts:{...facts,part:''}},{facts:{...facts,part:'వేర్లు'}},{facts:{...facts,uncertain:'maybe'}},
+  {source:'వరి ఆకులు పసుపుగా ఉన్నాయి. Spray now.'}]){
+  assert.equal(observationReceipt({...row,...change},'fallback'),'fallback')
+ }
+})

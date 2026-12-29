@@ -24,11 +24,14 @@ export function observationReceipt(row,fallback){
  let message
  if(parts){
   const [name,sign,status,validCrop,validSign]=parts
-  if(!validCrop.test(crop)||!validSign.test(symptoms))return fallback
+  // A separate leaf field must reconstruct the full quote without changing its wording.
+  const description=row.lang==='te-IN'&&row.facts.part==='ఆకులు'&&!symptoms.startsWith('ఆకులు ')
+   ?row.facts.part+' '+symptoms:symptoms
+  if(!validCrop.test(crop)||!validSign.test(description))return fallback
   const joiners=row.lang==='hi-IN'?[' ',' की ',' के ']:[' ']
   const english=row.lang==='en-IN'&&new RegExp('^(?:Yesterday )?I (?:saw|noticed) '+symptoms+' on '+crop+'(?: in the (?:northern|southern|eastern|western) field)?$','i').test(source)
-  if(!english&&!joiners.some(join=>source===crop+join+symptoms))return fallback
-  message=name+': '+crop+'. '+sign+': '+symptoms+'. '+status
+  if(!english&&!joiners.some(join=>source===crop+join+description))return fallback
+  message=name+': '+crop+'. '+sign+': '+description+'. '+status
  }else{
   const sample=samples[row.lang]
   if(!sample)return fallback
