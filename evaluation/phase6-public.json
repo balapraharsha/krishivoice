@@ -1,0 +1,231 @@
+{
+  "typed": {
+    "at": "2026-12-28T22:29:03.898Z",
+    "mode": "public sandbox",
+    "text": "This morning I noticed curled leaves on millet near the east ridge.",
+    "message": "Your millet observation was recorded for review.",
+    "actors": "simulated",
+    "actions": [
+      {
+        "action": "text",
+        "status": 200,
+        "state": "received"
+      },
+      {
+        "action": "confirm",
+        "status": 200,
+        "state": "confirmed"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "review",
+        "status": 200,
+        "state": "confirmed"
+      },
+      {
+        "action": "assign",
+        "status": 200,
+        "state": "assigned"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "verify",
+        "status": 200,
+        "state": "verified"
+      },
+      {
+        "action": "approve",
+        "status": 200,
+        "state": "approved"
+      },
+      {
+        "action": "translate",
+        "status": 200,
+        "state": "approved"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "voice",
+        "status": 200
+      },
+      {
+        "action": "acknowledge",
+        "status": 200,
+        "state": "acknowledged"
+      },
+      {
+        "action": "switch",
+        "status": 200
+      },
+      {
+        "action": "resolve",
+        "status": 200,
+        "state": "resolved"
+      }
+    ],
+    "errors": [],
+    "version": "f35f1679482ccc5b86d9a6ca3583ae5fb35396da",
+    "pre": 7924,
+    "receipts": [
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1100,
+        "reservedMilli": 100,
+        "at": 1798496948
+      },
+      {
+        "endpoint": "v2/systemone",
+        "status": 200,
+        "elapsedMs": 249,
+        "reservedMilli": 20,
+        "at": 1798496954
+      },
+      {
+        "endpoint": "translate",
+        "status": 200,
+        "elapsedMs": 1482,
+        "reservedMilli": 120,
+        "at": 1798496961
+      },
+      {
+        "endpoint": "text-to-speech",
+        "status": 200,
+        "elapsedMs": 941,
+        "reservedMilli": 173,
+        "at": 1798496965
+      }
+    ],
+    "id": "1594226b-a3c2-437c-96eb-57cde293ff8c",
+    "evidence": {
+      "crop": "millet",
+      "symptoms": "curled leaves",
+      "time": "This morning",
+      "location": "near the east ridge",
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "leaves",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "gapsChecked": true,
+    "prism": {
+      "route": "routine",
+      "providerRoute": "routine",
+      "probabilities": {
+        "clarify": 0.405665785074234,
+        "routine": 0.5943342447280884
+      },
+      "reasons": [],
+      "model": "sarvam-prism"
+    },
+    "translationWarnings": [],
+    "played": 2.389342,
+    "persisted": "resolved",
+    "post": 7511
+  },
+  "mic": {
+    "version": "f35f1679482ccc5b86d9a6ca3583ae5fb35396da",
+    "at": "2026-12-28T22:30:06.800Z",
+    "pre": 7511,
+    "input": "Previously generated synthetic English millet recording, virtual mic in Edge, offline MediaRecorder. No physical microphone.",
+    "errors": [],
+    "draftRestored": true,
+    "id": "40c49d4f-c10f-4c18-8783-eb48ae7f5257",
+    "posts": 1,
+    "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+    "evidence": {
+      "crop": "millet",
+      "symptoms": "curled leaves",
+      "time": "Yesterday",
+      "location": "northern field",
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "leaves",
+      "precision": "field",
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "receipts": [
+      {
+        "endpoint": "speech-to-text",
+        "status": 200,
+        "elapsedMs": 1653,
+        "reservedMilli": 82,
+        "at": 1798497019
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 452,
+        "reservedMilli": 100,
+        "at": 1798497019
+      }
+    ],
+    "state": "received",
+    "drafts": 0,
+    "post": 7329
+  },
+  "document": {
+    "version": "f35f1679482ccc5b86d9a6ca3583ae5fb35396da",
+    "at": "2026-12-28T22:31:16.287Z",
+    "input": "Authored fictional English soil sampling sheet, synthetic review",
+    "pre": 7329,
+    "operations": [
+      [
+        "text",
+        200
+      ],
+      [
+        "parsePage",
+        200
+      ],
+      [
+        "resumePage",
+        200
+      ],
+      [
+        "attach",
+        200
+      ]
+    ],
+    "status": "Live Document AI result · verify the fields",
+    "post": 6629,
+    "ocr": "Soil sample sheet - fictional test\nCrop: cotton\nSymptoms: yellow leaves\nLocation: west fence\nSample date: 2026-12-15\nSoil pH: 6.4",
+    "receipts": [
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1062,
+        "reservedMilli": 100,
+        "at": 1798497079
+      },
+      {
+        "endpoint": "doc-ai/v1/job/parse",
+        "status": 201,
+        "elapsedMs": 1173,
+        "reservedMilli": 600,
+        "at": 1798497082
+      }
+    ],
+    "attached": true,
+    "id": "a61b168c-6eaf-443e-a760-deb9ea025650"
+  },
+  "scope": "Public Edge sandbox on f35f167. Simulated roles. Synthetic inputs. pre and post in milli-rupees of reservation capacity. played in seconds. Provider codes appear in receipts, app HTTP statuses in actions/operations. Typed assertions completed before a test-only cleanup error after closing Edge."
+}
