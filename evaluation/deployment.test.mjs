@@ -128,3 +128,23 @@ test('release gate retries only stale assets and rejects persistent version skew
  assert.equal(total,8)
  await assert.rejects(checkAssets('https://site.test','docs',async()=>new Response('old'),async()=>{}),/ui.js/)
 })
+
+import {checkPages} from '../scripts/check-assets.mjs'
+test('new public routes must serve the staged pages after bounded rollout retries',async()=>{
+ let hits=0
+ const serve=async url=>{
+  const path=new URL(url).pathname
+  if(path==='/architecture'&&hits++===0)return new Response('deployment pending',{status:404})
+  return new Response(readFileSync('docs'+path+(path.includes('.')?'':'.html')))
+ }
+ const waits=[]
+ await checkPages('https://release.test','docs',serve,async ms=>waits.push(ms))
+ assert.equal(hits,2)
+ assert.deepEqual(waits,[5000])
+ let attempts=0
+ await assert.rejects(checkPages('https://release.test','docs',async url=>{
+  if(url.endsWith('/evaluation')){attempts++;return new Response('missing',{status:404})}
+  return serve(url)
+ },async()=>{}),/evaluation/)
+ assert.equal(attempts,4)
+})
