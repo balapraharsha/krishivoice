@@ -104,7 +104,16 @@ assert.equal(await p.isVisible('#reference'),false)
 await p.click('#step')
 await p.click('#step')
 assert.equal(server.ctl.calls.length,4)
-await Promise.all([p.waitForEvent('domcontentloaded'),p.click('#reset')])
+// Wait for the reset acknowledgement separately from the fresh page.
+await p.waitForSelector('#reset:enabled')
+const loaded=p.waitForEvent('domcontentloaded').catch(()=>null)
+const [reset]=await Promise.all([
+ p.waitForResponse(r=>new URL(r.url()).searchParams.get('op')==='reset'),
+ p.locator('#reset').press('Enter')
+])
+assert.equal(reset.status(),200)
+assert.ok(await loaded)
+assert.equal((await (await p.request.get(server.url+'/api/workflow?op=config')).json()).active,undefined)
 await p.waitForSelector('#play:enabled')
 await p.selectOption('#mode','manual')
 assert.equal(await p.isVisible('#manual'),true)
