@@ -131,3 +131,93 @@ await p.waitForFunction(()=>document.querySelector('#state').dataset.state==='Ca
 assert.deepEqual(errors,[])
 console.log('Guided browser journeys passed, isolated mock provider')
 }finally{await b.close();server.srv.close();server.sql.close()}
+
+// Keep a Lab case in the default slot while the guided workspace reconnects.
+{
+ const local=await stack(process.cwd())
+ const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
+ try{
+  const p=await browser.newPage()
+  p.setDefaultTimeout(15000)
+  await p.goto(local.url+'/workflow-runner?demo=1')
+  await p.waitForSelector('#outcome')
+  const player=p.getByLabel('Archived synthetic recording of the report. Not generated in this run.')
+  assert.equal(await player.isVisible(),true)
+  assert.equal(await player.getAttribute('src'),'/proof/hi-IN.wav')
+  await player.evaluate(async audio=>{await audio.play();audio.pause()})
+  assert.equal(await p.evaluate(()=>r.providerReceipts.length),0)
+  await p.goto(local.url+'/simulation')
+  await p.waitForSelector('#play:enabled')
+  await p.click('#step')
+  await p.waitForSelector('#previous:enabled')
+  await p.context().setOffline(true)
+  await p.click('#step')
+  await p.getByText('Connection lost. Reconnect and continue.',{exact:true}).waitFor()
+  await p.context().setOffline(false)
+  const requests=[]
+  p.on('request',req=>{
+   const url=new URL(req.url())
+   if(url.pathname==='/api/workflow')requests.push([url.searchParams.get('op'),url.searchParams.get('slot')])
+  })
+  await p.selectOption('#presentation','quick')
+  await p.click('#play')
+  await p.waitForSelector('#exportRun:visible')
+  assert.deepEqual(requests.slice(0,2),[['status','3'],['step','3']])
+  assert.equal(await p.locator('#feed li').count(),25)
+  assert.equal(local.ctl.calls.length,0)
+  for(const [lang,kind] of [['en-IN','demo'],['hi-IN','text']]){
+   const other=await browser.newPage()
+   await other.goto(local.url+'/workflow-runner')
+   await other.waitForFunction(()=>online&&!busy)
+   await other.selectOption('#mode','synthetic')
+   await other.selectOption('#kind',kind)
+   await other.selectOption('#lang',lang)
+   if(kind==='text'){
+    await other.fill('#text','Rice | yellow leaves')
+    await other.check('#consent')
+   }
+   await other.click('#run')
+   await other.waitForSelector('#downloads:visible')
+   assert.equal(await other.getByLabel('Archived synthetic recording of the report. Not generated in this run.').isVisible(),false)
+   assert.equal(await other.evaluate(()=>r.providerReceipts.length),0)
+   await other.close()
+  }
+  const q=await browser.newPage()
+  q.setDefaultTimeout(15000)
+  await q.goto(local.url+'/simulation')
+  await q.waitForSelector('#play:enabled')
+  await q.selectOption('#mode','live')
+  await q.check('#consent')
+  // Drop the responses after the local mock stack has committed each write.
+  for(const op of ['run','step']){
+   await q.route('**/api/workflow?op='+op+'*',async route=>{
+    const result=await route.fetch()
+    assert.equal(result.status(),200)
+    await route.abort('failed')
+   },{times:1})
+   await q.click('#step')
+   await q.getByText('Connection lost. Reconnect and continue.',{exact:true}).waitFor()
+   const observed=[]
+   const record=req=>{if(req.url().includes('/api/workflow?'))observed.push(new URL(req.url()).searchParams.get('op'))}
+   q.on('request',record)
+   await q.click('#step')
+   await q.waitForFunction(()=>!busy&&!reconnect)
+   q.off('request',record)
+   assert.equal(observed[0],op==='run'?'config':'status')
+   assert.ok(observed.includes('status'))
+   assert.ok(!observed.includes('step')&&!observed.includes('run'))
+  }
+  assert.deepEqual(local.ctl.calls,['speech-to-text','v2/chat/completions'])
+  const lab=await browser.newPage()
+  await lab.goto(local.url+'/workflow-runner')
+  await lab.waitForFunction(()=>online&&!busy)
+  const initial=await lab.textContent('#availability')
+  await lab.click('#run')
+  await lab.waitForSelector('#downloads:visible')
+  await lab.waitForFunction(()=>!busy)
+  const balance=await lab.evaluate(async()=>(await api('config')).remainingMilli)
+  assert.notEqual(await lab.textContent('#availability'),initial)
+  assert.ok((await lab.textContent('#availability')).includes((balance/1000).toFixed(3)+' INR'))
+  console.log('Offline step, lost start and paid-step responses, archive playback and allowance passed with mock Sarvam')
+ }finally{await browser.close();local.srv.close();local.sql.close()}
+}

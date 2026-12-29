@@ -26,7 +26,7 @@ const prompts={
 }
 let run=null,frames=[],cursor=-1,playing=false,busy=false,gate=false,timer,locked=false,existing=false
 let archive=[],config={},pending=null,stopping=false
-let slot=0
+let slot=0,reconnect=false
 const api=(op,body)=>workflowRequest(op,body,run?.id||(op==='reset'&&existing||undefined),slot)
 const historyMode=()=>value('mode')==='history'
 const fixed=()=>value('scenario')!=='rice'
@@ -201,8 +201,29 @@ async function perform(fn){
  busy=true
  text('error','')
  controls()
- try{await fn()}
- catch(e){pause();text('error',e.message+' · Open Workflow Lab to reconcile the saved run.');locked=true}
+ try{
+  if(reconnect){
+   const previous=run
+   if(run)save(await api('status'))
+   else await restoreJourney()
+   reconnect=false
+   // A committed step may have lost only its response. Show it before advancing.
+   if(existing||gate||previous?.step!==run?.step||previous?.state!==run?.state){
+    pause()
+    return
+   }
+  }
+  await fn()
+ }catch(e){
+  pause()
+  if(e.name==='TimeoutError'||(e instanceof TypeError&&/failed to fetch|networkerror|load failed|network request failed/i.test(e.message))){
+   reconnect=!historyMode()
+   text('error','Connection lost. Reconnect and continue.')
+  }else{
+   text('error',e.message+' · Open Workflow Lab to reconcile the saved run.')
+   locked=true
+  }
+ }
  finally{
   busy=false
   if(stopping){stopping=false;await stopJourney()}
@@ -353,12 +374,13 @@ function savedDraft(){
 }
 bindLessons()
 setup()
-perform(async()=>{
+perform(restoreJourney)
+async function restoreJourney(){
  const hint=setTimeout(()=>text('error','Still connecting. Reload to check the saved journey. No run starts automatically.'),8000)
  try{
   config=await api('config')
   // A Workflow Lab run must not block this page. Use the reserved workspace.
-  if(config.active&&!(await workflowRequest('status',undefined,config.active)).guided){
+  if(config.active&&!(await workflowRequest('status',undefined,config.active,slot)).guided){
    slot=3
    document.querySelector('main a[href="/workflow-runner"]').href='/workflow-runner?slot=3'
    config=await api('config')
@@ -391,4 +413,4 @@ perform(async()=>{
   save(data)
   if(complete()&&data.audioHash)save(await api('audio',{}))
  }
-})
+}

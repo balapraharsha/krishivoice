@@ -44,9 +44,28 @@ function timeline(events,step,done,failure){
   group.lastChild.open=!done&&(open.has(String(e.number))||failure&&e.number===step)
  }
 }
+const archivedLabel='Archived synthetic recording of the report. Not generated in this run.'
+const archivedReport=document.createElement('section')
+const archivedPlayer=document.createElement('audio')
+archivedReport.hidden=true
+archivedPlayer.controls=true
+archivedPlayer.preload='none'
+archivedPlayer.setAttribute('aria-label',archivedLabel)
+put(archivedReport,'p',archivedLabel)
+archivedReport.append(archivedPlayer)
+$('outcome').after(archivedReport)
 function render(data){
  r=data;id=r.id
  const done=r.state==='Completed',wait=r.state==='Awaiting human approval'
+ const clip=done&&r.mode==='synthetic'&&r.kind==='demo'&&r.lang!=='en-IN'&&Object.hasOwn(KV,r.lang)
+ archivedReport.hidden=!clip
+ if(clip)archivedPlayer.src='/proof/'+r.lang+'.wav'
+ else if(archivedPlayer.hasAttribute('src')){
+  archivedPlayer.pause()
+  archivedPlayer.removeAttribute('src')
+  archivedPlayer.load()
+ }
+ if(r.mode==='live'&&Number.isFinite(r.remainingMilli))showAllowance(r.remainingMilli)
  $('config').disabled=true;$('run').hidden=true;$('reset').hidden=false
  const failure=r.state==='Failed'
  const limited=failure&&r.events[r.step-1]?.status==='Rate limited'
@@ -121,6 +140,10 @@ async function loop(data){
   render(await api('step',body))
  }
  if(stop&&['Running','Awaiting input','Awaiting human approval'].includes(r.state))render(await api('cancel',{}))
+ if(r.mode==='live'&&r.state==='Failed'){
+  try{showAllowance((await api('config')).remainingMilli)}
+  catch{showAllowance(undefined)}
+ }
  if(r.state==='Completed'){
   render(await api('report'))
   if(r.audioHash&&$('speech').hidden)render(await api('audio',{}))
@@ -207,6 +230,9 @@ function download(ext){
 }
 $('json').onclick=()=>download('json');$('doc').onclick=()=>download('txt')
 $('copy').onclick=async()=>{await navigator.clipboard.writeText(location.origin+'/workflow-runner?slot='+slot+'&run='+r.id);message('Copied · same private session only until '+new Date(r.expires).toLocaleString())}
+function showAllowance(remaining){
+ $('availability').textContent=online?'Live service connected · '+(Number.isFinite(remaining)?(remaining/1000).toFixed(3)+' INR shared allowance remaining':'shared allowance unknown'):'Live quota unavailable. Run the no-credit demo.'
+}
 controls();products()
 execute(async()=>{
  let c=await api('config')
@@ -223,7 +249,7 @@ execute(async()=>{
  }
  if(fresh&&c.active)message('Three runs are saved. Open a run and reset it explicitly to free space.')
  online=c.online;native=!!c.native;controls()
- $('availability').textContent=online?'Live service connected · '+(Number.isFinite(c.remainingMilli)?(c.remainingMilli/1000).toFixed(3)+' INR shared allowance remaining':'shared allowance unknown'):'Live quota unavailable. Run the no-credit demo.'
+ showAllowance(c.remainingMilli)
  const link=new URLSearchParams(location.search).get('run')
  if(link&&link!==c.active)throw Error('This report belongs to another session or has expired.')
  if(!c.active&&c.stages)timeline(c.stages.map((name,i)=>({name,number:i+1,status:'Awaiting execution'})),0,false,false)
