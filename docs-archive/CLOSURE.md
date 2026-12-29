@@ -1,6 +1,6 @@
 # Engineering freeze from c56efda
 
-[Public judge desk](https://krishivoice-vercel.vercel.app/desk.html) · [matrix](FEATURE_TRACEABILITY_MATRIX.md) · [open work](REMAINING_WORK.md)
+[Public judge desk](https://krishivoice-vercel.vercel.app/desk.html) · [matrix](FEATURE_TRACEABILITY_MATRIX.md) · [open work](../LIMITATIONS.md)
 
 ## What changed in f89ab84
 
@@ -28,7 +28,7 @@ The original 86 Node and 14 Python tests plus five new Node tests passed. The Wo
 
 ## Twelve sandbox gates
 
-The backend deployment appgdep_6b3223c135a48191b395578e19ec9127 succeeded from hosting source 49ce395. Vercel deployment dpl_CFtv54vq1NZM8vQewRwZBiNjVhjX serves the [public application](https://krishivoice-vercel.vercel.app/). Fresh Edge sessions used synthetic inputs.
+The backend deployment [handle withheld] succeeded from hosting source 49ce395. Vercel deployment [handle withheld] serves the [public application](https://krishivoice-vercel.vercel.app/). Fresh Edge sessions used synthetic inputs.
 
 |Gate|Result|
 |---|---|

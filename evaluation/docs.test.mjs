@@ -15,7 +15,7 @@ import {readdirSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 test('KV-11/26 archive preserves local links without crowding the project root',()=>{
  assert.ok(readdirSync('.').filter(f=>f.endsWith('.md')).length<=13)
- const files=['.','docs-archive','docs-archive/redirects','evaluation','audit','docs','evidence/showcase'].flatMap(dir=>readdirSync(dir).filter(f=>f.endsWith('.md')).map(f=>dir+'/'+f))
+ const files=['.','docs-archive','docs-archive/redirects','hackathon','hackathon/build-journal','hackathon/gallery','evaluation','audit','docs','evidence/showcase'].flatMap(dir=>readdirSync(dir).filter(f=>f.endsWith('.md')).map(f=>dir+'/'+f))
  const missing=[]
  for(const file of files){
   for(const [,href] of readFileSync(file,'utf8').matchAll(/(?:\]\(|src(?:set)?=")([^)"#\s]+)/g)){

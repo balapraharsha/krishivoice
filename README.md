@@ -10,6 +10,8 @@
 
 The demo uses fictional reports and simulated decisions. The [live sandbox](https://krishivoice-vercel.vercel.app/desk.html?live) sends consented inputs to Sarvam under shared limits. Use invented observations without personal details.
 
+**Origins.** The KrishiVoice name and field reporting idea date to May 2026. The team built this implementation during 25–29 December 2026. [Compare both versions](hackathon/provenance.md) · [Judge brief](hackathon/submission/brief.pdf)
+
 ## From a voice note to a closed case
 
 A field worker hears that rice leaves are turning yellow. Connectivity drops, the supervisor reads a different language, and the inspection team needs the exact observation. A chat reply alone leaves nobody responsible for following up. KrishiVoice records who needs to act, what they reviewed and whether the farmer acknowledged the result.
@@ -75,7 +77,7 @@ The PWA caches the desk after an online visit. Drafts stay on the device until d
 
 | What was measured | Result | Scope |
 |---|---|---|
-| [Release checks](https://github.com/balapraharsha/krishivoice/actions/runs/52467860765) | 283 Node + 14 Python | Includes mock providers, retry and authorization checks. Earlier baseline was 248 Node tests. |
+| [Release checks](https://github.com/balapraharsha/krishivoice/actions/runs/52473374801) | 286 Node + 14 Python | Includes mock providers, retry and authorization checks. Earlier baseline was 248 Node tests. |
 | [Public build 59b7f86](hackathon/public-checks.json) | Hindi desktop 25.746 s, Telugu mobile 15.810 s | 25 stages each, D1 reload, zero provider receipts. No sampled axe violations or overflow in 30 captures. |
 | [Eleven report languages](evaluation/public-languages.json) | 11 resolved cases | Earlier live API calls using synthetic voices. UI localization is narrower. |
 | [Extraction](EVALUATION.md) | 33/38 raw matches, 38/38 with corrections | Tuned on this set. Five raw misses. |

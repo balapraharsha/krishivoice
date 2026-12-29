@@ -24,7 +24,7 @@ The editor had fixed action `submit_confirmed` and language `hi-IN`. The panel s
 
 Before adapter correction, replaying the displayed object returned 422 “Unsupported tool”. Including both fixed fields with capitalized Boolean strings also returned 422. Including both fixed fields and JSON booleans returned 200. The updated Vercel adapter accepts the six required arguments or the complete eight-field request. It never supplies a missing consent or confirmation. Other action names retain their existing validation.
 
-After deployment `dpl_FTGx3uSQ7fPQoBRub6RGV5rhkQUJ`, direct replay with a new grant returned 200 and a matching reference. False confirmation returned 422 with an empty case list. A retry returned the original receipt. Changing the crop returned 409. Two reads showed one record with source “कपास · पत्तियों पर छोटे-छोटे दाग · पत्तियाँ · आज सुबह से” and audit actions `draft`, `confirm`. The farmer-confirmed report stays in `received` for independent worker review.
+After deployment `[handle withheld]`, direct replay with a new grant returned 200 and a matching reference. False confirmation returned 422 with an empty case list. A retry returned the original receipt. Changing the crop returned 409. Two reads showed one record with source “कपास · पत्तियों पर छोटे-छोटे दाग · पत्तियाँ · आज सुबह से” and audit actions `draft`, `confirm`. The farmer-confirmed report stays in `received` for independent worker review.
 
 This replay was separate from the simulation. No phone deployment. Local checks passed 43 JavaScript and 13 Python tests.
 

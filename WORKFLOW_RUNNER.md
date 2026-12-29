@@ -1,5 +1,3 @@
-> **Deployment update** · The [owned Worker release](evaluation/OWNED_WORKER.md) verified the live workspace, three Workflow Lab cases and durable checkpoints on D1. See [current setup](DEPLOYMENT.md). References below to the blocked Sites release and embedded build are historical.
-
 # KrishiVoice Workflow Lab
 
 [Open the deployed runner](https://krishivoice-vercel.vercel.app/workflow-runner) and click **Run Complete Workflow**. The default Hindi recording is project-authorized synthetic speech. Choose Telugu for a different source and response. No reviewer credentials are required. Use invented, non-sensitive observations only. Audio is processed by Sarvam. The receipt stays in the private demonstration desk.
@@ -9,22 +7,6 @@ The live demonstration uses real services and simulated human decisions. It demo
 ## Public Workflow Lab
 
 Use **Run no-credit demo** for a synthetic case. The six phase groups retain the original 25 stages. The technical report preserves Skipped for an unnecessary step. Rate-limited runs block subsequent steps and permit a retry only with a known deadline and remaining attempts. For a hard ceiling, choose the explicit synthetic path or reset. Reset deletes the current private case after confirmation. The public deployment must pass the [cutover checks](DEPLOYMENT.md) before relying on the new controls.
-
-## Release freeze
-
-Historical release record follows.
-
-Vercel deployment dpl_Arh88Hw5U5xaeefJzXAdeWNx7TJL runs the updated interface and server function. The original Sites project returned 404 for write credentials and the account listed no editable projects. Its deployed Worker and D1 schema remain unchanged. No substitute backend was created.
-
-- [Final public and local browser results](evaluation/workflow-freeze.json). Public Hindi 7d3e7bfb-3b5b-f032-3ea9-b4471fd5e9ae resolved in 16.10 seconds. The approved receipt played for 1.024 seconds. Both downloads, reload, cross-session denial and no horizontal overflow passed. A preliminary run was interrupted and excluded. Public Telugu upload 5c28dbf4-aa0e-4cec-78fb-57e35bb133a8 reached sync and failed with Worker HTTP 429. Whether this was a quota or a rate limit could not be established. The zero estimate on a failed or incomplete run is not evidence of zero charges. A no-credit run 3b5351ce-a2e4-d2a9-8f12-472b57543378 resolved in a separate mobile session. Earlier public results below are historical.
-- The same Edge UI against the edited original Worker using local SQLite completed a Telugu file upload and English virtual microphone run. All eight provider requests returned HTTP 200. The two completed cases used 390 px layouts, included audio playback and supported both downloads. Inputs were synthetic. No human recording or natural code-switching accuracy claim is made.
-- [Local native operations](evaluation/workflow-native-local.json). A separate English text report called 105B directly, skipped Saaras and completed with Mayura and Bulbul. A synthetic English upload also completed. A concatenated Hindi and English input correctly paused for quote review. The two finished runs persisted 12 checkpoint revisions each in the SQLite test adapter. The mixed run persisted two. The five local checks together reserved INR 1.130 against the separate INR 2 allowance.
-- Five new regression tests exercise native text, consent and sensitive data rejection, lost checkpoint response recovery, legacy compatibility and mixed-report field separation. 155 Node tests and 14 Python tests passed. Private Edge checks also verified cancellation, deletion and manual desk availability.
-- Worker HTTP timings remain separate from direct provider timings. The new Worker returns provider receipts and optional token counts. The public Worker does not. Costs are estimates only. Synthetic and unnecessary operations retain their technical statuses in JSON. No external farmer delivery or true staff approval occurs.
-
-### Activation boundary
-
-On the original Worker only, publish the matching source using the owner account. The runner requests its capability using X-KV-Runner 1. New sessions with runnerVersion 1 enable typed extraction, English output on custom inputs, provider receipts and revisioned checkpoints. Recheck fresh sessions and actual D1 deletion before declaring those capabilities public. The current Worker supports microphone and file sync, with language detection and mixed mode. Its public English and code-mixed results remain unverified.
 
 ## Reviewer guide
 
@@ -56,37 +38,7 @@ The route is `/api/workflow?op=OP&id=UUID`. Omit id for config and run. Start wi
 
 Polling advances through POST step. GET does not trigger paid work. The client reopens status after reload. Custom input must be resubmitted if interrupted before sync. The encrypted checkpoint contains the upstream session, step, timings, retry history and hashes. It is limited to a single browser cookie. D1 stores case events and generated audio, not every orchestration event. There is no background queue, distributed runner lease, globally atomic cancellation or cross-device recovery. Stale cookie replay and concurrent Vercel instances remain limitations. Worker state transitions, case IDs, audio binding, per-case locks and optimistic revisions provide additional protection.
 
-## Before and after
-
-| Area | Original | Current |
-| --- | --- | --- |
-| One-click route | Absent | Deployed with 25 timeline rows and explicit execution types |
-| Case workflow | Manual role switching | Existing transitions invoked on the server, simulated actors |
-| Audio path | Worker sync and speech | Verified fresh speech, playback, cache readback and digest |
-| Review checkpoints | Judge role simulation | Manual path pauses and cannot authorize staff |
-| Recovery | Worker case history | Encrypted checkpoint plus original Worker readbacks |
-| Provider telemetry | Opaque upstream | Worker HTTP timings and partial cost estimate. Raw provider metrics still unavailable |
-| Product coverage | 11 historical paths | Four active live products. Document AI, Prism, Dictate, Token Factory, Voice Agents, Content Studio and Cowork remain optional and skipped |
-| Custom and mixed input | Voice desk | Microphone, upload and clarification. Native English and natural code switching remain unverified on the runner |
-
-## Public verification
-
-[Sanitized execution reports](evaluation/workflow-public.json) record the original Worker responses and timeline. All live speech inputs are synthetic. Private Edge checks exercised navigation, the default control, download of both files, fresh audio playback, reload and access denial in another session. The first public trial exposed Cloudflare refreshing its own cookie. The handler now checks only the application cookie for session replacement.
-
-| Execution | Duration | Worker sync / translate / first voice | Cost estimate excluding 105B |
-| --- | ---: | --- | ---: |
-| Hindi 4c11f18e-c46c-db8c-896c-171de14171e1 | 15.771 s | 2614 / 2860 / 1483 ms | ₹0.0813 |
-| Telugu bbcf1bb7-a4a2-daea-97a8-deecc3b879f6 | 15.143 s | 3344 / 1474 / 1566 ms | ₹0.0963 |
-| Synthetic 5f23cbad-d891-9a6d-cb45-66c8797bffba | 8.689 s | skipped | ₹0 |
-| Hindi 35c4ac74-c344-792c-1340-e7224c9be771 | 15.212 s | 2656 / 1432 / 2264 ms | ₹0.0813 |
-
-The last two runs used deployment dpl_HBftAwmc3sPpmk8f4rvnS8qpaUrM, including priority and retry reporting. The earlier pair used dpl_HbyuSKcQSNfZSBr4HxdSbkohy7Fg. Both Hindi audio digests differ. The final case played for about 1.024 seconds. All listed Worker calls returned HTTP 200. Provider status codes and tokens are not forwarded by this Worker. Estimates use rounded input seconds at ₹0.49/minute, translation at ₹2/1,000 characters and Bulbul at ₹3/1,000 characters ([rates](https://docs.sarvam.ai/api/getting-started/pricing)). These are not billing ledger totals. The original shared ₹4.60 reservation counter remains unchanged under the approved ₹5 ceiling. No new allocation was added. Public sessions can still compete for limited credits.
-
-## Tests and deployment
-
-Use Node 24. Run `node --test worker.test.mjs evaluation/*.test.mjs`, `python -B -m unittest test_field -q`, `node build.mjs` and `node --check dist/server/index.js`. The new suite uses the local Worker, SQLite and mocked provider responses. The two audit/journey.mjs runs with and without --live-mode cover manual desk behavior. For public verification install playwright-core in the sibling kv-browser-test directory and use installed Edge. Run `node audit/runner.mjs syn` without provider credits. Live checks require a separate confirmed budget and KV_AUTHORIZED_RUN=yes before hi or te.
-
-Stage docs/ as public/, vercel/api/ as api/ and vercel/vercel.json at the root of the existing Vercel project. Keep public/policy.js available for the runner's shared priority function. Set KV_RUNNER_SECRET through the production secret manager with at least 32 random bytes. Rotating it invalidates checkpoints. The original Worker retains SARVAM_API_KEY and its quota controls. No Sites deployment was performed. The original project's management API still returned 404.
+[Owned Worker verification](evaluation/OWNED_WORKER.md) · [Deployment](DEPLOYMENT.md) · [Limitations](LIMITATIONS.md)
 
 ## Guided Journey
 

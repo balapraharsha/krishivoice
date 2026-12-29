@@ -1,7 +1,7 @@
 # KrishiVoice · Day 1
 From Field Voice to Field Action.
 
-[Live app](https://krishivoice-field.balapraharshabsamrsr.chatgpt.site/) · [Repository](https://github.com/balapraharsha/krishivoice) · [Evidence](../EVALUATION.md) · [Organizer progress form](https://www.sarvam.ai/year-end-hackathon)
+Retired Sites origin · [Repository](https://github.com/balapraharsha/krishivoice) · [Evidence](../EVALUATION.md) · [Organizer progress form](https://www.sarvam.ai/year-end-hackathon)
 
 ## Progress update
 > KrishiVoice turns spoken crop observations into reviewable field cases. We tested Telugu and Hindi synthetic audio with live Saaras v4, Sarvam 105B and Bulbul v3. In the deployed sandbox, a Hindi recording survived an offline browser restart. Evidence validation rejected the first extraction. Retry recovered the report, then an expert role approved a spoken update and the farmer role acknowledged it. The resolved case survived redeployment. 17 automated tests pass. This extends a pre-existing prototype with a new approval workflow and an isolated public release. Shared speech credits are limited. No field accuracy claims.

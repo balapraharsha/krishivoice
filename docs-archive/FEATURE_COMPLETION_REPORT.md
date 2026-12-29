@@ -12,7 +12,7 @@
 |Field research|12|0|0|0.0|
 |Production prerequisites|37|15|15|40.5|
 
-[Verification](SPRINT_VERIFICATION.md) · [Remaining](REMAINING_WORK.md). Each denominator uses the ID sets below without substitutions. Local fixtures qualify only for the explicitly bounded engineering criteria.
+[Verification](SPRINT_VERIFICATION.md) · [Remaining](../LIMITATIONS.md). Each denominator uses the ID sets below without substitutions. Local fixtures qualify only for the explicitly bounded engineering criteria.
 
 |ID|Implementation|Retest|
 |---|---|---|

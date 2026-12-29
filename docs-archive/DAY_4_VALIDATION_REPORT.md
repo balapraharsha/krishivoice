@@ -52,7 +52,7 @@ All eight Mermaid diagrams rendered. The final documentation pass resolved 315 r
 
 The CSV parser read one 15-column record. Its ID, confirmed state and Hindi crop matched the JSON export. The five-location scenario returned three distinct farms. The separate offline test enabled normal service workers and a synthetic microphone fixture.
 
-Vercel deployment `dpl_2e5XwhNwousVeqyNiGJo5xJpEfrv`. Worker deployment `appgdep_6b318e0fa0a48191a4777dfb09813767`, source `5bb4d4bf384936dd3553667defdeb6d6748765b9`. The Worker repository has a separate history.
+Vercel deployment `[handle withheld]`. Worker deployment `[handle withheld]`, source `5bb4d4bf384936dd3553667defdeb6d6748765b9`. The Worker repository has a separate history.
 
 ## What remains outside the sandbox
 

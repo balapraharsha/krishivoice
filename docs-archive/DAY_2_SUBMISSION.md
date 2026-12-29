@@ -10,7 +10,7 @@ Use the registered email and Discord identity. Choose **Building** and Open Init
 
 > Codorithm expanded KrishiVoice to ten Indian languages and five live Sarvam products. Saaras transcribes, 105B proposes quoted facts, Mayura translates drafts, Prism flags review gaps and Bulbul reads approved updates. Ten synthetic voice cases reached resolution, eight on the first attempt. Thirty proposed fields matched transcript spans, but only 21 exactly matched our references. On Vercel we recorded Hindi offline, restarted the browser, synced, reviewed the evidence and approved a message before acknowledgement. Forty automated tests passed. Real field validation remains open.
 
-Languages tested with one synthetic fixture each were Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. Kannada and Punjabi required retries. The Vercel browser check covered Hindi. The ten-language harness used the Worker with live provider APIs. See [commit history](HACKATHON_PROGRESS.md).
+Languages tested with one synthetic fixture each were Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. Kannada and Punjabi required retries. The Vercel browser check covered Hindi. The ten-language harness used the Worker with live provider APIs. See [commit history](../hackathon/README.md).
 
 ## Conditional scoring
 

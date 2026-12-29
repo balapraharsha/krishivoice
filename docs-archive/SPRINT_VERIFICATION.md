@@ -49,7 +49,7 @@ These are selected reproducible paths, not the number of test functions. Histori
 ## Publication checks
 
 - Sites Worker 88d5bb47b074839d0708905ee268aee38cd88d8c deployed with the existing D1 binding. A synthetic session retained the same case ID across the rollout. The session was then ended.
-- [Vercel workspace](https://krishivoice-vercel.vercel.app/desk.html) deployment dpl_3EzVezQnXyXmEZAzPy3tyU6fV1NS. Twelve selected assets matched. This is a scoped comparison.
+- [Vercel workspace](https://krishivoice-vercel.vercel.app/desk.html) deployment [handle withheld]. Twelve selected assets matched. This is a scoped comparison.
 - Deployed synthetic Hindi case exercised saved OCR, confirmation, filtering, export, geographic grid, assignment, expert review, approval, acknowledgement, resolution, reload and reopen. Separate correction test persisted an edited document field. Another fresh session saw no case. Confirmed logout cleared access.
 - Three routes at 360, 390, 768, 1024 and 1440 px fit. Six initial axe scans returned no violations. All 32 clips advanced in muted playback. Offline restart and retry passed with intercepted sync. No Android hardware, native-speaker review or accessibility certification.
 - Stored scores remain 28/30 exact, 4/6 unseen and 16/16 curated normalizations. No new provider spend, calls to real farmers, posts or organizer submission.

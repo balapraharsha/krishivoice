@@ -39,6 +39,6 @@ Unmet expectations remain for interruption before Stop & Save (one), forwarded r
 |9 Regression|[Node](../audit/node.txt), [Python](../audit/python.txt) and offline scoring passed.|
 |10 Layout|21 page and viewport checks, 56 state widths and keyboard traversal exercised. No visual redesign.|
 |11 Evidence|[418-row reconciliation](../audit/requirements.csv), [local benchmark](../audit/PERFORMANCE_BENCHMARK.md) and [browser recovery](../audit/recovery.log). Prior roadmap claims remain distinct from independent verification.|
-|12 Deployment|13 public assets matched, public flow reached reopen. Backend source 4ead272, deployment appgdep_6b326585fdf08191945f5326cdef45b8 and Vercel dpl_5j7NjuZZyPGC1dBSnVfShZ2AaEbA.|
+|12 Deployment|13 public assets matched, public flow reached reopen. Backend source 4ead272, deployment [handle withheld] and Vercel [handle withheld].|
 
 Local replay from the repo root with Node 24 uses node audit/probes.mjs, node audit/extra.mjs, node audit/delivery.mjs, node audit/lifecycle.mjs and node audit/load.mjs. Run in a disposable checkout because these overwrite JSON outputs. Browser evidence used Edge with playwright-core in a sibling kv-browser-test directory. Fresh public UI tests included no provider spending. See [public sample](../audit/flow4.log), [keyboard](../audit/keyboard.log), [layouts](../audit/d4.log), [mobile destinations](../audit/cta.log) and [asset comparison](../audit/verifyBrand.log).

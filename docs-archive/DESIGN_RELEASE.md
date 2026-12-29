@@ -2,7 +2,7 @@
 
 [Production](https://krishivoice-vercel.vercel.app/) · [Desktop](../evidence/showcase/home-1440.png) · [Mobile](../evidence/showcase/home-360.png) · [Baseline](DAY_4_VALIDATION_REPORT.md)
 
-Vercel deployment `dpl_9nqM2doR7QWqFP6weoJTP7KyHrGG`. The rollback tag is `day4-805ef46`. Checks span the initial frontend deployment and the final screenshot and Lab copy refresh.
+Vercel deployment `[handle withheld]`. The rollback tag is `day4-805ef46`. Checks span the initial frontend deployment and the final screenshot and Lab copy refresh.
 
 | Sandbox gate | Evidence |
 |---|---|

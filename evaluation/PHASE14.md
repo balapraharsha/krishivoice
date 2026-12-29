@@ -2,7 +2,7 @@
 
 **From Field Voice to Field Action.** Team Codorithm · 29 December 2026
 
-[Live app](https://krishivoice-vercel.vercel.app/) · [Release source](https://github.com/balapraharsha/krishivoice/tree/7746462) · [Deployment](https://github.com/balapraharsha/krishivoice/actions/runs/52448393374) · [Judge brief](../evidence/phase14/KrishiVoice-judge-brief.pdf)
+[Live app](https://krishivoice-vercel.vercel.app/) · [Release source](https://github.com/balapraharsha/krishivoice/tree/7746462) · [Deployment](https://github.com/balapraharsha/krishivoice/actions/runs/52448393374) · [Updated judge brief, 29 December](../hackathon/submission/brief.pdf)
 
 ## Reviewer path
 

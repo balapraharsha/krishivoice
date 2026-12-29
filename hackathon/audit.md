@@ -1,6 +1,6 @@
 # Repository audit · Codorithm
 
-Reviewed 59b7f86 on 29 December 2026. The [inventory](inventory.csv) lists all 494 original tracked files with checkout SHA-256, disposition and rationale. Checkouts with different line endings can have different hashes. [Journal](README.md) indexes the original 144 commits by milestone. History and the MIT license are preserved.
+Reviewed 59b7f86 on 29 December 2026. The [historical inventory](https://github.com/balapraharsha/krishivoice/blob/6b07572/hackathon/inventory.csv) lists all 494 original tracked files with checkout SHA-256, disposition and rationale. Checkouts with different line endings can have different hashes. [Journal](README.md) indexes the original 144 commits by milestone. History and the MIT license are preserved.
 
 ## Organization and retention
 
