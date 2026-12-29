@@ -1,0 +1,20 @@
+[
+ ["hi","बाजरा","बालियाँ झुकी हैं",true],
+ ["te","కంది","పూలు రాలాయి",true],
+ ["en","Sunflower","heads are drooping",true],
+ ["bn","বেগুন","ফল ফেটে গেছে",true],
+ ["mr","कांदा","पात वाकली",true],
+ ["kn","ರಾಗಿ","ಎಲೆಗಳು ಒಣಗಿವೆ",true],
+ ["ml","വാഴ","ഇലകൾ വാടി",true],
+ ["ta","கம்பு","தண்டு வளைந்தது",true],
+ ["pa","ਕਣਕ","ਪੱਤੇ ਸੁੱਕੇ ਹਨ",true],
+ ["od","ମକା","ପତ୍ର ଶୁଖିଲା",true],
+ ["gu","કપાસ","પાંદડા વળેલા છે",true],
+ ["en","Ginger","tips are brown",false,{"riskSignals":{"contradiction":true}}],
+ ["te","వరి","ఆకులు వాడాయి",false,{"riskSignals":{"doubt":true}}],
+ ["hi","जौ","पत्ते सूखे",false,{"facts":{"crop":"जौ"}}],
+ ["en","Oats","leaves faded",false,{"finding":"rejected"}],
+ ["te","వరి","ఆకులు ఎండాయి",false,{"finding":"inconclusive"}],
+ ["hi","मक्का","पत्तों पर दाग",false,{"flags":["Conflicting area reports"]}],
+ ["en","Okra","buds are small",true,{"finding":"verified"}]
+]

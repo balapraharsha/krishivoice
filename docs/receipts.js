@@ -2,9 +2,9 @@
 globalThis.KVReceipt = function receipt(row,fallback){
  const {crop,symptoms,part,uncertain}=row.facts||{}
  const {source,lang}=row
- if(!crop||!symptoms||uncertain||row.mixed||row.reportedCause||
+ if((row.finding && !['verified','verify'].includes(row.finding))||!crop||!symptoms||uncertain||row.mixed||row.reportedCause||
     Object.values(row.riskSignals||{}).some(Boolean)||
-    [...(row.flags||[]),...(row.reviewFlags||[])].some(x=>/instructions|contradict|multiple crops|uncertain|negat|model review/i.test(x))||
+    [...(row.flags||[]),...(row.reviewFlags||[])].some(x=>/instructions|conflict|contradict|multiple crops|uncertain|negat|model review/i.test(x))||
     typeof source!=='string'||!source.includes(crop)||!source.includes(symptoms))return fallback
  const text=source.trim().replace(/[.।]$/u,'').trim()
  if(!/^[\p{L}\p{M} ]+$/u.test(text)||!text.includes(crop)||!text.includes(symptoms))return fallback

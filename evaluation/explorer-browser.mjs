@@ -30,6 +30,14 @@ for(const width of [1440,390,320]){
  await p.waitForSelector('#picker button')
  assert.equal(await p.locator('#picker button').count(),11)
  await shot('directory')
+ await p.fill('#search','route-no-match')
+ assert.equal(await p.locator('#picker button').count(),0)
+ await p.fill('#search','speech-to-text')
+ assert.equal(await p.innerText('#product h2'),'Saaras')
+ await p.click('#clearFilters')
+ await p.selectOption('#category','Operator-assisted')
+ assert.equal(await p.locator('#picker button').count(),4)
+ await p.click('#clearFilters')
  for(const id of await p.locator('#picker button').evaluateAll(bs=>bs.map(x=>x.value))){
   await p.click('#picker button[value="'+id+'"]')
   const res=await p.request.get(server.url+'/api/integrations/'+id)
@@ -44,12 +52,16 @@ for(const width of [1440,390,320]){
  await p.locator('#product article:last-child').evaluate(x=>x.scrollIntoView({block:'center'}))
  await shot('inspector',false)
  await go('/architecture')
- for(const [i,name] of ['system','lifecycle','offline','providers'].entries()){
+ for(const [i,name] of ['system','lifecycle','offline','providers','security'].entries()){
   await p.locator('#maps button').nth(i).click()
   const nodes=p.locator('#canvas g')
   await nodes.nth(0).hover()
   await nodes.nth(1).focus()
   assert.equal(await nodes.nth(1).getAttribute('aria-pressed'),'true')
+  for(let k=0;k<await nodes.count();k++){
+   await nodes.nth(k).focus()
+   assert.equal(await p.textContent('#node h2'),await nodes.nth(k).locator('text').last().textContent())
+  }
   await nodes.nth(2).click()
   assert.equal(await p.textContent('#node h2'),await nodes.nth(2).locator('text').last().textContent())
   assert.ok((await nodes.nth(2).getAttribute('aria-label')).endsWith(await p.textContent('#node h2')))

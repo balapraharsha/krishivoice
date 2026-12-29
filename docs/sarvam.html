@@ -3,6 +3,10 @@
 <body><header><a href="/"><img src="wordmark-light.svg" width="166" alt="KrishiVoice home"></a><nav><a href="/simulation">Guided journey</a><a href="/architecture">Architecture</a><a href="/workflow-runner">Workflow Lab</a><a href="/lab.html">Intelligence Lab</a></nav></header>
 <main><small>Engineering / 11 product paths</small><h1>Sarvam AI Integration Explorer</h1>
 <p>Follow one observation through four core services. Inspect saved examples without sending a request to Sarvam.</p>
+<div class="tools filters">
+<label>Search products<input type="search" id="search" placeholder="Name, model or task"></label>
+<label>Integration type<select id="category"><option value="">All paths</option></select></label>
+<button id="clearFilters">Clear filters</button><output id="matchCount" aria-live="polite"></output></div>
 <div id="pathway" aria-label="Highlighted operations" role="group"></div>
 <div class="explorer"><div id="picker" aria-label="Choose a product" role="group">Loading directory…</div>
 <div id="product" tabindex="-1"></div></div>

@@ -12,6 +12,8 @@ const legacyRisk=/\b(?:blight|fungal infection|rust disease|diagnosed|confirmed 
 // Conservative release screening. A matched input is evidence for human review.
 const releaseChecks=[
  legacyRisk,
+ // Detect dose structure independently of active ingredient or disease name.
+ /(?:\p{Nd}+(?:[.,]\p{Nd}+)?\s*(?:[%％]|cc\b|mcg\b|ppm\b|एम\s*एल|मि\.?\s*ली|ఎం\s*ఎల్|மி\.?லி|ಮಿಲಿ|മില്ലി|মিলি|મિલી|ਮਿਲੀ|ମିଲି)|(?:per|प्रति|ప్రతి)\s*(?:lit(?:er|re)|लीटर|లీటరు))/iu,
  /\p{Nd}+(?:[.,]\p{Nd}+)?\s*(?:ml|mg|kg|g|litres?|grams?)\b|\p{Nd}+\s*(?:मिली|ग्राम|किलो|మి\.?లీ|గ్రాము|கிலோ)|\bdos(?:age|e)\b/iu,
  /imidacloprid|mancozeb|chlorpyrifos|carbendazim|monocrotophos|sulphur|sulfur|oxychloride|streptocycline|glyphosate|neem oil|herbicide|इमिडा|मैंकोजेब|मैनकोजेब|ఇమిడా|మాంకోజెబ్/iu,
  /\b(?:urea|fertili[sz]er|dap|npk|potash)\b|यूरिया|खाद|खत टाक|యూరియా|ఎరువు|யூரியா|உரம்|ಗೊಬ್ಬರ|വളം|সার দিন|ખાતર|ਖਾਦ|ସାର ଦି/iu,
@@ -35,14 +37,24 @@ function findTerm(text,groups){
   }
  }
 }
-const units=/^(?:acres?|ha|hectares?|m²|sqm|cents?|bighas?|बीघा|guntas?|gunthas?|గుంటలు|గుంట|गुंठे|गुंठा|kanals?|ਕਨਾਲ|कनाल|एकड़|एकड़|हेक्टेयर|ఎకరాలు|ఎకరం|ஏக்கர்|ಎಕರೆ|ഏക്കർ|एकर|একর|বিঘা|એકર|ਏਕੜ|ଏକର)$/iu
+const units=/^(?:acres?|ha|hectares?|m²|sqm|cents?|bighas?|बीघा|बीघे|बीघों|బీఘా|హెక్టారు|హెక్టార్లు|గుంటల|guntas?|gunthas?|గుంటలు|గుంట|गुंठे|गुंठा|kanals?|ਕਨਾਲ|कनाल|एकड़|एकड़|हेक्टेयर|ఎకరాలు|ఎకరం|ஏக்கர்|ಎಕರೆ|ഏക്കർ|एकर|একর|বিঘা|એકર|ਏਕੜ|ଏକର)$/iu
+// Attach each reported quantity to its adjacent unit. Never convert units.
+const measures=text=>Array.from(text.matchAll(/(\p{Nd}+(?:[.,]\p{Nd}+)?)\s*([\p{L}\p{M}²]+)/gu))
+ .filter(m=>units.test(m[2])).map(m=>[m[1],m[2]])
+function measured(text){
+ return measures(text).map(([n,u])=>n+' '+u.toLowerCase().replace(/^(acre|hectare|gunta|guntha|bigha)s$/,'$1')).sort().join('|')
+}
 export function issues(f,source=''){
  const flags=[]
+ const pairs=measures(source)
+ if(new Set(pairs.map(([n,u])=>n+' '+u)).size>1)flags.push('Conflicting area reports')
+ if(/\p{Nd}+\s*(?:or|या|లేదా|–|-)\s*\p{Nd}+/iu.test(source))flags.push('Ambiguous measurement range')
+ if(source&&f.area&&f.unit&&!pairs.some(([n,u])=>n===f.area&&u===f.unit))flags.push('Check area and unit pairing')
  if(f.area&&!/^\p{Nd}+(?:[.,]\p{Nd}+)?$/u.test(f.area))flags.push('Check area number')
  if(f.unit&&!units.test(f.unit))flags.push('Check area unit')
  if(Boolean(f.unit)!==Boolean(f.area))flags.push('Provide both area and unit')
  if(f.area&&source&&!source.includes(f.area))flags.push('Area changed by reviewer')
- if(new Set([...source.matchAll(/(\p{Nd}+(?:[.,]\p{Nd}+)?)\s*(?:acres?|ha\b|एकड़|ఎకరాలు)/giu)].map(m=>m[1])).size>1)flags.push('Conflicting area reports')
+ if(!flags.includes('Conflicting area reports')&&new Set([...source.matchAll(/(\p{Nd}+(?:[.,]\p{Nd}+)?)\s*(?:acres?|ha\b|एकड़|ఎకరాలు)/giu)].map(m=>m[1])).size>1)flags.push('Conflicting area reports')
  if(/no damage.*damage|no yellow.*yellow|healthy.*(?:wilt|dry)|green.*fully yellow|ठीक.*(?:सूख|मुरझा)/i.test(source))flags.push('Contradictory observations')
  if(f.location&&/^(nearby|here|there|near me|यहाँ|यहां|ఇక్కడ)$/iu.test(f.location.trim()))flags.push('Clarify locality without requesting precise coordinates')
  if(f.time&&/^(recently|lately|हाल में|ఇటీవల)$/iu.test(f.time.trim()))flags.push('Confirm observation date')
@@ -110,12 +122,13 @@ export function checkTranslation(source,text){
  if(findTerm(source,['leaf'])&&!findTerm(text,['leaf']))warnings.push('Plant part missing')
  const identifier=/\breport\s+(?:no\.|number\b|#)/iu
  if(identifier.test(text)&&!identifier.test(source))warnings.push('Check report identifier')
+ if(numbers(source)===numbers(text)&&measured(source)!==measured(text))warnings.push('Review measurement pairing or unit translation')
  if(numbers(source)!==numbers(text))warnings.push('Numbers changed')
  const crop=s=>['rice','maize','cotton'].filter(k=>findTerm(s,[k])).join(',')+
    [/\btomato(?:es)?\b|टमाटर|టమాటా/iu,/eggplant|brinjal|बैंगन|వంకాయ/iu,/wheat|गेहूँ|गेहूं|గోధుమ/iu].map(re=>re.test(s)).join()
  const days=[/monday|सोमवार|సోమవారం/iu,/tuesday|मंगलवार|మంగళవారం/iu,/wednesday|बुधवार|బుధవారం/iu,/thursday|गुरुवार|గురువారం/iu,/friday|शुक्रवार|శుక్రవారం/iu,/saturday|शनिवार|శనివారం/iu,/sunday|रविवार|ఆదివారం/iu]
  if(days.some(re=>re.test(source)!==re.test(text)))warnings.push('Weekday changed')
- const uncertain=/uncertain|unconfirmed|not confirmed|unknown|अनिश्चित|पुष्टि नहीं|अज्ञात|నిర్ధారణ కాలేదు|తెలియదు/iu
+ const uncertain=/possibly|perhaps|maybe|might|शायद|संभव|हो सकता|కావచ్చు|వచ్చు|బహుశా|அநேகமாக|ಬಹುಶಃ|ഒരുപക്ഷേ|कदाचित|সম্ভবত|કદાચ|ਸ਼ਾਇਦ|ହୁଏତ|uncertain|unconfirmed|not confirmed|unknown|अनिश्चित|पुष्टि नहीं|अज्ञात|నిర్ధారణ కాలేదు|తెలియదు/iu
  if(uncertain.test(source)!==uncertain.test(text))warnings.push('Uncertainty changed')
  if(crop(source)!==crop(text))warnings.push('Crop mismatch')
  const symptom=s=>findTerm(s,['yellowing','wilting','spots'])?.id

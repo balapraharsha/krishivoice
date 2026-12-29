@@ -68,13 +68,27 @@ function view(item){
  link(api,'Sarvam docs','https://docs.sarvam.ai/'+item.docs)
 }
 fetch('/api/integrations').then(r=>r.json()).then(items=>{
+ const search=document.querySelector('#search'),category=document.querySelector('#category')
+ for(const type of new Set(items.map(x=>x.category)))category.add(new Option(type,type))
+ function filter(){
+ const q=search.value.trim().toLowerCase()
+ const matches=items.filter(x=>(!category.value||category.value===x.category)&&[x.id,x.name,x.model,x.purpose,x.flow,x.role,x.service].join(' ').toLowerCase().includes(q))
  menu.replaceChildren()
+ document.querySelector('#matchCount').textContent=matches.length+' of '+items.length+' paths'
+ if(!matches.length){
+  menu.textContent='No matches. Clear filters or search for a task such as speech.'
+  panel.replaceChildren();flow.replaceChildren();return
+ }
  let group
- for(const item of items){
+ for(const item of matches){
   if(group!==item.category)add(menu,'small',group=item.category)
   const b=add(menu,'button',item.name)
   b.value=item.id
   b.onclick=()=>{history.replaceState(null,'','#'+item.id);view(item);if(matchMedia('(max-width:760px)').matches)panel.focus()}
  }
- view(items.find(x=>x.id===location.hash.slice(1))||items[0])
+ view(matches.find(x=>x.id===location.hash.slice(1))||matches[0])
+ }
+ search.oninput=category.onchange=filter
+ document.querySelector('#clearFilters').onclick=()=>{category.value='';search.value='';filter();search.focus()}
+ filter()
 }).catch(()=>menu.textContent='Directory unavailable. Reload to try again.')

@@ -30,7 +30,15 @@ const maps=[
  node('Resolve','Human','Close the case after acknowledgement.','Acknowledged → resolved','Early resolution is denied.',route,supervisor)
  ],['01','12','03','25','54','47','76','69','9a','a8','8b','57'],[2,4,5],5],
  ['Offline sync',[capture,draft,node('Browser closed','Device','Only a completed local save can survive closure.','Saved draft → retained site data','A recording interrupted before stop is not guaranteed.',app,'Local only'),gate,sync,node('Reconnect','Device','Reopen the desk or let supported background sync wake the service worker.','Network available → consent check','Expired consent requires review.','docs/sw.js'),ai,validate,db],['01','12','25','54','43','36','67','78'],[],4],
- ['Sarvam flow',[],['01','12','03','14','25','36','47','58'],[0,1,2,3,4,5,6,7,8],4]
+ ['Sarvam flow',[],['01','12','03','14','25','36','47','58'],[0,1,2,3,4,5,6,7,8],4],
+ ['Security boundaries',[
+ node('Public demo','Device','Separate synthetic activities from consented input. Demo roles do not grant staff authority.','Fictional case → isolated session','No staff cookies accepted as demo roles.',app,'/simulation'),
+ node('Same origin','Server','Vercel forwards requests to the configured Worker.','Browser request → authenticated proxy request','Reject untrusted origins and missing configuration.','vercel/api/[endpoint].mjs','/api/list'),
+ node('Staff sign-in','Human','A provisioned identity fixes the account role. Public demo role switching is separate.','Access key → one-hour session','Expired identity requires sign-in.',route,'/api/switch'),
+ node('Quota ledger','Storage','Reserve shared costs before inference. Check session and client limits.','Estimated usage → daily and cumulative reservations','Reject unaffordable work before provider execution.','backend/providers.mjs','Internal D1 reservation'),
+ gate,node('Case scope','Server','Scope the record to its organization, worker or farmer allowlist.','Identity and case → permitted projection','Refuse out-of-scope actions.',route,'/api/list'),
+ ai,validate,release
+ ],['01','21','14','43','36','45','57','67','78'],[2,3,5],4]
 ]
 const palette={Device:'#dfead9',Storage:'#e2ebf6',Server:'#165139',External:'#ffe1bd',Human:'#f3ecc9'}
 const icons={Device:'M2 3H22V17H2Z M12 17V21M6 21H18',Server:'M2 3H22V10H2Z M2 14H22V21H2Z M6 6H8 M6 17H8',Human:'M7 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M3 22Q3 14 12 14T21 22',Storage:'M3 6C3 1 21 1 21 6V18C21 23 3 23 3 18Z M3 6C3 11 21 11 21 6 M3 12C3 17 21 17 21 12',External:'M2 12H5L8 4L12 20L16 6L19 12H22'}
@@ -91,7 +99,9 @@ function draw(index){
   if(n.id)add('a','Inspect service').href='/sarvam#'+n.id
  }
  groups.forEach((g,i)=>{
-  g.onmouseenter=g.onfocus=()=>focus(i)
+  // Scrolling a focused SVG node under a stationary pointer must not change selection.
+  g.onmouseenter=()=>{if(!at('canvas').contains(document.activeElement))focus(i)}
+  g.onfocus=()=>focus(i)
   g.onclick=()=>{focus(i);if(compact)at('node').scrollIntoView({block:'nearest'})}
   g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}}
  })
@@ -117,5 +127,5 @@ fetch('/api/integrations').then(r=>r.json()).then(items=>{
  const engine=node('Case engine','Server','Authorize each operation and bind it to the case version.','Role action → guarded provider request','Stop on an invalid version or missing allowance.')
  maps[3][1]=[capture,service('saaras'),validate,service('105b'),engine,service('mayura'),db,service('bulbul'),audio]
  maps[3][2]=['04','14','34','45','47','46','78','24']
- at('maps').lastChild.disabled=false
-}).catch(()=>at('maps').lastChild.textContent='Service map unavailable')
+ at('maps').children[3].disabled=false
+}).catch(()=>at('maps').children[3].textContent='Service map unavailable')
