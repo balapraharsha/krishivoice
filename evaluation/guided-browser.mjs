@@ -14,6 +14,7 @@ for(const width of [390,1440]){
  p.on('dialog',d=>d.accept())
  assert.equal((await p.goto(server.url+'/simulation')).status(),200)
  await p.waitForSelector('#play:enabled')
+ assert.equal(await p.getByRole('group',{name:'Stakeholder',exact:true}).count(),1)
  const click=id=>p.click('#'+id)
  const select=(id,v)=>p.selectOption('#'+id,v)
  const done=()=>p.waitForFunction(()=>document.querySelector('#state').dataset.state==='Completed')
