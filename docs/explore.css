@@ -1,0 +1,15 @@
+main{margin-top:36px}h1{font-size:clamp(38px,5vw,62px)}.explorer,.pair,.atlas{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(220px,1fr) minmax(0,3.1fr)}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.atlas{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#picker small{display:block;margin:16px 0 6px}#picker button{width:100%;text-align:left;border:0;background:none}
+button,.tools a{cursor:pointer;border:1px solid #b2c4af;border-radius:10px;padding:10px 14px;min-height:46px;font:inherit;color:#143a2b;background:white}
+#picker button:hover,button:hover{background:#e4eddc}#picker button[aria-pressed=true],button[aria-pressed=true]{background:#163d2c;color:white}
+#picker button[aria-pressed=true]::after{content:'→';float:right}
+#product section,#node{margin:0;padding:24px}#product article{padding:20px;margin:0}#product h3,#node h3{margin:4px 0 10px;font-size:21px}#product a,#node a{display:inline-block;margin:4px 14px 6px 0}
+#product dl,#node dl{font-size:16px;grid-template-columns:1fr 2fr;margin:12px 0}#product dt{color:#365c47;font-weight:bold}
+#product pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 monospace;margin:10px 0;max-height:310px;overflow:auto}
+#product audio{max-width:100%}#pathway,.tools{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 22px;align-items:center}
+#pathway span{padding:7px 14px;background:#e8ecdf;border-radius:22px;font-size:15px}#pathway .on{background:#174832;color:white}#pathway .on:before{content:'● ';color:#c5ea84}
+#canvas{border:1px solid #c5d6c2;border-radius:18px;background:radial-gradient(#dce6d7 1px,transparent 1px) 0 0/16px 16px,#fff;padding:6px}
+#canvas svg{display:block;width:100%;max-height:680px}#canvas g[role]{cursor:pointer}#canvas g[role]:focus rect{stroke:#ac4206;stroke-width:4px}
+#node{position:sticky;top:12px}#node a{color:#def4a8}#node p{margin-bottom:12px}#node h2{margin-top:6px}
+@media(max-width:760px){.explorer,.pair,.atlas{grid-template-columns:minmax(0,1fr)}#picker{display:flex;flex-wrap:wrap;gap:4px}#picker small{width:100%}#picker button{width:auto;font-size:15px;border:1px solid #bccdb5;padding:8px}#product dl,#node dl{display:block}#product dd,#node dd{margin-bottom:10px}#node{position:static}#canvas svg{max-height:none}.tools button{font-size:15px;padding:8px}}
+@media print{header,.tools,footer{display:none}#node{position:static}#canvas,article{break-inside:avoid}*{print-color-adjust:exact}}

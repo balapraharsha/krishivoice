@@ -1,0 +1,435 @@
+[
+  {
+    "id": "105b",
+    "name": "Sarvam 105B",
+    "model": "sarvam-105b",
+    "category": "Core workflow",
+    "flow": "Understand · Validate",
+    "role": "Worker",
+    "purpose": "Turn the transcript into quoted field observations for confirmation.",
+    "stages": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "endpoint": "/api/worker",
+    "method": "POST",
+    "action": "sync",
+    "service": "v2/chat/completions",
+    "source": "domain.mjs · observationRequest / parseObservation",
+    "request": "WAV via sync or text via text → source string + quote schema",
+    "response": "evidence object, nullable fields and review flags",
+    "input": {
+      "source": "धान की पत्तियाँ पीली हैं।"
+    },
+    "output": {
+      "crop": "धान",
+      "symptoms": "पत्तियाँ पीली हैं",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "पत्तियाँ",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "limitations": "Reject unquoted fields. Missing crop or symptom needs clarification. No diagnosis.",
+    "evidence": "evaluation/kv01-hi.json",
+    "receipt": {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 502,
+      "reservedMilli": 100,
+      "at": 1798521090,
+      "tokens": {
+        "input": 292,
+        "output": 108
+      }
+    },
+    "implementation": "Application code",
+    "verification": "Recorded on ffc77d7 · synthetic Hindi input",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": ""
+  },
+  {
+    "id": "saaras",
+    "name": "Saaras",
+    "model": "saaras:v4",
+    "category": "Core workflow",
+    "flow": "Capture",
+    "role": "Worker",
+    "purpose": "Transcribe a consented recording before extraction.",
+    "stages": [
+      5,
+      6
+    ],
+    "endpoint": "/api/worker",
+    "method": "POST",
+    "action": "sync",
+    "service": "speech-to-text",
+    "source": "backend/routes.mjs · sync",
+    "request": "16 kHz mono WAV, language",
+    "response": "source transcript",
+    "input": {
+      "lang": "hi-IN",
+      "fixture": "hi-IN.wav"
+    },
+    "output": "धान की पत्तियाँ पीली हैं।",
+    "limitations": "Keep the draft if the upload fails. Check the transcript before confirmation.",
+    "evidence": "evaluation/kv01-hi.json",
+    "receipt": {
+      "endpoint": "speech-to-text",
+      "status": 200,
+      "elapsedMs": 1410,
+      "reservedMilli": 32,
+      "at": 1798521090
+    },
+    "implementation": "Application code",
+    "verification": "Recorded on ffc77d7 · synthetic Hindi input",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": ""
+  },
+  {
+    "id": "mayura",
+    "name": "Mayura / Sarvam Translate",
+    "model": "mayura:v1",
+    "category": "Core workflow",
+    "flow": "Communicate",
+    "role": "Expert",
+    "purpose": "Compare a reference translation against the approved original.",
+    "stages": [
+      18
+    ],
+    "endpoint": "/api/expert",
+    "method": "POST",
+    "action": "translate",
+    "service": "translate",
+    "source": "backend/routes.mjs · translate",
+    "request": "case and target language",
+    "response": "translation text and warnings",
+    "input": {
+      "original": "रिपोर्ट में दर्ज: धान — पत्तियाँ पीली हैं.",
+      "target": "en-IN"
+    },
+    "output": {
+      "text": "ReportAdded: paddy – leaves yellowing.",
+      "warnings": []
+    },
+    "limitations": "An empty warning list does not certify a translation. The farmer hears the approved original.",
+    "evidence": "evaluation/kv01-hi.json",
+    "receipt": {
+      "endpoint": "translate",
+      "status": 200,
+      "elapsedMs": 1450,
+      "reservedMilli": 105,
+      "at": 1798521097
+    },
+    "implementation": "Application code",
+    "verification": "Recorded on ffc77d7 · synthetic Hindi input",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": ""
+  },
+  {
+    "id": "bulbul",
+    "name": "Bulbul",
+    "model": "bulbul:v3",
+    "category": "Core workflow",
+    "flow": "Communicate",
+    "role": "Farmer",
+    "purpose": "Read the approved message in the case language.",
+    "stages": [
+      19,
+      20
+    ],
+    "endpoint": "/api/farmer",
+    "method": "POST",
+    "action": "voice",
+    "service": "text-to-speech",
+    "source": "backend/routes.mjs · voice",
+    "request": "approved version → text, speaker, language",
+    "response": "WAV audio, cache state",
+    "input": {
+      "text": "रिपोर्ट में दर्ज: धान — पत्तियाँ पीली हैं.",
+      "speaker": "shubh",
+      "target_language_code": "hi-IN"
+    },
+    "output": {
+      "seconds": 2.986667,
+      "hashMatched": true
+    },
+    "limitations": "Reject a changed cache digest. No external delivery or pronunciation review.",
+    "evidence": "evaluation/kv01-hi.json",
+    "receipt": {
+      "endpoint": "text-to-speech",
+      "status": 200,
+      "elapsedMs": 1771,
+      "reservedMilli": 152,
+      "at": 1798521100
+    },
+    "implementation": "Application code",
+    "verification": "Recorded on ffc77d7 · synthetic Hindi input",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": ""
+  },
+  {
+    "id": "prism",
+    "name": "Prism",
+    "model": "sarvam-prism",
+    "category": "Optional desk",
+    "flow": "Validate · Coordinate",
+    "role": "Supervisor",
+    "purpose": "Compare clarification and routine review before assignment.",
+    "stages": [
+      "Desk review"
+    ],
+    "endpoint": "/api/supervisor",
+    "method": "POST",
+    "action": "review",
+    "service": "v2/systemone",
+    "source": "backend/routes.mjs · review",
+    "request": "confirmed case and routing alternatives",
+    "response": "review route, probabilities, reasons",
+    "input": {
+      "state": "confirmed",
+      "context": "Public synthetic desk sample, direct review API with missing time and location"
+    },
+    "output": {
+      "route": "clarify",
+      "providerRoute": "clarify",
+      "probabilities": {
+        "clarify": 0.5755544304847717,
+        "routine": 0.4244455397129059
+      },
+      "reasons": [
+        "Missing time",
+        "Missing location",
+        "Close Prism decision · check evidence"
+      ],
+      "model": "sarvam-prism"
+    },
+    "limitations": "A close decision requires a human. Scores refer to routing only.",
+    "evidence": "evaluation/phase7-public.json",
+    "implementation": "Application code",
+    "verification": "Public test on f1d2e0d",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": "api/token-factory/models/sarvam-prism"
+  },
+  {
+    "id": "document-ai",
+    "name": "Document AI",
+    "model": "Parse job",
+    "category": "Optional desk",
+    "flow": "Capture · Validate",
+    "role": "Worker",
+    "purpose": "Read a fictional soil inspection sheet and compare its lines with the case.",
+    "stages": [
+      "Inspection"
+    ],
+    "endpoint": "/api/worker",
+    "method": "POST",
+    "action": "parsePage",
+    "service": "doc-ai/v1/job/parse",
+    "source": "backend/routes.mjs · parsePage / resumePage",
+    "request": "English PNG up to 220 KB, case ID",
+    "response": "job state then OCR blocks",
+    "input": "Authored fictional English soil sampling sheet, synthetic review",
+    "output": "Soil sample sheet - fictional test\nCrop: cotton\nSymptoms: yellow leaves\nLocation: west fence\nSample date: 2026-12-15\nSoil pH: 6.4",
+    "limitations": "Resume a pending job. Review lines before attachment. No soil interpretation.",
+    "evidence": "evaluation/phase7-public.json",
+    "implementation": "Application code",
+    "verification": "Public test on f1d2e0d",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": "doc-ai/parse/response-format"
+  },
+  {
+    "id": "dictate",
+    "name": "Dictate",
+    "model": "v2/dictate",
+    "category": "Optional desk",
+    "flow": "Capture",
+    "role": "Worker",
+    "purpose": "Draft an inspection note while preserving the first transcript.",
+    "stages": [
+      "Inspection"
+    ],
+    "endpoint": "/api/worker",
+    "method": "POST",
+    "action": "dictate",
+    "service": "v2/dictate",
+    "source": "backend/routes.mjs · dictate",
+    "request": "WAV clip and case ID",
+    "response": "original, transcript, editable draft",
+    "input": "Hindi inspection recording · historical screenshot",
+    "output": "See the original note in the linked capture. No raw response retained here.",
+    "limitations": "Reject degraded or blank notes. Current availability untested.",
+    "evidence": "evidence/dictation.png",
+    "implementation": "Application code",
+    "verification": "Historical evidence only",
+    "access": "Same-origin session, active role and eligible case. Live consent and quota apply.",
+    "docs": ""
+  },
+  {
+    "id": "token-factory",
+    "name": "Token Factory",
+    "model": "gemma4",
+    "category": "Operator-assisted",
+    "flow": "Understand · Validate",
+    "role": "Evaluator",
+    "purpose": "Compare extraction on a second model outside the case engine.",
+    "stages": [
+      "Offline comparison"
+    ],
+    "endpoint": null,
+    "method": null,
+    "action": null,
+    "service": "v2/chat/completions",
+    "source": "evaluation/token-replay.mjs · compareSaved",
+    "request": "reference sentence",
+    "response": "extracted quote fields",
+    "input": "మొక్కజొన్న ఆకులపై మచ్చలు ఉన్నాయి",
+    "output": {
+      "crop": "ముక్కజొన్న",
+      "part": "ఆకులపై",
+      "symptoms": "ఆకులపై మచ్చలు ఉన్నాయి"
+    },
+    "limitations": "Two stored comparisons only. Disagreement never edits the case.",
+    "evidence": "evaluation/compare.json",
+    "implementation": "Separate operator workflow",
+    "verification": "Historical evidence only",
+    "access": "Operator access only. No public invocation.",
+    "docs": ""
+  },
+  {
+    "id": "voice-agents",
+    "name": "Voice Agents",
+    "model": "Samvaad simulator",
+    "category": "Operator-assisted",
+    "flow": "Capture · Coordinate",
+    "role": "Operator",
+    "purpose": "Test report intake and explicit farmer confirmation.",
+    "stages": [
+      "Simulator"
+    ],
+    "endpoint": null,
+    "method": null,
+    "action": null,
+    "service": "Samvaad tests",
+    "source": "backend/intake.mjs · intake",
+    "request": "simulated conversation and scoped tool arguments",
+    "response": "draft and confirmation audit",
+    "input": "cotton · पत्तों पर दाग · पत्ते · आज से",
+    "output": {
+      "audit": [
+        "draft",
+        "confirm"
+      ],
+      "confirmed": true
+    },
+    "limitations": "Scoped test tools only. No public phone deployment.",
+    "evidence": "evaluation/samvaad-persistence.json",
+    "implementation": "Separate operator workflow",
+    "verification": "Historical evidence only",
+    "access": "Operator access only. No public invocation.",
+    "docs": "voice-agents/build/tests"
+  },
+  {
+    "id": "content-studio",
+    "name": "Content Studio",
+    "model": "Dubbing",
+    "category": "Operator-assisted",
+    "flow": "Communicate",
+    "role": "Operator",
+    "purpose": "Prepare an instructional clip in a second language.",
+    "stages": [
+      "Training"
+    ],
+    "endpoint": null,
+    "method": null,
+    "action": null,
+    "service": "Dubbing job",
+    "source": "evaluation/dubbing.json · job evidence",
+    "request": "Hindi instructional audio",
+    "response": "Telugu audio export",
+    "input": {
+      "seconds": 1.6213125,
+      "sha256": "df1acaa649bc7c5067e217c9cf32c339dd2399f8483e9c317220015e98bd03cd"
+    },
+    "output": {
+      "seconds": 1.863560090702948,
+      "sha256": "cdcb1d2ca03712eeb4e0133b0829b9c16a29e49254248d0203de619c174b7011"
+    },
+    "limitations": "Incomplete exports stay private. Approved sample only.",
+    "evidence": "evaluation/dubbing.json",
+    "implementation": "Separate operator workflow",
+    "verification": "Historical evidence only",
+    "access": "Operator access only. No public invocation.",
+    "docs": "creative/api/dubbing/overview"
+  },
+  {
+    "id": "cowork",
+    "name": "Cowork",
+    "model": "Indus Cowork",
+    "category": "Operator-assisted",
+    "flow": "Coordinate",
+    "role": "Supervisor",
+    "purpose": "Summarize open inspection work from a synthetic export.",
+    "stages": [
+      "Daily briefing"
+    ],
+    "endpoint": null,
+    "method": null,
+    "action": null,
+    "service": "Cowork workspace",
+    "source": "evaluation/operations.json · manual export",
+    "request": "case references, states, territories",
+    "response": "reviewable digest",
+    "input": [
+      {
+        "reference": "KV-101",
+        "territory": "North",
+        "state": "assigned",
+        "overdue": true
+      },
+      {
+        "reference": "KV-102",
+        "territory": "North",
+        "state": "confirmed",
+        "overdue": false
+      },
+      {
+        "reference": "KV-103",
+        "territory": "South",
+        "state": "resolved",
+        "overdue": false
+      },
+      {
+        "reference": "KV-104",
+        "territory": "South",
+        "state": "assigned",
+        "overdue": false
+      }
+    ],
+    "output": {
+      "open": 3,
+      "closed": 1,
+      "north": [
+        "KV-101",
+        "KV-102"
+      ],
+      "south": [
+        "KV-104"
+      ]
+    },
+    "limitations": "Manual transfer. No automatic task or outbound action.",
+    "evidence": "evaluation/cowork.md",
+    "implementation": "Separate operator workflow",
+    "verification": "Historical evidence only",
+    "access": "Operator access only. No public invocation.",
+    "docs": "cowork/use-cases/overview"
+  }
+]

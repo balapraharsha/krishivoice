@@ -1,6 +1,8 @@
 {
   "framework": null,
   "rewrites": [
+    {"source":"/sarvam","destination":"/sarvam.html"},
+    {"source":"/api/integrations/:product","destination":"/api/integrations?product=:product"},
     {"source":"/architecture","destination":"/architecture.html"},
     {"source":"/showcase","destination":"/showcase.html"},
     {"source":"/known-limits","destination":"/known-limits.html"},

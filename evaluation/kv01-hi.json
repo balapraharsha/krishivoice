@@ -1,0 +1,63 @@
+{
+  "version": "ffc77d75bdf9548ec186801a9963100b3c710c4c",
+  "at": "2026-12-29T05:11:24.367Z",
+  "source": "धान की पत्तियाँ पीली हैं।",
+  "evidence": {
+    "crop": "धान",
+    "symptoms": "पत्तियाँ पीली हैं",
+    "time": null,
+    "location": null,
+    "severity": null,
+    "variety": null,
+    "stage": null,
+    "part": "पत्तियाँ",
+    "precision": null,
+    "area": null,
+    "unit": null,
+    "origin": null,
+    "uncertain": null
+  },
+  "update": "रिपोर्ट में दर्ज: धान — पत्तियाँ पीली हैं.",
+  "translation": "ReportAdded: paddy – leaves yellowing.",
+  "providerReceipts": [
+    {
+      "endpoint": "speech-to-text",
+      "status": 200,
+      "elapsedMs": 1410,
+      "reservedMilli": 32,
+      "at": 1798521090
+    },
+    {
+      "endpoint": "v2/chat/completions",
+      "status": 200,
+      "elapsedMs": 502,
+      "reservedMilli": 100,
+      "at": 1798521090,
+      "tokens": {
+        "input": 292,
+        "output": 108
+      }
+    },
+    {
+      "endpoint": "translate",
+      "status": 200,
+      "elapsedMs": 1450,
+      "reservedMilli": 105,
+      "at": 1798521097
+    },
+    {
+      "endpoint": "text-to-speech",
+      "status": 200,
+      "elapsedMs": 1771,
+      "reservedMilli": 152,
+      "at": 1798521100
+    }
+  ],
+  "audio": {
+    "duration": 2.986667,
+    "ended": true,
+    "digest": "9759eb66e296142ec812b9e461b7452672907af2e395706eb5b4e09beb9908e8",
+    "rms": 0.18710836835777603
+  },
+  "caseState": "resolved"
+}
