@@ -144,7 +144,17 @@ console.log('Guided browser journeys passed, isolated mock provider')
   const player=p.getByLabel('Archived synthetic recording of the report. Not generated in this run.')
   assert.equal(await player.isVisible(),true)
   assert.equal(await player.getAttribute('src'),'/proof/hi-IN.wav')
-  await player.evaluate(async audio=>{await audio.play();audio.pause()})
+  const resets=await player.evaluate(async audio=>{
+   const changes=new MutationObserver(()=>{})
+   changes.observe(audio,{attributes:true,attributeFilter:['src']})
+   await audio.play()
+   render(r)
+   const count=changes.takeRecords().length
+   changes.disconnect()
+   audio.pause()
+   return count
+  })
+  assert.equal(resets,0)
   assert.equal(await p.evaluate(()=>r.providerReceipts.length),0)
   await p.goto(local.url+'/simulation')
   await p.waitForSelector('#play:enabled')

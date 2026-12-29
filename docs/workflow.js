@@ -59,8 +59,10 @@ function render(data){
  const done=r.state==='Completed',wait=r.state==='Awaiting human approval'
  const clip=done&&r.mode==='synthetic'&&r.kind==='demo'&&r.lang!=='en-IN'&&Object.hasOwn(KV,r.lang)
  archivedReport.hidden=!clip
- if(clip)archivedPlayer.src='/proof/'+r.lang+'.wav'
- else if(archivedPlayer.hasAttribute('src')){
+ if(clip){
+  const src='/proof/'+r.lang+'.wav'
+  if(archivedPlayer.getAttribute('src')!==src)archivedPlayer.src=src
+ }else if(archivedPlayer.hasAttribute('src')){
   archivedPlayer.pause()
   archivedPlayer.removeAttribute('src')
   archivedPlayer.load()
