@@ -87,7 +87,12 @@ function render(data){
    if(!value)continue
    const tr=put(table,'tr','')
    put(tr,'th',label).scope='row'
-   put(tr,'td',value).dataset.original=''
+   const cell=put(tr,'td',value)
+   if(!['Case','Translation warnings','Review flags'].includes(label)){
+    cell.dataset.original=''
+    const language=label==='Reference only'?r.referenceLanguage:r.lang
+    if(language)cell.lang=language==='od-IN'?'or-IN':language
+   }
   }
   $('evidence').textContent=JSON.stringify({case:r.caseId,state:r.caseState,source:r.source,extracted:r.evidence,warnings:r.flags,approved:r.update,referenceLanguage:r.referenceLanguage,reference:r.translation,translationWarnings:r.translationWarnings,events:r.history},null,2)
  }
@@ -98,7 +103,7 @@ function render(data){
   $('summary').textContent='Case '+r.caseState+' · '+(r.duration/1000).toFixed(1)+' seconds'
   $('update').textContent=r.update||'Receipt unavailable'
   $('update').lang=r.outputLanguage||r.lang
-  $('audioNote').textContent=r.audioHash?'Bulbul speech · approved original. Acknowledgement was simulated.':'Synthetic demo · no speech requested.'
+  $('audioNote').textContent=r.audioHash?r.messageKind==='receipt'?'Receipt only · no crop or symptom readback.':'Bulbul speech · approved original. Acknowledgement was simulated.':'Synthetic demo · no speech requested.'
  }
  if(r.error)message(r.error+(Number.isFinite(r.retryAt)?' · Retry after '+new Date(r.retryAt).toLocaleString():' · Reset or run the no-credit demo.'))
  products()

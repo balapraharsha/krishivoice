@@ -1,5 +1,7 @@
 # Phase 7 integration audit
 
+[Deployment verification at f1d2e0d](evaluation/PHASE7.md) supersedes the local-only status of the soil, Prism and agent endpoint checks below. The external Samvaad simulator was not rerun.
+
 [Phase 6 public receipts](evaluation/phase6-public.json) come from Edge against f35f167. The visitor supplied synthetic inputs and simulated the four roles. The [integration lab](https://krishivoice-vercel.vercel.app/lab.html#products) also contains historical examples. A prior successful call does not prove current entitlement. None of the eleven rows has organizer-confirmed eligibility in this audit. The Open Initiative 05 submission should distinguish the six freshly exercised products, historical native Dictate use, operator tools and the simulator.
 
 | Product and implementation | Public use and evidence | Local coverage and failure boundary |

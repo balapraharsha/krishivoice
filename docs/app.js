@@ -32,6 +32,12 @@ const options=Object.values(KV).map(l=>'<option value="'+l.id+'">'+l.name+'</opt
 const chosen=()=>KV[$('lang').value]
 let advanced=false
 $('lang').innerHTML=options
+if(consentMode){
+ try{
+  const selected=localStorage.getItem('kv-interface')
+  if(['te','hi','en'].includes(selected))$('lang').value=selected+'-IN'
+ }catch{}
+}
 const score=globalThis.KV_RESULTS
 if(score){
  for(const row of score.languages)KV[row.lang].evaluation=row.completed?'synthetic workflow completed':'incomplete'

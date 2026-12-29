@@ -1,6 +1,111 @@
 // Interface strings only. Preserve report values, transcripts, scripts and approved messages.
 ;(()=>{
-const catalog=`What visible change did you observe?|आपने क्या बदलाव देखा?|మీరు ఏ మార్పు గమనించారు?
+const catalog=`Bulbul speech · approved original. Acknowledgement was simulated.|Bulbul ऑडियो · स्वीकृत मूल संदेश। प्राप्ति की पुष्टि अभ्यास के लिए थी।|Bulbul ఆడియో · ఆమోదించిన అసలు సందేశం. అందినట్లు నిర్ధారణ అనుకరణ మాత్రమే.
+Stop|रोकें|ఆపండి
+sample|नमूना|నమూనా
+confirm|पुष्टि|నిర్ధారణ
+assign|सौंपें|కేటాయింపు
+approve|अनुमोदन|ఆమోదం
+acknowledge|प्राप्ति की पुष्टि|అందినట్లు నిర్ధారణ
+reopen|फिर खोलें|తిరిగి తెరవండి
+sync|सिंक|సమకాలీకరణ
+text|पाठ|వచనం
+Demonstration supervisor|अभ्यास का पर्यवेक्षक|నమూనా పర్యవేక్షకుడు
+Demonstration farmer|अभ्यास का किसान|నమూనా రైతు
+Demonstration worker|अभ्यास का कर्मी|నమూనా సిబ్బంది
+Resolved case, version and history read back|बंद मामला, संस्करण और इतिहास फिर से जाँचे गए|పరిష్కరించిన కేసు, సంచిక, చరిత్రను తిరిగి తనిఖీ చేశాం
+Available in isolated farmer desk|निजी किसान कार्यस्थल में उपलब्ध|రైతు ప్రైవేట్ విభాగంలో అందుబాటులో ఉంది
+1 nearby match within 2 km · fictional locations · no automatic merge|2 किमी के अंदर 1 मिलती रिपोर्ट · काल्पनिक स्थान · अपने आप नहीं जोड़ा जाएगा|2 కి.మీ. లోపు ఒకే రకమైన నివేదిక · నమూనా ప్రదేశాలు · స్వయంగా కలపరు
+Fictional soil report · Wheat · uneven growth · sampling date missing. No laboratory analysis was performed.|काल्पनिक मिट्टी रिपोर्ट · गेहूँ · असमान वृद्धि · नमूने की तारीख नहीं है। कोई प्रयोगशाला जाँच नहीं हुई।|నమూనా నేల నివేదిక · గోధుమ · అసమాన పెరుగుదల · నమూనా తేదీ లేదు. ప్రయోగశాల పరీక్ష జరగలేదు.
+Clarification required. Open Workflow Lab to select exact source quotes.|स्पष्टीकरण चाहिए। मूल शब्द चुनने के लिए वर्कफ़्लो लैब खोलें।|స్పష్టత అవసరం. అసలు పదాలు ఎంచుకోవడానికి వర్క్‌ఫ్లో ల్యాబ్ తెరవండి.
+Soil sample · reported values only|मिट्टी का नमूना · केवल दर्ज किए गए मान|నేల నమూనా · నమోదు చేసిన విలువలు మాత్రమే
+Check soil pH|मिट्टी का pH जाँचें|నేల pH తనిఖీ చేయండి
+Check sample date|नमूने की तारीख जाँचें|నమూనా తేదీ తనిఖీ చేయండి
+I checked these entries against the original soil sheet. Missing values remain unknown.|मैंने इन प्रविष्टियों को मिट्टी की मूल रिपोर्ट से मिलाया। जो मान नहीं हैं वे अज्ञात रहेंगे।|ఈ వివరాలను అసలు నేల నివేదికతో పోల్చాను. లేని విలువలు తెలియనివిగానే ఉంటాయి.
+Close Prism decision|Prism के विकल्पों में कम अंतर|Prism ఎంపికల మధ్య తక్కువ తేడా
+Prism suggestion|Prism का सुझाव|Prism సూచన
+Review route|समीक्षा मार्ग|సమీక్ష మార్గం
+check evidence|प्रमाण जाँचें|ఆధారాలు చూడండి
+advisory only|केवल सुझाव|సూచన మాత్రమే
+Start with a synthetic case and simulated decisions.|काल्पनिक मामले और अभ्यास के लिए लिए गए निर्णयों से शुरू करें।|నమూనా కేసు, అనుకరణ నిర్ణయాలతో ప్రారంభించండి.
+30 language clips across 10 languages. Historical Day 4 evaluation · no agricultural field trial|10 भाषाओं में 30 क्लिप। चौथे दिन का पुराना मूल्यांकन · खेत में परीक्षण नहीं हुआ|10 భాషల్లో 30 క్లిప్‌లు. నాలుగో రోజు మూల్యాంకనం · క్షేత్ర పరీక్ష జరగలేదు
+Shared allowance|साझा शेष राशि|ఉమ్మడి మిగులు
+Mode|मोड|విధానం
+Manual live|लाइव कार्य स्वयं करें|స్వయంగా నమోదు చేయండి
+Rice leaf yellowing|धान की पत्तियाँ पीली होना|వరి ఆకులు పసుపుగా మారడం
+Cotton · insects on leaves|कपास · पत्तियों पर कीड़े|పత్తి · ఆకులపై పురుగులు
+Tomato leaf damage|टमाटर की पत्तियों को नुकसान|టమాటా ఆకులకు నష్టం
+Standing water|जलभराव|నిలిచిన నీరు
+Nearby reports|आसपास की रिपोर्ट|సమీప నివేదికలు
+Soil report review|मिट्टी की रिपोर्ट की समीक्षा|నేల నివేదిక పరిశీలన
+Offline capture|ऑफ़लाइन रिकॉर्डिंग|ఆఫ్‌లైన్ నమోదు
+Fictional case · simulated decisions · no Sarvam calls. Extra scenarios use English text.|काल्पनिक मामला · अभ्यास के निर्णय · Sarvam को कुछ नहीं भेजा जाएगा। बाकी उदाहरण अंग्रेज़ी में हैं।|నమూనా కేసు · అనుకరణ నిర్ణయాలు · Sarvamకు ఏమీ పంపరు. అదనపు ఉదాహరణలు ఆంగ్లంలో ఉంటాయి.
+Real Sarvam calls · synthetic recording · simulated people. English uploads are available in Workflow Lab.|वास्तविक Sarvam सेवा · कृत्रिम रिकॉर्डिंग · काल्पनिक भूमिकाएँ। अंग्रेज़ी ऑडियो वर्कफ़्लो लैब में अपलोड करें।|నిజమైన Sarvam సేవలు · కృత్రిమ రికార్డింగ్ · అనుకరణ పాత్రలు. ఆంగ్ల ఆడియోను వర్క్‌ఫ్లో ల్యాబ్‌లో అప్‌లోడ్ చేయండి.
+I agree to process this fictional example with Sarvam using shared credits. All decisions are simulated.|मैं साझा क्रेडिट से इस काल्पनिक उदाहरण को Sarvam में संसाधित करने की सहमति देता हूँ। सभी निर्णय अभ्यास के लिए हैं।|ఉమ్మడి క్రెడిట్లతో ఈ నమూనాను Sarvamలో ప్రాసెస్ చేయడానికి అంగీకరిస్తున్నాను. అన్ని నిర్ణయాలు అనుకరణ మాత్రమే.
+Archived provider receipts · no new processing or audio generation.|पुरानी सेवा रसीदें · नया अनुरोध या ऑडियो नहीं बनेगा।|పాత సేవా రసీదులు · కొత్త ప్రాసెసింగ్ లేదా ఆడియో తయారీ ఉండదు.
+Use your own authorized input in the desk.|कार्यक्षेत्र में अनुमति प्राप्त सामग्री का उपयोग करें।|పని విభాగంలో అనుమతి ఉన్న సమాచారాన్నే వాడండి.
+Record or upload an observation in the private live sandbox. You confirm the evidence and switch roles yourself. The staff workspace requires separate assigned credentials.|निजी लाइव परीक्षण में रिकॉर्ड या अपलोड करें। प्रमाण की पुष्टि और भूमिका बदलने का काम आप करेंगे। स्टाफ़ के लिए अलग कुंजी चाहिए।|ప్రైవేట్ ప్రత్యక్ష పరీక్షలో రికార్డ్ చేయండి లేదా అప్‌లోడ్ చేయండి. ఆధారాలను మీరే నిర్ధారించి పాత్రలు మార్చండి. సిబ్బందికి ప్రత్యేక కీ అవసరం.
+Previous|पिछला|వెనుకకు
+Ready|तैयार|సిద్ధం
+Reviewing|समीक्षा जारी|సమీక్షలో
+Follow one observation from the field to the farmer.|खेत से किसान तक एक रिपोर्ट का सफ़र देखें।|పొలం నుంచి రైతు వరకు ఒక నివేదిక ప్రయాణాన్ని చూడండి.
+Step through each checkpoint or let the journey play. You can pause to inspect the evidence.|एक बार में एक चरण देखें या पूरा सफ़र चलाएँ। प्रमाण देखने के लिए बीच में रोक सकते हैं।|ఒక్కో దశగా చూడండి లేదా మొత్తం ప్రయాణాన్ని నడపండి. ఆధారాలు చూడటానికి మధ్యలో ఆపవచ్చు.
+Fictional scenarios · No medical or agricultural advice · No external delivery|काल्पनिक उदाहरण · चिकित्सा या कृषि सलाह नहीं · बाहर कोई संदेश नहीं जाएगा|నమూనా ఉదాహరణలు · వైద్య లేదా వ్యవసాయ సలహా కాదు · బయటకు సందేశాలు పంపరు
+Observation captured|अवलोकन दर्ज हुआ|పరిశీలన నమోదైంది
+Check the evidence|प्रमाण जाँचें|ఆధారాలు తనిఖీ చేయండి
+Confirmed field report|पुष्ट फ़ील्ड रिपोर्ट|నిర్ధారించిన క్షేత్ర నివేదిక
+Inspection assigned|निरीक्षण सौंपा गया|తనిఖీ కేటాయించారు
+Review recorded|समीक्षा दर्ज हुई|సమీక్ష నమోదైంది
+Message approved|संदेश स्वीकृत|సందేశం ఆమోదించారు
+Farmer audio ready|किसान का ऑडियो तैयार|రైతు కోసం ఆడియో సిద్ధం
+Farmer inbox|किसान के संदेश|రైతు సందేశాలు
+Acknowledgement recorded|प्राप्ति की पुष्टि दर्ज हुई|అందినట్లు నమోదైంది
+Case resolved|मामला सुलझ गया|కేసు పరిష్కారమైంది
+Resolution recorded|समाधान दर्ज हुआ|పరిష్కారం నమోదైంది
+No audio generated in this mode.|इस मोड में ऑडियो नहीं बनता।|ఈ విధానంలో ఆడియో తయారు కాదు.
+Archived text only.|केवल पुराना पाठ।|పాత వచనం మాత్రమే.
+Approved original · reference translation is for review only.|स्वीकृत मूल संदेश · अनुवाद केवल समीक्षा के लिए है।|ఆమోదించిన అసలు సందేశం · అనువాదం సమీక్షకు మాత్రమే.
+Receipt only · no crop or symptom readback.|केवल प्राप्ति की पुष्टि · फसल या लक्षण नहीं पढ़े गए।|అందినట్లు నిర్ధారణ మాత్రమే · పంట లేదా లక్షణాలు చదవలేదు.
+Backend operation|सर्वर की कार्रवाई|సర్వర్ చర్య
+Simulated human action|मानवीय कार्रवाई का अभ्यास|మానవ చర్య అనుకరణ
+Session report ready|सत्र की रिपोर्ट तैयार|సెషన్ నివేదిక సిద్ధం
+Demo agronomist|अभ्यास के कृषि विशेषज्ञ|నమూనా వ్యవసాయ నిపుణుడు
+Journey progress|यात्रा की प्रगति|ప్రయాణ పురోగతి
+Synthetic sample recording|कृत्रिम नमूना रिकॉर्डिंग|కృత్రిమ నమూనా రికార్డింగ్
+Synthetic Telugu recording|कृत्रिम तेलुगु रिकॉर्डिंग|కృత్రిమ తెలుగు రికార్డింగ్
+Delete this demonstration workspace and reset?|इस अभ्यास का डेटा मिटाकर फिर से शुरू करें?|ఈ నమూనా పని విభాగాన్ని తొలగించి మళ్లీ ప్రారంభించాలా?
+Confirm permission before live processing.|लाइव प्रक्रिया से पहले अनुमति दें।|ప్రత్యక్ష ప్రాసెసింగ్ ముందు అనుమతి ఇవ్వండి.
+Choose the supported entry|प्रमाण के अनुसार विकल्प चुनें|ఆధారానికి సరిపోయే ఎంపికను ఎంచుకోండి
+Choose…|चुनें…|ఎంచుకోండి…
+Check the source again. Only confirmed details can continue.|स्रोत फिर से जाँचें। केवल पुष्ट विवरण के साथ आगे बढ़ें।|మూలాన్ని మళ్లీ చూడండి. నిర్ధారించిన వివరాలతోనే ముందుకు వెళ్లండి.
+Language support|भाषा सहायता|భాషల మద్దతు
+Menus are available in English, Hindi and Telugu. Report language is separate. Switching menus keeps your original words and audio.|मेनू अंग्रेज़ी, हिन्दी और तेलुगु में हैं। रिपोर्ट की भाषा अलग है। मेनू बदलने से मूल शब्द और ऑडियो नहीं बदलते।|మెనూలు ఆంగ్లం, హిందీ, తెలుగులో ఉన్నాయి. నివేదిక భాష వేరు. మెనూ భాష మార్చినా అసలు మాటలు, ఆడియో మారవు.
+Other languages have synthetic speech tests only. Native-speaker review is incomplete. Technical logs may stay in English.|अन्य भाषाओं में केवल कृत्रिम आवाज़ से जाँच हुई है। मातृभाषी समीक्षा अधूरी है। तकनीकी विवरण अंग्रेज़ी में रह सकते हैं।|ఇతర భాషలకు కృత్రిమ స్వరంతో మాత్రమే పరీక్షలు జరిగాయి. మాతృభాష మాట్లాడేవారి సమీక్ష అసంపూర్ణం. సాంకేతిక వివరాలు ఆంగ్లంలో ఉండవచ్చు.
+The worker reported dry lower leaves. Ask which crop. The fictional worker confirms maize. Include that reply?|कर्मी ने नीचे की सूखी पत्तियों की सूचना दी। फसल पूछने पर उन्होंने मक्का बताया। कौन सा उत्तर दर्ज करें?|కింది ఆకులు ఎండిపోయాయని సిబ్బంది తెలిపారు. ఏ పంట అని అడిగితే మొక్కజొన్న అని చెప్పారు. ఏ సమాధానం నమోదు చేయాలి?
+Nearby observations can be separate incidents. Keep the reports separate for supervisor review?|पास की रिपोर्टें अलग घटनाएँ हो सकती हैं। क्या उन्हें पर्यवेक्षक की समीक्षा के लिए अलग रखें?|సమీప నివేదికలు వేర్వేరు ఘటనలు కావచ్చు. పర్యవేక్షకుల సమీక్ష కోసం విడిగా ఉంచాలా?
+Check the fictional soil report against the crop observation. Record the visible sign only?|नमूना मिट्टी रिपोर्ट की तुलना खेत के अवलोकन से करें। कौन सा विवरण प्रमाणित है?|నమూనా నేల నివేదికను పంట పరిశీలనతో పోల్చండి. ఏ వివరానికి ఆధారం ఉంది?
+This synthetic draft is on this device. Reconnect and send it to the demonstration workspace?|नमूना मसौदा इस उपकरण पर है। कनेक्शन मिलने पर अभ्यास कार्यस्थल में भेजें?|నమూనా ముసాయిదా ఈ పరికరంలో ఉంది. మళ్లీ కనెక్ట్ అయ్యాక నమూనా పని విభాగానికి పంపాలా?
+Saved on this device · simulated network interruption. The next step needs a connection.|इस उपकरण पर सहेजा गया · नेटवर्क रुकने का अभ्यास। अगले चरण के लिए इंटरनेट चाहिए।|ఈ పరికరంలో భద్రపరిచాం · నెట్‌వర్క్ అంతరాయం అనుకరణ. తదుపరి దశకు ఇంటర్నెట్ అవసరం.
+Sampling date unknown|नमूना लेने की तारीख अज्ञात|నమూనా తీసిన తేదీ తెలియదు
+Sample collected today|आज नमूना लिया गया|నమూనా ఈరోజు తీసుకున్నారు
+Keep separate for review|समीक्षा के लिए अलग रखें|సమీక్షకు విడిగా ఉంచండి
+Automatically merge|अपने आप मिलाएँ|స్వయంచాలకంగా కలపండి
+Maize|मक्का|మొక్కజొన్న
+Rice|धान|వరి
+A Workflow Lab case already exists. Open Workflow Lab to continue it or reset this session.|वर्कफ़्लो लैब में एक मामला है। उसे जारी रखने के लिए लैब खोलें या सत्र रीसेट करें।|వర్క్‌ఫ్లో ల్యాబ్‌లో కేసు ఉంది. కొనసాగించడానికి ల్యాబ్ తెరవండి లేదా సెషన్ రీసెట్ చేయండి.
+Check the quoted fields against the source.|दर्ज अंशों को मूल रिपोर्ट से मिलाएँ।|నమోదైన వివరాలను మూలంతో పోల్చండి.
+Observation record only. No field inspection.|केवल अवलोकन का रिकॉर्ड। खेत का निरीक्षण नहीं हुआ।|పరిశీలన నమోదు మాత్రమే. క్షేత్ర తనిఖీ జరగలేదు.
+Check report identifier|रिपोर्ट की पहचान संख्या जाँचें|నివేదిక గుర్తింపు సంఖ్య తనిఖీ చేయండి
+Uncertainty changed|अनिश्चितता का अर्थ बदला|అనిశ్చితి అర్థం మారింది
+Stakeholder|भूमिका|పాత్ర
+Original evidence|मूल प्रमाण|అసలు ఆధారాలు
+Technical details may use English. Report content stays in its original language.|तकनीकी विवरण अंग्रेज़ी में हो सकते हैं। रिपोर्ट अपनी मूल भाषा में रहती है।|సాంకేతిక వివరాలు ఆంగ్లంలో ఉండవచ్చు. నివేదిక అసలు భాషలోనే ఉంటుంది.
+Still connecting. Reload to check the saved journey. No run starts automatically.|कनेक्शन बन रहा है। सहेजी गई यात्रा देखने के लिए पेज फिर खोलें। प्रक्रिया अपने आप शुरू नहीं होगी।|కనెక్షన్ కోసం వేచి ఉన్నాం. భద్రపరిచిన ప్రయాణాన్ని చూడటానికి మళ్లీ లోడ్ చేయండి. ప్రక్రియ స్వయంగా ప్రారంభం కాదు.
+Select a saved recording to inspect its results.|नतीजे देखने के लिए सेव की गई रिकॉर्डिंग चुनें।|ఫలితాల కోసం భద్రపరిచిన రికార్డింగ్‌ను ఎంచుకోండి.
+Run|प्रक्रिया|ప్రక్రియ
+Expert review · simulated|विशेषज्ञ समीक्षा · अभ्यास|నిపుణుల సమీక్ష · అనుకరణ
+Receipt only|केवल प्राप्ति की पुष्टि|అందినట్లు నిర్ధారణ మాత్రమే
+What visible change did you observe?|आपने क्या बदलाव देखा?|మీరు ఏ మార్పు గమనించారు?
 Confirm that these details describe one incident.|पुष्टि करें कि ये विवरण एक ही घटना के हैं।|ఈ వివరాలన్నీ ఒకే ఘటనకు సంబంధించినవని నిర్ధారించండి.
 Reconnect before extraction. Keep this page open to retain your text.|पहले इंटरनेट से जुड़ें। अपना पाठ रखने के लिए पेज खुला रखें।|ముందు ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి. రాసినది పోకుండా ఈ పేజీ తెరిచి ఉంచండి.
 Choose your assigned role. A personal staff key is required to sign in.|अपनी निर्धारित भूमिका चुनें। साइन इन करने के लिए व्यक्तिगत स्टाफ़ कुंजी चाहिए।|మీకు కేటాయించిన పాత్రను ఎంచుకోండి. ప్రవేశించడానికి వ్యక్తిగత సిబ్బంది కీ అవసరం.
@@ -571,6 +676,9 @@ const original=new WeakMap()
 function translate(s){
  if(lang==='en')return s
  const key=clean(s)
+ const summary=key.match(/^Case (resolved|approved|acknowledged) · ([0-9.]+) s · ([0-9]+) provider receipts$/)
+ if(summary)return t('Case')+' '+t(summary[1])+' · '+summary[2]+(lang==='hi'?' सेकंड · ':' సెకన్లు · ')+summary[3]+(lang==='hi'?' सेवा रसीदें':' సేవా రసీదులు')
+ if(key.includes(' → '))return key.split(' → ').map(t).join(' → ')
  const count=key.match(/^(\d+) shown$/)
  if(count)return count[1]+(lang==='te'?' చూపిస్తున్నాం':' दिखाए गए')
  const quote=key.match(/^Check against the original · (\d+) quoted fields · unknowns need review$/)
@@ -601,7 +709,7 @@ function translate(s){
 function apply(node){
  const el=node.parentElement
  if(!el||el.closest('script,style,pre,code,blockquote,textarea,svg,[data-original],#update,#quoteSource,#readback,#interface,#lang,.grid [lang]'))return
- if(el.closest('#cases')&&!el.closest('button,summary,label,option,.status,small,b,[data-label]'))return
+ if(el.closest('#cases')&&node.data.trim()!=='No cases here yet.'&&!el.closest('button,summary,label,option,.status,small,b,[data-label]'))return
  if(el.closest('#cases summary')&&node.data.includes(' · ')&&!messages.has(clean(node.data)))return
  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.text
  const memo=original.get(node)
@@ -624,25 +732,43 @@ function render(root){
   }
  }
 }
+const page=document.querySelector('#journey')?'Guided Journey':
+ document.querySelector('#capture')||location.pathname.includes('workspace')?'Workspace':
+ document.querySelector('.hero')?'From Field Voice to Field Action.':
+ document.querySelector('#intro h1')?'Workflow Lab':'Intelligence Lab'
 const host=document.querySelector('header')||document.body
 const view=document.createElement('div')
 view.id='interface'
 view.innerHTML='<select aria-label="Interface language / भाषा / భాష"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select><button type="button" hidden></button>'
 host.append(view)
+const help=document.createElement('details')
+help.id='language-support'
+help.innerHTML='<summary>Language support</summary><p>Menus are available in English, Hindi and Telugu. Report language is separate. Switching menus keeps your original words and audio.</p><p>Other languages have synthetic speech tests only. Native-speaker review is incomplete. Technical logs may stay in English.</p>'
+const anchor=document.querySelector('#intro')||document.querySelector('main')
+if(document.querySelector('#journey'))document.querySelector('#notice').after(help)
+else if(document.querySelector('#capture'))document.querySelector('#tip').after(help)
+else if(document.querySelector('.hero .caption'))document.querySelector('.hero .caption').after(help)
+else if(anchor)anchor.append(help)
 const picker=view.querySelector('select'),install=view.querySelector('button')
 const style=document.createElement('style')
-style.textContent='#interface{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}#interface select,#interface button{margin:0;width:auto;min-height:44px;max-width:100%;font:500 16px system-ui;padding:7px 10px;color:#173c2c;background:#fdfdf7;border:1px solid #82966a;border-radius:10px}#interface button[hidden]{display:none}header{flex-wrap:wrap}html:not(:lang(en)) :is(h1,h2,h3,small,p,a,button,summary,label){letter-spacing:normal;line-height:1.45;overflow-wrap:anywhere}html:not(:lang(en)) :is(h1,h2,h3,a,button,summary,label,select,section,article,div){min-width:0;max-width:100%}html:not(:lang(en)) .hero h1{font-size:clamp(34px,5vw,72px)}'
+style.textContent='html:not(:lang(en)) :is(body,h1,h2,h3,p,a,button,summary,select,label,option,strong,small,input,textarea),[data-original],blockquote,#lang,#interface select{font-family:Indic,Manrope,system-ui,sans-serif}#language-support{color:#193e30;background:#f5f6eb;font:normal 15px/1.5 system-ui;padding:6px 12px;border-radius:10px;margin:8px auto;max-width:1080px;text-align:left}#language-support summary{cursor:pointer;padding:6px 0;font-weight:600}#language-support p{font:inherit;color:inherit;margin:6px 0}#interface{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}#interface select,#interface button{margin:0;width:auto;min-height:44px;max-width:100%;font:500 16px Indic,system-ui;padding:7px 10px;color:#173c2c;background:#fdfdf7;border:1px solid #82966a;border-radius:10px}#interface button[hidden]{display:none}header{flex-wrap:wrap}html:not(:lang(en)) :is(h1,h2,h3,small,p,a,button,summary,label){letter-spacing:normal;line-height:1.45;overflow-wrap:anywhere}html:not(:lang(en)) :is(h1,h2,h3,a,button,summary,label,select,section,article,div){min-width:0;max-width:100%}html:not(:lang(en)) .hero h1{font-size:clamp(34px,5vw,72px)}'
 document.head.append(style)
 function change(){
  document.documentElement.lang=lang
  dispatchEvent(new Event('kv-language'))
  picker.value=lang
  install.textContent=t('Install app')
- const heading=document.querySelector('.hero h1,#intro h1')?.textContent
- if(heading)document.title='KrishiVoice · '+t(document.querySelector('.hero')?'Who are you?':'Workflow Lab')
- else document.title=t(document.querySelector('#capture')?'KrishiVoice Workspace':'Intelligence Lab')
+ document.title='KrishiVoice · '+t(page)
  render(document.body)
 }
+function restoreLanguage(){
+ try{
+  const next=localStorage.getItem('kv-interface')||'en'
+  if(langs.includes(next)&&lang!==next){lang=next;change()}
+ }catch{}
+}
+addEventListener('storage',e=>{if(e.key==='kv-interface'||e.key===null)restoreLanguage()})
+addEventListener('pageshow',e=>{if(e.persisted)restoreLanguage()})
 picker.onchange=()=>{
  lang=picker.value
  try{localStorage.setItem('kv-interface',lang)}catch{}

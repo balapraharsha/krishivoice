@@ -1,5 +1,5 @@
 importScripts('./locales.js','./policy.js','./delivery.js')
-const shell='krishivoice-v43'
+const shell='krishivoice-v44'
 const files=['./workspace','./case-view.js','./delivery.js','./icon-192.png','./icon-512.png','./ui.js','./latin.woff2', './devanagari.woff2', './bengali.woff2', './gurmukhi.woff2', './gujarati.woff2', './oriya.woff2', './tamil.woff2', './telugu.woff2', './kannada.woff2', './malayalam.woff2', './theme.css','./brand.css','./wordmark-light.svg','./field.webp', './','./workspace.css','./capture.js','./policy.js','./ops.js','./desk.html','./locales.js','./results.js','./app.js','./sandbox.js','./icon.svg','./manifest.webmanifest']
 self.oninstall=e=>e.waitUntil(caches.open(shell).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{

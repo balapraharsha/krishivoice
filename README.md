@@ -31,7 +31,13 @@ It is not a chatbot and does not diagnose disease. Every extracted value must be
 
 **Works offline:** recording, saving and replaying drafts, and the synthetic rehearsal. **Needs a connection:** all Sarvam processing and the Workflow Lab.
 
+## Interface and report languages
+
+Choose English, हिन्दी or తెలుగు in the header. The multilingual candidate keeps menus in sync across tabs. Report language is independent. The interface switch preserves what was recorded, confirmed and approved. Additional report languages have historical synthetic examples only. Technical evidence can include English. Native-speaker validation remains incomplete.
+
 ## Public verification
+
+[Phase 7 public tests](evaluation/PHASE7.md) cover the reviewed soil record, missing-context routing, scoped status and three synthetic speech journeys. [Raw receipts](evaluation/phase7-public.json) distinguish case-specific audio from a generic Telugu receipt.
 
 [Phase 6 execution evidence](evaluation/phase6-public.json) records a resolved typed case, an offline virtual microphone draft and a reviewed soil sample sheet. Six products returned fresh provider receipts. The [Phase 7 audit](SARVAM_INTEGRATIONS.md#phase-7-integration-audit) separates those calls from earlier demonstrations, local tests and operator workflows.
 
@@ -283,7 +289,7 @@ All speech was synthetic. No human speaker, native-speaker reviewer or agronomis
 
 | Measure | Result | Sample |
 |---|---|---|
-| Automated tests | 242 Node and 14 Python | Integration candidate |
+| Automated tests | 243 Node and 14 Python | Multilingual candidate |
 | Exact field match, development set | 28 of 30 | 10 languages, one sentence each, 3 fields |
 | Exact field match, unseen set | 4 of 6 | 2 recordings |
 | Word error rate, development set | 10.3% | 39 words |

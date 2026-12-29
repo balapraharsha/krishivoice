@@ -38,13 +38,15 @@ const append=(target,tag,str)=>{
  return node
 }
 for(const l of Object.values(KV))el('lang').add(new Option(l.name,l.id))
-el('lang').value='hi-IN'
+let initial='hi-IN'
+try{if(localStorage.getItem('kv-interface')==='te')initial='te-IN'}catch{}
+el('lang').value=initial
 for(const role of roles)append(el('roles'),'span',role)
 function setup(){
  const mode=value('mode'),live=mode==='live',manual=mode==='manual'
  if(mode!=='synthetic')el('scenario').value='rice'
  if(fixed())el('lang').value='en-IN'
- if(live&&value('lang')==='en-IN')el('lang').value='hi-IN'
+ if(live&&value('lang')==='en-IN')el('lang').value=initial
  el('lang').querySelector('[value="en-IN"]').disabled=live
  show('journey',!manual)
  show('manual',manual)
@@ -53,6 +55,7 @@ function setup(){
  text('notice',manual?'Use your own authorized input in the desk.':historyMode()?'Archived provider receipts · no new processing or audio generation.':live?'Real Sarvam calls · synthetic recording · simulated people. English uploads are available in Workflow Lab.':'Fictional case · simulated decisions · no Sarvam calls. Extra scenarios use English text.')
  const sample=samples[value('scenario')]
  const l=KV[value('lang')]
+ el('source').lang=l.id==='od-IN'?'or-IN':l.id
  text('source',historyMode()?'Select a saved recording to inspect its results.':sample?value('scenario')==='missing'?sample[1]:sample.join(' · '):l.source)
  show('preview',!sample&&!historyMode()&&l.id!=='en-IN')
  show('source',true)
@@ -97,6 +100,7 @@ function render(){
  text('role',roles[role])
  Array.from(el('roles').children).forEach((n,i)=>n.classList.toggle('active',i===role))
  text('title',frame?.label||last?.name||'Record a field report')
+ el('note').toggleAttribute('data-original',!!last&&[11,14,17].includes(last.number))
  text('note',archived?'Historical evidence':last?[last.type,last.output].join(' · '):'')
  text('source',d?.source||pending?.text||samples[value('scenario')]?.join(' · ')||KV[value('lang')].source)
  show('source',role!==3)
@@ -108,8 +112,7 @@ function render(){
  view.replaceChildren()
  if(d){
   if(role!==3&&d.history?.length){
-   const line=append(view,'p',d.history.map(h=>h.action).join(' → '))
-   line.dataset.original=''
+   append(view,'p',d.history.map(h=>h.action).join(' → '))
   }
   if(role===1){
    append(view,'strong',d.caseState==='resolved'?'Resolution recorded':'Supervisor queue')
@@ -126,7 +129,8 @@ function render(){
  if(el('preview').hidden)el('preview').pause()
  show('farmer',!!d?.update)
  text('update',d?.update)
- el('update').lang=l.id
+ el('update').lang=l.id==='od-IN'?'or-IN':l.id
+ el('translation').lang=d?.referenceLanguage|| (l.id==='en-IN'?'hi-IN':'en-IN')
  show('reference',role!==3&&!!d?.translation)
  text('translation',d?.translation)
  text('warnings',(d?.translationWarnings||[]).join(' · '))
@@ -144,7 +148,10 @@ function render(){
  for(const e of events.reverse()){
   const li=append(feed,'li',e.name)
   append(li,'small',new Date(e.end).toLocaleTimeString()+' · '+e.type+' · '+e.status)
-  if(e.output)append(li,'span',e.output).dataset.original=''
+  if(e.output){
+   const line=append(li,'span',e.output)
+   if(![11,21,22,23,24,25].includes(e.number))line.dataset.original=''
+  }
  }
  text('receipts',d?JSON.stringify({id:d.id,started:d.started,history:d.history,receipts:d.providerReceipts,failures:d.failures,events:d.events?.filter(e=>e.end!=null)},null,2):'')
  controls()
