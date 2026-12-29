@@ -1,0 +1,115 @@
+{
+  "syntheticTelugu": {
+    "lang": "te-IN",
+    "version": "a79d5fe9dd4515ba711b88e02258b8006d8b51cb",
+    "at": "2026-12-29T03:33:11.868Z",
+    "pre": 7204,
+    "errors": [],
+    "id": "478dd9c9-fa25-bf7f-6d86-c6bb45a24d14",
+    "state": "Completed",
+    "step": 26,
+    "duration": 20013,
+    "caseState": "resolved",
+    "providerReceipts": [
+      {
+        "endpoint": "speech-to-text",
+        "status": 200,
+        "elapsedMs": 1253,
+        "reservedMilli": 32,
+        "at": 1798515197
+      },
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1059,
+        "reservedMilli": 100,
+        "at": 1798515197,
+        "tokens": {
+          "input": 242,
+          "output": 75
+        }
+      },
+      {
+        "endpoint": "translate",
+        "status": 200,
+        "elapsedMs": 948,
+        "reservedMilli": 248,
+        "at": 1798515205
+      },
+      {
+        "endpoint": "text-to-speech",
+        "status": 200,
+        "elapsedMs": 2837,
+        "reservedMilli": 357,
+        "at": 1798515207
+      }
+    ],
+    "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+    "evidence": {
+      "crop": "వరి",
+      "symptoms": "పసుపుగా ఉన్నాయి",
+      "time": null,
+      "location": null,
+      "severity": null,
+      "variety": null,
+      "stage": null,
+      "part": "ఆకులు",
+      "precision": null,
+      "area": null,
+      "unit": null,
+      "origin": null,
+      "uncertain": null
+    },
+    "update": "పంట: వరి. లక్షణం: ఆకులు పసుపుగా ఉన్నాయి. నివేదిక నమోదైంది. తదుపరి దశ సమీక్ష. కారణం నిర్ధారణ కాలేదు.",
+    "translation": "Crop: Paddy. Symptoms: Leaves are yellow. The report has been recorded. Next Step - Review. The cause was not determined.",
+    "translationWarnings": [
+      "Uncertainty changed"
+    ],
+    "audioHash": "0b01d6d53193ace4655a5b519fe0bf97ad67cb7872bfc1151435c52ddba39872",
+    "messageKind": "observation",
+    "outputLanguage": "te-IN",
+    "specific": true,
+    "audio": {
+      "duration": 8.533333,
+      "ended": true,
+      "digest": "0b01d6d53193ace4655a5b519fe0bf97ad67cb7872bfc1151435c52ddba39872",
+      "rms": 0.18532553415020497
+    },
+    "report": true,
+    "persisted": true,
+    "sameAudio": true,
+    "post": 6467
+  },
+  "ui": [
+    {
+      "width": 390,
+      "language": "te",
+      "at": "2026-12-29T03:34:06.092Z",
+      "id": "cef9f24e-e5a7-3f0a-3d8b-34b257c22d80",
+      "errors": [],
+      "checks": [
+        "en hi te navigation on five routes",
+        "Indic font load",
+        "zero horizontal overflow",
+        "draft and case text preserved",
+        "cross-tab switching",
+        "reload"
+      ]
+    },
+    {
+      "width": 1440,
+      "language": "hi",
+      "at": "2026-12-29T03:34:28.383Z",
+      "id": "5602624c-de02-2580-c4ac-093bc54a933f",
+      "errors": [],
+      "checks": [
+        "en hi te navigation on five routes",
+        "Indic font load",
+        "zero horizontal overflow",
+        "draft and case text preserved",
+        "cross-tab switching",
+        "reload"
+      ]
+    }
+  ]
+}
