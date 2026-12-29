@@ -130,9 +130,10 @@ Thanks to Sarvam AI, Cloudflare, Vercel, the Node.js and SQLite communities, Pla
 
 <p align="center">Team Codorithm brings together AI engineering and product development to build meaningful, accessible technology for India's agricultural ecosystem. KrishiVoice reflects our commitment to multilingual intelligence, responsible AI and practical innovation.</p>
 
+<div align="center">
 <table>
   <tr>
-    <td width="50%" align="center" valign="top">
+    <td width="430" align="center" valign="top">
       <br>
       <a href="https://github.com/balapraharsha"><img src="https://avatars.githubusercontent.com/u/172935978?s=192&amp;v=4" width="96" height="96" alt="Mannepalli Bala Praharsha on GitHub"></a>
       <h3>Mannepalli Bala Praharsha</h3>
@@ -141,7 +142,7 @@ Thanks to Sarvam AI, Cloudflare, Vercel, the Node.js and SQLite communities, Pla
       <a href="https://linkedin.com/in/mannepalli-bala-praharsha"><img src="hackathon/team/linkedin.svg" width="98" alt="LinkedIn · Mannepalli Bala Praharsha"></a>
       <a href="mailto:balapraharsha.m@gmail.com"><img src="hackathon/team/email.svg" width="98" alt="Email · Mannepalli Bala Praharsha"></a>
     </td>
-    <td width="50%" align="center" valign="top">
+    <td width="430" align="center" valign="top">
       <br>
       <a href="https://github.com/rakeshpydi"><img src="https://avatars.githubusercontent.com/u/234621906?s=192&amp;v=4" width="96" height="96" alt="Rakesh Sankar Pydi on GitHub"></a>
       <h3>Rakesh Sankar Pydi</h3>
@@ -152,6 +153,7 @@ Thanks to Sarvam AI, Cloudflare, Vercel, the Node.js and SQLite communities, Pla
     </td>
   </tr>
 </table>
+</div>
 
 <p align="center"><strong>Built by Team Codorithm for the Sarvam AI Year-End Hackathon 2026.</strong><br>
 <em>From field voices to verified agricultural action.</em></p>
