@@ -22,7 +22,7 @@ for(const row of trials){
 const register=[
  ['Saaras','Live-tested','Worker WAV → transcript · 10/10. Failed sync retains the draft.','evaluation/day3.json'],
  ['Sarvam 105B','Live-tested','Quoted facts and inspection focus · 10 extractions. Invalid structure requires review.','domain.mjs'],
- ['Prism','Live-tested','Public millet case · 59.4% routine and 40.6% clarify. The new desk requests a human check below 60%. This is an advisory rule, not measured accuracy.','evaluation/phase6-public.json'],
+ ['Prism','Live-tested','Public sample · missing time and location. Prism chose clarification at 57.6%. The desk flagged a close decision and kept the case confirmed.','evaluation/phase7-public.json'],
  ['Mayura','Live-tested','10 English report translations. Review numbers, wording and warnings before use.','evaluation/day3.json'],
  ['Bulbul','Live-tested','20 WAV outputs. Use approved written text if synthesis fails.','evaluation/day3.json'],
  ['Document AI','Live-tested','Worker → Inspection document. A synthetic soil sheet was parsed and attached. Check the original before confirming dates or pH. No fertilizer advice.','evaluation/phase6-public.json'],
@@ -34,7 +34,7 @@ const register=[
 ]
 const delivery={
  'Token Factory':'Operator script · separate API key allowance · two comparison requests. Keep original extraction on disagreement.',
- 'Voice Agents':'Hindi intake tested in the simulator. The status tool reports approved inbox availability only. That extension has local tests, no new agent call.',
+ 'Voice Agents':'Hindi intake tested in the simulator. The deployed status API returned availability only after approval and withdrew it on reopening. Direct tool checks, no new agent call.',
  'Cowork':'Workspace access · controlled export · supervisor checks each recommendation. Use the desk queue if unavailable.',
  'Content Studio':'Operator job · one approved language pair · no automatic retries or distribution. Retain the original on failure.'
 }

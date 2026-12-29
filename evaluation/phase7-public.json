@@ -1,0 +1,424 @@
+{
+  "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+  "scope": "Public Edge tests. Synthetic speech, simulated roles. English WAV upload, Telugu and Hindi sample recordings. Allowance values in milli-rupees. Native-speaker review outstanding.",
+  "languages": [
+    {
+      "lang": "te-IN",
+      "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+      "at": "2026-12-29T03:20:07.398Z",
+      "pre": 8929,
+      "errors": [],
+      "id": "40a93f23-4b33-f308-974f-8b5e984b80ad",
+      "state": "Completed",
+      "step": 26,
+      "duration": 16789,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1257,
+          "reservedMilli": 32,
+          "at": 1798514412
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 1063,
+          "reservedMilli": 100,
+          "at": 1798514412,
+          "tokens": {
+            "input": 242,
+            "output": 75
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 796,
+          "reservedMilli": 40,
+          "at": 1798514420
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 782,
+          "reservedMilli": 58,
+          "at": 1798514423
+        }
+      ],
+      "source": "వరి ఆకులు పసుపుగా ఉన్నాయి.",
+      "evidence": {
+        "crop": "వరి",
+        "symptoms": "పసుపుగా ఉన్నాయి",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "ఆకులు",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "నివేదిక అందింది.",
+      "translation": "The report has arrived.",
+      "translationWarnings": [],
+      "audioHash": "d8ec28534981f144e3c6d646e0a102c55433c088569dc665da1397664487c48e",
+      "outputLanguage": "te-IN",
+      "specific": false,
+      "audio": {
+        "duration": 1.194649,
+        "ended": true,
+        "digest": "d8ec28534981f144e3c6d646e0a102c55433c088569dc665da1397664487c48e",
+        "rms": 0.22392878413536677
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 8699
+    },
+    {
+      "lang": "hi-IN",
+      "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+      "at": "2026-12-29T03:20:35.820Z",
+      "pre": 8699,
+      "errors": [],
+      "id": "250e66a2-a42d-ad30-4427-c98c2e9794c7",
+      "state": "Completed",
+      "step": 26,
+      "duration": 18282,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1053,
+          "reservedMilli": 32,
+          "at": 1798514440
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 512,
+          "reservedMilli": 100,
+          "at": 1798514440,
+          "tokens": {
+            "input": 241,
+            "output": 77
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 946,
+          "reservedMilli": 245,
+          "at": 1798514447
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1997,
+          "reservedMilli": 353,
+          "at": 1798514449
+        }
+      ],
+      "source": "धान की पत्तियाँ पीली हैं।",
+      "evidence": {
+        "crop": "धान",
+        "symptoms": "पत्तियाँ पीली हैं",
+        "time": null,
+        "location": null,
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "पत्तियाँ",
+        "precision": null,
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "फसल: धान. लक्षण: पत्तियाँ पीली हैं. रिपोर्ट दर्ज है। अगला कदम समीक्षा है। कारण की पुष्टि नहीं हुई।",
+      "translation": "Crop: Paddy. Symptoms: Yellowing of the leaves. Report No. The next step is a review. The cause was not determined.",
+      "translationWarnings": [
+        "Check report identifier",
+        "Uncertainty changed"
+      ],
+      "audioHash": "fa1d62ffea748fb913139ab06d2c8605b165c7af883a60afcad3189cfe99b17b",
+      "outputLanguage": "hi-IN",
+      "specific": true,
+      "audio": {
+        "duration": 7.68,
+        "ended": true,
+        "digest": "fa1d62ffea748fb913139ab06d2c8605b165c7af883a60afcad3189cfe99b17b",
+        "rms": 0.18818501315273267
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 7969
+    },
+    {
+      "lang": "en-IN",
+      "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+      "at": "2026-12-29T03:21:11.847Z",
+      "pre": 7969,
+      "errors": [],
+      "id": "905120cc-e1ef-f103-d31c-90b4925b44cb",
+      "state": "Completed",
+      "step": 26,
+      "duration": 17873,
+      "caseState": "resolved",
+      "providerReceipts": [
+        {
+          "endpoint": "speech-to-text",
+          "status": 200,
+          "elapsedMs": 1335,
+          "reservedMilli": 62,
+          "at": 1798514477
+        },
+        {
+          "endpoint": "v2/chat/completions",
+          "status": 200,
+          "elapsedMs": 403,
+          "reservedMilli": 100,
+          "at": 1798514477,
+          "tokens": {
+            "input": 245,
+            "output": 78
+          }
+        },
+        {
+          "endpoint": "translate",
+          "status": 200,
+          "elapsedMs": 1609,
+          "reservedMilli": 198,
+          "at": 1798514484
+        },
+        {
+          "endpoint": "text-to-speech",
+          "status": 200,
+          "elapsedMs": 1237,
+          "reservedMilli": 285,
+          "at": 1798514487
+        }
+      ],
+      "source": "Yesterday I noticed curled leaves on millet in the northern field.",
+      "evidence": {
+        "crop": "millet",
+        "symptoms": "curled leaves",
+        "time": "Yesterday",
+        "location": "the northern field",
+        "severity": null,
+        "variety": null,
+        "stage": null,
+        "part": "leaves",
+        "precision": "field",
+        "area": null,
+        "unit": null,
+        "origin": null,
+        "uncertain": null
+      },
+      "update": "Crop: millet. Sign: curled leaves. Report logged for review. Cause unconfirmed.",
+      "translation": "फसल: बाजरा। चिन्ह: घुंघराले पत्ते। समीक्षा के लिए लॉग किया गया विवरण। कारण अज्ञात है।",
+      "translationWarnings": [],
+      "audioHash": "7d46887484a04458a5613b0e0b8e785b46977c4cd10d642f74dc23a23bea30e7",
+      "outputLanguage": "en-IN",
+      "specific": true,
+      "audio": {
+        "duration": 5.034649,
+        "ended": true,
+        "digest": "7d46887484a04458a5613b0e0b8e785b46977c4cd10d642f74dc23a23bea30e7",
+        "rms": 0.17330429850091056
+      },
+      "report": true,
+      "persisted": true,
+      "sameAudio": true,
+      "post": 7324
+    }
+  ],
+  "soil": {
+    "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+    "at": "2026-12-29T03:19:08.470Z",
+    "input": "Authored fictional English soil sampling sheet, synthetic review",
+    "pre": 9629,
+    "operations": [
+      [
+        "text",
+        200
+      ],
+      [
+        "parsePage",
+        200
+      ],
+      [
+        "attach",
+        200
+      ]
+    ],
+    "status": "Live Document AI result · verify the fields",
+    "post": 8929,
+    "ocr": "Soil sample sheet - fictional test\nCrop: cotton\nSymptoms: yellow leaves\nLocation: west fence\nSample date: 2026-12-15\nSoil pH: 6.4",
+    "receipts": [
+      {
+        "endpoint": "v2/chat/completions",
+        "status": 200,
+        "elapsedMs": 1119,
+        "reservedMilli": 100,
+        "at": 1798514353
+      },
+      {
+        "endpoint": "doc-ai/v1/job/parse",
+        "status": 201,
+        "elapsedMs": 344,
+        "reservedMilli": 600,
+        "at": 1798514357
+      }
+    ],
+    "attached": true,
+    "id": "72e71c65-5b0b-42cf-8bfd-ca944296351a",
+    "soil": {
+      "ph": {
+        "quote": "Soil pH: 6.4",
+        "value": "6.4"
+      },
+      "date": {
+        "quote": "Sample date: 2026-12-15",
+        "value": "2026-12-15"
+      }
+    }
+  },
+  "prism": {
+    "id": "5492285c-28fe-4048-a3cd-56577cf8caf9",
+    "at": "2026-12-29T03:23:06.460Z",
+    "scope": "Public synthetic desk sample, direct review API with missing time and location",
+    "state": "confirmed",
+    "review": {
+      "route": "clarify",
+      "providerRoute": "clarify",
+      "probabilities": {
+        "clarify": 0.5755544304847717,
+        "routine": 0.4244455397129059
+      },
+      "reasons": [
+        "Missing time",
+        "Missing location",
+        "Close Prism decision · check evidence"
+      ],
+      "model": "sarvam-prism"
+    },
+    "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+    "pre": 7224,
+    "post": 7204
+  },
+  "tool": {
+    "version": "f1d2e0d87444f2649caba00d9672824dcd7fba52",
+    "at": "2026-12-29T03:19:32.049Z",
+    "scope": "Direct public sandbox tool test, synthetic roles, no agent execution",
+    "steps": [
+      [
+        "list",
+        200
+      ],
+      [
+        "grant",
+        200
+      ],
+      [
+        "submit_confirmed",
+        200
+      ],
+      [
+        "status",
+        200
+      ],
+      [
+        "confirm",
+        200
+      ],
+      [
+        "switch",
+        200
+      ],
+      [
+        "assign",
+        200
+      ],
+      [
+        "switch",
+        200
+      ],
+      [
+        "verify",
+        200
+      ],
+      [
+        "approve",
+        200
+      ],
+      [
+        "status",
+        200
+      ],
+      [
+        "switch",
+        200
+      ],
+      [
+        "acknowledge",
+        200
+      ],
+      [
+        "reopen",
+        200
+      ],
+      [
+        "status",
+        200
+      ],
+      [
+        "switch",
+        200
+      ],
+      [
+        "reset",
+        200
+      ]
+    ],
+    "before": {
+      "reference": "9f104fe7-5685-478d-aec6-ecf8cb7000cf",
+      "state": "received",
+      "farmerConfirmed": true,
+      "helpRequested": false,
+      "updateAvailable": false,
+      "version": null,
+      "statusMessage": "No approved update is available yet."
+    },
+    "approved": {
+      "reference": "9f104fe7-5685-478d-aec6-ecf8cb7000cf",
+      "state": "approved",
+      "farmerConfirmed": true,
+      "helpRequested": false,
+      "updateAvailable": true,
+      "version": 1,
+      "statusMessage": "An approved update is available in your case inbox."
+    },
+    "reopened": {
+      "reference": "9f104fe7-5685-478d-aec6-ecf8cb7000cf",
+      "state": "confirmed",
+      "farmerConfirmed": true,
+      "helpRequested": false,
+      "updateAvailable": false,
+      "version": null,
+      "statusMessage": "No approved update is available yet."
+    }
+  },
+  "limitations": [
+    "Soil attachment and reviewed values persisted. Further review in that tab timed out after reload.",
+    "Another typed attempt stopped at a hidden input after extraction. The 100 milli-rupee change between the English and Prism runs has no saved provider receipt.",
+    "Prism was exercised separately on a synthetic sample. The status tool test called the deployed API directly without starting a Samvaad simulation."
+  ]
+}
