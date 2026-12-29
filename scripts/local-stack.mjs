@@ -31,6 +31,9 @@ export async function stack(root,{daily='100000',hard='100000'}={}){
   if(e==='v2/chat/completions')return J({choices:[{message:{content:JSON.stringify(ctl.extract||{crop:'धान',symptoms:'पत्तियाँ पीली हैं',time:null,location:null,severity:null,part:'पत्तियाँ'})}}],usage:{prompt_tokens:241,completion_tokens:77}})
   if(e==='translate')return J({translated_text:ctl.trans||'Report received.'})
   if(e==='text-to-speech')return J({audios:[wav]})
+  if(e==='doc-ai/v1/job/parse')return J({job_id:'mock-page'},201)
+  if(e==='doc-ai/v1/job/mock-page/status')return J({status:'completed'})
+  if(e==='doc-ai/v1/job/mock-page/results')return J({documents:[{pages:[{blocks:[{text:ctl.page}]}]}]})
   if(e==='v2/systemone')return J({answers:{route:{choice:'routine'}}})
   return J({},404)}
  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.wav':'audio/wav','.webmanifest':'application/manifest+json','.json':'application/json'}

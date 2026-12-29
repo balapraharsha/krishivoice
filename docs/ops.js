@@ -88,13 +88,13 @@ async function extension(b,box,id,tool){
   let image
   if(tool==='parsePage'){
    const file=panel.querySelector('.page').files[0]
-   if(!file||file.size>220000)throw Error(liveMode?'Choose one PNG up to 220 KB':'Select the downloaded sample PNG')
+   if(!file||file.size>220000)throw Error(consentMode?'Choose one PNG up to 220 KB':'Select the downloaded sample PNG')
    image=btoa(Array.from(new Uint8Array(await file.arrayBuffer()),v=>String.fromCharCode(v)).join(''))
   }
   for(let n=0;n<6;n++){
-   say(liveMode?'Reading your inspection page…':'Reading synthetic inspection page…')
+   say(consentMode?'Reading your inspection page…':'Reading synthetic inspection page…')
    const result=await api({id,action:n?'resumePage':tool,image:n?undefined:image})
-   if(!result.pending){review(box,result,!liveMode);say('Live Document AI result · verify the fields');return}
+   if(!result.pending){review(box,result,!consentMode);say('Live Document AI result · verify the fields');return}
    await new Promise(ok=>setTimeout(ok,3000))
   }
   say('Still processing. Resume to check without submitting again.');return
@@ -106,7 +106,7 @@ async function extension(b,box,id,tool){
 }
 function handoffs(c){
  const script=c.script,rec=c.recommendation
- if(liveMode||!['supervisor','expert'].includes(role))return ''
+ if(consentMode||!['supervisor','expert'].includes(role))return ''
  const button=(tool,title)=>'<button data-tool="'+tool+'">'+title+'</button> '
  return '<details><summary>Communication studio · manual handoff</summary><p>Prepare a script for operator processing. <a href="lab.html#studio">Play the approved Hindi and Telugu example</a>. No automatic distribution.</p>'+
  (role==='supervisor'?'<label>Purpose<select class="topic"><option value="report">Report an observation</option><option value="visit">Prepare for inspection</option></select></label> <label>Intended language<select class="target">'+options+'</select></label> '+button('prepareContent','Prepare script'):'')+
@@ -128,15 +128,19 @@ function caseTools(c){
  return (enhanced?workflowTools(c):'')+inspections(c)+handoffs(c)+(c.due?'<p>'+esc(c.owner||'Unassigned')+' · '+(s==='resolved'?'Closed':Date.now()>c.due*1000?'Overdue':'Due')+' · '+new Date(c.due*1000).toLocaleString()+'</p>':'')+
  (role==='supervisor'&&s==='confirmed'?'<details '+(p?'open':'')+'><summary>Plan inspection · 105B</summary>Review the selected worker before execution. '+(!p?btn('brief','Request focus'):esc(p.focus==='context'?'Check missing context before visiting':'Inspect reported symptoms')+' · '+p.status+' '+(p.status==='pending'?btn('acceptPlan','Accept plan')+btn('dismissPlan','Dismiss plan'):p.status==='accepted'?btn('executePlan','Execute assignment'):''))+'</details>':'')+
  (role==='supervisor'&&s==='assigned'?btn('reassign','Reassign worker'):'')+
- (c.documents||[]).map(d=>'<details><summary>Inspection · page 1 · '+esc(d.crop)+'</summary>'+esc(d.symptoms+' · '+d.location)+'<pre>'+esc(d.text)+'</pre></details>').join('')+
- (role==='worker'&&['received','clarify','confirmed'].includes(s)?liveMode?'<details><summary>Inspection document</summary><p>One non-sensitive English PNG, up to 220 KB and 2400 pixels per side. Strip metadata. Review OCR before attaching.</p><label>Inspection PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button><div class="review"></div></details>':`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><p><a href="./inspection.png" download>Download synthetic form</a> · This is the only page accepted by live OCR in this public demo.</p><label>Upload sample PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button> <button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
+ (c.documents||[]).map(d=>'<details><summary>Inspection · page 1 · '+esc(d.crop)+'</summary>'+soilSummary(d.soil)+esc(d.symptoms+' · '+d.location)+'<pre>'+esc(d.text)+'</pre></details>').join('')+
+ (role==='worker'&&['received','clarify','confirmed'].includes(s)?consentMode?'<details><summary>Inspection document</summary><p>Inspection or soil sample sheet · one non-sensitive English PNG, up to 220 KB and 2400 pixels per side. Strip metadata. Review OCR before attaching.</p><label>Inspection PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button><div class="review"></div></details>':`<details><summary>Inspection document</summary><p>Attach reviewed evidence only if it belongs to this case. The saved synthetic example describes cotton.</p><p><a href="./inspection.png" download>Download synthetic form</a> · This is the only page accepted by live OCR in this public demo.</p><label>Upload sample PNG<input type="file" class="page" accept="image/png"></label><button data-tool="parsePage">Run Document AI</button> <button data-tool="resumePage">Resume page</button> <button data-tool="fixture">Load saved OCR</button><label>Or import operator JSON<input type="file" accept=".json" class="import"></label><div class="review"></div></details>
  <details><summary>Locate observation</summary><form class="geo grid">`+['farm','lat','lon','accuracy','observed'].map((k,i)=>'<label>'+['Synthetic farm ID','Latitude','Longitude','Accuracy (m)','Observed locally'][i]+'<input required name="'+k+'" type="'+(i===4?'datetime-local':i?'number':'text')+'" step="any"></label>').join('')+'<button type="button" data-tool="locate">Save location</button></form></details>':'')+
  '<p><button class="secondary" data-tool="json">JSON</button> <button class="secondary" data-tool="csv">CSV</button> <button class="secondary" data-tool="print">Print summary</button></p>'
+}
+function soilSummary(soil){
+ if(!soil)return ''
+ return '<p>Soil sample · reported values only</p><ul>'+[soil.ph?.quote||'Check soil pH',soil.date?.quote||'Check sample date'].map(s=>'<li data-original>'+esc(s)+'</li>').join('')+'</ul>'
 }
 function review(box,d,fixture){
  if(typeof d.text!=='string'||d.text.length>3000||d.page!==1||!(/^[a-f0-9]{64}$/).test(d.sha256))throw Error('Invalid page')
  box._page=d
- box.querySelector('.review').innerHTML=(fixture?'<img width="100%" src="inspection.png" alt="Synthetic cotton inspection form">':'')+'Page 1 · Inspection evidence · Verify all missing values<pre>'+esc(d.text)+'</pre>'+['Crop','Symptoms','Location'].map(k=>{
+ box.querySelector('.review').innerHTML=(fixture?'<img width="100%" src="inspection.png" alt="Synthetic cotton inspection form">':'')+'Page 1 · Inspection evidence · Verify all missing values<pre>'+esc(d.text)+'</pre>'+soilSummary(d.soil)+(d.soil?'<label><input type="checkbox" data-soil> I checked these entries against the original soil sheet. Missing values remain unknown.</label>':'')+['Crop','Symptoms','Location'].map(k=>{
  const v=d.text.split('\n').find(line=>line.startsWith(k+':'))?.slice(k.length+1).trim()
  return '<label>'+k+(v?'':' · unknown')+'<input data-doc="'+k.toLowerCase()+'" maxlength="120" value="'+esc(v)+'"></label>'
  }).join('')+'<button data-tool="attach">Confirm and attach</button>'
@@ -166,7 +170,7 @@ async function operate(b){
  }else{
   if(box.querySelector('input[name=crop]')&&!confirm('Attaching evidence refreshes the draft and discards unsaved field edits. Continue?'))return
   const d=Object.fromEntries([...box.querySelectorAll('[data-doc]')].map(i=>[i.dataset.doc,i.value]))
-  await api({id,action:'attach',document:{...d,sha256:box._page.sha256,text:box._page.text}})
+  await api({id,action:'attach',document:{...d,soilReviewed:box.querySelector('[data-soil]')?.checked,sha256:box._page.sha256,text:box._page.text}})
  }
  await refresh();say('Saved')
 }

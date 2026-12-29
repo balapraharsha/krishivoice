@@ -6,13 +6,14 @@ import {readFileSync} from 'node:fs'
 const source='Millet leaves curled yesterday'
 const facts={crop:'Millet',symptoms:'curled',time:'yesterday',location:null,severity:null,part:'leaves'}
 const requests=[]
-let failure=false
+let failure=false,ocrText=source,prismResult=null
 globalThis.fetch=async(url,init)=>{
  requests.push(url)
+ if(url.endsWith('/v2/systemone'))return Response.json(prismResult)
  if(failure)return Response.json({}, {status:429})
  if(url.endsWith('/parse'))return Response.json({job_id:'page-1'})
  if(url.endsWith('/status'))return Response.json({status:'completed'})
- if(url.endsWith('/results'))return Response.json({documents:[{pages:[{blocks:[{text:source}]}]}]})
+ if(url.endsWith('/results'))return Response.json({documents:[{pages:[{blocks:[{text:ocrText}]}]}]})
  if(url.endsWith('/translate'))return Response.json({translated_text:'कल निरीक्षण होगा'})
  if(url.endsWith('/text-to-speech')){
   const data=JSON.parse(init.body)
@@ -178,4 +179,59 @@ test('separate pilot identities enforce consent, incident confirmation and versi
  assert.equal(visible.localized.text,t.text)
  assert.equal((await f.post('voice',{localized:true})).cached,false)
  assert.equal((await f.post('voice',{localized:true})).cached,true)
+})
+
+const recorded=JSON.parse(readFileSync('evaluation/phase6-public.json','utf8'))
+test('Document AI soil evidence requires review, keeps literal lines and invalidates an older route',async()=>{
+ const {send,switchTo}=await session()
+ try{
+  ocrText=recorded.document.ocr
+  await send('worker','text',text)
+  await send('worker','confirm',{facts:{crop:'Millet',symptoms:'curled'}})
+  prismResult={answers:{route:{choice:'routine',probabilities:{routine:.99,clarify:.01}}}}
+  await switchTo('supervisor')
+  await send('supervisor','review')
+  await switchTo('worker')
+  const image=readFileSync('docs/inspection.png','base64')
+  const page=await send('worker','parsePage',{image})
+  assert.equal(page.soil.ph.quote,'Soil pH: 6.4')
+  assert.equal(page.soil.date.value,'2026-12-15')
+  const doc={...page,crop:'cotton',symptoms:'yellow leaves',location:'west fence'}
+  await send('worker','attach',{document:doc},422)
+  const attached=await send('worker','attach',{document:{...doc,soilReviewed:true,soil:{ph:99}}})
+  assert.equal(attached.documents[0].soil.ph.value,'6.4')
+  assert.equal(attached.review,undefined)
+  assert.equal(attached.facts.crop,'Millet')
+  await switchTo('supervisor')
+  const r=await send('supervisor','review')
+  assert.ok(r.review.reasons.includes('Check document crop against report'))
+  assert.equal(r.review.route,'clarify')
+ }finally{ocrText=source;prismResult=null}
+})
+test('soil parser refuses impossible dates, ambiguous and out-of-range measurements',async()=>{
+ const {soilEvidence}=await import('../domain.mjs')
+ for(const ph of ['15','-1','6.4 ppm','6.4\nSoil pH: 7.2']){
+  const sheet=soilEvidence('Soil sample\nSoil pH: '+ph+'\nSample date: 2026-02-30')
+  assert.equal(sheet.ph,null)
+  assert.equal(sheet.date,null)
+ }
+ assert.equal(soilEvidence('Crop: rice\nSoil pH: 7'),null)
+})
+test('real Prism score replay and malformed scores can only request human review',async()=>{
+ for(const [scores,reason] of [[recorded.typed.prism.probabilities,'Close Prism'],[null,'unavailable'],[{routine:.02,clarify:.98},'disagree']]){
+  const {send,switchTo}=await session()
+  await send('worker','text',text)
+  await send('worker','confirm',{facts:{crop:'Millet',symptoms:'curled'}})
+  await switchTo('supervisor')
+  prismResult={answers:{route:{choice:'routine',probabilities:scores}}}
+  const r=await send('supervisor','review')
+  assert.equal(r.review.providerRoute,'routine')
+  assert.equal(r.review.route,'clarify')
+  assert.equal(r.state,'confirmed')
+  assert.ok(r.review.reasons.some(s=>s.includes(reason)))
+  const before=requests.length
+  await send('supervisor','review')
+  assert.equal(requests.length,before)
+ }
+ prismResult=null
 })

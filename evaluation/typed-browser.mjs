@@ -79,8 +79,25 @@ try{
    assert.equal(await p.isVisible('[data-gap]'),false)
   }
  }
+ if(server){
+  server.ctl.page='Soil sample sheet\nCrop: millet\nSymptoms: curled leaves\nLocation: western field\nSoil pH: 6.4\nSample date: 2026-12-15'
+  const panel=p.locator('details:has([data-tool=parsePage])').last()
+  await panel.locator('summary').first().click()
+  await panel.locator('.page').setInputFiles('docs/inspection.png')
+  await panel.locator('[data-tool=parsePage]').click()
+  await p.waitForSelector('[data-soil]')
+  await p.check('[data-soil]')
+  await act('[data-tool=attach]','attach')
+  assert.match(await p.textContent('#cases'),/Soil pH: 6.4/)
+ }
  await doAction('confirm')
  await role('supervisor')
+ if(server){
+  await p.locator('details:has([data-action=review]) > summary').last().click()
+  const checked=await doAction('review')
+  assert.equal(checked.review.route,'clarify')
+  assert.equal(checked.state,'confirmed')
+ }
  await doAction('assign')
  await role('expert')
  const note='#cases textarea:not(.note)'

@@ -9,6 +9,7 @@ import {
   parseObservation,
   normalizedReviewText,
   triage,
+  soilEvidence,
   keys,
   analyse,
   issues,
@@ -1144,9 +1145,10 @@ export async function handle(req, env) {
         await save()
         return send(d)
       }
-      let digest = live
-        ? c.pageDigest
-        : 'ac2e07f19c3da4528fb186ea333d08887d74b8d4f1b91a1cfab60020aac8afa2'
+      let digest =
+        live || staff
+          ? c.pageDigest
+          : 'ac2e07f19c3da4528fb186ea333d08887d74b8d4f1b91a1cfab60020aac8afa2'
       check(!c.documents?.some((d) => d.sha256 === digest), 'Already attached', 409)
       if (a === 'parsePage') {
         check(
@@ -1156,7 +1158,8 @@ export async function handle(req, env) {
           'Upload an inspection PNG',
         )
         const bytes = Uint8Array.from(atob(b.image), (ch) => ch.charCodeAt(0))
-        if (live) {
+        if (live || staff) {
+          check(bytes.length <= 220000, 'Choose a PNG up to 220 KB')
           const view = new DataView(bytes.buffer)
           check(
             bytes.length > 45 &&
@@ -1212,7 +1215,8 @@ export async function handle(req, env) {
         }
       }
       check(c.pageJob, 'Upload the page first')
-      if (c.pageText) return send({ text: c.pageText, sha256: digest, page: 1 })
+      if (c.pageText)
+        return send({ text: c.pageText, sha256: digest, page: 1, soil: soilEvidence(c.pageText) })
       const readJob = async (path) => {
         const r = await fetch('https://api.sarvam.ai/doc-ai/v1/job/' + c.pageJob + '/' + path, {
           headers: { 'api-subscription-key': env.SARVAM_API_KEY },
@@ -1233,15 +1237,22 @@ export async function handle(req, env) {
       if (status.status !== 'completed') return send({ pending: true })
       const data = await readJob('results')
       const blocks = data.documents?.[0]?.pages?.[0]?.blocks
+      check(
+        Array.isArray(blocks) &&
+          blocks.length > 0 &&
+          blocks.every((x) => typeof x?.text === 'string'),
+        'Malformed document blocks. Review manually.',
+        502,
+      )
       const text = blocks
-        ?.map((x) => x.text)
+        .map((x) => x.text)
         .filter(Boolean)
         .join('\n')
       check(text?.trim() && text.length <= 3000, 'No usable page. Review manually.', 502)
       c.pageText = text
       event('Document AI page ready')
       await save()
-      return send({ text, sha256: digest, page: 1 })
+      return send({ text, sha256: digest, page: 1, soil: soilEvidence(text) })
     }
     if (
       [
@@ -1274,7 +1285,7 @@ export async function handle(req, env) {
             d.symptoms.trim(),
           'Check document fields',
         )
-        if (live)
+        if (live || staff)
           check(
             d.text === c.pageText && d.sha256 === c.pageDigest,
             'Review the processed page first',
@@ -1285,7 +1296,11 @@ export async function handle(req, env) {
           'Duplicate document or attachment limit',
           409,
         )
+        const soil = d.text === c.pageText ? soilEvidence(d.text) : null
+        if (soil) check(d.soilReviewed === true, 'Check the soil page against the original first')
+        delete c.review
         c.documents.push({
+          ...(soil ? { soil, reviewedBy: actor } : {}),
           provider: d.text === c.pageText ? 'Sarvam Document AI' : 'Imported',
           sha256: d.sha256,
           text: d.text,
@@ -1295,7 +1310,11 @@ export async function handle(req, env) {
           page: 1,
           at: now,
         })
-        event('Worker reviewed imported evidence · page 1')
+        event(
+          soil
+            ? 'Worker reviewed soil evidence · page 1'
+            : 'Worker reviewed imported evidence · page 1',
+        )
       } else if (a === 'locate') {
         check(
           role === 'worker' && ['received', 'clarify', 'confirmed'].includes(c.state),
@@ -1452,10 +1471,15 @@ export async function handle(req, env) {
       const route = result?.answers?.route?.choice
       check(['clarify', 'routine'].includes(route), 'No advisory decision. Review manually.', 502)
       const reasons = triage(c)
+      const scores = probabilities(result.answers.route.probabilities)
+      // Conservative product policy, not calibrated accuracy.
+      if (!scores) reasons.push('Prism scores unavailable')
+      else if (scores[route] < 0.5) reasons.push('Prism choice and scores disagree')
+      else if (scores[route] < 0.6) reasons.push('Close Prism decision · check evidence')
       c.review = {
         route: reasons.length ? 'clarify' : route,
         providerRoute: route,
-        probabilities: probabilities(result.answers.route.probabilities),
+        probabilities: scores,
         reasons,
         model: 'sarvam-prism',
       }
