@@ -49,3 +49,11 @@ test('KV-19 activation removes only old KrishiVoice shell caches',async()=>{
  await self.onactivate({waitUntil:p=>p})
  assert.deepEqual(deleted,['krishivoice-v28'])
 })
+
+test('KV-12 one demo path and descriptive public evidence labels',()=>{
+ const page=readFileSync('docs/index.html','utf8')
+ assert.match(page,/More ways to explore/)
+ assert.doesNotMatch(page,/Watch the demo/)
+ for(const file of ['evaluation.html','showcase.html'])assert.doesNotMatch(readFileSync('docs/'+file,'utf8'),/Phase [89]/)
+ assert.match(readFileSync('docs/showcase.js','utf8'),/Odia/)
+})

@@ -554,7 +554,9 @@ Generated farmer message|किसान के लिए संदेश|రై
 Field conditions / 01|खेत की परिस्थितियाँ / 01|పొలం పరిస్థితులు / 01
 The signal drops.|सिग्नल चला जाए।|సిగ్నల్ పోయినా
 The report stays.|रिपोर्ट सुरक्षित रहती है।|నివేదిక ఉంటుంది.
-Watch the demo ↓|डेमो देखें ↓|డెమో చూడండి ↓
+View the walkthrough ↓|चरण देखें ↓|దశలను చూడండి ↓
+More ways to explore|और विकल्प|మరిన్ని మార్గాలు
+Open previous run|पिछला रन खोलें|గత రన్ తెరవండి
 When observations travel through calls, paper and chat, a worker can end up repeating the same details at every handoff. KrishiVoice saves a stopped recording on the device. Once online, the team can follow one case from the original words to the reply.|फ़ोन, कागज़ और चैट में वही जानकारी बार-बार बतानी पड़ती है। KrishiVoice रिकॉर्डिंग रुकते ही उसे उपकरण पर सहेजता है। ऑनलाइन होने पर टीम मूल बात से जवाब तक मामला देख सकती है।|ఫోన్, కాగితం, చాట్‌లో అదే వివరాలు మళ్లీ చెప్పాల్సి వస్తుంది. రికార్డింగ్ ఆపగానే KrishiVoice పరికరంలో భద్రపరుస్తుంది. ఆన్‌లైన్‌లో బృందం అసలు మాటల నుంచి జవాబు వరకు కేసు చూడగలదు.
 In 2024, 48% of rural residents worldwide used the internet, compared with 83% of urban residents.|2024 में विश्व में 48% ग्रामीण और 83% शहरी निवासियों ने इंटरनेट इस्तेमाल किया।|2024లో ప్రపంచవ్యాప్తంగా గ్రామీణ ప్రజల్లో 48%, పట్టణ ప్రజల్లో 83% ఇంటర్నెట్ వాడారు.
 Workspace demo / 02|कार्यस्थल का डेमो / 02|పని విభాగం డెమో / 02

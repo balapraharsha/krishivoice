@@ -5,7 +5,7 @@ async function loadArchive(){
  if(!response.ok)throw Error()
  const {runs}=await response.json()
  const names=new Intl.DisplayNames(['en'],{type:'language'})
- for(const run of runs)picker.add(new Option(names.of(run.lang.split('-')[0]),run.lang))
+ for(const run of runs)picker.add(new Option(run.lang==='od-IN'?'Odia':names.of(run.lang.split('-')[0]),run.lang))
  function show(){
   const run=runs[picker.selectedIndex]
   const rows=document.createElement('dl')

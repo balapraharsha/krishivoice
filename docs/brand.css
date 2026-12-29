@@ -82,3 +82,5 @@ article{padding-block:28px;margin:0}
 .listening blockquote{font-size:clamp(23px,2vw,34px);line-height:1.5;background:none;padding:0}
 .listening audio{width:100%}
 @media(max-width:1050px){.listening{margin-top:28px}.hero{padding-block:32px}.hero h1{margin-bottom:16px}}
+.explore summary{cursor:pointer;display:list-item;width:fit-content;padding:14px 0;font-weight:600;font-size:16px}
+.explore nav{padding:12px 0 22px}.explore a{padding:6px 0}
