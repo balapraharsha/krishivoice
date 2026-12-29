@@ -3,7 +3,8 @@ const names=[['Saaras v4',5,'Speech recognition'],['Sarvam 105B',7,'Quoted obser
 let native=false,id,r,clipKind,blob,recording,busy=false,stop=false,online=false,config,bufferURL
 const message=t=>$('error').textContent=t
 const put=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
-const api=(op,data)=>workflowRequest(op,data,id)
+let slot=Number(new URLSearchParams(location.search).get('slot')||0)
+const api=(op,data)=>workflowRequest(op,data,id,slot)
 function details(parent,title,status,body){
  const el=put(parent,'details',''),summary=put(el,'summary',title)
  put(summary,'span',status).className=status
@@ -205,16 +206,29 @@ function download(ext){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download='KrishiVoice-'+r.id+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 $('json').onclick=()=>download('json');$('doc').onclick=()=>download('txt')
-$('copy').onclick=async()=>{await navigator.clipboard.writeText(location.origin+'/workflow-runner?run='+r.id);message('Copied · same private session only until '+new Date(r.expires).toLocaleString())}
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(location.origin+'/workflow-runner?slot='+slot+'&run='+r.id);message('Copied · same private session only until '+new Date(r.expires).toLocaleString())}
 controls();products()
 execute(async()=>{
- const c=await api('config');online=c.online;native=!!c.native;controls()
+ let c=await api('config')
+ const fresh=location.search==='?demo=1'
+ while(fresh&&c.active&&slot<3){
+  slot++
+  c=await api('config')
+ }
+ if(slot){
+  const previous=document.createElement('a')
+  previous.href='/workflow-runner?slot='+(slot-1)
+  previous.textContent='Open previous run'
+  $('availability').after(previous)
+ }
+ if(fresh&&c.active)message('Four runs are saved. Open a run and reset it explicitly to free space.')
+ online=c.online;native=!!c.native;controls()
  $('availability').textContent=online?'Live service connected · '+(Number.isFinite(c.remainingMilli)?(c.remainingMilli/1000).toFixed(3)+' INR shared allowance remaining':'shared allowance unknown'):'Live quota unavailable. Run the no-credit demo.'
  const link=new URLSearchParams(location.search).get('run')
  if(link&&link!==c.active)throw Error('This report belongs to another session or has expired.')
  if(!c.active&&c.stages)timeline(c.stages.map((name,i)=>({name,number:i+1,status:'Awaiting execution'})),0,false,false)
  if(!c.active&&location.search==='?demo=1'){
-  history.replaceState(null,'','/workflow-runner')
+  history.replaceState(null,'',slot?'/workflow-runner?slot='+slot:'/workflow-runner')
   $('mode').value='synthetic';controls();await begin()
  }else if(c.active){
   id=c.active

@@ -1,5 +1,5 @@
-async function workflowRequest(op,data,id){
- const url='/api/workflow?op='+op+(id?'&id='+encodeURIComponent(id):'')
+async function workflowRequest(op,data,id,slot=0){
+ const url='/api/workflow?op='+op+(slot?'&slot='+slot:'')+(id?'&id='+encodeURIComponent(id):'')
  const response=await fetch(url,data?{method:'POST',headers:{'content-type':'application/json','x-field':'1'},body:JSON.stringify(data),signal:AbortSignal.timeout(58000)}:{cache:'no-store'})
  const result=await response.json()
  if(!response.ok){

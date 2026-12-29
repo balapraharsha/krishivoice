@@ -51,7 +51,11 @@ export default async function workflow(req,res){
   const secret=process.env.KV_RUNNER_SECRET?.trim()
   ensure(secret?.length>=32,'Runner key unavailable',503)
   const key=Buffer.from(hash(secret),'hex')
-  let s=open(req.headers.cookie?.match(/(?:^|; *)__Host-kvr=([^;]+)/)?.[1],key)
+  const slot=req.query.slot??'0'
+  ensure(typeof slot==='string'&&/^[0-3]$/.test(slot),'Invalid workspace')
+  const cookieName='__Host-kvr'+(slot==='0'?'':'-'+slot)
+  const tokenValue=req.headers.cookie?.split(/; */).find(pair=>pair.startsWith(cookieName+'='))
+  let s=open(tokenValue?.slice(cookieName.length+1),key)
   if(s?.expiry<=now())s=null
   const b=req.body||{}
   ensure(read||Buffer.byteLength(JSON.stringify(b))<1300000,'Request too large',413)
@@ -99,9 +103,10 @@ export default async function workflow(req,res){
     const result=await request('checkpoint',{revision,sealed:seal(s,key)})
     ensure(result.revision===s.rev,'Checkpoint conflict',409)
    }
-   const token=seal(s,key)
+   const token=seal(slot!=='0'&&s.native&&s.state==='Completed'
+    ?{sid:s.sid,expiry:s.expiry,native:true,id:s.id}:s,key)
    ensure(token.length<3970,'Checkpoint exceeds cookie capacity',507)
-   res.setHeader('Set-Cookie','__Host-kvr='+token+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+Math.max(0,Math.floor((s.expiry-now())/1000)))
+   res.setHeader('Set-Cookie',cookieName+'='+token+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+Math.max(0,Math.floor((s.expiry-now())/1000)))
    return res.status(200).json(data)
   }
   if(op==='config'){
@@ -133,7 +138,7 @@ export default async function workflow(req,res){
    if(current.checkpoint)restore(current)
    ensure((id||null)===(s.id||null),'Run changed. Refresh before deleting.',409)
    await post('logout')
-   res.setHeader('Set-Cookie','__Host-kvr=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
+   res.setHeader('Set-Cookie',cookieName+'=; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
    return res.status(200).json({deleted:true})
   }
   if(s.native){
